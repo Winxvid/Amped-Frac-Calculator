@@ -65,6 +65,93 @@ function gearLabel(g: number) {
   return `${gearOrd(g)} Gear`;
 }
 
+function formatGearCounts(gearCounts: Record<number, number>) {
+  return Object.entries(gearCounts)
+    .filter(([, c]) => c > 0)
+    .sort(([a], [b]) => +a - +b)
+    .map(([g, c]) => `${c}×${gearOrd(+g)}`)
+    .join(', ');
+}
+
+function GearAssignmentTable({
+  sol,
+  pumpCount,
+}: {
+  sol: GoSolution;
+  pumpCount: number;
+}) {
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th style={{ textAlign: 'left', width: '32%' }}>Gear</th>
+              <th className="tbl-right">Pumps</th>
+              <th className="tbl-right">Rate</th>
+              <th className="tbl-right">Contrib</th>
+              <th className="tbl-right">Fleet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ALL_GEARS.map(([g, gr]) => {
+              const cnt = sol.gearCounts[g] || 0;
+              if (!cnt) return null;
+              const isMid = g >= 4 && g <= 6;
+              const pct = Math.round((cnt / pumpCount) * 100);
+              return (
+                <tr key={g} className={isMid ? 'gear-mid-row' : undefined}>
+                  <td style={{ fontWeight: 700, padding: '9px 6px' }}>{gearLabel(g)}</td>
+                  <td
+                    className="tbl-right font-display"
+                    style={{
+                      fontWeight: 900,
+                      color: isMid ? 'var(--brand)' : 'var(--text)',
+                      padding: '9px 6px',
+                    }}
+                  >
+                    {cnt}
+                  </td>
+                  <td
+                    className="tbl-right"
+                    style={{
+                      color: 'var(--text2)',
+                      fontFamily: 'monospace',
+                      padding: '9px 6px',
+                    }}
+                  >
+                    {gr.toFixed(1)}
+                  </td>
+                  <td
+                    className="tbl-right"
+                    style={{
+                      fontFamily: 'monospace',
+                      fontWeight: 600,
+                      padding: '9px 6px',
+                    }}
+                  >
+                    {(cnt * gr).toFixed(1)}
+                  </td>
+                  <td
+                    className="tbl-right"
+                    style={{
+                      color: 'var(--text2)',
+                      fontFamily: 'monospace',
+                      padding: '9px 6px',
+                    }}
+                  >
+                    {pct}%
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function goSolve(
   numPumps: number,
   target: number,
@@ -287,29 +374,30 @@ export function HpPage() {
   const goMin = goReady ? goN * (activeGears[0]?.[1] ?? 0) : null;
   const goMax = goReady ? goN * (activeGears[activeGears.length - 1]?.[1] ?? 0) : null;
 
-  const best = goSols[goSelIdx];
-  const goVisible = goShow && !!best && goReady && goSolvedFor === goN;
+  const topMatch = goSols[0];
+  const selectedSol = goSols[goSelIdx] ?? goSols[0];
+  const goVisible = goShow && !!topMatch && goReady && goSolvedFor === goN;
 
   const fieldNotes = useMemo(() => {
-    if (!best) return [] as string[];
+    if (!selectedSol) return [] as string[];
     const notes: string[] = [];
-    const mp = Math.round(best.midPct);
+    const mp = Math.round(selectedSol.midPct);
     notes.push(
-      best.midPct >= 70
+      selectedSol.midPct >= 70
         ? `Excellent mid-band concentration — ${mp}% of pumps in 4th–6th gear. Very easy to fine-tune rate on the fly.`
         : `Good balance with ${mp}% in the preferred 4th–6th band.`,
     );
-    if (best.spread <= 2)
-      notes.push(`Very tight spread (${best.spread} gears) — ideal for location monitoring.`);
-    else if (best.spread <= 4)
-      notes.push(`Manageable spread of ${best.spread} gears.`);
-    if ((best.gearCounts[8] || 0) > 0 || (best.gearCounts[9] || 0) > 0)
+    if (selectedSol.spread <= 2)
+      notes.push(`Very tight spread (${selectedSol.spread} gears) — ideal for location monitoring.`);
+    else if (selectedSol.spread <= 4)
+      notes.push(`Manageable spread of ${selectedSol.spread} gears.`);
+    if ((selectedSol.gearCounts[8] || 0) > 0 || (selectedSol.gearCounts[9] || 0) > 0)
       notes.push('⚠️ Extreme gears active. Only approved for critical rate situations.');
     notes.push(
       'Assign the largest group to one pump line or color-code for quick visual checks on location.',
     );
     return notes;
-  }, [best]);
+  }, [selectedSol]);
 
   const runOptimizer = () => {
     if (!goReady || !goTarget.filled) return;
@@ -721,27 +809,48 @@ export function HpPage() {
             </label>
           </div>
 
-          {goVisible && best && (
+          {goVisible && topMatch && selectedSol && (
             <>
               <div className="flex gap-3 mt-4 mb-4">
-                <div className="card flex-1">
+                <div
+                  className={`card flex-1${goSelIdx === 0 ? ' sel' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={goSelIdx === 0}
+                  aria-label="Select best match distribution"
+                  onClick={() => setGoSelIdx(0)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setGoSelIdx(0);
+                    }
+                  }}
+                  style={{
+                    cursor: 'pointer',
+                    border: goSelIdx === 0 ? '1px solid var(--brand)' : '1px solid var(--border)',
+                    background: goSelIdx === 0 ? 'var(--brand-dim2, var(--surface))' : undefined,
+                  }}
+                >
                   <div className="lbl mb-1">Best Match</div>
                   <div className="flex items-baseline gap-1">
                     <div
                       className="font-display"
                       style={{ fontSize: 36, fontWeight: 900, color: 'var(--brand)' }}
                     >
-                      {best.achievedRate.toFixed(1)}
+                      {topMatch.achievedRate.toFixed(1)}
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text2)' }}>BPM</div>
                   </div>
+                  <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 6 }}>
+                    {formatGearCounts(topMatch.gearCounts)}
+                  </div>
                   <div style={{ marginTop: 6 }}>
-                    {best.error < 0.05 ? (
+                    {topMatch.error < 0.05 ? (
                       <span className="badge badge-green">✓ EXACT MATCH</span>
                     ) : (
                       <span className="badge badge-yellow">
-                        {best.error.toFixed(1)} BPM{' '}
-                        {best.achievedRate > goTarget.num ? 'over' : 'under'}
+                        {topMatch.error.toFixed(1)} BPM{' '}
+                        {topMatch.achievedRate > goTarget.num ? 'over' : 'under'}
                       </span>
                     )}
                   </div>
@@ -763,7 +872,7 @@ export function HpPage() {
                     className="font-display"
                     style={{ fontSize: 40, fontWeight: 900, color: '#fff' }}
                   >
-                    {Math.round(best.midPct)}%
+                    {Math.round(topMatch.midPct)}%
                   </div>
                   <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.6)' }}>4th–6th gear</div>
                 </div>
@@ -776,11 +885,7 @@ export function HpPage() {
                   </div>
                   <div>
                     {goSols.slice(1, 4).map((sol, i) => {
-                      const sum = Object.entries(sol.gearCounts)
-                        .filter(([, c]) => c > 0)
-                        .sort(([a], [b]) => +a - +b)
-                        .map(([g, c]) => `${c}×${gearOrd(+g)}`)
-                        .join(', ');
+                      const sum = formatGearCounts(sol.gearCounts);
                       const sel = goSelIdx === i + 1;
                       return (
                         <div
@@ -788,9 +893,13 @@ export function HpPage() {
                           className={`alt-card${sel ? ' sel' : ''}`}
                           role="button"
                           tabIndex={0}
+                          aria-pressed={sel}
                           onClick={() => setGoSelIdx(i + 1)}
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') setGoSelIdx(i + 1);
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setGoSelIdx(i + 1);
+                            }
                           }}
                           style={{
                             display: 'flex',
@@ -828,84 +937,18 @@ export function HpPage() {
                   </div>
                 </div>
               )}
+
+              <div className="mt-4">
+                <div className="lbl mb-2">Gear Assignment</div>
+                <GearAssignmentTable sol={selectedSol} pumpCount={goSolvedFor} />
+              </div>
             </>
           )}
         </ToolCard>
       )}
 
-      {isAmped && goVisible && best && (
+      {isAmped && goVisible && selectedSol && (
         <>
-          <ToolCard tool={HP_TOOLS.gearAssignment}>
-            <div style={{ overflowX: 'auto' }}>
-              <div className="tbl-wrap">
-                <table className="tbl">
-                  <thead>
-                    <tr>
-                      <th style={{ textAlign: 'left', width: '32%' }}>Gear</th>
-                      <th className="tbl-right">Pumps</th>
-                      <th className="tbl-right">Rate</th>
-                      <th className="tbl-right">Contrib</th>
-                      <th className="tbl-right">Fleet</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ALL_GEARS.map(([g, gr]) => {
-                      const cnt = best.gearCounts[g] || 0;
-                      if (!cnt) return null;
-                      const isMid = g >= 4 && g <= 6;
-                      const pct = Math.round((cnt / goSolvedFor) * 100);
-                      return (
-                        <tr key={g} className={isMid ? 'gear-mid-row' : undefined}>
-                          <td style={{ fontWeight: 700, padding: '9px 6px' }}>{gearLabel(g)}</td>
-                          <td
-                            className="tbl-right font-display"
-                            style={{
-                              fontWeight: 900,
-                              color: isMid ? 'var(--brand)' : 'var(--text)',
-                              padding: '9px 6px',
-                            }}
-                          >
-                            {cnt}
-                          </td>
-                          <td
-                            className="tbl-right"
-                            style={{
-                              color: 'var(--text2)',
-                              fontFamily: 'monospace',
-                              padding: '9px 6px',
-                            }}
-                          >
-                            {gr.toFixed(1)}
-                          </td>
-                          <td
-                            className="tbl-right"
-                            style={{
-                              fontFamily: 'monospace',
-                              fontWeight: 600,
-                              padding: '9px 6px',
-                            }}
-                          >
-                            {(cnt * gr).toFixed(1)}
-                          </td>
-                          <td
-                            className="tbl-right"
-                            style={{
-                              color: 'var(--text2)',
-                              fontFamily: 'monospace',
-                              padding: '9px 6px',
-                            }}
-                          >
-                            {pct}%
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </ToolCard>
-
           <ToolCard tool={HP_TOOLS.fieldNotes}>
             {fieldNotes.map((n) => (
               <div

@@ -259,7 +259,21 @@
     .btn-brand:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
     .btn-ghost:hover { background: var(--brand-dim); }
-    .btn-danger { background: transparent; color: var(--red); border: none; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-family: inherit; opacity: 0.7; }
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-family: inherit;
+      opacity: 0.7;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
     .btn-danger:hover { opacity: 1; background: rgba(239,68,68,0.1); }
     .quick-btn {
       background: var(--border);
@@ -583,6 +597,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .channel-grid > * { min-width: 0; }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -657,6 +677,7 @@
       .card { padding: 16px; border-radius: 16px; }
       .card-sm { padding: 12px; }
       .brand-card { padding: 14px; }
+      .channel-grid { grid-template-columns: minmax(0, 1fr); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .timer { font-size: 56px; letter-spacing: -2px; }
       .tile { padding: 10px 12px; }
@@ -715,6 +736,8 @@
       background: none; border: none;
       color: var(--text2); font-size: 20px;
       cursor: pointer; padding: 6px 8px;
+      min-width: 44px; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
       border-radius: 8px; font-family: inherit;
       line-height: 1; transition: color 0.15s;
     }
@@ -1057,7 +1080,7 @@
       margin-bottom: 12px;
     }
     .settings-color-row:last-child { margin-bottom: 0; }
-    .settings-color-row .field { flex: 1; min-width: 0; font-family: 'Space Grotesk', monospace; font-size: 14px; text-transform: uppercase; }
+    .settings-color-row .field { flex: 1; min-width: 0; font-family: 'Space Grotesk', monospace; font-size: 16px; text-transform: uppercase; }
     .settings-swatch {
       -webkit-appearance: none;
       appearance: none;
@@ -1280,8 +1303,8 @@
     }
     .wellcap-section-top .btn-danger {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;

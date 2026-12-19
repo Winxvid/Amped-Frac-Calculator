@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App';
 import { ALL_TOOLS, searchTools } from './toolCatalog';
 import { SETTINGS_KEY, FAVORITES_KEY } from '../lib/constants';
@@ -41,7 +41,6 @@ describe('tool catalog', () => {
     const ids = new Set(ALL_TOOLS.map((t) => t.id));
     for (const id of [
       'hp__high-rate-gear-optimizer',
-      'hp__gear-assignment',
       'hp__field-management-notes',
       'sand__sand-ramp-calculator',
       'chem__batch-config',
@@ -67,8 +66,10 @@ describe('tool catalog', () => {
     const off = searchTools('gear', { isAmped: false }).map((t) => t.id);
     const on = searchTools('gear', { isAmped: true }).map((t) => t.id);
     expect(off).not.toContain('hp__high-rate-gear-optimizer');
-    expect(off).not.toContain('hp__gear-assignment');
     expect(on).toContain('hp__high-rate-gear-optimizer');
+    expect(searchTools('gear assignment', { isAmped: true }).map((t) => t.id)).toContain(
+      'hp__high-rate-gear-optimizer',
+    );
   });
 });
 
@@ -245,7 +246,7 @@ describe('Home global search', () => {
 });
 
 describe('Amped-only gating', () => {
-  it('HP optimizer / gear assignment only render for the Amped profile', () => {
+  it('HP optimizer only renders for the Amped profile', () => {
     const view = renderApp('nextier');
     expect(section('hp').querySelector('[data-tool-id="hp__high-rate-gear-optimizer"]')).toBeNull();
     view.unmount();
@@ -312,5 +313,58 @@ describe('Active Stage UI', () => {
     });
     expect(JSON.parse(localStorage.getItem(STAGE_STORAGE_KEY) ?? '{}').cleanRate).toBe('');
     expect(chemRate.value).toBe('');
+  });
+});
+
+describe('Acid Dilution', () => {
+  const dilutionCard = () =>
+    cards(section('chem')).find((c) => c.dataset.toolId === 'chem__acid-dilution-hcl')!;
+
+  it('dilutes 1,000 gal of 28% HCl to 15% with realistic water and total volumes', () => {
+    renderApp();
+    const card = dilutionCard();
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByText('Load example'));
+    expect(within(card).getByText('Water to Add').parentElement?.textContent).toMatch(/989\./);
+    expect(within(card).getByText('Dilute Volume').parentElement?.textContent).toMatch(/1,?989\./);
+    expect(card.textContent).not.toMatch(BAD);
+  });
+
+  it('warns when the target percent is not below the raw percent', () => {
+    renderApp();
+    const card = dilutionCard();
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.change(within(card).getByLabelText(/Raw Volume/), { target: { value: '1000' } });
+    fireEvent.change(within(card).getByLabelText(/Raw % HCL/), { target: { value: '15' } });
+    fireEvent.change(within(card).getByLabelText(/Target Dilute %/), { target: { value: '15' } });
+    fireEvent.change(within(card).getByLabelText(/Raw Density/), { target: { value: '8.967' } });
+    expect(within(card).getByRole('alert').textContent).toMatch(/lower than raw/i);
+    expect(within(card).getByText('Dilute Volume').parentElement?.textContent).toContain('—');
+  });
+});
+
+describe('High-Rate Gear Optimizer', () => {
+  it('shows the Best Match gear mix and restores it after an alternative is selected', async () => {
+    renderApp('amped');
+    const card = section('hp').querySelector(
+      '[data-tool-id="hp__high-rate-gear-optimizer"]',
+    ) as HTMLElement;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByText('Load example'));
+    fireEvent.click(card.querySelector('#go-btn') as HTMLElement);
+    await waitFor(() => {
+      expect(within(card).getByText('Best Match')).toBeTruthy();
+    });
+    const best = within(card).getByRole('button', { name: 'Select best match distribution' });
+    expect(best.textContent).toMatch(/\d+×\d/);
+    expect(within(card).getByText('Gear Assignment')).toBeTruthy();
+    expect(card.querySelector('table')).not.toBeNull();
+    const alt = card.querySelector('.alt-card') as HTMLElement | null;
+    if (alt) {
+      fireEvent.click(alt);
+      expect(best.getAttribute('aria-pressed')).toBe('false');
+      fireEvent.click(best);
+      expect(best.getAttribute('aria-pressed')).toBe('true');
+    }
   });
 });

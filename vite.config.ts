@@ -13,10 +13,9 @@ export default defineConfig({
       manifest: false,
       injectRegister: 'auto',
       workbox: {
-        // Precache the app shell and the assets it actually references; the
-        // large unreferenced source PNGs in public/ are intentionally skipped.
+        // Precache the app shell, hashed assets, self-hosted fonts, and PWA icons.
         globPatterns: [
-          '**/*.{js,css,html,svg,woff2}',
+          '**/*.{js,css,html,svg,woff,woff2}',
           'assets/**/*.{png,jpg,jpeg,webp}',
           'icon-*.png',
           'favicon*.png',
@@ -27,22 +26,6 @@ export default defineConfig({
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts-styles' },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-files',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
     }),
   ],
@@ -61,6 +44,6 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    sourcemap: true,
+    sourcemap: 'hidden',
   },
 });

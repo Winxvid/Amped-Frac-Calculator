@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   F,
+  diluteHcl,
   gallonsToStrap,
+  hclDensityFromPct,
   interpolate,
   strapToGallons,
   volumeFromStrap,
@@ -55,6 +57,38 @@ describe('F slurry math', () => {
   it('slurryYield = PPA * AVF + 1', () => {
     expect(F.slurryYield(2, F.avf(2.65))).toBeCloseTo(2 * (1 / (2.65 * 8.33)) + 1, 10);
     expect(F.slurryYield(0, 0.045)).toBe(1);
+  });
+});
+
+describe('HCl density and acid dilution', () => {
+  it('matches the app density model at common field strengths', () => {
+    expect(hclDensityFromPct(15)).toBeCloseTo(8.967, 3);
+    expect(hclDensityFromPct(28)).toBeCloseTo(9.52, 2);
+  });
+
+  it('dilutes 1,000 gal of 28% HCl to 15% with ~989 gal water', () => {
+    const result = diluteHcl(1000, 28, 15, 9.52);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.rawMassLb).toBeCloseTo(9520, 6);
+    expect(result.waterGal).toBeCloseTo(989.3, 1);
+    expect(result.finalVolGal).toBeCloseTo(1989.3, 1);
+    expect(result.finalVolGal).toBeCloseTo(1000 + result.waterGal, 10);
+  });
+
+  it('rejects target % at or above raw %', () => {
+    const same = diluteHcl(1000, 15, 15, 8.97);
+    const higher = diluteHcl(1000, 15, 28, 8.97);
+    expect(same.ok).toBe(false);
+    expect(higher.ok).toBe(false);
+    if (!same.ok) expect(same.error).toMatch(/lower than raw/i);
+  });
+
+  it('rejects non-positive or above-commercial HCl percentages', () => {
+    expect(diluteHcl(1000, 0, 15, 9.52).ok).toBe(false);
+    expect(diluteHcl(1000, 28, 0, 9.52).ok).toBe(false);
+    expect(diluteHcl(1000, 38, 15, 9.52).ok).toBe(false);
+    expect(diluteHcl(1000, 28, 37.1, 9.52).ok).toBe(false);
   });
 });
 

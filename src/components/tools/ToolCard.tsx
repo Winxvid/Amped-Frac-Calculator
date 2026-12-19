@@ -14,6 +14,7 @@ import type { ExampleControl } from '../../hooks/useExample';
 import { matchesFilter, type ToolMeta } from '../../features/shared/toolMeta';
 import { HeartIcon } from '../ui/HeartIcon';
 import { SmokyText } from '../ui/SmokyText';
+import { collectCalculatorCardText, writeClipboardText } from '../../lib/copyCard';
 
 type ToolCardProps = {
   tool: ToolMeta;
@@ -56,6 +57,24 @@ export function ToolCard({
 
   const cardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimer.current != null) window.clearTimeout(copiedTimer.current);
+    };
+  }, []);
+
+  const copyCard = async () => {
+    const el = cardRef.current;
+    if (!el) return;
+    const ok = await writeClipboardText(collectCalculatorCardText(el));
+    if (!ok) return;
+    setCopied(true);
+    if (copiedTimer.current != null) window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
 
   // Only run smoke when card is on-screen (keeps 90+ cards performant)
   useEffect(() => {
@@ -166,13 +185,13 @@ export function ToolCard({
       {open ? (
         <div className="tool-card-body" id={bodyId}>
           {formula ? <div className="tool-formula">{formula}</div> : null}
-          {example ? (
-            <div className="example-row">
-              {example.active ? (
-                <span className="sample-note">
-                  Sample data — results below are not live job values
-                </span>
-              ) : null}
+          <div className="example-row">
+            {example?.active ? (
+              <span className="sample-note">
+                Sample data — results below are not live job values
+              </span>
+            ) : null}
+            {example ? (
               <button
                 type="button"
                 className="example-btn"
@@ -180,8 +199,17 @@ export function ToolCard({
               >
                 {example.active ? 'Clear example' : 'Load example'}
               </button>
-            </div>
-          ) : null}
+            ) : null}
+            <button
+              type="button"
+              className="copy-card-btn"
+              onClick={() => {
+                void copyCard();
+              }}
+            >
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
           {children}
         </div>
       ) : null}

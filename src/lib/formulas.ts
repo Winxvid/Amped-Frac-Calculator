@@ -3,6 +3,80 @@
  */
 import type { StrapChart, StrapPoint } from '../features/shared/fieldData';
 
+/** Field water density used for HCl dilution (lb/gal). */
+export const WATER_DENSITY_PPG = 8.34;
+/** Commercial hydrochloric acid tops out near 37–38%. */
+export const HCL_COMMERCIAL_MAX_PCT = 37;
+
+/** App HCl density model: PPG = 8.33 × (1 + 0.0051 × % HCl). */
+export function hclDensityFromPct(pct: number): number {
+  return 8.33 * (1 + 0.0051 * pct);
+}
+
+/** Inverse of {@link hclDensityFromPct}. Returns 0 for non-positive density. */
+export function hclPctFromDensity(dens: number): number {
+  if (dens <= 0) return 0;
+  return (dens / 8.33 - 1) / 0.0051;
+}
+
+export type AcidDilutionOk = {
+  ok: true;
+  rawMassLb: number;
+  waterGal: number;
+  finalVolGal: number;
+};
+
+export type AcidDilutionErr = {
+  ok: false;
+  error: string;
+};
+
+export type AcidDilutionResult = AcidDilutionOk | AcidDilutionErr;
+
+/**
+ * Dilute concentrated HCl with water by conserving HCl mass.
+ *
+ * waterGal = rawVolGal × rawDensPpg × (rawPct / targetPct − 1) / 8.34
+ * finalVolGal = rawVolGal + waterGal
+ *
+ * Example: 1,000 gal of 28% HCl (9.52 ppg) to 15% needs ~989 gal water
+ * and yields ~1,989 gal of diluted acid.
+ */
+export function diluteHcl(
+  rawVolGal: number,
+  rawPct: number,
+  targetPct: number,
+  rawDensPpg: number,
+): AcidDilutionResult {
+  if (![rawVolGal, rawPct, targetPct, rawDensPpg].every(Number.isFinite)) {
+    return { ok: false, error: 'Enter valid numbers' };
+  }
+  if (rawVolGal <= 0) {
+    return { ok: false, error: 'Raw volume must be greater than 0' };
+  }
+  if (rawPct <= 0 || targetPct <= 0) {
+    return { ok: false, error: 'HCl percentages must be greater than 0' };
+  }
+  if (rawPct > HCL_COMMERCIAL_MAX_PCT || targetPct > HCL_COMMERCIAL_MAX_PCT) {
+    return { ok: false, error: 'HCl percentage cannot exceed 37%' };
+  }
+  if (targetPct >= rawPct) {
+    return { ok: false, error: 'Target % must be lower than raw %' };
+  }
+  if (rawDensPpg <= 0) {
+    return { ok: false, error: 'Raw density must be greater than 0' };
+  }
+
+  const rawMassLb = rawVolGal * rawDensPpg;
+  const waterGal = (rawMassLb * (rawPct / targetPct - 1)) / WATER_DENSITY_PPG;
+  return {
+    ok: true,
+    rawMassLb,
+    waterGal,
+    finalVolGal: rawVolGal + waterGal,
+  };
+}
+
 export const F = {
   n: (n: number, d = 2) => (Number.isFinite(n) ? n.toFixed(d) : '–'),
   c: (n: number) =>
