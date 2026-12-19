@@ -1,273 +1,400 @@
 import { useState } from 'react';
 import { F } from '../../lib/formulas';
-import { useNavigation } from '../../context/NavigationContext';
-import { SectionHeader } from '../../components/ui/SectionHeader';
+import {
+  DASH,
+  allFilled,
+  parseNum,
+  safeDiv,
+  showWhen,
+  type NumOpts,
+} from '../../lib/numeric';
 import { ToolCard } from '../../components/tools/ToolCard';
+import { ToolSection } from '../../components/tools/ToolSection';
 import { NumField, ResultTile } from '../../components/ui/NumField';
+import { numFromRaw, useNum, type NumInput } from '../../hooks/useNum';
+import { useStageField } from '../../hooks/useStageField';
+import { useExample, type ExampleControl } from '../../hooks/useExample';
 import { TUBULAR_DATA } from '../shared/fieldData';
+import { WELLBORE_CATEGORIES, WELLBORE_TOOLS } from './tools';
 
 const TAB = 'wellbore';
 
 type WellCapSection = {
   id: number;
-  depth: number;
-  topMd: number;
-  bottomMd: number;
-  tubular: string;
-  idIn: number;
-  odIn: number;
-  galPerFt: number;
-  bblPerFt: number;
-  label: string;
-  manualFactor: boolean;
+  topMd: string;
+  bottomMd: string;
+  depth: string;
+  tubular: string; // '' = not chosen, 'custom', or a TUBULAR_DATA type
+  idIn: string;
+  odIn: string;
+  gal: string;
+  bbl: string;
+  /** Capacity field the user typed in (the other one shows a rounded derived value). */
+  manual: 'gal' | 'bbl' | null;
 };
 
 let nextSecId = 1;
 
-function capFromId(idIn: number) {
-  if (idIn <= 0) return { bblPerFt: 0, galPerFt: 0 };
-  const bblPerFt = (idIn * idIn) / 1029.44;
-  return { bblPerFt, galPerFt: bblPerFt * 42 };
-}
-
-function defaultSection(): WellCapSection {
-  const t = TUBULAR_DATA[7] || TUBULAR_DATA[0];
+function emptySection(): WellCapSection {
   return {
     id: nextSecId++,
-    depth: 0,
-    topMd: 0,
-    bottomMd: 0,
-    tubular: t.type,
-    idIn: t.id,
-    odIn: 0,
-    galPerFt: t.factor,
-    bblPerFt: t.factor / 42,
-    label: t.type,
-    manualFactor: false,
+    topMd: '',
+    bottomMd: '',
+    depth: '',
+    tubular: '',
+    idIn: '',
+    odIn: '',
+    gal: '',
+    bbl: '',
+    manual: null,
   };
 }
 
-export function WellborePage() {
-  const { tab } = useNavigation();
-  const active = tab === 'wellbore';
+function capsFromId(idRaw: string): Pick<WellCapSection, 'gal' | 'bbl'> {
+  const n = parseNum(idRaw);
+  if (n === null || n < 0) return { gal: '', bbl: '' };
+  if (n === 0) return { gal: '0', bbl: '0' };
+  const bblPerFt = (n * n) / 1029.44;
+  return { bbl: String(bblPerFt), gal: String(bblPerFt * 42) };
+}
 
+function withDepth(r: WellCapSection): WellCapSection {
+  // An empty top MD means surface (0), as before.
+  const t = parseNum(r.topMd) ?? 0;
+  const b = parseNum(r.bottomMd);
+  return { ...r, depth: b !== null ? String(b - t) : '' };
+}
+
+function shownCap(raw: string, isManual: boolean) {
+  if (isManual || raw === '') return raw;
+  const n = parseNum(raw);
+  return n === null ? raw : String(Number(n.toFixed(4)));
+}
+
+/** NumInput over plain row state (rows are not shared / linked). */
+function rowInput(raw: string, set: (v: string) => void, opts?: NumOpts): NumInput {
+  return { raw, set, setSample: set, clear: () => set(''), ...numFromRaw(raw, opts) };
+}
+
+const c = (ready: boolean, n: number) => (ready && Number.isFinite(n) ? F.c(n) : DASH);
+
+export function WellborePage() {
   // Tubular capacity
-  const [tubOd, setTubOd] = useState(5.5);
-  const [tubId, setTubId] = useState(4.778);
-  const [tubLen, setTubLen] = useState(10500);
+  const tubOd = useNum();
+  const tubId = useNum();
+  const tubLen = useNum();
 
   // EMW
-  const [emwStp, setEmwStp] = useState(6500);
-  const [emwTvd, setEmwTvd] = useState(9500);
-  const [emwDens, setEmwDens] = useState(8.33);
-  const [emwTarget, setEmwTarget] = useState(22.0);
+  const emwStp = useNum();
+  const emwTvd = useNum();
+  const emwDens = useNum();
+  const emwTarget = useNum();
 
   // Flush / top of sand
-  const [flPerf, setFlPerf] = useState(10500);
-  const [flCap, setFlCap] = useState(0.0222);
-  const [flPumped, setFlPumped] = useState(240);
-  const [flSand, setFlSand] = useState(5000);
-  const [flBulk, setFlBulk] = useState(105);
+  const flPerf = useNum();
+  const flCap = useNum();
+  const flPumped = useNum();
+  const flSand = useNum();
+  const flBulk = useNum();
 
   // Perf drop
-  const [pfRate, setPfRate] = useState(65);
-  const [pfDens, setPfDens] = useState(9.2);
-  const [pfN, setPfN] = useState(36);
-  const [pfDiam, setPfDiam] = useState(0.42);
-  const [pfCd, setPfCd] = useState(0.95);
-  const [pfMeas, setPfMeas] = useState(400);
+  const pfRate = useStageField('slurryRate');
+  const pfDens = useNum();
+  const pfN = useNum();
+  const pfDiam = useNum();
+  const pfCd = useNum();
+  const pfMeas = useNum();
 
   // STP predictor
-  const [stpBhp, setStpBhp] = useState(8500);
-  const [stpDens, setStpDens] = useState(8.6);
-  const [stpTvd, setStpTvd] = useState(9500);
-  const [stpPipe, setStpPipe] = useState(1420);
-  const [stpPerf, setStpPerf] = useState(338);
+  const stpBhp = useNum();
+  const stpDens = useNum();
+  const stpTvd = useNum();
+  const stpPipe = useNum();
+  const stpPerf = useNum();
 
   // Well params
-  const [wbTvd, setWbTvd] = useState(0);
-  const [wbPerf, setWbPerf] = useState(0);
-  const [wbDens, setWbDens] = useState(8.33);
-  const [wbId, setWbId] = useState(4.778);
-  const [wbTubular, setWbTubular] = useState(TUBULAR_DATA[7]?.type || TUBULAR_DATA[0].type);
-  const [wbTreat, setWbTreat] = useState(0);
-  const [wbFrict, setWbFrict] = useState(0);
+  const wbTvd = useNum();
+  const wbPerf = useNum();
+  const wbDens = useNum('', { fallback: 8.33 });
+  const wbId = useNum();
+  const [wbTubular, setWbTubular] = useState('');
+  const wbTreat = useStageField('treatingPressure');
+  const wbFrict = useNum();
 
   // Friction
-  const [frRate, setFrRate] = useState(65);
-  const [frDens, setFrDens] = useState(9.2);
-  const [frDepth, setFrDepth] = useState(10500);
-  const [frId, setFrId] = useState(4.778);
-  const [frFPipe, setFrFPipe] = useState(0.00018);
-  const [frFPerf, setFrFPerf] = useState(0.08);
-  const [frMeasPipe, setFrMeasPipe] = useState(1500);
+  const frRate = useStageField('slurryRate');
+  const frDens = useNum();
+  const frDepth = useNum();
+  const frId = useNum();
+  const frFPipe = useNum();
+  const frFPerf = useNum();
+  const frMeasPipe = useNum();
 
   // Well control
-  const [wcForm, setWcForm] = useState(5200);
-  const [wcTvd, setWcTvd] = useState(9500);
-  const [wcGrad, setWcGrad] = useState(0.75);
+  const wcForm = useNum();
+  const wcTvd = useNum();
+  const wcGrad = useNum();
 
   // Multi-section
   const [sections, setSections] = useState<WellCapSection[]>([]);
-  const [overflush, setOverflush] = useState(0);
+  const overflush = useNum();
 
   // Frac gradient
-  const [fgIsip, setFgIsip] = useState(6500);
-  const [fgTvd, setFgTvd] = useState(9500);
-  const [fgDens, setFgDens] = useState(8.6);
-  const [fgClosure, setFgClosure] = useState(5800);
+  const fgIsip = useNum();
+  const fgTvd = useNum();
+  const fgDens = useNum();
+  const fgClosure = useNum();
 
   // Prop left
-  const [plSlurry, setPlSlurry] = useState(1200);
-  const [plConc, setPlConc] = useState(3);
-  const [plSg, setPlSg] = useState(2.65);
+  const plSlurry = useNum();
+  const plConc = useStageField('ppa');
+  const plSg = useStageField('propSg');
+
+  // ── Examples ──
+  const sampleTubular = TUBULAR_DATA[7] || TUBULAR_DATA[0];
+  const exTub = useExample([[tubOd, '5.5'], [tubId, '4.778'], [tubLen, '10500']]);
+  const exEmw = useExample([[emwStp, '6500'], [emwTvd, '9500'], [emwDens, '8.33'], [emwTarget, '22']]);
+  const exFlush = useExample([
+    [flPerf, '10500'],
+    [flCap, '0.0222'],
+    [flPumped, '240'],
+    [flSand, '5000'],
+    [flBulk, '105'],
+  ]);
+  const exPerf = useExample([
+    [pfRate, '65'],
+    [pfDens, '9.2'],
+    [pfN, '36'],
+    [pfDiam, '0.42'],
+    [pfCd, '0.95'],
+    [pfMeas, '400'],
+  ]);
+  const exStp = useExample([
+    [stpBhp, '8500'],
+    [stpDens, '8.6'],
+    [stpTvd, '9500'],
+    [stpPipe, '1420'],
+    [stpPerf, '338'],
+  ]);
+  const exWell = useExample(
+    [
+      [wbTvd, '9500'],
+      [wbPerf, '10500'],
+      [wbDens, '8.33'],
+      [wbId, String(sampleTubular.id)],
+    ],
+    () => setWbTubular(sampleTubular.type),
+  );
+  const exBhp = useExample([
+    [wbTreat, '6500'],
+    [wbFrict, '1500'],
+    [wbTvd, '9500'],
+  ]);
+  const exFriction = useExample([
+    [frRate, '65'],
+    [frDens, '9.2'],
+    [frDepth, '10500'],
+    [frId, '4.778'],
+    [frFPipe, '0.00018'],
+    [frFPerf, '0.08'],
+    [frMeasPipe, '1500'],
+  ]);
+  const exControl = useExample([[wcForm, '5200'], [wcTvd, '9500'], [wcGrad, '0.75']]);
+  const exFrac = useExample([
+    [fgIsip, '6500'],
+    [fgTvd, '9500'],
+    [fgDens, '8.6'],
+    [fgClosure, '5800'],
+  ]);
+  const exProp = useExample([[plSlurry, '1200'], [plConc, '3'], [plSg, '2.65']]);
+
+  const [capLoaded, setCapLoaded] = useState(false);
+  const capSample = (): WellCapSection => {
+    const t = sampleTubular;
+    return {
+      ...emptySection(),
+      topMd: '0',
+      bottomMd: '10500',
+      depth: '10500',
+      tubular: t.type,
+      idIn: String(t.id),
+      gal: String(t.factor),
+      bbl: String(t.factor / 42),
+    };
+  };
+  const exCap: ExampleControl = {
+    active:
+      capLoaded &&
+      overflush.raw === '5' &&
+      sections.length === 1 &&
+      sections[0].tubular === sampleTubular.type &&
+      sections[0].bottomMd === '10500',
+    load: () => {
+      setSections([capSample()]);
+      overflush.setSample('5');
+      setCapLoaded(true);
+    },
+    clear: () => {
+      setSections([]);
+      overflush.setSample('');
+      setCapLoaded(false);
+    },
+  };
 
   // ── Tubular ──
-  const capBblFt = tubId > 0 ? tubId ** 2 / 1029.44 : 0;
-  const capGalFt = tubId > 0 ? tubId ** 2 / 24.509 : 0;
-  const dispBblFt = tubOd > tubId ? (tubOd ** 2 - tubId ** 2) / 1029.44 : 0;
-  const totCap = capBblFt * tubLen;
-  const totDisp = dispBblFt * tubLen;
+  const tubReadyId = allFilled(tubId);
+  const tubReadyDisp = allFilled(tubOd, tubId);
+  const capBblFt = tubId.num > 0 ? tubId.num ** 2 / 1029.44 : 0;
+  const capGalFt = tubId.num > 0 ? tubId.num ** 2 / 24.509 : 0;
+  const dispBblFt =
+    tubOd.num > tubId.num ? (tubOd.num ** 2 - tubId.num ** 2) / 1029.44 : 0;
+  const totCap = capBblFt * tubLen.num;
+  const totDisp = dispBblFt * tubLen.num;
 
   // ── EMW ──
-  const emwHydro = emwDens * emwTvd * 0.05195;
-  const emwGrad = emwDens * 0.05195;
-  const emwCalc = emwDens + (emwTvd > 0 ? emwStp / (emwTvd * 0.05195) : 0);
-  const emwReqStp = (emwTarget - emwDens) * emwTvd * 0.05195;
+  const emwHydro = emwDens.num * emwTvd.num * 0.05195;
+  const emwGrad = emwDens.num * 0.05195;
+  const emwCalc = emwDens.num + safeDiv(emwStp.num, emwTvd.num * 0.05195);
+  const emwReqStp = (emwTarget.num - emwDens.num) * emwTvd.num * 0.05195;
 
   // ── Flush ──
-  const flReq = flPerf * flCap;
-  const flVar = flPumped - flReq;
-  const sandHeight =
-    flCap > 0 && flBulk > 0 ? flSand / (flCap * 5.61458 * flBulk) : 0;
-  const topOfSand = flPerf - sandHeight;
+  const flReq = flPerf.num * flCap.num;
+  const flVar = flPumped.num - flReq;
+  const sandHeight = safeDiv(flSand.num, flCap.num * 5.61458 * flBulk.num);
+  const topOfSand = flPerf.num - sandHeight;
+  const flReady = allFilled(flPerf, flCap);
+  const flVarReady = allFilled(flPerf, flCap, flPumped);
+  const sandReady = allFilled(flCap, flSand, flBulk);
+  const topReady = allFilled(flPerf, flCap, flSand, flBulk);
 
   // ── Perf drop ──
-  const pfDrop =
-    pfN > 0 && pfDiam > 0 && pfCd > 0
-      ? (0.2369 * pfDens * pfRate ** 2) /
-        (pfN ** 2 * pfDiam ** 4 * pfCd ** 2)
-      : 0;
-  const solvedN =
-    pfMeas > 0 && pfDiam > 0 && pfCd > 0
-      ? Math.sqrt(
-          (0.2369 * pfDens * pfRate ** 2) /
-            (pfMeas * pfDiam ** 4 * pfCd ** 2),
-        )
-      : 0;
+  const pfDrop = safeDiv(
+    0.2369 * pfDens.num * pfRate.num ** 2,
+    pfN.num ** 2 * pfDiam.num ** 4 * pfCd.num ** 2,
+  );
+  const pfDropReady = allFilled(pfRate, pfDens, pfN, pfDiam, pfCd);
+  const solvedN = Math.sqrt(
+    safeDiv(
+      0.2369 * pfDens.num * pfRate.num ** 2,
+      pfMeas.num * pfDiam.num ** 4 * pfCd.num ** 2,
+    ),
+  );
+  const solvedNReady = allFilled(pfMeas, pfDiam, pfCd, pfDens, pfRate);
 
   // ── STP ──
-  const stpHydro = stpDens * stpTvd * 0.05195;
-  const stpCalc = stpBhp - stpHydro + stpPipe + stpPerf;
+  const stpHydro = stpDens.num * stpTvd.num * 0.05195;
+  const stpCalc = stpBhp.num - stpHydro + stpPipe.num + stpPerf.num;
 
   // ── Well params ──
-  const tub = TUBULAR_DATA.find((t) => t.type === wbTubular) || TUBULAR_DATA[7] || TUBULAR_DATA[0];
-  const wbHydro = F.hydrostatic(wbDens, wbTvd);
-  const wbFlush = F.flushVol(wbPerf, wbId);
-  const wbBhp = F.bhp(wbTreat, wbHydro, wbFrict);
+  const tub = TUBULAR_DATA.find((t) => t.type === wbTubular);
+  const wbHydro = F.hydrostatic(wbDens.num, wbTvd.num);
+  const wbFlush = F.flushVol(wbPerf.num, wbId.num);
+  const wbBhp = F.bhp(wbTreat.num, wbHydro, wbFrict.num);
 
   // ── Friction ──
-  const pipeFrict =
-    frId > 0
-      ? frFPipe * ((frDens * frRate ** 2) / frId ** 4) * (frDepth / frId)
-      : 0;
-  const perfFrict = frFPerf * frRate ** 2;
+  const frCore = safeDiv(frDens.num * frRate.num ** 2, frId.num ** 4);
+  const pipeFrict = frFPipe.num * frCore * safeDiv(frDepth.num, frId.num);
+  const perfFrict = frFPerf.num * frRate.num ** 2;
   const totalFrict = pipeFrict + perfFrict;
-  const frDenom =
-    frId > 0 ? ((frDens * frRate ** 2) / frId ** 4) * (frDepth / frId) : 0;
-  const solvedFPipe = frDenom > 0 ? frMeasPipe / frDenom : 0;
+  const frPipeReady = allFilled(frRate, frDens, frDepth, frId, frFPipe);
+  const frPerfReady = allFilled(frFPerf, frRate);
+  const frDenom = frCore * safeDiv(frDepth.num, frId.num);
+  const solvedFPipe = safeDiv(frMeasPipe.num, frDenom);
+  const solvedFPipeReady = allFilled(frMeasPipe, frRate, frDens, frDepth, frId);
 
   // ── Well control ──
-  const killMud = wcTvd > 0 ? wcForm / (wcTvd * 0.05195) : 0;
-  const fracPress = wcGrad * wcTvd;
-  const reqIsip = fracPress - 8.33 * wcTvd * 0.05195;
+  const killMud = safeDiv(wcForm.num, wcTvd.num * 0.05195);
+  const fracPress = wcGrad.num * wcTvd.num;
+  const reqIsip = fracPress - 8.33 * wcTvd.num * 0.05195;
 
-  // ── Multi-section totals ──
-  const invalidSections = sections.some(
-    (r) => r.topMd < 0 || r.bottomMd < 0 || r.bottomMd < r.topMd || r.depth < 0,
-  );
-  const invalidOverflush = overflush < 0;
-  const totalBbl = sections.reduce((s, r) => s + r.depth * r.bblPerFt, 0) + overflush;
-  const totalGal = sections.reduce((s, r) => s + r.depth * r.galPerFt, 0) + overflush * 42;
+  // ── Multi-section ──
+  const secCalcs = sections.map((r) => {
+    const top = numFromRaw(r.topMd);
+    const bottom = numFromRaw(r.bottomMd);
+    const depth = numFromRaw(r.depth);
+    const gal = numFromRaw(r.gal);
+    const bbl = numFromRaw(r.bbl);
+    const reversed = top.filled && bottom.filled && bottom.num < top.num;
+    const invalidDepth = reversed || !!(top.error || bottom.error || depth.error);
+    const ready = depth.filled && gal.filled && bbl.filled && !invalidDepth;
+    return {
+      reversed,
+      invalidDepth,
+      ready,
+      bbl: depth.num * bbl.num,
+      gal: depth.num * gal.num,
+    };
+  });
+  const totalsReady =
+    !overflush.error &&
+    (sections.length > 0 ? secCalcs.every((s) => s.ready) : overflush.filled);
+  const totalBbl = secCalcs.reduce((s, r) => s + r.bbl, 0) + overflush.num;
+  const totalGal = secCalcs.reduce((s, r) => s + r.gal, 0) + overflush.num * 42;
 
   // ── Frac gradient ──
-  const fgHydro = fgDens * fgTvd * 0.05195;
-  const fgGrad = fgTvd > 0 ? fgIsip / fgTvd + 0.433 : 0;
-  const fgNet = fgIsip + fgHydro - fgClosure;
+  const fgHydro = fgDens.num * fgTvd.num * 0.05195;
+  const fgGrad = safeDiv(fgIsip.num, fgTvd.num) + 0.433;
+  const fgNet = fgIsip.num + fgHydro - fgClosure.num;
 
   // ── Prop left: slurry*conc*42 / (conc/(sg*8.33)+1) ──
-  const plDenom = plConc / (plSg * 8.33) + 1;
-  const propLeft = plDenom > 0 ? (plSlurry * plConc * 42) / plDenom : 0;
+  const plDenom = plConc.num / (plSg.num * 8.33) + 1;
+  const propLeft = (plSlurry.num * plConc.num * 42) / plDenom;
+  const propLeftReady = allFilled(plSlurry, plConc, plSg) && plSg.num > 0;
 
   const onTubularSelect = (type: string) => {
     setWbTubular(type);
     const t = TUBULAR_DATA.find((x) => x.type === type);
-    if (t) setWbId(t.id);
+    if (t) wbId.set(String(t.id));
   };
 
-  const updateSection = (id: number, patch: Partial<WellCapSection>) => {
-    setSections((prev) =>
-      prev.map((row) => {
-        if (row.id !== id) return row;
-        const next = { ...row, ...patch };
+  const patchRow = (id: number, fn: (r: WellCapSection) => WellCapSection) =>
+    setSections((prev) => prev.map((r) => (r.id === id ? fn(r) : r)));
 
-        if (patch.topMd !== undefined || patch.bottomMd !== undefined) {
-          next.depth = next.bottomMd - next.topMd;
-        } else if (patch.depth !== undefined) {
-          next.topMd = 0;
-          next.bottomMd = 0;
-        }
-
-        if (patch.tubular !== undefined) {
-          if (patch.tubular === 'custom') {
-            next.tubular = 'custom';
-            next.manualFactor = false;
-          } else {
-            const t = TUBULAR_DATA.find((x) => x.type === patch.tubular);
-            if (t) {
-              next.tubular = t.type;
-              next.idIn = t.id;
-              next.odIn = 0;
-              next.galPerFt = t.factor;
-              next.bblPerFt = t.factor / 42;
-              next.manualFactor = false;
-              next.label = t.type;
-            }
-          }
-        }
-
-        if (patch.idIn !== undefined && next.tubular === 'custom' && !next.manualFactor) {
-          const caps = capFromId(patch.idIn);
-          next.bblPerFt = caps.bblPerFt;
-          next.galPerFt = caps.galPerFt;
-        }
-
-        if (patch.galPerFt !== undefined) {
-          next.galPerFt = patch.galPerFt;
-          next.bblPerFt = patch.galPerFt / 42;
-          next.manualFactor = true;
-        }
-
-        if (patch.bblPerFt !== undefined && patch.galPerFt === undefined) {
-          next.bblPerFt = patch.bblPerFt;
-          next.galPerFt = patch.bblPerFt * 42;
-          next.manualFactor = true;
-        }
-
-        return next;
-      }),
-    );
-  };
+  const setTop = (id: number, v: string) => patchRow(id, (r) => withDepth({ ...r, topMd: v }));
+  const setBottom = (id: number, v: string) =>
+    patchRow(id, (r) => withDepth({ ...r, bottomMd: v }));
+  const setDepth = (id: number, v: string) =>
+    patchRow(id, (r) => ({ ...r, depth: v, topMd: '', bottomMd: '' }));
+  const setOd = (id: number, v: string) => patchRow(id, (r) => ({ ...r, odIn: v }));
+  const setIdIn = (id: number, v: string) =>
+    patchRow(id, (r) => ({ ...r, idIn: v, tubular: 'custom', manual: null, ...capsFromId(v) }));
+  const setGal = (id: number, v: string) =>
+    patchRow(id, (r) => {
+      const n = parseNum(v);
+      return { ...r, gal: v, bbl: n !== null ? String(n / 42) : '', manual: 'gal' };
+    });
+  const setBbl = (id: number, v: string) =>
+    patchRow(id, (r) => {
+      const n = parseNum(v);
+      return { ...r, bbl: v, gal: n !== null ? String(n * 42) : '', manual: 'bbl' };
+    });
+  const setTubular = (id: number, type: string) =>
+    patchRow(id, (r) => {
+      if (type === '') {
+        return { ...r, tubular: '', idIn: '', odIn: '', gal: '', bbl: '', manual: null };
+      }
+      if (type === 'custom') return { ...r, tubular: 'custom', manual: null };
+      const t = TUBULAR_DATA.find((x) => x.type === type);
+      if (!t) return r;
+      return {
+        ...r,
+        tubular: t.type,
+        idIn: String(t.id),
+        odIn: '',
+        gal: String(t.factor),
+        bbl: String(t.factor / 42),
+        manual: null,
+      };
+    });
 
   return (
-    <div className={`section${active ? ' active' : ''}`} id="s-wellbore">
-      <SectionHeader
-        tab={TAB}
-        title="WELLBORE CALCULATIONS"
-        subtitle="FLUSH VOLUME FORMULAS - FORMATION FORMULAS"
-      />
-
-      <ToolCard title="Wellbore Capacity (Multi-Section)" tab={TAB} className="wellcap-card">
+    <ToolSection
+      tab={TAB}
+      title="WELLBORE CALCULATIONS"
+      subtitle="FLUSH VOLUME FORMULAS - FORMATION FORMULAS"
+      categories={WELLBORE_CATEGORIES}
+    >
+      <ToolCard tool={WELLBORE_TOOLS.wellCapacity} example={exCap} className="wellcap-card">
         <div className="wellcap-intro">
           <p>
             Enter top and bottom measured depths to calculate section length, or enter length directly
@@ -277,7 +404,7 @@ export function WellborePage() {
           <button
             type="button"
             className="btn btn-brand"
-            onClick={() => setSections((s) => [...s, defaultSection()])}
+            onClick={() => setSections((s) => [...s, emptySection()])}
           >
             + Add Section
           </button>
@@ -291,9 +418,7 @@ export function WellborePage() {
 
         {sections.map((row, i) => {
           const isCustom = row.tubular === 'custom';
-          const invalidDepth = row.topMd < 0 || row.bottomMd < 0 || row.bottomMd < row.topMd || row.depth < 0;
-          const secBbl = row.depth * row.bblPerFt;
-          const secGal = row.depth * row.galPerFt;
+          const calc = secCalcs[i];
           return (
             <div key={row.id} className="wellcap-section mb-3">
               <div className="wellcap-section-top">
@@ -313,24 +438,21 @@ export function WellborePage() {
               <div className="wellcap-depths mb-2">
                 <NumField
                   label="Top MD (FT)"
-                  value={row.topMd}
-                  onChange={(v) => updateSection(row.id, { topMd: v })}
-                  step="any"
+                  field={rowInput(row.topMd, (v) => setTop(row.id, v))}
+                  placeholder="e.g. 0 FT"
                 />
                 <NumField
                   label="Bottom MD (FT)"
-                  value={row.bottomMd}
-                  onChange={(v) => updateSection(row.id, { bottomMd: v })}
-                  step="any"
+                  field={rowInput(row.bottomMd, (v) => setBottom(row.id, v))}
+                  placeholder="e.g. 10500 FT"
                 />
                 <NumField
                   label="Section Depth / Length (FT)"
-                  value={row.depth}
-                  onChange={(v) => updateSection(row.id, { depth: v })}
-                  step="any"
+                  field={rowInput(row.depth, (v) => setDepth(row.id, v))}
+                  placeholder="e.g. 10500 FT"
                 />
               </div>
-              {invalidDepth && (
+              {calc.reversed && (
                 <p className="wellcap-error" role="alert">
                   Depths must be non-negative and bottom MD must be at or below top MD.
                 </p>
@@ -341,8 +463,9 @@ export function WellborePage() {
                   <select
                     className="field"
                     value={row.tubular}
-                    onChange={(e) => updateSection(row.id, { tubular: e.target.value })}
+                    onChange={(e) => setTubular(row.id, e.target.value)}
                   >
+                    <option value="">Select casing…</option>
                     <option value="custom">Custom casing (enter OD / ID)</option>
                     {TUBULAR_DATA.map((t) => (
                       <option key={t.type} value={t.type}>
@@ -355,36 +478,32 @@ export function WellborePage() {
               <div className="grid-2 mb-2">
                 <NumField
                   label={`Outer Diam OD (IN)${isCustom ? '' : ' — chart'}`}
-                  value={row.odIn}
-                  onChange={(v) =>
-                    updateSection(row.id, { odIn: v, tubular: isCustom ? 'custom' : row.tubular })
-                  }
-                  step="any"
+                  field={rowInput(row.odIn, (v) => setOd(row.id, v))}
+                  placeholder="e.g. 5.5 IN"
                 />
                 <NumField
                   label={`Inner Diam ID (IN)${isCustom ? ' — required' : ''}`}
-                  value={row.idIn}
-                  onChange={(v) => updateSection(row.id, { idIn: v, tubular: 'custom' })}
-                  step="any"
+                  field={rowInput(row.idIn, (v) => setIdIn(row.id, v))}
+                  placeholder="e.g. 4.778 IN"
                 />
               </div>
               <div className="grid-2 mb-2">
                 <NumField
                   label="Capacity (GAL/FT)"
-                  value={Number(row.galPerFt.toFixed(4))}
-                  onChange={(v) => updateSection(row.id, { galPerFt: v })}
-                  step="any"
+                  field={rowInput(shownCap(row.gal, row.manual === 'gal'), (v) => setGal(row.id, v))}
+                  placeholder="e.g. 0.9314 GAL/FT"
                 />
                 <NumField
                   label="Capacity (BBL/FT)"
-                  value={Number(row.bblPerFt.toFixed(4))}
-                  onChange={(v) => updateSection(row.id, { bblPerFt: v })}
-                  step="any"
+                  field={rowInput(shownCap(row.bbl, row.manual === 'bbl'), (v) => setBbl(row.id, v))}
+                  placeholder="e.g. 0.0222 BBL/FT"
                 />
               </div>
               <ResultTile
                 label="Section Volume"
-                value={invalidDepth ? '–' : `${secBbl.toFixed(2)} BBL · ${F.c(secGal)} GAL`}
+                value={
+                  calc.ready ? `${calc.bbl.toFixed(2)} BBL · ${F.c(calc.gal)} GAL` : DASH
+                }
                 emphasize
                 className="tile wellcap-section-vol"
               />
@@ -393,93 +512,97 @@ export function WellborePage() {
         })}
 
         <div className="wellcap-overflush">
-          <NumField label="Overflush (BBL) — optional" value={overflush} onChange={setOverflush} step="any" />
+          <NumField label="Overflush (BBL) — optional" field={overflush} placeholder="e.g. 5 BBL" />
           <p>Added to the section volumes in both totals.</p>
         </div>
-        {invalidOverflush && (
-          <p className="wellcap-error" role="alert">Overflush must be non-negative.</p>
-        )}
         <div className="wellcap-totals">
-          <ResultTile label="Total Gallons" value={invalidSections || invalidOverflush ? '–' : F.c(totalGal)} unit="GAL" />
-          <ResultTile label="Total Barrels" value={invalidSections || invalidOverflush ? '–' : totalBbl.toFixed(2)} unit="BBL" emphasize />
+          <ResultTile label="Total Gallons" value={c(totalsReady, totalGal)} unit="GAL" />
+          <ResultTile label="Total Barrels" value={showWhen(totalsReady, totalBbl)} unit="BBL" emphasize />
         </div>
       </ToolCard>
 
-      <ToolCard title="Tubular Capacity, Displacement & Metal Volume" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.tubularCapacity} example={exTub}>
         <div className="grid-3 mb-3">
-          <NumField label="Outer Diam OD (IN)" value={tubOd} onChange={setTubOd} step="0.1" />
-          <NumField label="Inner Diam ID (IN)" value={tubId} onChange={setTubId} step="0.001" />
-          <NumField label="Depth / Length (FT)" value={tubLen} onChange={setTubLen} />
+          <NumField label="Outer Diam OD (IN)" field={tubOd} step="0.1" placeholder="e.g. 5.5 IN" />
+          <NumField label="Inner Diam ID (IN)" field={tubId} step="0.001" placeholder="e.g. 4.778 IN" />
+          <NumField label="Depth / Length (FT)" field={tubLen} placeholder="e.g. 10500 FT" />
         </div>
         <div className="grid-3 gap-2 mb-3">
-          <ResultTile label="Capacity (BBL/FT)" value={capBblFt.toFixed(4)} unit="BBL/FT" emphasize />
-          <ResultTile label="Capacity (GAL/FT)" value={capGalFt.toFixed(3)} unit="GAL/FT" />
-          <ResultTile label="Displacement (BBL/FT)" value={dispBblFt.toFixed(4)} unit="BBL/FT" />
+          <ResultTile label="Capacity (BBL/FT)" value={showWhen(tubReadyId, capBblFt, 4)} unit="BBL/FT" emphasize />
+          <ResultTile label="Capacity (GAL/FT)" value={showWhen(tubReadyId, capGalFt, 3)} unit="GAL/FT" />
+          <ResultTile label="Displacement (BBL/FT)" value={showWhen(tubReadyDisp, dispBblFt, 4)} unit="BBL/FT" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Total Internal Volume" value={totCap.toFixed(1)} unit="BBL" emphasize />
-          <ResultTile label="Total Metal Displacement" value={totDisp.toFixed(1)} unit="BBL" />
+          <ResultTile label="Total Internal Volume" value={showWhen(allFilled(tubId, tubLen), totCap, 1)} unit="BBL" emphasize />
+          <ResultTile label="Total Metal Displacement" value={showWhen(allFilled(tubOd, tubId, tubLen), totDisp, 1)} unit="BBL" />
         </div>
       </ToolCard>
 
-      <ToolCard title="Equivalent Mud Weight (EMW) & Surface Pressure" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.emw} example={exEmw}>
         <div className="grid-2 mb-3">
-          <NumField label="Surface Pressure (PSI)" value={emwStp} onChange={setEmwStp} />
-          <NumField label="True Vertical Depth TVD (FT)" value={emwTvd} onChange={setEmwTvd} />
-          <NumField label="Base Fluid Density (PPG)" value={emwDens} onChange={setEmwDens} step="0.01" />
-          <NumField label="Target EMW (PPG)" value={emwTarget} onChange={setEmwTarget} step="0.1" />
+          <NumField label="Surface Pressure (PSI)" field={emwStp} placeholder="e.g. 6500 psi" />
+          <NumField label="True Vertical Depth TVD (FT)" field={emwTvd} placeholder="e.g. 9500 ft" />
+          <NumField label="Base Fluid Density (PPG)" field={emwDens} step="0.01" placeholder="e.g. 8.33 ppg" />
+          <NumField label="Target EMW (PPG)" field={emwTarget} step="0.1" placeholder="e.g. 22 ppg" />
         </div>
         <div className="grid-3 gap-2 mb-3">
-          <ResultTile label="Hydrostatic Press" value={F.c(emwHydro)} unit="PSI" />
-          <ResultTile label="Hydro Gradient" value={emwGrad.toFixed(3)} unit="PSI/FT" />
-          <ResultTile label="Calculated EMW" value={emwCalc.toFixed(2)} unit="PPG" emphasize />
+          <ResultTile label="Hydrostatic Press" value={c(allFilled(emwDens, emwTvd), emwHydro)} unit="PSI" />
+          <ResultTile label="Hydro Gradient" value={showWhen(allFilled(emwDens), emwGrad, 3)} unit="PSI/FT" />
+          <ResultTile
+            label="Calculated EMW"
+            value={showWhen(allFilled(emwDens, emwStp, emwTvd), emwCalc)}
+            unit="PPG"
+            emphasize
+          />
         </div>
         <ResultTile
           label="Req Surface Pressure for Target EMW"
-          value={F.c(emwReqStp)}
+          value={c(allFilled(emwTarget, emwDens, emwTvd), emwReqStp)}
           unit="PSI"
           emphasize
           className="tile"
         />
       </ToolCard>
 
-      <ToolCard title="Overflush / Underflush & Top of Proppant (PBTD)" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.flush} example={exFlush}>
         <div className="grid-3 mb-3">
-          <NumField label="Perf Depth (FT)" value={flPerf} onChange={setFlPerf} />
-          <NumField label="Casing Capacity (BBL/FT)" value={flCap} onChange={setFlCap} step="0.0001" />
-          <NumField label="Pumped Flush Vol (BBL)" value={flPumped} onChange={setFlPumped} />
-          <NumField label="Sand Left in Casing (LBS)" value={flSand} onChange={setFlSand} />
-          <NumField label="Sand Bulk Density (LBS/FT³)" value={flBulk} onChange={setFlBulk} />
+          <NumField label="Perf Depth (FT)" field={flPerf} placeholder="e.g. 10500 ft" />
+          <NumField label="Casing Capacity (BBL/FT)" field={flCap} step="0.0001" placeholder="e.g. 0.0222 BBL/FT" />
+          <NumField label="Pumped Flush Vol (BBL)" field={flPumped} placeholder="e.g. 240 BBL" />
+          <NumField label="Sand Left in Casing (LBS)" field={flSand} placeholder="e.g. 5000 lbs" />
+          <NumField label="Sand Bulk Density (LBS/FT³)" field={flBulk} placeholder="e.g. 105 lbs/ft³" />
         </div>
         <div className="grid-2 gap-2 mb-3">
-          <ResultTile label="Required Flush to Perfs" value={flReq.toFixed(1)} unit="BBL" />
+          <ResultTile label="Required Flush to Perfs" value={showWhen(flReady, flReq, 1)} unit="BBL" />
           <ResultTile
             label="Flush Variance (Over/Under)"
             value={
-              flVar >= 0
-                ? `+${flVar.toFixed(1)} BBL (Overflush)`
-                : `${flVar.toFixed(1)} BBL (Underflush)`
+              !flVarReady
+                ? DASH
+                : flVar >= 0
+                  ? `+${flVar.toFixed(1)} BBL (Overflush)`
+                  : `${flVar.toFixed(1)} BBL (Underflush)`
             }
             emphasize
           />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Sand Height in Casing" value={sandHeight.toFixed(1)} unit="FT" />
-          <ResultTile label="Top of Sand / PBTD" value={topOfSand.toFixed(1)} unit="FT" emphasize />
+          <ResultTile label="Sand Height in Casing" value={showWhen(sandReady, sandHeight, 1)} unit="FT" />
+          <ResultTile label="Top of Sand / PBTD" value={showWhen(topReady, topOfSand, 1)} unit="FT" emphasize />
         </div>
       </ToolCard>
 
-      <ToolCard title="Perforation Pressure Drop & Open Perfs Solver" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.perfDrop} example={exPerf}>
         <div className="grid-3 mb-3">
-          <NumField label="Slurry Rate (BPM)" value={pfRate} onChange={setPfRate} />
-          <NumField label="Slurry Density (PPG)" value={pfDens} onChange={setPfDens} step="0.1" />
-          <NumField label="Open Perfs Count (N)" value={pfN} onChange={setPfN} />
-          <NumField label="Perf Hole Diam (IN)" value={pfDiam} onChange={setPfDiam} step="0.01" />
-          <NumField label="Discharge Coeff (Cd)" value={pfCd} onChange={setPfCd} step="0.01" />
+          <NumField label="Slurry Rate (BPM)" field={pfRate} placeholder="e.g. 65 BPM" />
+          <NumField label="Slurry Density (PPG)" field={pfDens} step="0.1" placeholder="e.g. 9.2 ppg" />
+          <NumField label="Open Perfs Count (N)" field={pfN} placeholder="e.g. 36 perfs" />
+          <NumField label="Perf Hole Diam (IN)" field={pfDiam} step="0.01" placeholder="e.g. 0.42 in" />
+          <NumField label="Discharge Coeff (Cd)" field={pfCd} step="0.01" placeholder="e.g. 0.95" />
         </div>
         <ResultTile
           label="Calculated Perf Pressure Drop"
-          value={F.c(pfDrop)}
+          value={c(pfDropReady, pfDrop)}
           unit="PSI"
           emphasize
           className="tile mb-3"
@@ -487,32 +610,37 @@ export function WellborePage() {
         <div style={{ background: 'var(--surface)', padding: 12, borderRadius: 10 }}>
           <div className="lbl mb-2">Back-Calculate Open Perfs Count from Measured Drop</div>
           <div className="flex gap-3 items-end">
-            <NumField label="Measured Perf Friction (PSI)" value={pfMeas} onChange={setPfMeas} />
-            <ResultTile label="Solved Open Perfs" value={solvedN.toFixed(1)} unit="PERFS" emphasize />
+            <NumField label="Measured Perf Friction (PSI)" field={pfMeas} placeholder="e.g. 400 psi" />
+            <ResultTile label="Solved Open Perfs" value={showWhen(solvedNReady, solvedN, 1)} unit="PERFS" emphasize />
           </div>
         </div>
       </ToolCard>
 
-      <ToolCard title="Surface Treating Pressure (STP) Predictor" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.stpPredictor} example={exStp}>
         <div className="grid-3 mb-3">
-          <NumField label="Target BHP (PSI)" value={stpBhp} onChange={setStpBhp} />
-          <NumField label="Fluid Density (PPG)" value={stpDens} onChange={setStpDens} step="0.1" />
-          <NumField label="TVD (FT)" value={stpTvd} onChange={setStpTvd} />
-          <NumField label="Pipe Friction (PSI)" value={stpPipe} onChange={setStpPipe} />
-          <NumField label="Perf Friction (PSI)" value={stpPerf} onChange={setStpPerf} />
+          <NumField label="Target BHP (PSI)" field={stpBhp} placeholder="e.g. 8500 psi" />
+          <NumField label="Fluid Density (PPG)" field={stpDens} step="0.1" placeholder="e.g. 8.6 ppg" />
+          <NumField label="TVD (FT)" field={stpTvd} placeholder="e.g. 9500 ft" />
+          <NumField label="Pipe Friction (PSI)" field={stpPipe} placeholder="e.g. 1420 psi" />
+          <NumField label="Perf Friction (PSI)" field={stpPerf} placeholder="e.g. 338 psi" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Hydrostatic Pressure" value={F.c(stpHydro)} unit="PSI" />
-          <ResultTile label="Calculated Required STP" value={F.c(stpCalc)} unit="PSI" emphasize />
+          <ResultTile label="Hydrostatic Pressure" value={c(allFilled(stpDens, stpTvd), stpHydro)} unit="PSI" />
+          <ResultTile
+            label="Calculated Required STP"
+            value={c(allFilled(stpBhp, stpDens, stpTvd, stpPipe, stpPerf), stpCalc)}
+            unit="PSI"
+            emphasize
+          />
         </div>
       </ToolCard>
 
-      <ToolCard title="Well Parameters" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.wellParams} example={exWell}>
         <div className="grid-2 mb-3">
-          <NumField label="TVD (FT)" value={wbTvd} onChange={setWbTvd} />
-          <NumField label="Perf Depth (FT)" value={wbPerf} onChange={setWbPerf} />
-          <NumField label="Water Density (PPG)" value={wbDens} onChange={setWbDens} step="0.01" />
-          <NumField label="Casing ID (IN)" value={wbId} onChange={setWbId} step="0.001" />
+          <NumField label="TVD (FT)" field={wbTvd} placeholder="e.g. 9500 ft" />
+          <NumField label="Perf Depth (FT)" field={wbPerf} placeholder="e.g. 10500 ft" />
+          <NumField label="Water Density (PPG)" field={wbDens} step="0.01" />
+          <NumField label="Casing ID (IN)" field={wbId} step="0.001" placeholder="e.g. 4.778 in" />
         </div>
         <div>
           <label className="lbl">Tubular</label>
@@ -521,6 +649,7 @@ export function WellborePage() {
             value={wbTubular}
             onChange={(e) => onTubularSelect(e.target.value)}
           >
+            <option value="">Select tubular…</option>
             {TUBULAR_DATA.map((t) => (
               <option key={t.type} value={t.type}>
                 {t.type} — {t.factor.toFixed(4)} gal/ft (ID {t.id})
@@ -530,9 +659,9 @@ export function WellborePage() {
         </div>
       </ToolCard>
 
-      <ToolCard title="Well Volumetrics" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.wellVolumetrics} example={exWell}>
         <div className="flex gap-3 mb-3">
-          <ResultTile label="Hydrostatic" value={F.c(wbHydro)} unit="PSI" emphasize />
+          <ResultTile label="Hydrostatic" value={c(allFilled(wbDens, wbTvd), wbHydro)} unit="PSI" emphasize />
         </div>
         <div className="brand-card flex justify-between items-center">
           <div>
@@ -540,7 +669,7 @@ export function WellborePage() {
               Total Wellbore Capacity
             </div>
             <div className="font-display" style={{ fontSize: 36, fontWeight: 900, color: '#fff' }}>
-              {wbFlush.toFixed(2)}
+              {showWhen(allFilled(wbPerf, wbId), wbFlush)}
             </div>
             <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)' }}>
               Calculated from casing ID to perfs
@@ -561,84 +690,98 @@ export function WellborePage() {
               className="font-display"
               style={{ fontSize: 20, fontWeight: 900, color: 'rgba(255,255,255,0.8)' }}
             >
-              {tub.factor.toFixed(4)}
+              {tub ? tub.factor.toFixed(4) : DASH}
             </div>
             <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)' }}>GAL/FT</div>
           </div>
         </div>
       </ToolCard>
 
-      <ToolCard title="Friction Loss Breakdown & Pipe Friction Solver" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.friction} example={exFriction}>
         <div className="grid-2 mb-3">
-          <NumField label="Slurry Rate (BPM)" value={frRate} onChange={setFrRate} />
-          <NumField label="Slurry Density (PPG)" value={frDens} onChange={setFrDens} step="0.1" />
-          <NumField label="Perf Depth (FT)" value={frDepth} onChange={setFrDepth} />
-          <NumField label="Casing ID (IN)" value={frId} onChange={setFrId} step="0.001" />
-          <NumField label="Pipe Friction Coeff (f_pipe)" value={frFPipe} onChange={setFrFPipe} step="0.00001" />
-          <NumField label="Perf Friction Coeff (f_perf)" value={frFPerf} onChange={setFrFPerf} step="0.01" />
+          <NumField label="Slurry Rate (BPM)" field={frRate} placeholder="e.g. 65 BPM" />
+          <NumField label="Slurry Density (PPG)" field={frDens} step="0.1" placeholder="e.g. 9.2 ppg" />
+          <NumField label="Perf Depth (FT)" field={frDepth} placeholder="e.g. 10500 ft" />
+          <NumField label="Casing ID (IN)" field={frId} step="0.001" placeholder="e.g. 4.778 in" />
+          <NumField label="Pipe Friction Coeff (f_pipe)" field={frFPipe} step="0.00001" placeholder="e.g. 0.00018" />
+          <NumField label="Perf Friction Coeff (f_perf)" field={frFPerf} step="0.01" placeholder="e.g. 0.08" />
         </div>
         <div className="grid-3 gap-2 mb-3">
-          <ResultTile label="Pipe Friction" value={F.c(pipeFrict)} unit="PSI" />
-          <ResultTile label="Perf Friction" value={F.c(perfFrict)} unit="PSI" />
-          <ResultTile label="Total Friction" value={F.c(totalFrict)} unit="PSI" emphasize />
+          <ResultTile label="Pipe Friction" value={c(frPipeReady, pipeFrict)} unit="PSI" />
+          <ResultTile label="Perf Friction" value={c(frPerfReady, perfFrict)} unit="PSI" />
+          <ResultTile
+            label="Total Friction"
+            value={c(frPipeReady && frPerfReady, totalFrict)}
+            unit="PSI"
+            emphasize
+          />
         </div>
         <div style={{ background: 'var(--surface)', padding: 12, borderRadius: 10 }}>
           <div className="lbl mb-2">Back-Calculate Pipe Friction Coefficient (f_pipe)</div>
           <div className="flex gap-3 items-end">
-            <NumField label="Measured Pipe Friction (PSI)" value={frMeasPipe} onChange={setFrMeasPipe} />
-            <ResultTile label="Solved f_pipe" value={solvedFPipe.toFixed(6)} emphasize />
+            <NumField label="Measured Pipe Friction (PSI)" field={frMeasPipe} placeholder="e.g. 1500 psi" />
+            <ResultTile label="Solved f_pipe" value={showWhen(solvedFPipeReady, solvedFPipe, 6)} emphasize />
           </div>
         </div>
       </ToolCard>
 
-      <ToolCard title="Well Control & Fracture Pressure" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.wellControl} example={exControl}>
         <div className="grid-3 mb-3">
-          <NumField label="Formation Pressure (PSI)" value={wcForm} onChange={setWcForm} />
-          <NumField label="TVD (FT)" value={wcTvd} onChange={setWcTvd} />
-          <NumField label="Frac Gradient (PSI/FT)" value={wcGrad} onChange={setWcGrad} step="0.01" />
+          <NumField label="Formation Pressure (PSI)" field={wcForm} placeholder="e.g. 5200 psi" />
+          <NumField label="TVD (FT)" field={wcTvd} placeholder="e.g. 9500 ft" />
+          <NumField label="Frac Gradient (PSI/FT)" field={wcGrad} step="0.01" placeholder="e.g. 0.75 psi/ft" />
         </div>
         <div className="grid-3 gap-2">
-          <ResultTile label="Kill Mud Weight" value={killMud.toFixed(2)} unit="PPG" emphasize />
-          <ResultTile label="Fracture Pressure" value={F.c(fracPress)} unit="PSI" />
-          <ResultTile label="Required ISIP" value={F.c(reqIsip)} unit="PSI" />
+          <ResultTile label="Kill Mud Weight" value={showWhen(allFilled(wcForm, wcTvd), killMud)} unit="PPG" emphasize />
+          <ResultTile label="Fracture Pressure" value={c(allFilled(wcGrad, wcTvd), fracPress)} unit="PSI" />
+          <ResultTile label="Required ISIP" value={c(allFilled(wcGrad, wcTvd), reqIsip)} unit="PSI" />
         </div>
       </ToolCard>
 
-      <ToolCard title="Bottom Hole Pressure (BHP)" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.bhp} example={exBhp}>
         <div className="flex gap-3 mb-3">
-          <NumField label="Treating PSI" value={wbTreat} onChange={setWbTreat} />
-          <NumField label="Friction Loss (PSI)" value={wbFrict} onChange={setWbFrict} />
+          <NumField label="Treating PSI" field={wbTreat} placeholder="e.g. 6500 psi" />
+          <NumField label="Friction Loss (PSI)" field={wbFrict} placeholder="e.g. 1500 psi" />
         </div>
-        <ResultTile label="BHP (PSI)" value={F.c(wbBhp)} emphasize className="tile" />
+        <ResultTile
+          label="BHP (PSI)"
+          value={c(allFilled(wbTreat, wbFrict, wbDens, wbTvd), wbBhp)}
+          emphasize
+          className="tile"
+        />
       </ToolCard>
 
-      <ToolCard title="Frac Gradient & Related" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.fracGradient} example={exFrac}>
         <div className="grid-2 mb-3">
-          <NumField label="ISIP (PSI)" value={fgIsip} onChange={setFgIsip} />
-          <NumField label="TVD (FT)" value={fgTvd} onChange={setFgTvd} />
-          <NumField label="Fluid Density (PPG)" value={fgDens} onChange={setFgDens} step="0.1" />
-          <NumField label="Closure Stress (PSI)" value={fgClosure} onChange={setFgClosure} />
+          <NumField label="ISIP (PSI)" field={fgIsip} placeholder="e.g. 6500 psi" />
+          <NumField label="TVD (FT)" field={fgTvd} placeholder="e.g. 9500 ft" />
+          <NumField label="Fluid Density (PPG)" field={fgDens} step="0.1" placeholder="e.g. 8.6 ppg" />
+          <NumField label="Closure Stress (PSI)" field={fgClosure} placeholder="e.g. 5800 psi" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Frac Gradient" value={fgGrad.toFixed(2)} unit="PSI/FT" emphasize />
-          <ResultTile label="Net Pressure" value={F.c(fgNet)} unit="PSI" />
+          <ResultTile label="Frac Gradient" value={showWhen(allFilled(fgIsip, fgTvd), fgGrad)} unit="PSI/FT" emphasize />
+          <ResultTile
+            label="Net Pressure"
+            value={c(allFilled(fgIsip, fgDens, fgTvd, fgClosure), fgNet)}
+            unit="PSI"
+          />
         </div>
       </ToolCard>
 
-      <ToolCard title="Proppant Left in Wellbore" tab={TAB}>
+      <ToolCard tool={WELLBORE_TOOLS.proppantLeft} example={exProp}>
         <div className="grid-2 mb-3">
-          <NumField label="Slurry Volume (BBL)" value={plSlurry} onChange={setPlSlurry} />
-          <NumField label="Prop Conc (PPG)" value={plConc} onChange={setPlConc} step="0.5" />
-          <NumField label="Sand SG" value={plSg} onChange={setPlSg} step="0.05" />
+          <NumField label="Slurry Volume (BBL)" field={plSlurry} placeholder="e.g. 1200 BBL" />
+          <NumField label="Prop Conc (PPG)" field={plConc} step="0.5" placeholder="e.g. 3 ppg" />
+          <NumField label="Sand SG" field={plSg} step="0.05" placeholder="e.g. 2.65" />
         </div>
         <ResultTile
           label="Proppant Left in Wellbore"
-          value={F.c(propLeft)}
+          value={c(propLeftReady, propLeft)}
           unit="LBS"
           emphasize
           className="tile"
         />
       </ToolCard>
-    </div>
+    </ToolSection>
   );
 }

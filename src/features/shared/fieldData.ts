@@ -72,3 +72,37 @@ export const ANALOG_DEVICES = [
   { label: 'Rate 0-20 BPM', min: 0, max: 20 },
   { label: 'Density 8-20 ppg', min: 8, max: 20 },
 ];
+
+/** Flat multiplier (gal per strap inch) for a tote label; 0 when none selected. */
+export function toteFactor(label: string): number {
+  return TOTE_TYPES.find((t) => t.label === label)?.factor ?? 0;
+}
+
+export function proppantByType(type: string) {
+  return PROPPANT_DATA.find((p) => p.type === type);
+}
+
+/**
+ * Real tank strap charts (inch-by-inch tables).
+ *
+ * Flat tote multipliers above (TOTE_TYPES) stay the default. To add a real
+ * chart, append an entry to STRAP_CHARTS with `points` of
+ * `{ inches, gallons }` marks (any order; they are sorted on use) and use
+ * `strapToGallons` / `gallonsToStrap` from `src/lib/formulas.ts`, which
+ * interpolate linearly between marks.
+ */
+export type StrapPoint = { inches: number; gallons: number };
+
+export type StrapChart = {
+  /** Stable key, e.g. "frac-tank-500bbl-a". */
+  id: string;
+  label: string;
+  /** Strap marks measured from the tank bottom. At least two points. */
+  points: StrapPoint[];
+};
+
+export const STRAP_CHARTS: StrapChart[] = [];
+
+export function findStrapChart(id: string): StrapChart | undefined {
+  return STRAP_CHARTS.find((c) => c.id === id);
+}

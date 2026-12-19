@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { F } from '../../lib/formulas';
-import { useNavigation } from '../../context/NavigationContext';
-import { SectionHeader } from '../../components/ui/SectionHeader';
+import { DASH, allFilled, fmtInt, safeDiv, showWhen } from '../../lib/numeric';
+import { useNum } from '../../hooks/useNum';
+import { useExample } from '../../hooks/useExample';
 import { ToolCard } from '../../components/tools/ToolCard';
+import { ToolSection } from '../../components/tools/ToolSection';
 import { NumField, ResultTile } from '../../components/ui/NumField';
 import {
   ACRONYMS_DATA,
@@ -12,6 +14,7 @@ import {
   UNIT_CATEGORIES,
   UNIT_CONVERSIONS_SECTION1,
 } from './data';
+import { MATH_CATEGORIES, MATH_TOOLS } from './tools';
 
 const TAB = 'math';
 
@@ -19,46 +22,78 @@ const TAB = 'math';
  * Phase 3 — Pure React Math section (Fundamental Math tools).
  */
 export function MathPage() {
-  const { tab } = useNavigation();
-  const active = tab === 'math';
-
   // Unit converter
   const [convCat, setConvCat] = useState('Volume');
-  const [convVal, setConvVal] = useState(1);
+  const convVal = useNum();
   const [convFrom, setConvFrom] = useState('BBL');
   const [convTo, setConvTo] = useState('GAL');
 
   // Force
-  const [forcePsi, setForcePsi] = useState(5000);
-  const [forceArea, setForceArea] = useState(12.566);
+  const forcePsi = useNum();
+  const forceArea = useNum();
 
   // Velocity
-  const [velRate, setVelRate] = useState(60);
-  const [velId, setVelId] = useState(4);
+  const velRate = useNum();
+  const velId = useNum();
 
   // Hose
-  const [hoseSize, setHoseSize] = useState('4');
-  const [hoseId, setHoseId] = useState(4);
-  const [hoseLen, setHoseLen] = useState(50);
+  const [hoseSize, setHoseSize] = useState('');
+  const hoseId = useNum();
+  const hoseLen = useNum();
 
   // Geometry
-  const [rectL, setRectL] = useState(0);
-  const [rectH, setRectH] = useState(0);
+  const rectL = useNum();
+  const rectH = useNum();
   const [circMode, setCircMode] = useState<'d' | 'r'>('d');
-  const [circD, setCircD] = useState(0);
-  const [tankL, setTankL] = useState(0);
-  const [tankW, setTankW] = useState(0);
-  const [tankH, setTankH] = useState(0);
-  const [cylD, setCylD] = useState(0);
-  const [cylL, setCylL] = useState(0);
+  const circD = useNum();
+  const tankL = useNum();
+  const tankW = useNum();
+  const tankH = useNum();
+  const cylD = useNum();
+  const cylL = useNum();
 
   // Capacity reverse
-  const [capBbl, setCapBbl] = useState(0);
-  const [capFt, setCapFt] = useState(0);
+  const capBbl = useNum();
+  const capFt = useNum();
 
   // Search
   const [acronymQ, setAcronymQ] = useState('');
   const [unitRefQ, setUnitRefQ] = useState('');
+
+  const exConv = useExample([[convVal, '1']]);
+  const exForce = useExample([
+    [forcePsi, '5000'],
+    [forceArea, '12.566'],
+  ]);
+  const exVel = useExample([
+    [velRate, '60'],
+    [velId, '4'],
+  ]);
+  const exHose = useExample(
+    [
+      [hoseId, '4'],
+      [hoseLen, '50'],
+    ],
+    () => setHoseSize('4'),
+  );
+  const exRect = useExample([
+    [rectL, '24'],
+    [rectH, '12'],
+  ]);
+  const exCirc = useExample([[circD, '6']]);
+  const exTank = useExample([
+    [tankL, '48'],
+    [tankW, '24'],
+    [tankH, '24'],
+  ]);
+  const exCyl = useExample([
+    [cylD, '6'],
+    [cylL, '100'],
+  ]);
+  const exCap = useExample([
+    [capBbl, '500'],
+    [capFt, '10000'],
+  ]);
 
   const cat = UNIT_CATEGORIES[convCat] || UNIT_CATEGORIES.Volume;
 
@@ -71,33 +106,42 @@ export function MathPage() {
   };
 
   const convResult = useMemo(
-    () => F.convertUnit(convVal, convCat, convFrom, convTo, UNIT_CATEGORIES),
-    [convVal, convCat, convFrom, convTo],
+    () => F.convertUnit(convVal.num, convCat, convFrom, convTo, UNIT_CATEGORIES),
+    [convVal.num, convCat, convFrom, convTo],
   );
   const convToLbl = (cat.labels[convTo] || convTo || '').split(' ')[0];
 
-  const forceLbs = forcePsi * forceArea;
-  const velFps = F.ironVel(velRate, velId);
+  const forceReady = allFilled(forcePsi, forceArea);
+  const forceLbs = forcePsi.num * forceArea.num;
+  const velReady = allFilled(velRate, velId) && velId.num > 0;
+  const velFps = F.ironVel(velRate.num, velId.num);
 
+  const hoseCustom = hoseSize === 'custom';
   const hoseFactor = useMemo(() => {
-    if (hoseSize === 'custom') {
-      const area = Math.PI * Math.pow(hoseId / 2, 2);
+    if (hoseCustom) {
+      const area = Math.PI * Math.pow(hoseId.num / 2, 2);
       return (area * 12) / 231;
     }
-    return HOSE_FACTORS[hoseSize] ?? 0.6528;
-  }, [hoseSize, hoseId]);
-  const hoseGal = hoseFactor * hoseLen;
+    return HOSE_FACTORS[hoseSize] ?? 0;
+  }, [hoseCustom, hoseSize, hoseId.num]);
+  const hoseReady =
+    hoseLen.filled && hoseSize !== '' && (!hoseCustom || hoseId.filled);
+  const hoseGal = hoseFactor * hoseLen.num;
 
-  const rectIn2 = rectL * rectH;
-  const circRadius = circMode === 'r' ? circD : circD / 2;
+  const rectReady = allFilled(rectL, rectH);
+  const rectIn2 = rectL.num * rectH.num;
+  const circReady = circD.filled;
+  const circRadius = circMode === 'r' ? circD.num : circD.num / 2;
   const circArea =
-    circMode === 'r' ? Math.PI * circD * circD : F.circleArea(circD);
-  const tankIn3 = tankL * tankW * tankH;
+    circMode === 'r' ? Math.PI * circD.num * circD.num : F.circleArea(circD.num);
+  const tankReady = allFilled(tankL, tankW, tankH);
+  const tankIn3 = tankL.num * tankW.num * tankH.num;
   const tankGal = tankIn3 / 231;
-  const cylIn3 = F.cylVol(cylD, cylL);
+  const cylReady = allFilled(cylD, cylL);
+  const cylIn3 = F.cylVol(cylD.num, cylL.num);
 
-  const capFactor =
-    capFt > 0 ? ((capBbl * 42) / capFt).toFixed(4) : '0.0000';
+  const capReady = allFilled(capBbl, capFt) && capFt.num > 0;
+  const capFactor = safeDiv(capBbl.num * 42, capFt.num);
 
   const acronyms = useMemo(() => {
     const q = acronymQ.trim().toLowerCase();
@@ -120,13 +164,14 @@ export function MathPage() {
   }, [unitRefQ]);
 
   return (
-    <div className={`section${active ? ' active' : ''}`} id="s-math">
-      <SectionHeader tab={TAB} title="Fundamental Math" />
-
+    <ToolSection
+      tab={TAB}
+      title="Fundamental Math"
+      categories={MATH_CATEGORIES}
+    >
       {/* PEMDAS */}
       <ToolCard
-        title="Order of Operations"
-        tab={TAB}
+        tool={MATH_TOOLS.pemdas}
         badge={
           <span className="badge badge-green" style={{ fontSize: 11 }}>
             Remember PEMDAS
@@ -166,7 +211,7 @@ export function MathPage() {
       </ToolCard>
 
       {/* Unit converter */}
-      <ToolCard title="Interactive Multi-Unit Converter" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.converter} example={exConv}>
         <div className="mb-3">
           <label className="lbl">Dimension Category</label>
           <select
@@ -182,7 +227,7 @@ export function MathPage() {
           </select>
         </div>
         <div className="flex gap-3 mb-3">
-          <NumField label="Value" value={convVal} onChange={setConvVal} />
+          <NumField label="Value" field={convVal} placeholder="e.g. 10" />
           <div className="flex-1">
             <label className="lbl">From</label>
             <select
@@ -221,7 +266,7 @@ export function MathPage() {
               className="font-display"
               style={{ fontSize: 32, fontWeight: 900, color: '#fff' }}
             >
-              {convResult.toFixed(4)}
+              {showWhen(convVal.filled, convResult, 4)}
             </div>
           </div>
           <div
@@ -237,61 +282,69 @@ export function MathPage() {
       </ToolCard>
 
       <ToolCard
-        title="Force on an Area"
-        tab={TAB}
+        tool={MATH_TOOLS.force}
+        example={exForce}
         formula="Formula: Force (lbs) = Pressure (psi) × Surface Area (in²)"
       >
         <div className="flex gap-3 mb-3">
-          <NumField label="Pressure (PSI)" value={forcePsi} onChange={setForcePsi} />
+          <NumField label="Pressure (PSI)" field={forcePsi} placeholder="e.g. 5000 psi" />
           <NumField
             label="Surface Area (IN²)"
-            value={forceArea}
-            onChange={setForceArea}
+            field={forceArea}
             step="0.001"
+            placeholder="e.g. 12.566 in²"
           />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Total Force (LBS)" value={F.c(forceLbs)} emphasize />
+          <ResultTile
+            label="Total Force (LBS)"
+            value={forceReady ? fmtInt(forceLbs) : DASH}
+            emphasize
+          />
           <ResultTile
             label="Force (KIPS / 1000 lbs)"
-            value={(forceLbs / 1000).toFixed(2)}
+            value={showWhen(forceReady, forceLbs / 1000, 2)}
           />
         </div>
       </ToolCard>
 
       <ToolCard
-        title="Fluid Velocity in a Pipe"
-        tab={TAB}
+        tool={MATH_TOOLS.velocity}
+        example={exVel}
         formula="Formula: Fluid Velocity = Rate / (π × R²)"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="Rate (BPM)"
-            value={velRate}
-            onChange={setVelRate}
+            field={velRate}
             step="0.1"
+            placeholder="e.g. 60 BPM"
           />
           <NumField
             label="Pipe Inner Diameter (IN)"
-            value={velId}
-            onChange={setVelId}
+            field={velId}
             step="0.01"
+            placeholder="e.g. 4 in"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Velocity"
-            value={velFps.toFixed(2)}
+            value={showWhen(velReady, velFps, 2)}
             unit="FT/S"
             emphasize
           />
-          <ResultTile label="Velocity" value={F.c(velFps * 60)} unit="FT/MIN" />
+          <ResultTile
+            label="Velocity"
+            value={velReady ? fmtInt(velFps * 60) : DASH}
+            unit="FT/MIN"
+          />
         </div>
       </ToolCard>
 
       <ToolCard
-        title="Hose Volume Factors & Calculator"
-        tab={TAB}
+        tool={MATH_TOOLS.hose}
+        example={exHose}
         formula="Volume of Cylinder = πR² × Length. Standard hose benchmarks:"
       >
         <div className="grid-2 gap-2 mb-3">
@@ -323,6 +376,7 @@ export function MathPage() {
               value={hoseSize}
               onChange={(e) => setHoseSize(e.target.value)}
             >
+              <option value="">Select hose size</option>
               <option value="1">1 in Hose (0.0408 gal/ft)</option>
               <option value="2">2 in Hose (0.1632 gal/ft)</option>
               <option value="4">4 in Hose (0.6528 gal/ft)</option>
@@ -330,48 +384,52 @@ export function MathPage() {
               <option value="custom">Custom ID</option>
             </select>
           </div>
-          {hoseSize === 'custom' ? (
+          {hoseCustom ? (
             <NumField
               label="Custom ID (IN)"
-              value={hoseId}
-              onChange={setHoseId}
+              field={hoseId}
               step="0.01"
+              placeholder="e.g. 4 in"
             />
           ) : null}
-          <NumField label="Length (FT)" value={hoseLen} onChange={setHoseLen} />
+          <NumField label="Length (FT)" field={hoseLen} placeholder="e.g. 50 ft" />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Hose Volume"
-            value={hoseGal.toFixed(2)}
+            value={showWhen(hoseReady, hoseGal, 2)}
             unit="GAL"
             emphasize
           />
           <ResultTile
             label="Hose Volume"
-            value={(hoseGal / 42).toFixed(2)}
+            value={showWhen(hoseReady, hoseGal / 42, 2)}
             unit="BBL"
           />
         </div>
       </ToolCard>
 
-      <ToolCard title="Rectangle Area" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.rectangle} example={exRect}>
         <div className="flex gap-3 mb-3">
-          <NumField label="Length (IN)" value={rectL} onChange={setRectL} />
-          <NumField label="Height (IN)" value={rectH} onChange={setRectH} />
+          <NumField label="Length (IN)" field={rectL} placeholder="e.g. 24 in" />
+          <NumField label="Height (IN)" field={rectH} placeholder="e.g. 12 in" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Area" value={F.c(rectIn2)} unit="IN²" />
           <ResultTile
             label="Area"
-            value={(rectIn2 / 144).toFixed(2)}
+            value={rectReady ? fmtInt(rectIn2) : DASH}
+            unit="IN²"
+          />
+          <ResultTile
+            label="Area"
+            value={showWhen(rectReady, rectIn2 / 144, 2)}
             unit="FT²"
             emphasize
           />
         </div>
       </ToolCard>
 
-      <ToolCard title="Circle Area & Radius" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.circle} example={exCirc}>
         <div className="flex justify-between items-center mb-3">
           <label className="lbl" style={{ margin: 0 }}>
             {circMode === 'd' ? 'Diameter (IN)' : 'Radius (IN)'}
@@ -396,84 +454,84 @@ export function MathPage() {
         <div className="mb-3">
           <NumField
             label={circMode === 'd' ? 'Diameter (IN)' : 'Radius (IN)'}
-            value={circD}
-            onChange={setCircD}
+            field={circD}
             step="0.001"
+            placeholder="e.g. 6 in"
             className=""
           />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Radius" value={circRadius.toFixed(4)} unit="IN" />
+          <ResultTile label="Radius" value={showWhen(circReady, circRadius, 4)} unit="IN" />
           <ResultTile
             label="Area"
-            value={circArea.toFixed(4)}
+            value={showWhen(circReady, circArea, 4)}
             unit="IN²"
             emphasize
           />
         </div>
       </ToolCard>
 
-      <ToolCard title="Tank / Cube Volume (Length × Width × Height)" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.tank} example={exTank}>
         <div className="grid-3 mb-3">
-          <NumField label="Length (IN)" value={tankL} onChange={setTankL} className="" />
-          <NumField label="Width (IN)" value={tankW} onChange={setTankW} className="" />
-          <NumField label="Height (IN)" value={tankH} onChange={setTankH} className="" />
+          <NumField label="Length (IN)" field={tankL} placeholder="e.g. 48 in" className="" />
+          <NumField label="Width (IN)" field={tankW} placeholder="e.g. 24 in" className="" />
+          <NumField label="Height (IN)" field={tankH} placeholder="e.g. 24 in" className="" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Volume" value={F.c(tankIn3)} unit="IN³" />
-          <ResultTile label="Volume" value={tankGal.toFixed(2)} unit="GAL" />
+          <ResultTile label="Volume" value={tankReady ? fmtInt(tankIn3) : DASH} unit="IN³" />
+          <ResultTile label="Volume" value={showWhen(tankReady, tankGal, 2)} unit="GAL" />
           <ResultTile
             label="Volume"
-            value={(tankGal / 42).toFixed(2)}
+            value={showWhen(tankReady, tankGal / 42, 2)}
             unit="BBL"
             emphasize
           />
         </div>
       </ToolCard>
 
-      <ToolCard title="Cylinder Volume (πR² × Length)" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.cylinder} example={exCyl}>
         <div className="flex gap-3 mb-3">
           <NumField
             label="Diameter (IN)"
-            value={cylD}
-            onChange={setCylD}
+            field={cylD}
             step="0.001"
+            placeholder="e.g. 6 in"
           />
-          <NumField label="Length (IN)" value={cylL} onChange={setCylL} />
+          <NumField label="Length (IN)" field={cylL} placeholder="e.g. 100 in" />
         </div>
         <div className="flex gap-3 mb-3">
-          <ResultTile label="Volume (in³)" value={cylIn3.toFixed(4)} />
+          <ResultTile label="Volume (in³)" value={showWhen(cylReady, cylIn3, 4)} />
           <ResultTile
             label="Volume (ft³)"
-            value={(cylIn3 / 1728).toFixed(6)}
+            value={showWhen(cylReady, cylIn3 / 1728, 6)}
             emphasize
           />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Volume (gal)" value={(cylIn3 / 231).toFixed(4)} />
+          <ResultTile label="Volume (gal)" value={showWhen(cylReady, cylIn3 / 231, 4)} />
           <ResultTile
             label="Volume (bbl)"
-            value={(cylIn3 / 231 / 42).toFixed(4)}
+            value={showWhen(cylReady, cylIn3 / 231 / 42, 4)}
             emphasize
           />
         </div>
       </ToolCard>
 
-      <ToolCard title="Capacity Factor (Reverse)" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.capacity} example={exCap}>
         <div className="flex gap-3 mb-3">
-          <NumField label="Total Barrels" value={capBbl} onChange={setCapBbl} />
-          <NumField label="Depth (FT)" value={capFt} onChange={setCapFt} />
+          <NumField label="Total Barrels" field={capBbl} placeholder="e.g. 500 bbl" />
+          <NumField label="Depth (FT)" field={capFt} placeholder="e.g. 10000 ft" />
         </div>
         <ResultTile
           label="Capacity Factor"
-          value={capFactor}
+          value={showWhen(capReady, capFactor, 4)}
           unit="GAL/FT"
           emphasize
           className="tile"
         />
       </ToolCard>
 
-      <ToolCard title="Casing Capacity Factors" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.casing}>
         <div className="tbl-wrap">
           <table className="tbl">
             <thead>
@@ -527,7 +585,7 @@ export function MathPage() {
         </div>
       </ToolCard>
 
-      <ToolCard title="Field Constants" tab={TAB}>
+      <ToolCard tool={MATH_TOOLS.constants}>
         <div className="tbl-wrap">
           <table className="tbl">
             <tbody>
@@ -564,8 +622,7 @@ export function MathPage() {
       </ToolCard>
 
       <ToolCard
-        title="Section 1 Unit Conversions Reference"
-        tab={TAB}
+        tool={MATH_TOOLS.unitRef}
         badge={
           <span className="badge badge-green" style={{ fontSize: 11 }}>
             25 Standard Values
@@ -606,8 +663,7 @@ export function MathPage() {
       </ToolCard>
 
       <ToolCard
-        title="Acronyms & Abbreviations"
-        tab={TAB}
+        tool={MATH_TOOLS.acronyms}
         badge={
           <span className="badge badge-green" style={{ fontSize: 11 }}>
             Section 1 Reference
@@ -643,6 +699,6 @@ export function MathPage() {
           ))}
         </div>
       </ToolCard>
-    </div>
+    </ToolSection>
   );
 }

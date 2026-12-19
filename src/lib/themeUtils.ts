@@ -221,9 +221,9 @@ export function applyBrandToDocument(
   root.style.setProperty('--brand-blue-dim', rgbaFromHex(blueUi, darkChrome ? 0.16 : 0.12));
   root.style.setProperty('--blue', blueUi);
 
-  let titleColor = greenUi;
-  let labelColor = greenUi;
-  let numberColor = blueUi;
+  let titleColor: string;
+  let labelColor: string;
+  let numberColor: string;
 
   if (theme.profileId === 'amped') {
     titleColor = greenUi;

@@ -11,4 +11,6 @@ dist-ssr/
 .idea/
 .vercel
 _extracted.*
-src/legacy/content.html.bak
+*.tsbuildinfo
+coverage/
+dev-dist/

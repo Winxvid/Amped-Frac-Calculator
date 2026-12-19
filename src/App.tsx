@@ -4,6 +4,7 @@ import { Header } from './components/shell/Header';
 import { Sidebar } from './components/shell/Sidebar';
 import { SettingsPanel } from './components/shell/SettingsPanel';
 import { Dashboard } from './components/shell/Dashboard';
+import { ActiveStageBar } from './components/shell/ActiveStageBar';
 import { MathPage } from './features/math/MathPage';
 import { SandPage } from './features/sand/SandPage';
 import { ChemPage } from './features/chem/ChemPage';
@@ -20,6 +21,7 @@ function AppShell() {
       <Sidebar />
       <SettingsPanel />
       <Header />
+      <ActiveStageBar />
       <div className="app-content">
         <Dashboard />
         <MathPage />

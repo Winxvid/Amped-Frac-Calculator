@@ -54,30 +54,6 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     }
   }, [favorites]);
 
-  // Bridge for legacy heart buttons in calculator tools
-  useEffect(() => {
-    window.__ampedFavoritesBridge = {
-      isFavorite: (id: string) => favorites.some((f) => f.id === id),
-      toggleFavorite: (id: string, label: string, tab: string) => {
-        setFavorites((prev) => {
-          const idx = prev.findIndex((f) => f.id === id);
-          if (idx >= 0) {
-            const next = [...prev];
-            next.splice(idx, 1);
-            return next;
-          }
-          return [{ id, label, tab }, ...prev];
-        });
-      },
-      getFavorites: () => favorites,
-    };
-    // Re-sync heart UI after React favorites change
-    window.dispatchEvent(new CustomEvent('amped:favorites-changed'));
-    return () => {
-      delete window.__ampedFavoritesBridge;
-    };
-  }, [favorites]);
-
   const isFavorite = useCallback(
     (id: string) => favorites.some((f) => f.id === id),
     [favorites],

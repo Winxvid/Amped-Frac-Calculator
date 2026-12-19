@@ -1,11 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useId, useState } from 'react';
 import { F } from '../../lib/formulas';
-import { useNavigation } from '../../context/NavigationContext';
-import { useCalcState } from '../../context/CalcStateContext';
-import { SectionHeader } from '../../components/ui/SectionHeader';
 import { ToolCard } from '../../components/tools/ToolCard';
-import { NumField, ResultTile } from '../../components/ui/NumField';
-import { TOTE_TYPES, HCL_TABLE } from '../shared/fieldData';
+import { ToolSection, ToolBlock } from '../../components/tools/ToolSection';
+import { LinkBadge, NumField, ResultTile } from '../../components/ui/NumField';
+import { TOTE_TYPES, HCL_TABLE, toteFactor } from '../shared/fieldData';
+import { useNum, numFromRaw, type LinkState, type NumInput } from '../../hooks/useNum';
+import { useStageField, useStageChoice } from '../../hooks/useStageField';
+import { useExample, type ExampleControl } from '../../hooks/useExample';
+import {
+  DASH,
+  allFilled,
+  fmtInt,
+  fmtNum,
+  resolveNum,
+  safeDiv,
+  showWhen,
+  type NumOpts,
+} from '../../lib/numeric';
+import { CHEM_CATEGORIES, CHEM_TOOLS } from './tools';
 
 const TAB = 'chem';
 
@@ -26,16 +38,21 @@ type ChemChannel = {
   id: string;
   name: string;
   color: string;
-  gpt: number;
-  fine: number;
+  gpt: string;
+  fine: string;
 };
 
 type MultiToteRow = {
   id: string;
-  strap: number;
-  bottoms: number;
-  factor: number;
+  strap: string;
+  bottoms: string;
+  tote: string;
 };
+
+const MULTI_TOTE_SAMPLE: Omit<MultiToteRow, 'id'>[] = [
+  { strap: '48', bottoms: '0', tote: TOTE_TYPES[0].label },
+  { strap: '36', bottoms: '2', tote: TOTE_TYPES[1].label },
+];
 
 function hclDensFromPct(pct: number) {
   return 8.33 * (1 + 0.0051 * pct);
@@ -46,168 +63,401 @@ function hclPctFromDens(dens: number) {
   return ((dens / 8.33) - 1) / 0.0051;
 }
 
-export function ChemPage() {
-  const { tab } = useNavigation();
-  const active = tab === 'chem';
-  const { cleanRate, setCleanRate } = useCalcState();
+/** Numeric input for dynamic rows whose value is held as a raw string. */
+function RowNumField({
+  label,
+  raw,
+  onChange,
+  opts,
+  step = 'any',
+  placeholder,
+  className = '',
+}: {
+  label: string;
+  raw: string;
+  onChange: (v: string) => void;
+  opts?: NumOpts;
+  step?: string | number;
+  placeholder?: string;
+  className?: string;
+}) {
+  const id = useId();
+  const { error } = numFromRaw(raw, opts);
+  return (
+    <div className={className}>
+      <label className="lbl" htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type="number"
+        inputMode="decimal"
+        className={`field${error ? ' field-invalid' : ''}`}
+        value={raw}
+        step={step}
+        placeholder={placeholder ?? 'e.g. 0'}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-err` : undefined}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {error ? (
+        <div id={`${id}-err`} className="field-error" role="alert">
+          {error}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
+function ToteSelect({
+  value,
+  onChange,
+  link,
+  className = 'flex-1',
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  link?: LinkState;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <div className={className}>
+      <div className="field-label-row">
+        <label className="lbl" htmlFor={id}>
+          Tote Type
+        </label>
+        <LinkBadge link={link} />
+      </div>
+      <select
+        id={id}
+        className="field"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">Select tote type</option>
+        {TOTE_TYPES.map((t) => (
+          <option key={t.label} value={t.label}>
+            {t.label} ({t.factor})
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function useCustomExample(
+  isSample: boolean,
+  load: () => void,
+  clear: () => void,
+): ExampleControl {
+  const [loaded, setLoaded] = useState(false);
+  return {
+    active: loaded && isSample,
+    load: () => {
+      load();
+      setLoaded(true);
+    },
+    clear: () => {
+      clear();
+      setLoaded(false);
+    },
+  };
+}
+
+export function ChemPage() {
   // Batch config
-  const [channelCount, setChannelCount] = useState(2);
+  const cleanRate = useStageField('cleanRate');
+  const channelCount = useNum('2', { min: 1, max: 10 });
   const [channels, setChannels] = useState<ChemChannel[]>(() =>
     Array.from({ length: 2 }, (_, i) => ({
       id: `c0_${i}`,
       name: `CHANNEL_${i + 1}`,
       color: CH_COLORS[i % CH_COLORS.length],
-      gpt: 1,
-      fine: 1,
+      gpt: '',
+      fine: '',
     })),
   );
 
   // Chemical used from straps
-  const [cuStart, setCuStart] = useState(0);
-  const [cuEnd, setCuEnd] = useState(0);
+  const cuStart = useNum();
+  const cuEnd = useNum();
 
   // Stage variance
-  const [cvPumped, setCvPumped] = useState(0);
-  const [cvDesigned, setCvDesigned] = useState(0);
+  const cvPumped = useNum();
+  const cvDesigned = useNum();
 
   // GPT ↔ GPM
-  const [ggRate, setGgRate] = useState(0);
-  const [ggGpt, setGgGpt] = useState(0);
+  const ggRate = useNum();
+  const ggGpt = useStageField('gpt');
 
   // HCL density / %
-  const [hclPct, setHclPct] = useState(15);
-  const [hclDens, setHclDens] = useState(() =>
-    Number(hclDensFromPct(15).toFixed(3)),
-  );
+  const hclPct = useNum();
+  const hclDens = useNum();
 
   // Acid dilution
-  const [adVol, setAdVol] = useState(20);
-  const [adRawPct, setAdRawPct] = useState(50);
-  const [adTgtPct, setAdTgtPct] = useState(15);
-  const [adDens, setAdDens] = useState(9.52);
+  const adVol = useNum();
+  const adRawPct = useNum();
+  const adTgtPct = useNum();
+  const adDens = useNum();
 
   // Buffer
-  const [bufBbl, setBufBbl] = useState(0);
-  const [bufGpt, setBufGpt] = useState(0);
+  const bufBbl = useNum();
+  const bufGpt = useStageField('gpt');
 
   // Tote volume
-  const [toteStrap, setToteStrap] = useState(48);
-  const [toteFactor, setToteFactor] = useState(TOTE_TYPES[0].factor);
-  const [toteBottoms, setToteBottoms] = useState(0);
+  const toteStrap = useNum();
+  const tote = useStageChoice('toteType');
+  const toteBottoms = useNum();
 
   // Multi-tote
   const [multiTotes, setMultiTotes] = useState<MultiToteRow[]>([]);
 
   // Ending strap
-  const [esClean, setEsClean] = useState(0);
-  const [esGpt, setEsGpt] = useState(0);
-  const [esStart, setEsStart] = useState(0);
-  const [esFactor, setEsFactor] = useState(TOTE_TYPES[0].factor);
+  const esClean = useNum();
+  const esGpt = useStageField('gpt');
+  const esStart = useNum();
+  const esTote = useStageChoice('toteType');
 
   // Tote refill
-  const [trClean, setTrClean] = useState(50000);
-  const [trGpt, setTrGpt] = useState(1.5);
-  const [trFill, setTrFill] = useState(44);
-  const [trBot, setTrBot] = useState(2);
-  const [trFac, setTrFac] = useState(7.45);
+  const trClean = useStageField('stageCleanVol');
+  const trGpt = useStageField('gpt');
+  const trFill = useNum();
+  const trBot = useNum();
+  const trFac = useNum();
 
   // Chem setpoint back-calc
-  const [ccGpm, setCcGpm] = useState(12);
-  const [ccBpm, setCcBpm] = useState(60);
-  const [ccTotChem, setCcTotChem] = useState(1500);
-  const [ccTargetGpt, setCcTargetGpt] = useState(2);
+  const ccGpm = useNum();
+  const ccBpm = useNum();
+  const ccTotChem = useNum();
+  const ccTargetGpt = useNum();
 
   // GPT ↔ PPT
-  const [gpGpt, setGpGpt] = useState(1.5);
-  const [gpDens, setGpDens] = useState(9.2);
-  const [gpActive, setGpActive] = useState(100);
-  const [gpInPpt, setGpInPpt] = useState(20);
+  const gpGpt = useNum();
+  const gpDens = useNum();
+  const gpActive = useNum();
+  const gpInPpt = useNum();
 
   // Strap rate
-  const [srInHr, setSrInHr] = useState(24);
-  const [srFactor, setSrFactor] = useState(7.45);
-  const [srCleanBpm, setSrCleanBpm] = useState(65);
+  const srInHr = useNum();
+  const srFactor = useNum();
+  const srCleanBpm = useStageField('cleanRate');
 
   // Chem SG
-  const [csgSg, setCsgSg] = useState(1.1);
-  const [csgVol, setCsgVol] = useState(330);
-  const [csgWaterPpg, setCsgWaterPpg] = useState(8.34);
+  const csgSg = useNum();
+  const csgVol = useNum();
+  const csgWaterPpg = useNum('', { fallback: 8.34 });
+
+  // —— Examples ——
+  const exBatch = useCustomExample(
+    cleanRate.raw === '65' &&
+      channels.length > 0 &&
+      channels.every((c) => c.gpt === '1' && c.fine === '1'),
+    () => {
+      cleanRate.setSample('65');
+      setChannels((prev) => prev.map((c) => ({ ...c, gpt: '1', fine: '1' })));
+    },
+    () => {
+      cleanRate.setSample('');
+      setChannels((prev) => prev.map((c) => ({ ...c, gpt: '', fine: '' })));
+    },
+  );
+  const exChemUsed = useExample([
+    [cuStart, '500'],
+    [cuEnd, '320'],
+  ]);
+  const exVariance = useExample([
+    [cvPumped, '980'],
+    [cvDesigned, '1000'],
+  ]);
+  const exGptGpm = useExample([
+    [ggRate, '65'],
+    [ggGpt, '1.5'],
+  ]);
+  const exHcl = useExample([
+    [hclPct, '15'],
+    [hclDens, String(Number(hclDensFromPct(15).toFixed(3)))],
+  ]);
+  const exDilution = useExample([
+    [adVol, '20'],
+    [adRawPct, '50'],
+    [adTgtPct, '15'],
+    [adDens, '9.52'],
+  ]);
+  const exBuffer = useExample([
+    [bufBbl, '500'],
+    [bufGpt, '2'],
+  ]);
+  const exTote = useExample(
+    [
+      [toteStrap, '48'],
+      [toteBottoms, '0'],
+    ],
+    () => tote.setSample(TOTE_TYPES[0].label),
+  );
+  const exMulti = useCustomExample(
+    multiTotes.length === MULTI_TOTE_SAMPLE.length &&
+      multiTotes.every((r, i) => {
+        const s = MULTI_TOTE_SAMPLE[i];
+        return r.strap === s.strap && r.bottoms === s.bottoms && r.tote === s.tote;
+      }),
+    () =>
+      setMultiTotes(
+        MULTI_TOTE_SAMPLE.map((s, i) => ({ ...s, id: `mt${Date.now()}_${i}` })),
+      ),
+    () => setMultiTotes([]),
+  );
+  const exEnding = useExample(
+    [
+      [esClean, '500'],
+      [esGpt, '1.5'],
+      [esStart, '48'],
+    ],
+    () => esTote.setSample(TOTE_TYPES[0].label),
+  );
+  const exRefill = useExample([
+    [trClean, '50000'],
+    [trGpt, '1.5'],
+    [trFill, '44'],
+    [trBot, '2'],
+    [trFac, '7.45'],
+  ]);
+  const exBackCalc = useExample([
+    [ccGpm, '12'],
+    [ccBpm, '60'],
+    [ccTotChem, '1500'],
+    [ccTargetGpt, '2'],
+  ]);
+  const exGptPpt = useExample([
+    [gpGpt, '1.5'],
+    [gpDens, '9.2'],
+    [gpActive, '100'],
+    [gpInPpt, '20'],
+  ]);
+  const exStrapRate = useExample([
+    [srInHr, '24'],
+    [srFactor, '7.45'],
+    [srCleanBpm, '65'],
+  ]);
+  const exChemSg = useExample([
+    [csgSg, '1.1'],
+    [csgVol, '330'],
+    [csgWaterPpg, '8.34'],
+  ]);
 
   // —— Calculations ——
-  const totalGpm = useMemo(
-    () =>
-      channels.reduce(
-        (s, ch) => s + F.gpm(cleanRate, ch.gpt, ch.fine),
-        0,
-      ),
-    [channels, cleanRate],
-  );
+  const channelRows = channels.map((ch) => {
+    const gpt = numFromRaw(ch.gpt);
+    const fine = numFromRaw(ch.fine);
+    const ready = cleanRate.filled && gpt.filled && !fine.error;
+    const gpm = ready ? F.gpm(cleanRate.num, gpt.num, fine.num || 1) : NaN;
+    return { ch, gpt, fine, ready, gpm };
+  });
 
-  const chemUsed = Math.max(0, cuStart - cuEnd);
+  const totalGpm = channelRows.reduce((s, r) => (r.ready ? s + r.gpm : s), 0);
+  const totalReady = channelRows.some((r) => r.ready);
 
-  const cvPct = cvDesigned > 0 ? (cvPumped / cvDesigned) * 100 : 0;
-  const cvDiff = cvPumped - cvDesigned;
+  const chemUsedReady = allFilled(cuStart, cuEnd);
+  const chemUsed = Math.max(0, cuStart.num - cuEnd.num);
+
+  const cvReady = allFilled(cvPumped, cvDesigned) && cvDesigned.num > 0;
+  const cvPct = safeDiv(cvPumped.num, cvDesigned.num) * 100;
+  const cvDiff = cvPumped.num - cvDesigned.num;
   const cvStatus =
     cvDiff > 0
       ? `Over by ${cvDiff.toFixed(1)} gal`
       : cvDiff < 0
         ? `Under by ${Math.abs(cvDiff).toFixed(1)} gal`
         : 'Exact match';
-  const cvStatusColor =
-    cvDiff > 0 ? 'var(--yellow)' : cvDiff < 0 ? 'var(--brand)' : 'var(--blue)';
+  const cvStatusColor = !cvReady
+    ? 'var(--text2)'
+    : cvDiff > 0
+      ? 'var(--yellow)'
+      : cvDiff < 0
+        ? 'var(--brand)'
+        : 'var(--blue)';
 
-  const ggGpm = F.gpm(ggRate, ggGpt);
+  const ggReady = allFilled(ggRate, ggGpt);
+  const ggGpm = F.gpm(ggRate.num, ggGpt.num);
 
+  const adReady = allFilled(adVol, adRawPct, adTgtPct, adDens);
   const adDilute =
-    adVol * ((adDens / 8.34) * (adRawPct - adTgtPct) + 1);
-  const adWater = Math.max(0, adDilute - adVol);
+    adVol.num * ((adDens.num / 8.34) * (adRawPct.num - adTgtPct.num) + 1);
+  const adWater = Math.max(0, adDilute - adVol.num);
 
-  const bufferGal = bufBbl * 0.042 * bufGpt;
+  const bufReady = allFilled(bufBbl, bufGpt);
+  const bufferGal = bufBbl.num * 0.042 * bufGpt.num;
 
-  const toteAccessible = Math.max(0, (toteStrap - toteBottoms) * toteFactor);
-  const toteTotal = toteStrap * toteFactor;
+  const factor = toteFactor(tote.value);
+  const toteTotalReady = toteStrap.filled && factor > 0;
+  const toteAccessReady = toteTotalReady && toteBottoms.filled;
+  const toteAccessible = Math.max(0, (toteStrap.num - toteBottoms.num) * factor);
+  const toteTotal = toteStrap.num * factor;
 
-  const multiTotal = multiTotes.reduce(
-    (s, r) => s + Math.max(0, (r.strap || 0) - (r.bottoms || 0)) * (r.factor || 0),
-    0,
-  );
+  const multiRows = multiTotes.map((r) => {
+    const strap = numFromRaw(r.strap);
+    const bottoms = numFromRaw(r.bottoms);
+    const f = toteFactor(r.tote);
+    return {
+      ...r,
+      strapE: strap.error,
+      bottomsE: bottoms.error,
+      ready: strap.filled && bottoms.filled && f > 0,
+      vol: Math.max(0, strap.num - bottoms.num) * f,
+    };
+  });
+  const multiReady = multiRows.some((r) => r.ready);
+  const multiTotal = multiRows.reduce((s, r) => (r.ready ? s + r.vol : s), 0);
 
-  const esFrNeeded = esClean * 0.042 * esGpt;
+  const esFactor = toteFactor(esTote.value);
+  const esFrReady = allFilled(esClean, esGpt);
+  const esReady = esFrReady && esStart.filled && esFactor > 0;
+  const esFrNeeded = esClean.num * 0.042 * esGpt.num;
   const esEndStrap =
     esFactor > 0
-      ? Math.max(0, esStart * esFactor - esFrNeeded) / esFactor
+      ? Math.max(0, esStart.num * esFactor - esFrNeeded) / esFactor
       : 0;
 
-  const trNeeded = trClean * 0.042 * trGpt;
-  const trAccess = Math.max(0, trFill - trBot) * trFac;
-  const trCount = trAccess > 0 ? Math.ceil(trNeeded / trAccess) : 0;
+  const trNeededReady = allFilled(trClean, trGpt);
+  const trAccessReady = allFilled(trFill, trBot, trFac);
+  const trNeeded = trClean.num * 0.042 * trGpt.num;
+  const trAccess = Math.max(0, trFill.num - trBot.num) * trFac.num;
+  const trCountReady = trNeededReady && trAccessReady && trAccess > 0;
+  const trCount = Math.ceil(safeDiv(trNeeded, trAccess));
 
-  const ccOutGpt = ccBpm > 0 ? ccGpm / ccBpm : 0;
-  const ccOutCleanBbl =
-    ccTargetGpt > 0 ? ccTotChem / (ccTargetGpt * 0.042) : 0;
+  const ccGptReady = allFilled(ccGpm, ccBpm);
+  const ccOutGpt = safeDiv(ccGpm.num, ccBpm.num);
+  const ccCleanReady = allFilled(ccTotChem, ccTargetGpt);
+  const ccOutCleanBbl = safeDiv(ccTotChem.num, ccTargetGpt.num * 0.042);
 
-  const gpOutPpt = gpGpt * gpDens * (gpActive / 100);
-  const gpActiveDens = gpDens * (gpActive / 100);
-  const gpOutBackGpt = gpActiveDens > 0 ? gpInPpt / gpActiveDens : 0;
+  const gpReady = allFilled(gpGpt, gpDens, gpActive);
+  const gpOutPpt = gpGpt.num * gpDens.num * (gpActive.num / 100);
+  const gpBackReady = allFilled(gpInPpt, gpDens, gpActive);
+  const gpActiveDens = gpDens.num * (gpActive.num / 100);
+  const gpOutBackGpt = safeDiv(gpInPpt.num, gpActiveDens);
 
-  const srOutGpm = (srInHr * srFactor) / 60;
-  const srOutGpt = srCleanBpm > 0 ? srOutGpm / srCleanBpm : 0;
+  const srGpmReady = allFilled(srInHr, srFactor);
+  const srOutGpm = (srInHr.num * srFactor.num) / 60;
+  const srGptReady = srGpmReady && srCleanBpm.filled;
+  const srOutGpt = safeDiv(srOutGpm, srCleanBpm.num);
 
-  const csgOutPpg = csgSg * csgWaterPpg;
-  const csgOutLbs = csgVol * csgOutPpg;
+  const csgPpgReady = csgSg.filled && csgWaterPpg.filled;
+  const csgOutPpg = csgSg.num * csgWaterPpg.num;
+  const csgLbsReady = csgPpgReady && csgVol.filled;
+  const csgOutLbs = csgVol.num * csgOutPpg;
 
   // —— Channel helpers ——
   const initChannels = () => {
-    const n = Math.max(1, Math.min(10, Math.round(channelCount) || 2));
-    setChannelCount(n);
+    if (!channelCount.filled) return;
+    const n = Math.max(1, Math.min(10, Math.round(channelCount.num) || 2));
+    channelCount.set(String(n));
     setChannels(
       Array.from({ length: n }, (_, i) => ({
         id: `c${Date.now()}_${i}`,
         name: `CHANNEL_${i + 1}`,
         color: CH_COLORS[i % CH_COLORS.length],
-        gpt: 1,
-        fine: 1,
+        gpt: '',
+        fine: '',
       })),
     );
   };
@@ -225,12 +475,7 @@ export function ChemPage() {
   const addMultiTote = () => {
     setMultiTotes((prev) => [
       ...prev,
-      {
-        id: `mt${Date.now()}`,
-        strap: 48,
-        bottoms: 0,
-        factor: TOTE_TYPES[0].factor,
-      },
+      { id: `mt${Date.now()}`, strap: '', bottoms: '', tote: '' },
     ]);
   };
 
@@ -244,110 +489,100 @@ export function ChemPage() {
     setMultiTotes((prev) => prev.filter((r) => r.id !== id));
   };
 
-  const onHclPct = (v: number) => {
-    setHclPct(v);
-    setHclDens(Number(hclDensFromPct(v).toFixed(3)));
+  // Two-way sync: editing one field fills the other (or clears it when invalid)
+  const hclPctField: NumInput = {
+    ...hclPct,
+    set: (v) => {
+      hclPct.set(v);
+      const r = resolveNum(v);
+      hclDens.set(r.filled ? String(Number(hclDensFromPct(r.num).toFixed(3))) : '');
+    },
   };
-
-  const onHclDens = (v: number) => {
-    setHclDens(v);
-    setHclPct(Number(hclPctFromDens(v).toFixed(1)));
+  const hclDensField: NumInput = {
+    ...hclDens,
+    set: (v) => {
+      hclDens.set(v);
+      const r = resolveNum(v);
+      hclPct.set(r.filled ? String(Number(hclPctFromDens(r.num).toFixed(1))) : '');
+    },
   };
 
   return (
-    <div className={`section${active ? ' active' : ''}`} id="s-chem">
-      <SectionHeader
-        tab={TAB}
-        title="CHEMICAL CALCULATIONS"
-        subtitle="CHEMICAL FUNDAMENTALS"
-      />
-
+    <ToolSection
+      tab={TAB}
+      title="CHEMICAL CALCULATIONS"
+      subtitle="CHEMICAL FUNDAMENTALS"
+      categories={CHEM_CATEGORIES}
+    >
       {/* Total GPM summary */}
-      <div className="brand-card mb-4 text-center">
-        <div
-          className="lbl"
-          style={{ color: 'rgba(255,255,255,0.6)', display: 'block' }}
-        >
-          Total Injection Synthesis
+      <ToolBlock
+        tab={TAB}
+        category="rates"
+        search="total injection synthesis gpm channels"
+        pin
+      >
+        <div className="brand-card mb-4 text-center">
+          <div
+            className="lbl"
+            style={{ color: 'rgba(255,255,255,0.6)', display: 'block' }}
+          >
+            Total Injection Synthesis
+          </div>
+          <div
+            className="font-display"
+            style={{ fontSize: 52, fontWeight: 900, color: '#fff' }}
+          >
+            {showWhen(totalReady, totalGpm, 2)}
+          </div>
+          <div
+            style={{
+              fontSize: 11,
+              color: 'rgba(255,255,255,0.5)',
+              marginTop: 4,
+            }}
+          >
+            Dynamic summation of {channels.length} active channel
+            {channels.length === 1 ? '' : 's'}
+          </div>
+          <div
+            style={{
+              fontSize: 10,
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.3)',
+              letterSpacing: 2,
+              marginTop: 4,
+            }}
+          >
+            GPM_REQ
+          </div>
         </div>
-        <div
-          className="font-display"
-          style={{ fontSize: 52, fontWeight: 900, color: '#fff' }}
-        >
-          {totalGpm.toFixed(2)}
-        </div>
-        <div
-          style={{
-            fontSize: 11,
-            color: 'rgba(255,255,255,0.5)',
-            marginTop: 4,
-          }}
-        >
-          Dynamic summation of {channels.length} active channel
-          {channels.length === 1 ? '' : 's'}
-        </div>
-        <div
-          style={{
-            fontSize: 10,
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.3)',
-            letterSpacing: 2,
-            marginTop: 4,
-          }}
-        >
-          GPM_REQ
-        </div>
-      </div>
+      </ToolBlock>
 
       {/* Batch Config */}
-      <ToolCard title="Batch Config" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.batchConfig} example={exBatch}>
         <div className="mb-3">
-          <label className="lbl">
-            Clean Rate (BPM){' '}
-            <span
-              style={{
-                fontWeight: 400,
-                textTransform: 'none',
-                letterSpacing: 0,
-                color: 'var(--brand)',
-              }}
-            >
-              — shared with HP &amp; Hydration
-            </span>
-          </label>
-          <input
-            type="number"
-            className="field"
-            value={cleanRate}
+          <NumField
+            label="Clean Rate (BPM)"
+            field={cleanRate}
             step="0.1"
-            placeholder="0"
-            onChange={(e) =>
-              setCleanRate(parseFloat(e.target.value) || 0)
-            }
+            placeholder="e.g. 65 BPM"
+            className=""
           />
         </div>
         <div className="flex gap-3 items-end">
-          <div className="flex-1">
-            <label className="lbl">Active Channels (1–10)</label>
-            <input
-              type="number"
-              className="field"
-              value={channelCount}
-              min={1}
-              max={10}
-              onChange={(e) =>
-                setChannelCount(
-                  Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 1)),
-                )
-              }
-            />
-          </div>
+          <NumField
+            label="Active Channels (1–10)"
+            field={channelCount}
+            step="1"
+            placeholder="e.g. 2"
+          />
           <button
             type="button"
             className="btn btn-brand"
             style={{ whiteSpace: 'nowrap' }}
             onClick={initChannels}
+            disabled={!channelCount.filled}
           >
             Init
           </button>
@@ -355,23 +590,26 @@ export function ChemPage() {
       </ToolCard>
 
       {/* Channel cards */}
-      <div className="grid-2 mb-4">
-        {channels.length === 0 ? (
-          <div
-            style={{
-              gridColumn: '1 / -1',
-              textAlign: 'center',
-              color: 'var(--text2)',
-              padding: 20,
-              fontSize: 13,
-            }}
-          >
-            No channels. Click Init to create channels.
-          </div>
-        ) : (
-          channels.map((ch) => {
-            const gpm = F.gpm(cleanRate, ch.gpt, ch.fine);
-            return (
+      <ToolBlock
+        tab={TAB}
+        category="rates"
+        search="channels channel gpt gpm fine adjust batch config clean rate"
+      >
+        <div className="grid-2 mb-4">
+          {channels.length === 0 ? (
+            <div
+              style={{
+                gridColumn: '1 / -1',
+                textAlign: 'center',
+                color: 'var(--text2)',
+                padding: 20,
+                fontSize: 13,
+              }}
+            >
+              No channels. Click Init to create channels.
+            </div>
+          ) : (
+            channelRows.map(({ ch, ready, gpm }) => (
               <div key={ch.id} className="card-sm">
                 <div className="flex items-center gap-2 mb-3">
                   <input
@@ -418,21 +656,21 @@ export function ChemPage() {
                   </button>
                 </div>
                 <div className="mb-2">
-                  <NumField
+                  <RowNumField
                     label="GPT"
-                    value={ch.gpt}
+                    raw={ch.gpt}
                     onChange={(v) => updateChannel(ch.id, { gpt: v })}
                     step="0.01"
-                    className=""
+                    placeholder="e.g. 1.5 GPT"
                   />
                 </div>
                 <div className="mb-3">
-                  <NumField
+                  <RowNumField
                     label="Fine Adjust"
-                    value={ch.fine}
-                    onChange={(v) => updateChannel(ch.id, { fine: v || 1 })}
+                    raw={ch.fine}
+                    onChange={(v) => updateChannel(ch.id, { fine: v })}
                     step="0.001"
-                    className=""
+                    placeholder="default 1"
                   />
                 </div>
                 <div
@@ -458,7 +696,7 @@ export function ChemPage() {
                         color: 'var(--brand)',
                       }}
                     >
-                      {gpm.toFixed(3)}
+                      {showWhen(ready, gpm, 3)}
                     </div>
                   </div>
                   <div
@@ -472,89 +710,92 @@ export function ChemPage() {
                   </div>
                 </div>
               </div>
-            );
-          })
-        )}
-      </div>
+            ))
+          )}
+        </div>
+      </ToolBlock>
 
       {/* Chemical Used from Straps */}
-      <ToolCard title="Chemical Used from Straps" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.chemUsed} example={exChemUsed}>
         <div className="flex gap-3 mb-3">
           <NumField
             label="Starting Strap (GAL or IN)"
-            value={cuStart}
-            onChange={setCuStart}
+            field={cuStart}
+            placeholder="e.g. 500 gal"
           />
           <NumField
             label="Ending / Current Strap"
-            value={cuEnd}
-            onChange={setCuEnd}
+            field={cuEnd}
+            placeholder="e.g. 320 gal"
           />
         </div>
         <ResultTile
           label="Chemical Used"
-          value={chemUsed.toFixed(1)}
+          value={showWhen(chemUsedReady, chemUsed, 1)}
           emphasize
           className="tile"
         />
       </ToolCard>
 
       {/* Stage Variance */}
-      <ToolCard title="Chemical Stage Variance" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.stageVariance} example={exVariance}>
         <div className="flex gap-3 mb-3">
           <NumField
             label="Amount Pumped (GAL)"
-            value={cvPumped}
-            onChange={setCvPumped}
+            field={cvPumped}
+            placeholder="e.g. 980 gal"
           />
           <NumField
             label="Designed (GAL)"
-            value={cvDesigned}
-            onChange={setCvDesigned}
+            field={cvDesigned}
+            placeholder="e.g. 1000 gal"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Variance"
-            value={`${cvPct.toFixed(1)}%`}
+            value={cvReady ? `${fmtNum(cvPct, 1)}%` : DASH}
             emphasize
           />
           <div className="tile flex-1">
             <div className="lbl">Status</div>
             <div className="val" style={{ fontSize: 14, color: cvStatusColor }}>
-              {cvStatus}
+              {cvReady ? cvStatus : DASH}
             </div>
           </div>
         </div>
       </ToolCard>
 
       {/* GPT ↔ GPM */}
-      <ToolCard title="GPT ↔ GPM Converter" tab={TAB}
-        formula="GPM = Clean Rate (bpm) × 0.042 × GPT">
+      <ToolCard
+        tool={CHEM_TOOLS.gptGpm}
+        example={exGptGpm}
+        formula="GPM = Clean Rate (bpm) × 0.042 × GPT"
+      >
         <div className="flex gap-3 mb-3">
           <NumField
             label="Clean Rate (BPM)"
-            value={ggRate}
-            onChange={setGgRate}
+            field={ggRate}
             step="0.1"
+            placeholder="e.g. 65 BPM"
           />
           <NumField
             label="Setpoint (GPT)"
-            value={ggGpt}
-            onChange={setGgGpt}
+            field={ggGpt}
             step="0.05"
+            placeholder="e.g. 1.5 GPT"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Chemical Rate"
-            value={ggGpm.toFixed(2)}
+            value={showWhen(ggReady, ggGpm, 2)}
             unit="GPM"
             emphasize
           />
           <ResultTile
             label="Concentration"
-            value={ggGpt.toFixed(2)}
+            value={showWhen(ggGpt.filled, ggGpt.num, 2)}
             unit="GPT"
           />
         </div>
@@ -562,22 +803,22 @@ export function ChemPage() {
 
       {/* HCL Density & % */}
       <ToolCard
-        title="HCL Density & % Converter"
-        tab={TAB}
+        tool={CHEM_TOOLS.hclDensity}
+        example={exHcl}
         formula="Density = 8.33 × (1 + 0.0051 × % HCL)"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="% HCL"
-            value={hclPct}
-            onChange={onHclPct}
+            field={hclPctField}
             step="0.5"
+            placeholder="e.g. 15 %"
           />
           <NumField
             label="Density (PPG)"
-            value={hclDens}
-            onChange={onHclDens}
+            field={hclDensField}
             step="0.001"
+            placeholder="e.g. 8.967 ppg"
           />
         </div>
         <div style={{ fontSize: 11, color: 'var(--text2)' }}>
@@ -587,48 +828,48 @@ export function ChemPage() {
 
       {/* Acid Dilution */}
       <ToolCard
-        title="Acid Dilution (HCL)"
-        tab={TAB}
+        tool={CHEM_TOOLS.acidDilution}
+        example={exDilution}
         formula="Dilute Vol = Raw Vol × ((Dens / 8.34) × (Raw% − Target%) + 1)"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Raw Volume (GAL)"
-            value={adVol}
-            onChange={setAdVol}
+            field={adVol}
+            placeholder="e.g. 20 gal"
             className=""
           />
           <NumField
             label="Raw % HCL"
-            value={adRawPct}
-            onChange={setAdRawPct}
+            field={adRawPct}
             step="1"
+            placeholder="e.g. 50 %"
             className=""
           />
           <NumField
             label="Target Dilute %"
-            value={adTgtPct}
-            onChange={setAdTgtPct}
+            field={adTgtPct}
             step="1"
+            placeholder="e.g. 15 %"
             className=""
           />
           <NumField
             label="Raw Density (PPG)"
-            value={adDens}
-            onChange={setAdDens}
+            field={adDens}
             step="0.01"
+            placeholder="e.g. 9.52 ppg"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Dilute Volume"
-            value={adDilute.toFixed(1)}
+            value={showWhen(adReady, adDilute, 1)}
             unit="GAL"
           />
           <ResultTile
             label="Water to Add"
-            value={adWater.toFixed(1)}
+            value={showWhen(adReady, adWater, 1)}
             unit="GAL"
             emphasize
           />
@@ -637,26 +878,26 @@ export function ChemPage() {
 
       {/* Buffer Needed */}
       <ToolCard
-        title="Buffer Needed"
-        tab={TAB}
+        tool={CHEM_TOOLS.buffer}
+        example={exBuffer}
         formula="Buffer (gal) = Clean Vol (bbl) × 0.042 × GPT"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="Clean Volume (BBL)"
-            value={bufBbl}
-            onChange={setBufBbl}
+            field={bufBbl}
+            placeholder="e.g. 500 BBL"
           />
           <NumField
             label="Setpoint (GPT)"
-            value={bufGpt}
-            onChange={setBufGpt}
+            field={bufGpt}
             step="0.05"
+            placeholder="e.g. 2 GPT"
           />
         </div>
         <ResultTile
           label="Buffer Required"
-          value={bufferGal.toFixed(2)}
+          value={showWhen(bufReady, bufferGal, 2)}
           unit="GAL"
           emphasize
           className="tile"
@@ -664,48 +905,35 @@ export function ChemPage() {
       </ToolCard>
 
       {/* Tote Volume from Strap */}
-      <ToolCard title="Tote Volume from Strap" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.toteVolume} example={exTote}>
         <div className="mb-3">
           <NumField
             label="Current Strap (IN)"
-            value={toteStrap}
-            onChange={setToteStrap}
+            field={toteStrap}
             step="0.1"
+            placeholder="e.g. 48 in"
             className=""
           />
         </div>
         <div className="flex gap-3 items-end mb-3">
-          <div className="flex-1">
-            <label className="lbl">Tote Type</label>
-            <select
-              className="field"
-              value={toteFactor}
-              onChange={(e) => setToteFactor(parseFloat(e.target.value))}
-            >
-              {TOTE_TYPES.map((t) => (
-                <option key={t.label} value={t.factor}>
-                  {t.label} ({t.factor})
-                </option>
-              ))}
-            </select>
-          </div>
+          <ToteSelect value={tote.value} onChange={tote.set} link={tote.link} />
           <NumField
             label="Bottoms (IN)"
-            value={toteBottoms}
-            onChange={setToteBottoms}
+            field={toteBottoms}
             step="0.5"
+            placeholder="e.g. 2 in"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Accessible"
-            value={toteAccessible.toFixed(1)}
+            value={showWhen(toteAccessReady, toteAccessible, 1)}
             unit="GAL"
             emphasize
           />
           <ResultTile
             label="Total"
-            value={toteTotal.toFixed(1)}
+            value={showWhen(toteTotalReady, toteTotal, 1)}
             unit="GAL"
           />
         </div>
@@ -713,8 +941,8 @@ export function ChemPage() {
 
       {/* Multi-Tote */}
       <ToolCard
-        title="Multi-Tote Accessible Volume"
-        tab={TAB}
+        tool={CHEM_TOOLS.multiTote}
+        example={exMulti}
         badge={
           <button
             type="button"
@@ -738,14 +966,16 @@ export function ChemPage() {
             No totes yet.
           </div>
         ) : (
-          multiTotes.map((row) => (
+          multiRows.map((row) => (
             <div key={row.id} className="card-sm mb-3">
               <div className="flex gap-2 mb-2 items-end">
-                <NumField
+                <RowNumField
                   label="Strap (IN)"
-                  value={row.strap}
+                  raw={row.strap}
                   onChange={(v) => updateMultiTote(row.id, { strap: v })}
                   step="0.1"
+                  placeholder="e.g. 48 in"
+                  className="flex-1"
                 />
                 <button
                   type="button"
@@ -756,31 +986,17 @@ export function ChemPage() {
                 </button>
               </div>
               <div className="flex gap-2 items-end">
-                <div className="flex-1">
-                  <label className="lbl">Tote Type</label>
-                  <select
-                    className="field"
-                    value={row.factor}
-                    onChange={(e) =>
-                      updateMultiTote(row.id, {
-                        factor: parseFloat(e.target.value),
-                      })
-                    }
-                  >
-                    {TOTE_TYPES.map((t) => (
-                      <option key={t.label} value={t.factor}>
-                        {t.label} ({t.factor})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <ToteSelect
+                  value={row.tote}
+                  onChange={(v) => updateMultiTote(row.id, { tote: v })}
+                />
                 <div style={{ width: 90 }}>
-                  <NumField
+                  <RowNumField
                     label="Bottoms (IN)"
-                    value={row.bottoms}
+                    raw={row.bottoms}
                     onChange={(v) => updateMultiTote(row.id, { bottoms: v })}
                     step="0.5"
-                    className=""
+                    placeholder="e.g. 2 in"
                   />
                 </div>
               </div>
@@ -789,7 +1005,7 @@ export function ChemPage() {
         )}
         <ResultTile
           label="Total Pumpable"
-          value={multiTotal.toFixed(1)}
+          value={showWhen(multiReady, multiTotal, 1)}
           unit="GAL"
           emphasize
           className="tile mt-3"
@@ -798,55 +1014,47 @@ export function ChemPage() {
 
       {/* Ending Strap Predictor */}
       <ToolCard
-        title="Ending Strap Predictor"
-        tab={TAB}
+        tool={CHEM_TOOLS.endingStrap}
+        example={exEnding}
         formula="FR Needed = Clean × 0.042 × GPT · End Strap = (Start × Fac − FR) / Fac"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Clean Volume (BBL)"
-            value={esClean}
-            onChange={setEsClean}
+            field={esClean}
+            placeholder="e.g. 500 BBL"
             className=""
           />
           <NumField
             label="GPT Setpoint"
-            value={esGpt}
-            onChange={setEsGpt}
+            field={esGpt}
             step="0.1"
+            placeholder="e.g. 1.5 GPT"
             className=""
           />
           <NumField
             label="Start Strap (IN)"
-            value={esStart}
-            onChange={setEsStart}
+            field={esStart}
             step="0.1"
+            placeholder="e.g. 48 in"
             className=""
           />
-          <div>
-            <label className="lbl">Tote Type</label>
-            <select
-              className="field"
-              value={esFactor}
-              onChange={(e) => setEsFactor(parseFloat(e.target.value))}
-            >
-              {TOTE_TYPES.map((t) => (
-                <option key={t.label} value={t.factor}>
-                  {t.label} ({t.factor})
-                </option>
-              ))}
-            </select>
-          </div>
+          <ToteSelect
+            value={esTote.value}
+            onChange={esTote.set}
+            link={esTote.link}
+            className=""
+          />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="FR Needed"
-            value={F.c(esFrNeeded)}
+            value={esFrReady ? fmtInt(esFrNeeded) : DASH}
             unit="GAL"
           />
           <ResultTile
             label="Ending Strap"
-            value={esEndStrap.toFixed(1)}
+            value={showWhen(esReady, esEndStrap, 1)}
             unit="IN"
             emphasize
           />
@@ -854,61 +1062,61 @@ export function ChemPage() {
       </ToolCard>
 
       {/* Tote Refill Count */}
-      <ToolCard title="Tote Refill Count Calculator" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.toteRefill} example={exRefill}>
         <div className="grid-2 mb-3">
           <NumField
             label="Stage Clean Vol (BBL)"
-            value={trClean}
-            onChange={setTrClean}
+            field={trClean}
+            placeholder="e.g. 5000 BBL"
             className=""
           />
           <NumField
             label="Setpoint (GPT)"
-            value={trGpt}
-            onChange={setTrGpt}
+            field={trGpt}
             step="0.1"
+            placeholder="e.g. 1.5 GPT"
             className=""
           />
           <NumField
             label="Fill Height (IN)"
-            value={trFill}
-            onChange={setTrFill}
+            field={trFill}
             step="0.5"
+            placeholder="e.g. 44 in"
             className=""
           />
           <NumField
             label="Bottoms (IN)"
-            value={trBot}
-            onChange={setTrBot}
+            field={trBot}
             step="0.5"
+            placeholder="e.g. 2 in"
             className=""
           />
         </div>
         <div className="mb-3">
           <NumField
             label="Tote Capacity Factor (GAL/IN)"
-            value={trFac}
-            onChange={setTrFac}
+            field={trFac}
             step="0.01"
+            placeholder="e.g. 7.45 gal/in"
             className=""
           />
         </div>
         <div className="grid-3 gap-2">
           <ResultTile
             label="Chem Needed"
-            value={F.c(trNeeded)}
+            value={trNeededReady ? fmtInt(trNeeded) : DASH}
             unit="GAL"
             className="tile"
           />
           <ResultTile
             label="Accessible / Tote"
-            value={trAccess.toFixed(1)}
+            value={showWhen(trAccessReady, trAccess, 1)}
             unit="GAL"
             className="tile"
           />
           <ResultTile
             label="Tote Refills Needed"
-            value={trCount}
+            value={trCountReady ? trCount : DASH}
             unit="TIMES"
             emphasize
             className="tile"
@@ -918,49 +1126,49 @@ export function ChemPage() {
 
       {/* Chem Setpoint Back-Calc */}
       <ToolCard
-        title="Chemical Setpoint & Clean Volume Back-Calculator"
-        tab={TAB}
+        tool={CHEM_TOOLS.setpointBackCalc}
+        example={exBackCalc}
         formula="GPT = GPM / BPM · Clean BBL = Total Chem / (GPT × 0.042)"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Chemical Rate (GPM)"
-            value={ccGpm}
-            onChange={setCcGpm}
+            field={ccGpm}
             step="0.1"
+            placeholder="e.g. 12 GPM"
             className=""
           />
           <NumField
             label="Clean Rate (BPM)"
-            value={ccBpm}
-            onChange={setCcBpm}
+            field={ccBpm}
             step="0.1"
+            placeholder="e.g. 60 BPM"
             className=""
           />
           <NumField
             label="Total Chem Used (GAL)"
-            value={ccTotChem}
-            onChange={setCcTotChem}
+            field={ccTotChem}
+            placeholder="e.g. 1500 gal"
             className=""
           />
           <NumField
             label="Target Setpoint (GPT)"
-            value={ccTargetGpt}
-            onChange={setCcTargetGpt}
+            field={ccTargetGpt}
             step="0.1"
+            placeholder="e.g. 2 GPT"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Calculated Setpoint"
-            value={ccOutGpt.toFixed(2)}
+            value={showWhen(ccGptReady, ccOutGpt, 2)}
             unit="GPT"
             emphasize
           />
           <ResultTile
             label="Clean Fluid Treated"
-            value={F.c(ccOutCleanBbl)}
+            value={ccCleanReady ? fmtInt(ccOutCleanBbl) : DASH}
             unit="BBL"
             emphasize
           />
@@ -969,36 +1177,36 @@ export function ChemPage() {
 
       {/* GPT ↔ PPT */}
       <ToolCard
-        title="Liquid vs Dry Concentration Converter (GPT ↔ PPT)"
-        tab={TAB}
+        tool={CHEM_TOOLS.gptPpt}
+        example={exGptPpt}
         formula="PPT = GPT × Density × (Active% / 100)"
       >
         <div className="grid-3 mb-3">
           <NumField
             label="Liquid Setpoint (GPT)"
-            value={gpGpt}
-            onChange={setGpGpt}
+            field={gpGpt}
             step="0.1"
+            placeholder="e.g. 1.5 GPT"
             className=""
           />
           <NumField
             label="Chemical Density (PPG)"
-            value={gpDens}
-            onChange={setGpDens}
+            field={gpDens}
             step="0.1"
+            placeholder="e.g. 9.2 ppg"
             className=""
           />
           <NumField
             label="Active Chemical (%)"
-            value={gpActive}
-            onChange={setGpActive}
+            field={gpActive}
             step="1"
+            placeholder="e.g. 100 %"
             className=""
           />
         </div>
         <ResultTile
           label="Calculated Dry Concentration"
-          value={gpOutPpt.toFixed(1)}
+          value={showWhen(gpReady, gpOutPpt, 1)}
           unit="PPT (LBS/1000 GAL)"
           emphasize
           className="tile mb-3"
@@ -1016,13 +1224,13 @@ export function ChemPage() {
           <div className="flex gap-3 items-end">
             <NumField
               label="Dry Loading (PPT)"
-              value={gpInPpt}
-              onChange={setGpInPpt}
+              field={gpInPpt}
               step="0.5"
+              placeholder="e.g. 20 PPT"
             />
             <ResultTile
               label="Equivalent Setpoint"
-              value={gpOutBackGpt.toFixed(2)}
+              value={showWhen(gpBackReady, gpOutBackGpt, 2)}
               unit="GPT"
               emphasize
             />
@@ -1032,43 +1240,43 @@ export function ChemPage() {
 
       {/* Strap Rate */}
       <ToolCard
-        title="Strap Rate (IN/HR) & Chemical Flow Rate"
-        tab={TAB}
+        tool={CHEM_TOOLS.strapRate}
+        example={exStrapRate}
         formula="GPM = (IN/HR × Factor) / 60 · GPT = GPM / Clean BPM"
       >
         <div className="grid-3 mb-3">
           <NumField
             label="Strap Rate (IN/HR)"
-            value={srInHr}
-            onChange={setSrInHr}
+            field={srInHr}
             step="0.5"
+            placeholder="e.g. 24 in/hr"
             className=""
           />
           <NumField
             label="Tote Factor (GAL/IN)"
-            value={srFactor}
-            onChange={setSrFactor}
+            field={srFactor}
             step="0.01"
+            placeholder="e.g. 7.45 gal/in"
             className=""
           />
           <NumField
             label="Clean Rate (BPM)"
-            value={srCleanBpm}
-            onChange={setSrCleanBpm}
+            field={srCleanBpm}
             step="0.1"
+            placeholder="e.g. 65 BPM"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Chemical Flow Rate"
-            value={srOutGpm.toFixed(2)}
+            value={showWhen(srGpmReady, srOutGpm, 2)}
             unit="GPM"
             emphasize
           />
           <ResultTile
             label="Achieved Setpoint"
-            value={srOutGpt.toFixed(3)}
+            value={showWhen(srGptReady, srOutGpt, 3)}
             unit="GPT"
             emphasize
           />
@@ -1077,28 +1285,27 @@ export function ChemPage() {
 
       {/* Chem SG */}
       <ToolCard
-        title="Chemical Specific Gravity (SG) & Tote Weight"
-        tab={TAB}
+        tool={CHEM_TOOLS.chemSg}
+        example={exChemSg}
         formula="PPG = SG × Water PPG · Weight (lbs) = Volume × PPG"
       >
         <div className="grid-3 mb-3">
           <NumField
             label="Specific Gravity (SG)"
-            value={csgSg}
-            onChange={setCsgSg}
+            field={csgSg}
             step="0.01"
+            placeholder="e.g. 1.1"
             className=""
           />
           <NumField
             label="Volume (GAL)"
-            value={csgVol}
-            onChange={setCsgVol}
+            field={csgVol}
+            placeholder="e.g. 330 gal"
             className=""
           />
           <NumField
             label="Water Density (PPG)"
-            value={csgWaterPpg}
-            onChange={setCsgWaterPpg}
+            field={csgWaterPpg}
             step="0.01"
             className=""
           />
@@ -1106,13 +1313,13 @@ export function ChemPage() {
         <div className="flex gap-3">
           <ResultTile
             label="Chemical Density"
-            value={csgOutPpg.toFixed(2)}
+            value={showWhen(csgPpgReady, csgOutPpg, 2)}
             unit="PPG (LBS/GAL)"
             emphasize
           />
           <ResultTile
             label="Total Mass / Weight"
-            value={F.c(csgOutLbs)}
+            value={csgLbsReady ? fmtInt(csgOutLbs) : DASH}
             unit="LBS"
             emphasize
           />
@@ -1120,7 +1327,7 @@ export function ChemPage() {
       </ToolCard>
 
       {/* Tote Capacity Factors table */}
-      <ToolCard title="Tote Capacity Factors" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.toteFactors}>
         <div className="tbl-wrap">
           <table className="tbl">
             <thead>
@@ -1151,7 +1358,7 @@ export function ChemPage() {
       </ToolCard>
 
       {/* HCL by mass density table */}
-      <ToolCard title="% HCL by Mass Density" tab={TAB}>
+      <ToolCard tool={CHEM_TOOLS.hclTable}>
         <div className="tbl-wrap">
           <table className="tbl">
             <thead>
@@ -1180,6 +1387,6 @@ export function ChemPage() {
           </table>
         </div>
       </ToolCard>
-    </div>
+    </ToolSection>
   );
 }

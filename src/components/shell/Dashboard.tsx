@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { DASH_CARDS, TAB_LABELS } from '../../lib/constants';
+import { searchTools } from '../../features/toolCatalog';
 import { NAV_ICON_SRC } from '../../lib/icons';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useNavigation } from '../../context/NavigationContext';
@@ -17,6 +19,9 @@ export function Dashboard() {
   const { favorites, toggleFavorite } = useFavorites();
   const { theme, resolvedMode } = useTheme();
   const active = tab === 'dashboard';
+  const [query, setQuery] = useState('');
+  const searching = query.trim() !== '';
+  const hits = searchTools(query, { isAmped: theme.profileId === 'amped' });
   const visibleFavorites = favorites.filter(
     (f) => theme.profileId === 'amped' || !AMPED_OPTIMIZER_FAVORITES.has(f.id),
   );
@@ -81,7 +86,58 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="card mb-4" id="favorites-card">
+      <div className="home-search">
+        <div className="tool-search">
+          <input
+            type="search"
+            className="field tool-search-input"
+            value={query}
+            placeholder="Search all calculators — strap, HCl, GPT, PPA, BHP, auger…"
+            aria-label="Search all calculators"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query ? (
+            <button
+              type="button"
+              className="tool-search-clear"
+              aria-label="Clear search"
+              onClick={() => setQuery('')}
+            >
+              ✕
+            </button>
+          ) : null}
+        </div>
+        {searching ? (
+          <div className="home-search-results">
+            {hits.length === 0 ? (
+              <div className="tool-empty">No calculators match “{query.trim()}”.</div>
+            ) : (
+              hits.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className="home-search-hit"
+                  onClick={() => {
+                    setQuery('');
+                    openFavoriteTool(t.id, t.tab);
+                  }}
+                >
+                  <div className="home-search-hit-body">
+                    <div className="home-search-hit-title">{t.title}</div>
+                    <div className="home-search-hit-sub">{t.subtitle}</div>
+                  </div>
+                  <span className="home-search-hit-tab">{TAB_LABELS[t.tab] || t.tab}</span>
+                </button>
+              ))
+            )}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="card mb-4" id="favorites-card" hidden={searching}>
         <div className="lbl mb-3 tool-title" style={{ pointerEvents: 'none' }}>
           Favorites
         </div>
@@ -140,7 +196,7 @@ export function Dashboard() {
         )}
       </div>
 
-      <div className="mb-4" id="dash-grid" data-react-owned="1">
+      <div className="mb-4" id="dash-grid" data-react-owned="1" hidden={searching}>
         {DASH_CARDS.map((c, i) => {
           const src = NAV_ICON_SRC[c.id];
           return (

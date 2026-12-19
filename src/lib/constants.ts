@@ -113,3 +113,4 @@ export const FAVORITES_KEY = 'ampdFrac_favorites_v1';
 export const APP_STATE_KEY = 'ampdFrac_v3';
 
 export const DEFAULT_PROFILE_ID: CompanyProfileId = 'default';
+export const RECENT_TOOLS_KEY = 'ampdFrac_recent_v1';

@@ -9,17 +9,24 @@ Hydraulic fracturing field calculator — **React + Vite** app with a full suite
 | UI framework | **React 19** |
 | Build | **Vite 6** |
 | Language | **TypeScript** |
-| Motion (ready) | **framer-motion** |
+| Motion | **motion** |
+| Tests / lint | **Vitest**, **ESLint** + typescript-eslint |
+| Offline | **vite-plugin-pwa** (Workbox service worker) |
 | Deploy | Vercel (`npm run build` → `dist/`) |
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # Vitest (unit + UI tests)
 npm run build
 npm run preview
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and `vite build` on pushes to `main` and on pull requests.
 
 ## Project layout
 
@@ -28,9 +35,12 @@ src/
   main.tsx                 # React entry
   App.tsx                  # Shell + all calculator sections
   styles/                  # Global CSS
-  lib/formulas.ts          # Pure field-math helpers
-  context/                 # Theme, Favorites, Navigation, CalcState
-  components/              # Shell UI, ToolCard, NumField
+  lib/formulas.ts          # Pure field-math helpers (+ strap-chart interpolation)
+  lib/numeric.ts           # Empty/invalid input handling, "—" display helpers
+  lib/stage.ts             # Active Stage keys, persistence helpers
+  context/                 # Theme, Favorites, Navigation, ToolUi, CalcState (Active Stage)
+  hooks/                   # useNum, useStageField, useExample
+  components/              # Shell UI, ToolCard (accordion), ToolSection, NumField
   features/
     math/                  # Fundamental Math
     sand/                  # Sand
@@ -40,20 +50,33 @@ src/
     lime/                  # LIME calibration
     wellbore/              # Wellbore
     hp/                    # Horsepower / pumps
-    shared/fieldData.ts    # Shared tables (proppant, totes, tubulars…)
-  legacy/                  # Unused engine HTML (kept for reference)
-public/                    # Logos & dashboard icons
+    <section>/tools.ts     # Tool titles, subtitles, categories, search keywords
+    toolCatalog.ts         # All tools (Home search, section empty states)
+    shared/fieldData.ts    # Shared tables (proppant, totes, tubulars…) + strap chart schema
+public/                    # Manifest, PWA icons & logos
 ```
 
 ## Architecture
 
 1. **Done — React host** — React owns the app root.
 2. **Done — shell (Phase 2)** — Header, Sidebar, Settings, Dashboard + favorites.
-3. **Done — section rewrites (Phase 3)** — All calculator tabs are pure React pages. No runtime dependency on `legacy/engine.js`.
-4. **Next — mobile**
-   - **PWA** (quick): installable mobile web
+3. **Done — section rewrites (Phase 3)** — All calculator tabs are pure React pages.
+4. **Done — PWA** — installable and works offline (service worker precaches the app shell, icons and logos).
+5. **Next — mobile**
    - **Capacitor** (native store): wrap this Vite build for iOS/Android
    - **React Native** (later): reuse formula modules and design tokens
+
+## Using the calculators
+
+- **Collapsible cards** — every tool starts collapsed (title, one-line subtitle, ♡). Tap the header to open it.
+- **Search & filters** — each section has a sticky search box and category pills. Search matches tool names, subtitles and field keywords/acronyms (`strap`, `HCl`, `GPT`, `PPA`, `BHP`, `auger`…). The Home page has a global search that jumps to (and opens) the matching calculator.
+- **Favorites & recents** — favorited tools, then the last 3 opened tools, float to the top of their section.
+- **Empty inputs** — fields start empty with grey `e.g.` hints and results show `—` until required inputs are valid. Negative / non-numeric entries show an inline message. A subtle **Load example** button fills a card with sample values and badges the output as sample data (sample values never touch the shared stage).
+- **Active Stage** — Clean Rate, Slurry Rate, Treating Pressure, PPA, Proppant SG/type, Stage Clean Volume, pump counts / HP / efficiency, GPT and tote type are shared across calculators and saved in `localStorage`. Fields fed by it show a **Linked** pill; tap it to unlink that one field for a what-if (tap **Unlinked** to re-link). **Clear / New Stage** (side menu, or the Active Stage bar under the header) wipes everything between stages or pads.
+
+## Adding real tank strap charts
+
+Flat tote multipliers (`TOTE_TYPES`) still drive today's tote calculators. To add an inch-by-inch chart, append a `StrapChart` (`{ id, label, points: [{ inches, gallons }, …] }`) to `STRAP_CHARTS` in `src/features/shared/fieldData.ts`, then use `strapToGallons`, `gallonsToStrap` or `volumeFromStrap` from `src/lib/formulas.ts` (linear interpolation between marks; `null` outside the chart unless `extrapolate` is set).
 
 ## Company profiles & favorites
 

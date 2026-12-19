@@ -1,0 +1,316 @@
+import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import App from '../App';
+import { ALL_TOOLS, searchTools } from './toolCatalog';
+import { SETTINGS_KEY, FAVORITES_KEY } from '../lib/constants';
+import { STAGE_STORAGE_KEY } from '../lib/stage';
+
+function renderApp(profileId: 'default' | 'amped' | 'liberty' | 'nextier' = 'default') {
+  localStorage.setItem(
+    SETTINGS_KEY,
+    JSON.stringify({ profileId, onboardingComplete: true, colorMode: 'light' }),
+  );
+  return render(<App />);
+}
+
+const section = (tab: string) => document.getElementById(`s-${tab}`) as HTMLElement;
+const cards = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('.tool-card')];
+const TABS = ['math', 'sand', 'chem', 'hydration', 'blender', 'lime', 'wellbore', 'hp'];
+const BAD = /NaN|Infinity|undefined/;
+
+function expandAll(root: HTMLElement) {
+  root
+    .querySelectorAll<HTMLElement>('.tool-card-head[aria-expanded="false"]')
+    .forEach((h) => fireEvent.click(h));
+}
+
+describe('tool catalog', () => {
+  it('has unique ids, subtitles, keywords and a known category for every tool', () => {
+    const ids = ALL_TOOLS.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ALL_TOOLS.length).toBeGreaterThan(80);
+    for (const t of ALL_TOOLS) {
+      expect(t.subtitle.length).toBeGreaterThan(5);
+      expect(t.keywords.length).toBeGreaterThan(0);
+      expect(t.id.startsWith(`${t.tab}__`)).toBe(true);
+    }
+    expect(new Set(ALL_TOOLS.map((t) => t.tab))).toEqual(new Set(TABS));
+  });
+
+  it('keeps the persisted ids of existing favorites stable', () => {
+    const ids = new Set(ALL_TOOLS.map((t) => t.id));
+    for (const id of [
+      'hp__high-rate-gear-optimizer',
+      'hp__gear-assignment',
+      'hp__field-management-notes',
+      'sand__sand-ramp-calculator',
+      'chem__batch-config',
+    ]) {
+      expect(ids.has(id)).toBe(true);
+    }
+  });
+
+  it('searches by tool name, subtitle and field keywords / acronyms', () => {
+    const find = (q: string) => searchTools(q, { isAmped: false }).map((t) => t.id);
+    expect(find('strap').some((id) => id.startsWith('chem__'))).toBe(true);
+    expect(find('tote').some((id) => id.startsWith('chem__'))).toBe(true);
+    expect(find('HCl').some((id) => id.startsWith('chem__'))).toBe(true);
+    expect(find('GPT').length).toBeGreaterThan(0);
+    expect(find('PPA').some((id) => id.startsWith('sand__'))).toBe(true);
+    expect(find('BHP').length).toBeGreaterThan(0);
+    expect(find('auger').some((id) => id.startsWith('sand__'))).toBe(true);
+    expect(find('')).toEqual([]);
+    expect(find('zzzzqqq')).toEqual([]);
+  });
+
+  it('hides Amped-only tools from other profiles in global search', () => {
+    const off = searchTools('gear', { isAmped: false }).map((t) => t.id);
+    const on = searchTools('gear', { isAmped: true }).map((t) => t.id);
+    expect(off).not.toContain('hp__high-rate-gear-optimizer');
+    expect(off).not.toContain('hp__gear-assignment');
+    expect(on).toContain('hp__high-rate-gear-optimizer');
+  });
+});
+
+describe('collapsible cards', () => {
+  it('every card starts collapsed on all 8 sections', () => {
+    renderApp();
+    for (const tab of TABS) {
+      const list = cards(section(tab));
+      expect(list.length, tab).toBeGreaterThan(0);
+      for (const c of list) {
+        expect(c.querySelector('.tool-card-head')?.getAttribute('aria-expanded')).toBe('false');
+        expect(c.querySelector('.tool-card-body')).toBeNull();
+        expect(c.querySelector('.tool-subtitle')?.textContent?.length).toBeGreaterThan(0);
+        expect(c.querySelector('.fav-heart')).not.toBeNull();
+      }
+    }
+  });
+
+  it('tapping the header expands and collapses; the heart does not toggle', () => {
+    renderApp();
+    const card = cards(section('chem'))[0];
+    const head = card.querySelector('.tool-card-head') as HTMLElement;
+    fireEvent.click(head);
+    expect(head.getAttribute('aria-expanded')).toBe('true');
+    expect(card.querySelector('.tool-card-body')).not.toBeNull();
+    fireEvent.click(card.querySelector('.fav-heart') as HTMLElement);
+    expect(head.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(head);
+    expect(head.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('renders only catalogued tools', () => {
+    renderApp('amped');
+    const known = new Set(ALL_TOOLS.map((t) => t.id));
+    for (const c of cards(document.body)) expect(known.has(c.dataset.toolId as string)).toBe(true);
+  });
+});
+
+describe('empty inputs and safe results', () => {
+  it.each(TABS)('%s: no NaN/Infinity when empty, and none after Load example', (tab) => {
+    renderApp('amped');
+    const root = section(tab);
+    expandAll(root);
+    expect(root.textContent).not.toMatch(BAD);
+    // no number input starts pre-filled
+    // structural counts (not job data) may keep a starting value
+    const structural = /Active Channels|# Augers/i;
+    const filled = [...root.querySelectorAll<HTMLInputElement>('input[type="number"]')].filter(
+      (i) => i.value !== '' && !structural.test(root.querySelector(`label[for="${i.id}"]`)?.textContent ?? ''),
+    );
+    expect(filled.map((i) => root.querySelector(`label[for="${i.id}"]`)?.textContent)).toEqual([]);
+
+    root.querySelectorAll<HTMLElement>('.example-btn').forEach((b) => {
+      if (b.textContent === 'Load example') fireEvent.click(b);
+    });
+    expandAll(root);
+    expect(root.textContent).not.toMatch(BAD);
+  });
+
+  it('shows — in results until inputs are entered, then values', () => {
+    renderApp();
+    const root = section('chem');
+    const card = cards(root).find((c) => c.dataset.toolId === 'chem__chemical-used-from-straps')!;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    expect(within(card).getByText('Chemical Used').parentElement?.textContent).toContain('—');
+    fireEvent.click(within(card).getByText('Load example'));
+    expect(card.querySelector('.sample-badge')).not.toBeNull();
+    expect(within(card).getByText('Chemical Used').parentElement?.textContent).not.toContain('—');
+    fireEvent.click(within(card).getByText('Clear example'));
+    expect(within(card).getByText('Chemical Used').parentElement?.textContent).toContain('—');
+  });
+
+  it('treats a typed 0 as real input and never divides by it', () => {
+    renderApp();
+    const card = cards(section('chem')).find(
+      (c) => c.dataset.toolId === 'chem__chemical-stage-variance',
+    )!;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.change(within(card).getByLabelText(/Amount Pumped/), { target: { value: '500' } });
+    fireEvent.change(within(card).getByLabelText(/Designed/), { target: { value: '0' } });
+    expect(card.textContent).not.toMatch(BAD);
+    expect(within(card).getByText('Variance').parentElement?.textContent).toContain('—');
+    fireEvent.change(within(card).getByLabelText(/Designed/), { target: { value: '400' } });
+    expect(within(card).getByText('Variance').parentElement?.textContent).toContain('25.0%');
+  });
+
+  it('flags negative input inline instead of showing 0', () => {
+    renderApp();
+    const card = cards(section('chem')).find(
+      (c) => c.dataset.toolId === 'chem__chemical-used-from-straps',
+    )!;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    const input = card.querySelector('input[type="number"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '-3' } });
+    expect(within(card).getByRole('alert').textContent).toBe('Must be 0 or greater');
+    expect(card.textContent).not.toMatch(BAD);
+  });
+});
+
+describe('section search and category pills', () => {
+  it('filters live by name / keyword and by category pill', () => {
+    renderApp();
+    const root = section('chem');
+    const search = within(root).getByLabelText('Search tools in this section');
+    const titles = () => cards(root).map((c) => c.dataset.toolLabel);
+
+    const all = titles().length;
+    fireEvent.change(search, { target: { value: 'strap' } });
+    expect(titles().length).toBeGreaterThan(0);
+    expect(titles().length).toBeLessThan(all);
+    expect(titles()).toContain('Chemical Used from Straps');
+    expect(titles()).not.toContain('Batch Config');
+
+    fireEvent.change(search, { target: { value: 'hcl' } });
+    expect(titles()).toContain('Acid Dilution (HCL)');
+
+    fireEvent.change(search, { target: { value: 'qqqqzzzz' } });
+    expect(titles()).toEqual([]);
+    expect(within(root).getByText(/No tools match/)).toBeTruthy();
+
+    fireEvent.click(within(root).getByText('Clear filters'));
+    expect(titles().length).toBe(all);
+
+    for (const label of ['All', 'Totes & Straps', 'Rates & GPT', 'Acid & Buffer', 'Tables']) {
+      expect(within(root).getByRole('button', { name: label })).toBeTruthy();
+    }
+    fireEvent.click(within(root).getByRole('button', { name: 'Acid & Buffer' }));
+    expect(titles().sort()).toEqual(
+      ['Acid Dilution (HCL)', 'Buffer Needed', 'HCL Density & % Converter'].sort(),
+    );
+    fireEvent.click(within(root).getByRole('button', { name: 'All' }));
+    expect(titles().length).toBe(all);
+  });
+});
+
+describe('Home global search', () => {
+  it('jumps to the matching calculator and expands it', () => {
+    renderApp();
+    const home = section('dashboard');
+    const input = within(home).getByLabelText('Search all calculators');
+    fireEvent.change(input, { target: { value: 'tote refill' } });
+    const hit = within(home).getByRole('button', { name: /Tote Refill Count Calculator/ });
+    fireEvent.click(hit);
+    const card = document.querySelector(
+      '[data-tool-id="chem__tote-refill-count-calculator"]',
+    ) as HTMLElement;
+    expect(card.querySelector('.tool-card-head')?.getAttribute('aria-expanded')).toBe('true');
+    expect((input as HTMLInputElement).value).toBe('');
+  });
+
+  it('reveals a card even when the section filter was hiding it', () => {
+    renderApp();
+    const root = section('chem');
+    fireEvent.change(within(root).getByLabelText('Search tools in this section'), {
+      target: { value: 'qqqq' },
+    });
+    const home = section('dashboard');
+    fireEvent.change(within(home).getByLabelText('Search all calculators'), {
+      target: { value: 'buffer needed' },
+    });
+    fireEvent.click(within(home).getByRole('button', { name: /Buffer Needed/ }));
+    const card = root.querySelector('[data-tool-id="chem__buffer-needed"]');
+    expect(card?.querySelector('.tool-card-head')?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('does not offer Amped-only tools to other profiles', () => {
+    renderApp('liberty');
+    const home = section('dashboard');
+    fireEvent.change(within(home).getByLabelText('Search all calculators'), {
+      target: { value: 'gear' },
+    });
+    expect(within(home).queryByText('High-Rate Gear Optimizer')).toBeNull();
+  });
+});
+
+describe('Amped-only gating', () => {
+  it('HP optimizer / gear assignment only render for the Amped profile', () => {
+    const view = renderApp('nextier');
+    expect(section('hp').querySelector('[data-tool-id="hp__high-rate-gear-optimizer"]')).toBeNull();
+    view.unmount();
+    renderApp('amped');
+    expect(
+      section('hp').querySelector('[data-tool-id="hp__high-rate-gear-optimizer"]'),
+    ).not.toBeNull();
+  });
+});
+
+describe('favorites', () => {
+  it('floats favorites to the top and keeps them in localStorage + the Home card', () => {
+    renderApp();
+    const root = section('chem');
+    const list = cards(root);
+    const target = list[list.length - 1];
+    const id = target.dataset.toolId as string;
+    fireEvent.click(target.querySelector('.fav-heart') as HTMLElement);
+
+    expect(target.style.order).toBe('-2000');
+    expect(JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? '[]')[0].id).toBe(id);
+    expect(
+      within(document.getElementById('favorites-list') as HTMLElement).getByText(
+        target.dataset.toolLabel as string,
+      ),
+    ).toBeTruthy();
+  });
+
+  it('floats the most recently opened tools below favorites', () => {
+    renderApp();
+    const list = cards(section('chem'));
+    fireEvent.click(list[3].querySelector('.tool-card-head') as HTMLElement);
+    expect(list[3].style.order).toBe('-1000');
+    expect(list[0].style.order).toBe('0');
+  });
+});
+
+describe('Active Stage UI', () => {
+  it('syncs shared values across sections and Clear / New Stage wipes them', () => {
+    renderApp();
+    const chemRate = (() => {
+      const card = cards(section('chem')).find((c) => c.dataset.toolId === 'chem__batch-config')!;
+      fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+      return within(card).getByLabelText(/Clean Rate/) as HTMLInputElement;
+    })();
+    fireEvent.change(chemRate, { target: { value: '72' } });
+
+    const stage = JSON.parse(localStorage.getItem(STAGE_STORAGE_KEY) ?? '{}');
+    expect(stage.cleanRate).toBe('72');
+    expect(within(document.querySelector('.stage-bar') as HTMLElement).getByText(/1 shared value/)).toBeTruthy();
+
+    // Another section's Clean Rate field is populated and badged "Linked"
+    const hp = section('hp');
+    expandAll(hp);
+    const linked = [...hp.querySelectorAll<HTMLInputElement>('input')].filter((i) => i.value === '72');
+    expect(linked.length).toBeGreaterThan(0);
+    expect(within(hp).getAllByRole('button', { name: 'Linked' }).length).toBeGreaterThan(0);
+
+    // wipe via the compact stage bar
+    fireEvent.click(within(document.querySelector('.stage-bar') as HTMLElement).getByText(/Active Stage/));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Clear / New Stage' })[0]);
+    act(() => {
+      fireEvent.click(screen.getAllByRole('button', { name: 'Clear' })[0]);
+    });
+    expect(JSON.parse(localStorage.getItem(STAGE_STORAGE_KEY) ?? '{}').cleanRate).toBe('');
+    expect(chemRate.value).toBe('');
+  });
+});

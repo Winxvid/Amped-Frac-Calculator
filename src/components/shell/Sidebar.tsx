@@ -2,6 +2,7 @@ import { TABS } from '../../lib/constants';
 import { NAV_ICON_SRC } from '../../lib/icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '../../context/NavigationContext';
+import { ClearStageButton } from './ClearStageButton';
 
 export function Sidebar() {
   const { logoSrc } = useTheme();
@@ -55,6 +56,12 @@ export function Sidebar() {
             );
           })}
         </nav>
+        <div className="sidebar-stage">
+          <div className="sidebar-stage-note">
+            Between stages or pads, wipe the shared Active Stage values.
+          </div>
+          <ClearStageButton onDone={closeMenu} />
+        </div>
       </div>
     </>
   );

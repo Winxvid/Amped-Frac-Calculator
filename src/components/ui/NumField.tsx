@@ -1,49 +1,80 @@
-import { useState, useEffect } from 'react';
+import { useId } from 'react';
+import type { LinkState, NumInput } from '../../hooks/useNum';
 
 type NumFieldProps = {
   label: string;
-  value: number | string;
-  onChange: (v: number) => void;
+  field: NumInput;
   step?: string | number;
+  /** Light-grey hint, e.g. "e.g. 50 BPM". */
   placeholder?: string;
   className?: string;
 };
 
+/** Small pill shown on fields fed by the shared Active Stage. */
+export function LinkBadge({ link }: { link?: LinkState }) {
+  if (!link) return null;
+  if (link.overridden) {
+    return (
+      <button
+        type="button"
+        className="link-pill is-unlinked"
+        title="Local value (what-if). Tap to re-link to the Active Stage."
+        onClick={link.relink}
+      >
+        Unlinked
+      </button>
+    );
+  }
+  if (!link.active) return null;
+  return (
+    <button
+      type="button"
+      className="link-pill"
+      title="Linked to the Active Stage. Tap to unlink this field for a local what-if."
+      onClick={link.unlink}
+    >
+      <span aria-hidden="true">🔗</span> Linked
+    </button>
+  );
+}
+
 export function NumField({
   label,
-  value,
-  onChange,
-  step,
+  field,
+  step = 'any',
   placeholder,
   className = 'flex-1',
 }: NumFieldProps) {
-  const [localValue, setLocalValue] = useState(value === 0 ? '' : String(value));
-
-  // Sync when the external value changes (e.g. reset)
-  useEffect(() => {
-    setLocalValue(value === 0 ? '' : String(value));
-  }, [value]);
+  const id = useId();
+  const hint =
+    placeholder ??
+    (field.fallback !== undefined ? `default ${field.fallback}` : 'e.g. 0');
 
   return (
     <div className={className}>
-      <label className="lbl">{label}</label>
+      <div className="field-label-row">
+        <label className="lbl" htmlFor={id}>
+          {label}
+        </label>
+        <LinkBadge link={field.link} />
+      </div>
       <input
+        id={id}
         type="number"
-        className="field"
-        value={localValue}
+        inputMode="decimal"
+        className={`field${field.error ? ' field-invalid' : ''}`}
+        value={field.raw}
         step={step}
-        placeholder={placeholder ?? '0'}
-        onChange={(e) => {
-          setLocalValue(e.target.value);
-          const parsed = parseFloat(e.target.value);
-          onChange(isNaN(parsed) ? 0 : parsed);
-        }}
-        onBlur={() => {
-          // Normalize display on blur (strip trailing dots/zeros etc.)
-          const parsed = parseFloat(localValue);
-          if (!isNaN(parsed)) setLocalValue(String(parsed));
-        }}
+        placeholder={hint}
+        aria-invalid={field.error ? true : undefined}
+        aria-describedby={field.error ? `${id}-err` : undefined}
+        onChange={(e) => field.set(e.target.value)}
       />
+      {field.error ? (
+        <div id={`${id}-err`} className="field-error" role="alert">
+          {field.error}
+        </div>
+      ) : null}
     </div>
   );
 }
