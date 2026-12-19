@@ -1,72 +1,104 @@
 import { useEffect, useRef, useState } from 'react';
 import { F } from '../../lib/formulas';
-import { useNavigation } from '../../context/NavigationContext';
-import { useCalcState } from '../../context/CalcStateContext';
-import { SectionHeader } from '../../components/ui/SectionHeader';
 import { ToolCard } from '../../components/tools/ToolCard';
+import { ToolSection } from '../../components/tools/ToolSection';
 import { NumField, ResultTile } from '../../components/ui/NumField';
-
-const TAB = 'blender';
+import { useExample } from '../../hooks/useExample';
+import { useNum } from '../../hooks/useNum';
+import { useStageField } from '../../hooks/useStageField';
+import { DASH, allFilled, fmtInt, safeDiv, showWhen } from '../../lib/numeric';
+import { BLENDER_CATEGORIES, BLENDER_TOOLS } from './tools';
 
 export function BlenderPage() {
-  const { tab } = useNavigation();
-  const active = tab === 'blender';
-
   // Clean & Slurry conversion
-  const [convClean, setConvClean] = useState(65);
-  const [convSlurry, setConvSlurry] = useState(72.8);
-  const [convPpa, setConvPpa] = useState(3.0);
-  const [convSg, setConvSg] = useState(2.65);
+  const convClean = useStageField('cleanRate');
+  const convSlurry = useStageField('slurryRate');
+  const convPpa = useStageField('ppa');
+  const convSg = useStageField('propSg');
 
   // Screw concentration
-  const [screwClean, setScrewClean] = useState(65);
-  const [screwPpa, setScrewPpa] = useState(3.0);
-  const [screwPpr, setScrewPpr] = useState(3.0);
-  const [aug1, setAug1] = useState(91);
-  const [aug2, setAug2] = useState(91);
-  const [aug3, setAug3] = useState(91);
+  const screwClean = useStageField('cleanRate');
+  const screwPpa = useStageField('ppa');
+  const screwPpr = useStageField('augerPpr');
+  const aug1 = useNum();
+  const aug2 = useNum();
+  const aug3 = useNum();
 
   // Design clean from slurry
-  const [desSlurry, setDesSlurry] = useState(75);
-  const [desPpa, setDesPpa] = useState(4.0);
-  const [desSg, setDesSg] = useState(2.65);
+  const desSlurry = useStageField('slurryRate');
+  const desPpa = useStageField('ppa');
+  const desSg = useStageField('propSg');
 
   // Split flow CLD
-  const [splitDesignPpa, setSplitDesignPpa] = useState(3.5);
-  const [splitBlenderRate, setSplitBlenderRate] = useState(40);
-  const [splitTotalRate, setSplitTotalRate] = useState(80);
-
-  // Default PPR fields from the Sand page's Auger Dimensions calculator,
-  // while staying editable for a different screw/auger.
-  const { augerPpr } = useCalcState();
-  useEffect(() => {
-    setScrewPpr(augerPpr);
-  }, [augerPpr]);
+  const splitDesignPpa = useStageField('ppa');
+  const splitBlenderRate = useNum();
+  const splitTotalRate = useStageField('cleanRate');
 
   // Metric
-  const [slurryM3, setSlurryM3] = useState(10.0);
-  const [ppaKgm3, setPpaKgm3] = useState(360);
-  const [metricSg, setMetricSg] = useState(2.65);
+  const slurryM3 = useNum();
+  const ppaKgm3 = useNum();
+  const metricSg = useStageField('propSg');
 
   // Test config + stopwatch
-  const [blRate, setBlRate] = useState(60);
-  const [blGpt, setBlGpt] = useState(1.0);
-  const [bktEfficiency, setBktEfficiency] = useState(100);
-  const [blDesired, setBlDesired] = useState(1.0);
+  const blRate = useStageField('cleanRate');
+  const blGpt = useStageField('gpt');
+  const bktEfficiency = useNum('', { fallback: 100 });
+  const blDesired = useNum();
   const [timerSec, setTimerSec] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const [measuredGpm, setMeasuredGpm] = useState(0);
-  const [errorPct, setErrorPct] = useState(0);
+  const [measuredGpm, setMeasuredGpm] = useState<number | null>(null);
+  const [errorPct, setErrorPct] = useState<number | null>(null);
   const [recEfficiency, setRecEfficiency] = useState<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startRef = useRef(0);
 
   // Bucket test adjustments
-  const [bktGal, setBktGal] = useState(5);
-  const [bktRate, setBktRate] = useState(95);
-  const [bktGpt, setBktGpt] = useState(0.5);
-  const [bktActual, setBktActual] = useState(16);
+  const bktGal = useNum();
+  const bktRate = useStageField('cleanRate');
+  const bktGpt = useStageField('gpt');
+  const bktActual = useNum();
+
+  const bucketConfigEx = useExample([
+    [blRate, '60'],
+    [blGpt, '1'],
+    [blDesired, '1'],
+  ]);
+  const bucketAdjustEx = useExample([
+    [bktGal, '5'],
+    [bktRate, '95'],
+    [bktGpt, '0.5'],
+    [bktActual, '16'],
+  ]);
+  const cleanSlurryEx = useExample([
+    [convClean, '65'],
+    [convSlurry, '72.8'],
+    [convPpa, '3'],
+    [convSg, '2.65'],
+  ]);
+  const screwEx = useExample([
+    [screwClean, '65'],
+    [screwPpa, '3'],
+    [screwPpr, '3'],
+    [aug1, '91'],
+    [aug2, '91'],
+    [aug3, '91'],
+  ]);
+  const designEx = useExample([
+    [desSlurry, '75'],
+    [desPpa, '4'],
+    [desSg, '2.65'],
+  ]);
+  const splitEx = useExample([
+    [splitDesignPpa, '3.5'],
+    [splitBlenderRate, '40'],
+    [splitTotalRate, '80'],
+  ]);
+  const metricEx = useExample([
+    [slurryM3, '10'],
+    [ppaKgm3, '360'],
+    [metricSg, '2.65'],
+  ]);
 
   useEffect(() => {
     if (timerRunning) {
@@ -85,53 +117,68 @@ export function BlenderPage() {
   }, [timerRunning]);
 
   // Clean & Slurry
-  const avf = convSg > 0 ? 1 / (8.34 * convSg) : 0;
-  const yieldVal = convPpa * avf + 1;
-  const cfr = yieldVal > 0 ? 1 / yieldVal : 1;
-  const calcSlurry = convClean * yieldVal;
-  const calcClean = convSlurry * cfr;
+  const csReady = allFilled(convPpa, convSg);
+  const avf = safeDiv(1, 8.34 * convSg.num);
+  const yieldVal = convPpa.num * avf + 1;
+  const cfr = 1 / yieldVal;
+  const calcSlurry = convClean.num * yieldVal;
+  const calcClean = convSlurry.num * cfr;
 
   // Screw
-  const reqRpm = screwPpr > 0 ? (screwClean * screwPpa * 42) / screwPpr : 0;
-  const actRpm = aug1 + aug2 + aug3;
-  const screwConc = screwClean > 0 ? (actRpm * screwPpr) / (screwClean * 42) : 0;
-  const lbsMin = actRpm * screwPpr;
+  const augersFilled = aug1.filled || aug2.filled || aug3.filled;
+  const actRpm = aug1.num + aug2.num + aug3.num;
+  const reqRpm = safeDiv(screwClean.num * screwPpa.num * 42, screwPpr.num);
+  const screwConc = safeDiv(actRpm * screwPpr.num, screwClean.num * 42);
+  const lbsMin = actRpm * screwPpr.num;
   const propPpm = lbsMin / 3;
+  const lbsMinReady = augersFilled && screwPpr.filled;
 
   // Design clean
-  const desDenom = desSg > 0 ? desPpa / (8.34 * desSg) + 1 : 1;
-  const designClean = desDenom > 0 ? desSlurry / desDenom : 0;
+  const designClean = desSlurry.num / (safeDiv(desPpa.num, 8.34 * desSg.num) + 1);
 
   // Split CLD
-  const spRatio = splitTotalRate > 0 ? splitBlenderRate / splitTotalRate : 1;
-  const blenderConc = spRatio > 0 ? splitDesignPpa / spRatio : 0;
+  const spRatio = safeDiv(splitBlenderRate.num, splitTotalRate.num);
+  const blenderConc = safeDiv(splitDesignPpa.num, spRatio);
 
   // Metric
-  const mDenom = metricSg > 0 ? ppaKgm3 / (metricSg * 999.3524) + 1 : 1;
-  const cleanM3 = mDenom > 0 ? slurryM3 / mDenom : 0;
+  const cleanM3 =
+    slurryM3.num / (safeDiv(ppaKgm3.num, metricSg.num * 999.3524) + 1);
   const cleanBpm = cleanM3 * 6.2898;
 
   // Test config theoretical
-  const thGpm = F.gpm(blRate, blGpt, bktEfficiency / 100);
-  const thTime = thGpm > 0 ? (blDesired / thGpm) * 60 : 0;
+  const thReady = allFilled(blRate, blGpt, bktEfficiency);
+  const thGpm = F.gpm(blRate.num, blGpt.num, bktEfficiency.num / 100);
+  const thTime = safeDiv(blDesired.num, thGpm) * 60;
 
   // Bucket test
-  const bktDenom = bktRate * 0.042 * bktGpt;
-  const validBktEstimate = bktGal > 0 && bktRate > 0 && bktGpt > 0;
-  const bktEst = validBktEstimate ? (60 * bktGal) / bktDenom : null;
-  const bktRatio = bktEst !== null && bktActual > 0 ? bktEst / bktActual : null;
+  const bktDenom = bktRate.num * 0.042 * bktGpt.num;
+  const validBktEstimate =
+    allFilled(bktGal, bktRate, bktGpt) &&
+    bktGal.num > 0 &&
+    bktRate.num > 0 &&
+    bktGpt.num > 0;
+  const bktEst = validBktEstimate ? (60 * bktGal.num) / bktDenom : null;
+  const bktActualOk = bktActual.filled && bktActual.num > 0;
+  const bktRatio = bktEst !== null && bktActualOk ? bktEst / bktActual.num : null;
   const bktError = bktRatio !== null ? (bktRatio - 1) * 100 : null;
-  const bktNewEfficiency = bktRatio !== null && bktEfficiency > 0 ? bktEfficiency * bktRatio : null;
+  const bktNewEfficiency =
+    bktRatio !== null && bktEfficiency.num > 0 ? bktEfficiency.num * bktRatio : null;
 
   const handleStartStop = () => {
     if (timerRunning) {
       setTimerRunning(false);
       if (timerSec > 0) {
-        const measured = (blDesired / timerSec) * 60;
+        const measured = blDesired.filled ? (blDesired.num / timerSec) * 60 : null;
         const target = thGpm;
-        const err = target > 0 ? ((measured - target) / target) * 100 : 0;
-        const base = F.gpm(blRate, blGpt, 1);
-        const efficiency = base > 0 ? (measured / base) * 100 : null;
+        const err =
+          measured !== null && thReady && target > 0
+            ? ((measured - target) / target) * 100
+            : null;
+        const base = F.gpm(blRate.num, blGpt.num, 1);
+        const efficiency =
+          measured !== null && allFilled(blRate, blGpt) && base > 0
+            ? (measured / base) * 100
+            : null;
         setMeasuredGpm(measured);
         setErrorPct(err);
         setRecEfficiency(efficiency);
@@ -149,20 +196,22 @@ export function BlenderPage() {
     setShowResults(false);
   };
 
-  return (
-    <div className={`section${active ? ' active' : ''}`} id="s-blender">
-      <SectionHeader
-        tab={TAB}
-        title="BLENDER CALCULATIONS"
-        subtitle="CLEAN & SLURRY FORMULAS"
-      />
+  const optNum = (n: number | null, d: number, suffix = '') =>
+    n !== null && Number.isFinite(n) ? `${n.toFixed(d)}${suffix}` : DASH;
 
-      <ToolCard title="Bucket Test Configuration" tab={TAB}>
+  return (
+    <ToolSection
+      tab="blender"
+      title="BLENDER CALCULATIONS"
+      subtitle="CLEAN & SLURRY FORMULAS"
+      categories={BLENDER_CATEGORIES}
+    >
+      <ToolCard tool={BLENDER_TOOLS.bucketConfig} example={bucketConfigEx}>
         <div className="grid-2 mb-3">
-          <NumField label="Simulated Rate (BPM)" value={blRate} onChange={setBlRate} step="0.1" />
-          <NumField label="Target GPT" value={blGpt} onChange={setBlGpt} step="0.01" />
-          <NumField label="Current Efficiency (100 = baseline)" value={bktEfficiency} onChange={setBktEfficiency} step="0.01" />
-          <NumField label="Desired Volume (GAL)" value={blDesired} onChange={setBlDesired} step="0.001" />
+          <NumField label="Simulated Rate (BPM)" field={blRate} step="0.1" placeholder="e.g. 60 BPM" />
+          <NumField label="Target GPT" field={blGpt} step="0.01" placeholder="e.g. 1 GPT" />
+          <NumField label="Current Efficiency (100 = baseline)" field={bktEfficiency} step="0.01" />
+          <NumField label="Desired Volume (GAL)" field={blDesired} step="0.001" placeholder="e.g. 1 gal" />
         </div>
 
         <div className="divider" />
@@ -171,13 +220,13 @@ export function BlenderPage() {
           <div>
             <div className="lbl">Theoretical GPM</div>
             <div className="font-display" style={{ fontSize: 28, fontWeight: 900, color: 'var(--brand)' }}>
-              {thGpm.toFixed(3)}
+              {showWhen(thReady, thGpm, 3)}
             </div>
           </div>
           <div className="text-right">
             <div className="lbl">Expected Time</div>
             <div className="font-display" style={{ fontSize: 28, fontWeight: 900 }}>
-              {thTime.toFixed(1)}s
+              {thReady && blDesired.filled && Number.isFinite(thTime) ? `${thTime.toFixed(1)}s` : DASH}
             </div>
           </div>
         </div>
@@ -207,110 +256,110 @@ export function BlenderPage() {
         </div>
       </ToolCard>
 
-      <ToolCard title="Bucket Test Time & Adjustments" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.bucketAdjust} example={bucketAdjustEx}>
         <div className="grid-2 mb-3">
-          <NumField label="Gallons Filled" value={bktGal} onChange={setBktGal} />
-          <NumField label="Clean Rate (BPM)" value={bktRate} onChange={setBktRate} />
-          <NumField label="Setpoint (GPT)" value={bktGpt} onChange={setBktGpt} step="0.1" />
-          <NumField label="Actual Time (SEC)" value={bktActual} onChange={setBktActual} />
+          <NumField label="Gallons Filled" field={bktGal} placeholder="e.g. 5 gal" />
+          <NumField label="Clean Rate (BPM)" field={bktRate} placeholder="e.g. 95 BPM" />
+          <NumField label="Setpoint (GPT)" field={bktGpt} step="0.1" placeholder="e.g. 0.5 GPT" />
+          <NumField label="Actual Time (SEC)" field={bktActual} placeholder="e.g. 16 sec" />
         </div>
-        {!validBktEstimate || bktActual <= 0 || bktEfficiency <= 0 ? (
+        {!validBktEstimate || !bktActualOk || bktEfficiency.num <= 0 ? (
           <div className="lbl mb-3">Enter positive values for all bucket test inputs and current efficiency in Bucket Test Configuration.</div>
         ) : null}
         <div className="flex gap-3 mb-3">
-          <ResultTile label="Estimated Time" value={bktEst !== null ? bktEst.toFixed(1) : '–'} unit="SEC" />
-          <ResultTile label="% Error" value={bktError !== null ? `${bktError.toFixed(1)}%` : '–'} />
+          <ResultTile label="Estimated Time" value={optNum(bktEst, 1)} unit="SEC" />
+          <ResultTile label="% Error" value={optNum(bktError, 1, '%')} />
         </div>
-        <ResultTile label="New Efficiency" value={bktNewEfficiency !== null ? bktNewEfficiency.toFixed(2) : '–'} emphasize className="tile" />
+        <ResultTile label="New Efficiency" value={optNum(bktNewEfficiency, 2)} emphasize className="tile" />
       </ToolCard>
 
       {showResults ? (
-        <ToolCard title="Calibration Results" tab={TAB}>
+        <ToolCard tool={BLENDER_TOOLS.calibration}>
           <div className="flex gap-3 mb-3">
-            <ResultTile label="Target GPM" value={thGpm.toFixed(3)} />
-            <ResultTile label="Measured GPM" value={measuredGpm.toFixed(3)} emphasize />
+            <ResultTile label="Target GPM" value={showWhen(thReady, thGpm, 3)} />
+            <ResultTile label="Measured GPM" value={optNum(measuredGpm, 3)} emphasize />
           </div>
           <div className="flex gap-3">
             <ResultTile
               label="% Error"
-              value={`${errorPct.toFixed(1)}%`}
+              value={optNum(errorPct, 1, '%')}
               className="tile flex-1"
             />
-            <ResultTile label="Rec. Efficiency" value={recEfficiency !== null ? recEfficiency.toFixed(2) : '–'} emphasize />
+            <ResultTile label="Rec. Efficiency" value={optNum(recEfficiency, 2)} emphasize />
           </div>
           {recEfficiency === null ? (
-            <div className="lbl mt-3">Enter a positive simulated rate and target GPT to calculate efficiency.</div>
+            <div className="lbl mt-3">Enter a positive simulated rate, target GPT and desired volume to calculate efficiency.</div>
           ) : null}
         </ToolCard>
       ) : null}
 
-      <ToolCard title="Clean & Slurry Rate Conversion (CFR & Yield)" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.cleanSlurry} example={cleanSlurryEx}>
         <div className="grid-2 mb-3">
-          <NumField label="Clean Rate (BPM)" value={convClean} onChange={setConvClean} />
-          <NumField label="Slurry Rate (BPM)" value={convSlurry} onChange={setConvSlurry} step="0.1" />
-          <NumField label="Proppant Conc (PPA / PPG)" value={convPpa} onChange={setConvPpa} step="0.1" />
-          <NumField label="Sand SG" value={convSg} onChange={setConvSg} step="0.01" />
+          <NumField label="Clean Rate (BPM)" field={convClean} placeholder="e.g. 65 BPM" />
+          <NumField label="Slurry Rate (BPM)" field={convSlurry} step="0.1" placeholder="e.g. 72.8 BPM" />
+          <NumField label="Proppant Conc (PPA / PPG)" field={convPpa} step="0.1" placeholder="e.g. 3 PPA" />
+          <NumField label="Sand SG" field={convSg} step="0.01" placeholder="e.g. 2.65" />
         </div>
         <div className="grid-3 gap-2 mb-3">
-          <ResultTile label="Abs Vol Factor (AVF)" value={avf.toFixed(4)} unit="GAL/LB" />
-          <ResultTile label="Slurry Yield" value={yieldVal.toFixed(4)} unit="GAL/GAL" />
-          <ResultTile label="Clean Fluid Ratio (CFR)" value={cfr.toFixed(4)} emphasize />
+          <ResultTile label="Abs Vol Factor (AVF)" value={showWhen(convSg.filled, avf, 4)} unit="GAL/LB" />
+          <ResultTile label="Slurry Yield" value={showWhen(csReady, yieldVal, 4)} unit="GAL/GAL" />
+          <ResultTile label="Clean Fluid Ratio (CFR)" value={showWhen(csReady, cfr, 4)} emphasize />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Calc Slurry Rate (from Clean)" value={calcSlurry.toFixed(1)} unit="BPM" emphasize />
-          <ResultTile label="Calc Clean Rate (from Slurry)" value={calcClean.toFixed(1)} unit="BPM" emphasize />
+          <ResultTile label="Calc Slurry Rate (from Clean)" value={showWhen(csReady && convClean.filled, calcSlurry, 1)} unit="BPM" emphasize />
+          <ResultTile label="Calc Clean Rate (from Slurry)" value={showWhen(csReady && convSlurry.filled, calcClean, 1)} unit="BPM" emphasize />
         </div>
       </ToolCard>
 
-      <ToolCard title="Screw Concentration & Total Auger RPM" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.screw} example={screwEx}>
         <div className="grid-3 mb-3">
-          <NumField label="Clean Rate (BPM)" value={screwClean} onChange={setScrewClean} />
-          <NumField label="Target PPA (PPG)" value={screwPpa} onChange={setScrewPpa} step="0.1" />
-          <NumField label="Auger PPR (LBS/REV)" value={screwPpr} onChange={setScrewPpr} step="0.001" />
-          <NumField label="Auger 1 RPM" value={aug1} onChange={setAug1} />
-          <NumField label="Auger 2 RPM" value={aug2} onChange={setAug2} />
-          <NumField label="Auger 3 RPM" value={aug3} onChange={setAug3} />
+          <NumField label="Clean Rate (BPM)" field={screwClean} placeholder="e.g. 65 BPM" />
+          <NumField label="Target PPA (PPG)" field={screwPpa} step="0.1" placeholder="e.g. 3 PPA" />
+          <NumField label="Auger PPR (LBS/REV)" field={screwPpr} step="0.001" placeholder="e.g. 3 lb/rev" />
+          <NumField label="Auger 1 RPM" field={aug1} placeholder="e.g. 91 RPM" />
+          <NumField label="Auger 2 RPM" field={aug2} placeholder="e.g. 91 RPM" />
+          <NumField label="Auger 3 RPM" field={aug3} placeholder="e.g. 91 RPM" />
         </div>
         <div className="grid-3 gap-2 mb-3">
-          <ResultTile label="Req Total RPM" value={reqRpm.toFixed(3)} unit="RPM" emphasize />
-          <ResultTile label="Actual Total RPM" value={actRpm.toFixed(3)} unit="RPM" />
-          <ResultTile label="Calc Screw Conc" value={screwConc.toFixed(3)} unit="PPA" emphasize />
+          <ResultTile label="Req Total RPM" value={showWhen(allFilled(screwClean, screwPpa, screwPpr), reqRpm, 3)} unit="RPM" emphasize />
+          <ResultTile label="Actual Total RPM" value={showWhen(augersFilled, actRpm, 3)} unit="RPM" />
+          <ResultTile label="Calc Screw Conc" value={showWhen(augersFilled && allFilled(screwClean, screwPpr), screwConc, 3)} unit="PPA" emphasize />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Proppant Rate" value={F.c(lbsMin)} unit="LBS/MIN" />
-          <ResultTile label="Prop PPM" value={propPpm.toFixed(3)} unit="PPM" />
+          <ResultTile label="Proppant Rate" value={lbsMinReady ? fmtInt(lbsMin) : DASH} unit="LBS/MIN" />
+          <ResultTile label="Prop PPM" value={showWhen(lbsMinReady, propPpm, 3)} unit="PPM" />
         </div>
       </ToolCard>
 
-      <ToolCard title="Design Clean Rate from Design Slurry Rate" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.designClean} example={designEx}>
         <div className="grid-3 mb-3">
-          <NumField label="Design Slurry Rate (BPM)" value={desSlurry} onChange={setDesSlurry} />
-          <NumField label="Design Proppant Conc (PPA)" value={desPpa} onChange={setDesPpa} step="0.1" />
-          <NumField label="Sand SG" value={desSg} onChange={setDesSg} step="0.01" />
+          <NumField label="Design Slurry Rate (BPM)" field={desSlurry} placeholder="e.g. 75 BPM" />
+          <NumField label="Design Proppant Conc (PPA)" field={desPpa} step="0.1" placeholder="e.g. 4 PPA" />
+          <NumField label="Sand SG" field={desSg} step="0.01" placeholder="e.g. 2.65" />
         </div>
-        <ResultTile label="Design Clean Rate" value={designClean.toFixed(1)} unit="BPM" emphasize className="tile" />
+        <ResultTile label="Design Clean Rate" value={showWhen(allFilled(desSlurry, desPpa, desSg), designClean, 1)} unit="BPM" emphasize className="tile" />
       </ToolCard>
 
-      <ToolCard title="Split Flow Blender Concentration (CLD)" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.splitFlow} example={splitEx}>
         <div className="grid-3 mb-3">
-          <NumField label="Design PPA (PPG)" value={splitDesignPpa} onChange={setSplitDesignPpa} step="0.1" />
-          <NumField label="Blender Clean Rate (BPM)" value={splitBlenderRate} onChange={setSplitBlenderRate} />
-          <NumField label="Total Combined Clean Rate (BPM)" value={splitTotalRate} onChange={setSplitTotalRate} />
+          <NumField label="Design PPA (PPG)" field={splitDesignPpa} step="0.1" placeholder="e.g. 3.5 PPA" />
+          <NumField label="Blender Clean Rate (BPM)" field={splitBlenderRate} placeholder="e.g. 40 BPM" />
+          <NumField label="Total Combined Clean Rate (BPM)" field={splitTotalRate} placeholder="e.g. 80 BPM" />
         </div>
-        <ResultTile label="Blender Concentration (CLD)" value={blenderConc.toFixed(2)} unit="PPG" emphasize className="tile" />
+        <ResultTile label="Blender Concentration (CLD)" value={showWhen(allFilled(splitDesignPpa, splitBlenderRate, splitTotalRate), blenderConc, 2)} unit="PPG" emphasize className="tile" />
       </ToolCard>
 
-      <ToolCard title="Metric / Screwless Blender Clean Rate" tab={TAB}>
+      <ToolCard tool={BLENDER_TOOLS.metric} example={metricEx}>
         <div className="grid-3 mb-3">
-          <NumField label="Slurry Rate (m³/min)" value={slurryM3} onChange={setSlurryM3} step="0.1" />
-          <NumField label="Proppant Conc (kg/m³)" value={ppaKgm3} onChange={setPpaKgm3} />
-          <NumField label="Sand SG" value={metricSg} onChange={setMetricSg} step="0.01" />
+          <NumField label="Slurry Rate (m³/min)" field={slurryM3} step="0.1" placeholder="e.g. 10 m³/min" />
+          <NumField label="Proppant Conc (kg/m³)" field={ppaKgm3} placeholder="e.g. 360 kg/m³" />
+          <NumField label="Sand SG" field={metricSg} step="0.01" placeholder="e.g. 2.65" />
         </div>
         <div className="flex gap-3">
-          <ResultTile label="Calc Clean Rate (m³/min)" value={cleanM3.toFixed(2)} unit="M³/MIN" emphasize />
-          <ResultTile label="Calc Clean Rate (BPM)" value={cleanBpm.toFixed(1)} unit="BPM" emphasize />
+          <ResultTile label="Calc Clean Rate (m³/min)" value={showWhen(allFilled(slurryM3, ppaKgm3, metricSg), cleanM3, 2)} unit="M³/MIN" emphasize />
+          <ResultTile label="Calc Clean Rate (BPM)" value={showWhen(allFilled(slurryM3, ppaKgm3, metricSg), cleanBpm, 1)} unit="BPM" emphasize />
         </div>
       </ToolCard>
-    </div>
+    </ToolSection>
   );
 }

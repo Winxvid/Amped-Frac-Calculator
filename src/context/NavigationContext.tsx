@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { APP_STATE_KEY, type TabId } from '../lib/constants';
+import { useToolUi } from './ToolUiContext';
 
 type NavigationContextValue = {
   tab: TabId;
@@ -40,14 +41,13 @@ function applySectionVisibility(tab: TabId) {
   const el = document.getElementById(`s-${tab}`);
   if (el) el.classList.add('active');
   window.scrollTo(0, 0);
-  // Keep legacy state in sync if engine loaded
-  window.__ampedLegacySetTab?.(tab);
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<TabId>(() => loadInitialTab());
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { revealTool } = useToolUi();
 
   const navigate = useCallback((next: TabId) => {
     setTab(next);
@@ -68,14 +68,6 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     applySectionVisibility(tab);
   }, [tab]);
 
-  // Legacy engine may call navigate via bridge
-  useEffect(() => {
-    window.__ampedReactNavigate = (t: string) => navigate(t as TabId);
-    return () => {
-      delete window.__ampedReactNavigate;
-    };
-  }, [navigate]);
-
   const openMenu = useCallback(() => {
     setSettingsOpen(false);
     setMenuOpen(true);
@@ -90,6 +82,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const openFavoriteTool = useCallback(
     (toolId: string, toolTab: string) => {
       navigate(toolTab as TabId);
+      revealTool(toolId, toolTab);
       requestAnimationFrame(() => {
         setTimeout(() => {
           const safe =
@@ -103,10 +96,10 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           el.classList.add('tool-highlight');
           setTimeout(() => el.classList.remove('tool-highlight'), 1600);
-        }, 50);
+        }, 80);
       });
     },
-    [navigate],
+    [navigate, revealTool],
   );
 
   const value = useMemo(

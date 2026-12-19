@@ -68,7 +68,7 @@ function loadTheme(): ThemeState {
     user: null,
   };
   try {
-    let raw = localStorage.getItem(SETTINGS_KEY);
+    const raw = localStorage.getItem(SETTINGS_KEY);
     let data = raw ? JSON.parse(raw) : null;
     if (!data) {
       const legacy = localStorage.getItem('ampdFrac_settings_v1');

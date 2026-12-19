@@ -1,183 +1,298 @@
-import { useEffect, useState } from 'react';
-import { useNavigation } from '../../context/NavigationContext';
-import { useCalcState } from '../../context/CalcStateContext';
-import { SectionHeader } from '../../components/ui/SectionHeader';
+import { useId } from 'react';
 import { ToolCard } from '../../components/tools/ToolCard';
-import { NumField, ResultTile } from '../../components/ui/NumField';
-import { RULES_OF_FOUR } from '../shared/fieldData';
+import { ToolSection } from '../../components/tools/ToolSection';
+import { LinkBadge, NumField, ResultTile } from '../../components/ui/NumField';
+import { useExample } from '../../hooks/useExample';
+import { useNum, type NumInput } from '../../hooks/useNum';
+import { useStageChoice, useStageField, type StageChoice } from '../../hooks/useStageField';
+import { DASH, allFilled, parseNum, safeDiv, showWhen, validateRaw } from '../../lib/numeric';
+import { RULES_OF_FOUR, TOTE_TYPES, toteFactor } from '../shared/fieldData';
+import { HYDRATION_CATEGORIES, HYDRATION_TOOLS } from './tools';
 
-const TAB = 'hydration';
+const SAMPLE_TOTE = '750-gal Gel Tote';
+
+/** Raw string for a derived value, rounded so float noise never shows in an input. */
+const toRaw = (n: number) => String(Math.round(n * 10000) / 10000);
+
+/** '' = source cleared, number = valid source value, undefined = invalid (leave others alone). */
+function syncSource(v: string): '' | number | undefined {
+  if (v.trim() === '') return '';
+  const n = parseNum(v);
+  return n !== null && validateRaw(v) === null ? n : undefined;
+}
+
+function applyRof(v: string, targets: [NumInput, (n: number) => number][]) {
+  const src = syncSource(v);
+  if (src === undefined) return;
+  targets.forEach(([f, fn]) => f.set(src === '' ? '' : toRaw(fn(src))));
+}
+
+function ToteSelect({ choice }: { choice: StageChoice }) {
+  const id = useId();
+  return (
+    <div className="flex-1">
+      <div className="field-label-row">
+        <label className="lbl" htmlFor={id}>
+          Tote Type
+        </label>
+        <LinkBadge link={choice.link} />
+      </div>
+      <select
+        id={id}
+        className="field"
+        value={choice.value}
+        onChange={(e) => choice.set(e.target.value)}
+      >
+        <option value="">Select tote…</option>
+        {TOTE_TYPES.map((t) => (
+          <option key={t.label} value={t.label}>
+            {t.label} ({t.factor} gal/in)
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
 
 export function HydrationPage() {
-  const { tab } = useNavigation();
-  const active = tab === 'hydration';
-
   // Rules of Four converter
-  const [rofLga, setRofLga] = useState(6);
-  const [rofPpt, setRofPpt] = useState(24);
-  const [rofLbSystem, setRofLbSystem] = useState(24);
-  const [rofVisc, setRofVisc] = useState(20);
-  const [rofGuarLbs, setRofGuarLbs] = useState(100);
-  const [rofLgaUsed, setRofLgaUsed] = useState(25);
+  const rofLga = useNum();
+  const rofPpt = useNum();
+  const rofLbSystem = useNum();
+  const rofVisc = useNum();
+  const rofGuarLbs = useNum();
+  const rofLgaUsed = useNum();
 
   // LGA rate
-  const [lgaRate, setLgaRate] = useState(80);
-  const [lgaGpt, setLgaGpt] = useState(6);
+  const lgaRate = useStageField('cleanRate');
+  const lgaGpt = useStageField('gpt');
 
   // Guar auger
-  const [guarRate, setGuarRate] = useState(35);
-  const [guarPpt, setGuarPpt] = useState(24);
-  const [guarPpr, setGuarPpr] = useState(3);
-
-  // Default from the Sand page's Auger Dimensions calculator, still editable.
-  const { augerPpr } = useCalcState();
-  useEffect(() => {
-    setGuarPpr(augerPpr);
-  }, [augerPpr]);
+  const guarRate = useStageField('cleanRate');
+  const guarPpt = useNum();
+  const guarPpr = useStageField('augerPpr');
 
   // Tub volume
-  const [tubCap, setTubCap] = useState(100);
-  const [tubLevel, setTubLevel] = useState(50);
-  const [tubCleanRate, setTubCleanRate] = useState(80);
+  const tubCap = useNum();
+  const tubLevel = useNum('', { max: 100 });
+  const tubCleanRate = useStageField('cleanRate');
 
   // LGA needed
-  const [needVol, setNeedVol] = useState(50);
-  const [needGpt, setNeedGpt] = useState(6);
+  const needVol = useNum();
+  const needGpt = useStageField('gpt');
 
   // Visc up
-  const [vuVol, setVuVol] = useState(50);
-  const [vuPpt, setVuPpt] = useState(24);
+  const vuVol = useNum();
+  const vuPpt = useNum();
 
   // Increase visc
-  const [tvVol, setTvVol] = useState(80);
-  const [tvCurrent, setTvCurrent] = useState(12);
-  const [tvTarget, setTvTarget] = useState(18);
+  const tvVol = useNum();
+  const tvCurrent = useNum();
+  const tvTarget = useNum();
 
   // Design gel
-  const [dgBbl, setDgBbl] = useState(650);
-  const [dgPpt, setDgPpt] = useState(20);
+  const dgBbl = useStageField('stageCleanVol');
+  const dgPpt = useNum();
 
   // LGA tote
-  const [lgaStrap, setLgaStrap] = useState(18);
-  const [lgaCap, setLgaCap] = useState(12.33);
+  const lgaStrap = useNum();
+  const lgaToteType = useStageChoice('toteType');
 
   // End LGA tote
-  const [endStrap, setEndStrap] = useState(40);
-  const [endCap, setEndCap] = useState(12.33);
-  const [endNeed, setEndNeed] = useState(50);
-  const [endStartVolManual, setEndStartVolManual] = useState<string>('');
+  const endStrap = useNum();
+  const endToteType = useStageChoice('toteType');
+  const endNeed = useNum();
+  const endStartVolManual = useNum();
 
   // Mid-stage tote swap
-  const [ts1Start, setTs1Start] = useState(10);
-  const [ts1Swap, setTs1Swap] = useState(3.5);
-  const [ts2Start, setTs2Start] = useState(58);
-  const [tsTotal, setTsTotal] = useState(200);
-  const [tsFac, setTsFac] = useState(12.33);
+  const ts1Start = useNum();
+  const ts1Swap = useNum();
+  const ts2Start = useNum();
+  const tsTotal = useNum();
+  const tsToteType = useStageChoice('toteType');
+
+  // Load examples (original seeded values)
+  const rofEx = useExample([
+    [rofLga, '6'],
+    [rofPpt, '24'],
+    [rofLbSystem, '24'],
+    [rofVisc, '20'],
+    [rofGuarLbs, '100'],
+    [rofLgaUsed, '25'],
+  ]);
+  const lgaRateEx = useExample([
+    [lgaRate, '80'],
+    [lgaGpt, '6'],
+  ]);
+  const guarEx = useExample([
+    [guarRate, '35'],
+    [guarPpt, '24'],
+    [guarPpr, '3'],
+  ]);
+  const tubEx = useExample([
+    [tubCap, '100'],
+    [tubLevel, '50'],
+    [tubCleanRate, '80'],
+  ]);
+  const needEx = useExample([
+    [needVol, '50'],
+    [needGpt, '6'],
+  ]);
+  const vuEx = useExample([
+    [vuVol, '50'],
+    [vuPpt, '24'],
+  ]);
+  const tvEx = useExample([
+    [tvVol, '80'],
+    [tvCurrent, '12'],
+    [tvTarget, '18'],
+  ]);
+  const dgEx = useExample([
+    [dgBbl, '650'],
+    [dgPpt, '20'],
+  ]);
+  const lgaToteEx = useExample([[lgaStrap, '18']], () =>
+    lgaToteType.setSample(SAMPLE_TOTE),
+  );
+  const endEx = useExample(
+    [
+      [endStrap, '40'],
+      [endNeed, '50'],
+    ],
+    () => endToteType.setSample(SAMPLE_TOTE),
+  );
+  const swapEx = useExample(
+    [
+      [ts1Start, '10'],
+      [ts1Swap, '3.5'],
+      [ts2Start, '58'],
+      [tsTotal, '200'],
+    ],
+    () => tsToteType.setSample(SAMPLE_TOTE),
+  );
 
   // —— Rules of Four bidirectional ——
-  const rofFromLga = (v: number) => {
-    setRofLga(v);
-    const ppt = v * 4;
-    setRofPpt(ppt);
-    setRofLbSystem(ppt);
-    setRofVisc(Math.max(0, ppt - 4));
+  const rofFromLga = (v: string) => {
+    rofLga.set(v);
+    applyRof(v, [
+      [rofPpt, (n) => n * 4],
+      [rofLbSystem, (n) => n * 4],
+      [rofVisc, (n) => Math.max(0, n * 4 - 4)],
+    ]);
   };
-  const rofFromPpt = (v: number) => {
-    setRofPpt(v);
-    setRofLga(v / 4);
-    setRofLbSystem(v);
-    setRofVisc(Math.max(0, v - 4));
+  const rofFromPpt = (v: string) => {
+    rofPpt.set(v);
+    applyRof(v, [
+      [rofLga, (n) => n / 4],
+      [rofLbSystem, (n) => n],
+      [rofVisc, (n) => Math.max(0, n - 4)],
+    ]);
   };
-  const rofFromLbSystem = (v: number) => {
-    setRofLbSystem(v);
-    setRofVisc(Math.max(0, v - 4));
-    setRofPpt(v);
-    setRofLga(v / 4);
+  const rofFromLbSystem = (v: string) => {
+    rofLbSystem.set(v);
+    applyRof(v, [
+      [rofVisc, (n) => Math.max(0, n - 4)],
+      [rofPpt, (n) => n],
+      [rofLga, (n) => n / 4],
+    ]);
   };
-  const rofFromVisc = (v: number) => {
-    setRofVisc(v);
-    const lbs = v + 4;
-    setRofLbSystem(lbs);
-    setRofPpt(lbs);
-    setRofLga(lbs / 4);
+  const rofFromVisc = (v: string) => {
+    rofVisc.set(v);
+    applyRof(v, [
+      [rofLbSystem, (n) => n + 4],
+      [rofPpt, (n) => n + 4],
+      [rofLga, (n) => (n + 4) / 4],
+    ]);
   };
-  const rofFromGuarLbs = (v: number) => {
-    setRofGuarLbs(v);
-    setRofLgaUsed(v / 4);
+  const rofFromGuarLbs = (v: string) => {
+    rofGuarLbs.set(v);
+    applyRof(v, [[rofLgaUsed, (n) => n / 4]]);
   };
-  const rofFromLgaUsed = (v: number) => {
-    setRofLgaUsed(v);
-    setRofGuarLbs(v * 4);
+  const rofFromLgaUsed = (v: string) => {
+    rofLgaUsed.set(v);
+    applyRof(v, [[rofGuarLbs, (n) => n * 4]]);
   };
+  const rofField = (f: NumInput, onChange: (v: string) => void): NumInput => ({
+    ...f,
+    set: onChange,
+  });
 
-  const rofPptOut = rofLga * 4;
+  const rofReady = rofLga.filled;
+  const rofPptOut = rofLga.num * 4;
   const rofViscOut = Math.max(0, rofPptOut - 4);
 
   // LGA rate
-  const lgaGpm = lgaRate * 0.042 * lgaGpt;
-  const lgaPptEq = lgaGpt * 4;
-  const lgaPpmEq = lgaRate * 0.042 * lgaPptEq;
+  const lgaRateReady = allFilled(lgaRate, lgaGpt);
+  const lgaGpm = lgaRate.num * 0.042 * lgaGpt.num;
+  const lgaPptEq = lgaGpt.num * 4;
+  const lgaPpmEq = lgaRate.num * 0.042 * lgaPptEq;
 
   // Guar auger
-  const guarPpm = guarRate * 0.042 * guarPpt;
+  const guarReady = allFilled(guarRate, guarPpt);
+  const guarPpm = guarRate.num * 0.042 * guarPpt.num;
   const guarGpm = guarPpm / 4;
-  const guarRpm = guarPpr > 0 ? guarPpm / guarPpr : 0;
+  const guarRpm = safeDiv(guarPpm, guarPpr.num);
 
   // Tub volume
-  const tubVol = tubCap * (tubLevel / 100);
-  const tubTime = tubCleanRate > 0 ? tubVol / tubCleanRate : null;
+  const tubVolReady = allFilled(tubCap, tubLevel);
+  const tubVol = tubCap.num * (tubLevel.num / 100);
+  const tubTime = safeDiv(tubVol, tubCleanRate.num);
 
   // LGA needed
-  const needGal = needVol * 0.042 * needGpt;
+  const needReady = allFilled(needVol, needGpt);
+  const needGal = needVol.num * 0.042 * needGpt.num;
   const needLbs = needGal * 4;
 
   // Visc up
-  const vuLbs = vuVol * 0.042 * vuPpt;
+  const vuReady = allFilled(vuVol, vuPpt);
+  const vuLbs = vuVol.num * 0.042 * vuPpt.num;
   const vuLga = vuLbs / 4;
 
   // Increase visc
-  const tvDryLbs = tvVol * 0.042 * (tvTarget - tvCurrent);
+  const tvReady = allFilled(tvVol, tvCurrent, tvTarget);
+  const tvDryLbs = tvVol.num * 0.042 * (tvTarget.num - tvCurrent.num);
   const tvLga = tvDryLbs / 4;
 
   // Design gel
-  const dgLbs = dgBbl * 0.042 * dgPpt;
+  const dgReady = allFilled(dgBbl, dgPpt);
+  const dgLbs = dgBbl.num * 0.042 * dgPpt.num;
   const dgLga = dgLbs / 4;
 
   // LGA tote
-  const lgaToteGal = lgaStrap * lgaCap;
+  const lgaCap = toteFactor(lgaToteType.value);
+  const lgaToteReady = lgaStrap.filled && lgaCap > 0;
+  const lgaToteGal = lgaStrap.num * lgaCap;
 
   // End LGA tote
-  const endStartVolParsed = parseFloat(endStartVolManual);
-  const endStartVol =
-    endStartVolManual !== '' &&
-    endStartVolManual != null &&
-    !Number.isNaN(endStartVolParsed)
-      ? endStartVolParsed
-      : endStrap * endCap;
-  const endVol = endStartVol - endNeed;
-  const endStrapOut = endCap > 0 ? endVol / endCap : 0;
+  const endCap = toteFactor(endToteType.value);
+  const endStartReady = endStartVolManual.filled || (endStrap.filled && endCap > 0);
+  const endStartVol = endStartVolManual.filled
+    ? endStartVolManual.num
+    : endStrap.num * endCap;
+  const endReady = endStartReady && endNeed.filled;
+  const endVol = endStartVol - endNeed.num;
+  const endStrapOut = safeDiv(endVol, endCap);
 
   // Mid-stage swap
-  const ts1Gel = Math.max(0, ts1Start - ts1Swap) * tsFac;
-  const ts2Gel = Math.max(0, tsTotal - ts1Gel);
-  const ts2End =
-    tsFac > 0 ? Math.max(0, ts2Start - ts2Gel / tsFac) : 0;
+  const tsFac = toteFactor(tsToteType.value);
+  const ts1Ready = allFilled(ts1Start, ts1Swap) && tsFac > 0;
+  const ts1Gel = Math.max(0, ts1Start.num - ts1Swap.num) * tsFac;
+  const ts2Ready = ts1Ready && allFilled(ts2Start, tsTotal);
+  const ts2Gel = Math.max(0, tsTotal.num - ts1Gel);
+  const ts2End = safeDiv(ts2Gel, tsFac);
+  const ts2EndStrap = Math.max(0, ts2Start.num - ts2End);
 
   return (
-    <div className={`section${active ? ' active' : ''}`} id="s-hydration">
-      <SectionHeader
-        tab={TAB}
-        title="HYDRATION CALCULATIONS"
-        subtitle="Section 4 formulas — Rules of Four, LGA, tub volume, hydration time & gel loading"
-      />
-
+    <ToolSection
+      tab="hydration"
+      title="HYDRATION CALCULATIONS"
+      subtitle="Section 4 formulas — Rules of Four, LGA, tub volume, hydration time & gel loading"
+      categories={HYDRATION_CATEGORIES}
+    >
       {/* Rules of Four reference grid */}
       <ToolCard
-        title="Rules of Four Reference"
-        tab={TAB}
-        badge={
-          <span style={{ color: 'var(--blue)', fontSize: 15 }}>ℹ</span>
-        }
+        tool={HYDRATION_TOOLS.rofReference}
+        badge={<span style={{ color: 'var(--blue)', fontSize: 15 }}>ℹ</span>}
       >
         <div
           style={{
@@ -211,64 +326,64 @@ export function HydrationPage() {
 
       {/* Rules of Four Converter */}
       <ToolCard
-        title="Rules of Four Converter"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.rofConverter}
+        example={rofEx}
         formula="LGA = PPT ÷ 4 · PPT = LGA × 4 · Lb System ≈ Target Visc + 4 · LGA Used = Guar lbs ÷ 4"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="LGA Set Point (GPT)"
-            value={rofLga}
-            onChange={rofFromLga}
+            field={rofField(rofLga, rofFromLga)}
             step="0.1"
+            placeholder="e.g. 6 GPT"
             className=""
           />
           <NumField
             label="PPT / Gel Loading (LB)"
-            value={rofPpt}
-            onChange={rofFromPpt}
+            field={rofField(rofPpt, rofFromPpt)}
             step="0.1"
+            placeholder="e.g. 24 lb"
             className=""
           />
           <NumField
             label="Lb System"
-            value={rofLbSystem}
-            onChange={rofFromLbSystem}
+            field={rofField(rofLbSystem, rofFromLbSystem)}
             step="0.1"
+            placeholder="e.g. 24 lb"
             className=""
           />
           <NumField
             label="Target Viscosity (CP)"
-            value={rofVisc}
-            onChange={rofFromVisc}
+            field={rofField(rofVisc, rofFromVisc)}
             step="0.1"
+            placeholder="e.g. 20 cp"
             className=""
           />
           <NumField
             label="Pounds of Guar Used (LBS)"
-            value={rofGuarLbs}
-            onChange={rofFromGuarLbs}
+            field={rofField(rofGuarLbs, rofFromGuarLbs)}
             step="0.1"
+            placeholder="e.g. 100 lbs"
             className=""
           />
           <NumField
             label="LGA Used (GAL)"
-            value={rofLgaUsed}
-            onChange={rofFromLgaUsed}
+            field={rofField(rofLgaUsed, rofFromLgaUsed)}
             step="0.1"
+            placeholder="e.g. 25 gal"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="PPT from LGA"
-            value={rofPptOut.toFixed(1)}
+            value={showWhen(rofReady, rofPptOut, 1)}
             unit="LBS / 1000 GAL"
             emphasize
           />
           <ResultTile
             label="Target Visc ≈ Lb − 4"
-            value={rofViscOut.toFixed(1)}
+            value={showWhen(rofReady, rofViscOut, 1)}
             unit="CP"
           />
         </div>
@@ -276,22 +391,22 @@ export function HydrationPage() {
 
       {/* LGA Rate */}
       <ToolCard
-        title="Liquid Gel Automation (LGA) Rate"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.lgaRate}
+        example={lgaRateEx}
         formula="GPM = Rate (bpm) × 0.042 × LGA Set Point (gpt)"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="Hydration / Clean Rate (BPM)"
-            value={lgaRate}
-            onChange={setLgaRate}
+            field={lgaRate}
             step="0.1"
+            placeholder="e.g. 80 BPM"
           />
           <NumField
             label="LGA Set Point (GPT)"
-            value={lgaGpt}
-            onChange={setLgaGpt}
+            field={lgaGpt}
             step="0.01"
+            placeholder="e.g. 6 GPT"
           />
         </div>
         <div className="brand-card flex justify-between items-center mb-3">
@@ -303,7 +418,7 @@ export function HydrationPage() {
               className="font-display"
               style={{ fontSize: 32, fontWeight: 900, color: '#fff' }}
             >
-              {lgaGpm.toFixed(2)}
+              {showWhen(lgaRateReady, lgaGpm, 2)}
             </div>
           </div>
           <div
@@ -319,12 +434,12 @@ export function HydrationPage() {
         <div className="flex gap-3">
           <ResultTile
             label="Equivalent PPT"
-            value={lgaPptEq.toFixed(1)}
+            value={showWhen(lgaGpt.filled, lgaPptEq, 1)}
             unit="PPT = LGA × 4"
           />
           <ResultTile
             label="Dry Gel Rate"
-            value={lgaPpmEq.toFixed(1)}
+            value={showWhen(lgaRateReady, lgaPpmEq, 1)}
             unit="LBS/MIN"
           />
         </div>
@@ -332,50 +447,50 @@ export function HydrationPage() {
 
       {/* Guar Auger */}
       <ToolCard
-        title="Pounds Per Minute & Guar Auger RPM"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.guarAuger}
+        example={guarEx}
         formula="PPM = Rate × 0.042 × PPT · RPM = PPM ÷ PPR · LGA GPM = PPM ÷ 4"
       >
         <div className="grid-3 mb-3">
           <NumField
             label="Hydration Rate (BPM)"
-            value={guarRate}
-            onChange={setGuarRate}
+            field={guarRate}
             step="0.1"
+            placeholder="e.g. 35 BPM"
             className=""
           />
           <NumField
             label="PPT / Gel Loading"
-            value={guarPpt}
-            onChange={setGuarPpt}
+            field={guarPpt}
             step="0.1"
+            placeholder="e.g. 24 PPT"
             className=""
           />
           <NumField
             label="Auger PPR (LBS/REV)"
-            value={guarPpr}
-            onChange={setGuarPpr}
+            field={guarPpr}
             step="0.001"
+            placeholder="e.g. 3 lb/rev"
             className=""
           />
         </div>
         <div className="grid-3 gap-2">
           <ResultTile
             label="Pounds Per Minute"
-            value={guarPpm.toFixed(3)}
+            value={showWhen(guarReady, guarPpm, 3)}
             unit="LBS/MIN (PPM)"
             emphasize
             className="tile"
           />
           <ResultTile
             label="Liquid Gel Rate"
-            value={guarGpm.toFixed(1)}
+            value={showWhen(guarReady, guarGpm, 1)}
             unit="GPM LGA"
             className="tile"
           />
           <ResultTile
             label="Guar Auger RPM"
-            value={guarRpm.toFixed(3)}
+            value={showWhen(guarReady && guarPpr.filled, guarRpm, 3)}
             unit="RPM"
             emphasize
             className="tile"
@@ -385,23 +500,23 @@ export function HydrationPage() {
 
       {/* Tub Volume & Hydration Time */}
       <ToolCard
-        title="Tub Volume & Hydration Time"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.tubVolume}
+        example={tubEx}
         formula="Tub Vol = Capacity × Level% / 100 · Time = Tub Vol / Clean Rate"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Tub Capacity (BBL)"
-            value={tubCap}
-            onChange={setTubCap}
+            field={tubCap}
             step="1"
+            placeholder="e.g. 100 BBL"
             className=""
           />
           <NumField
             label="Job Clean Rate (BPM)"
-            value={tubCleanRate}
-            onChange={setTubCleanRate}
+            field={tubCleanRate}
             step="0.1"
+            placeholder="e.g. 80 BPM"
             className=""
           />
         </div>
@@ -414,27 +529,27 @@ export function HydrationPage() {
               className="font-display"
               style={{ color: 'var(--brand)', fontWeight: 900 }}
             >
-              {Math.round(tubLevel)}%
+              {tubLevel.filled ? `${Math.round(tubLevel.num)}%` : DASH}
             </span>
           </div>
           <input
             type="range"
             min={0}
             max={100}
-            value={tubLevel}
-            onChange={(e) => setTubLevel(parseFloat(e.target.value) || 0)}
+            value={tubLevel.filled ? tubLevel.num : 0}
+            onChange={(e) => tubLevel.set(e.target.value)}
             aria-label="Tub level percent"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Tub Volume"
-            value={tubVol.toFixed(1)}
+            value={showWhen(tubVolReady, tubVol, 1)}
             unit="BBL"
           />
           <ResultTile
             label="Hydration Time"
-            value={tubTime !== null ? tubTime.toFixed(1) : '–'}
+            value={showWhen(tubVolReady && tubCleanRate.filled, tubTime, 1)}
             unit="MIN"
             emphasize
           />
@@ -443,36 +558,36 @@ export function HydrationPage() {
 
       {/* LGA Needed for Tub */}
       <ToolCard
-        title="LGA Needed for Tub"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.lgaNeeded}
+        example={needEx}
         formula="LGA Needed (gal) = Tub Volume (bbl) × 0.042 × LGA Set Point (gpt)"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Tub Volume (BBL)"
-            value={needVol}
-            onChange={setNeedVol}
+            field={needVol}
             step="0.1"
+            placeholder="e.g. 50 BBL"
             className=""
           />
           <NumField
             label="LGA Set Point (GPT)"
-            value={needGpt}
-            onChange={setNeedGpt}
+            field={needGpt}
             step="0.1"
+            placeholder="e.g. 6 GPT"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="LGA Needed"
-            value={needGal.toFixed(1)}
+            value={showWhen(needReady, needGal, 1)}
             unit="GAL"
             emphasize
           />
           <ResultTile
             label="Dry Guar Equivalent"
-            value={needLbs.toFixed(1)}
+            value={showWhen(needReady, needLbs, 1)}
             unit="LBS"
           />
         </div>
@@ -480,7 +595,8 @@ export function HydrationPage() {
           type="button"
           className="btn btn-ghost mt-3"
           style={{ width: '100%', fontSize: 12 }}
-          onClick={() => setNeedVol(tubVol)}
+          disabled={!tubVolReady}
+          onClick={() => needVol.set(String(Math.round(tubVol * 1e6) / 1e6))}
         >
           Use Tub Volume from Hydration Time tool
         </button>
@@ -488,36 +604,36 @@ export function HydrationPage() {
 
       {/* Gel Used to Visc Up Tub */}
       <ToolCard
-        title="Gel Used to Visc Up Tub"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.viscUp}
+        example={vuEx}
         formula="Gel Used (lbs) = Tub Volume (bbl) × 0.042 × PPT"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Tub Volume (BBL)"
-            value={vuVol}
-            onChange={setVuVol}
+            field={vuVol}
             step="0.1"
+            placeholder="e.g. 50 BBL"
             className=""
           />
           <NumField
             label="PPT / Gel Loading"
-            value={vuPpt}
-            onChange={setVuPpt}
+            field={vuPpt}
             step="0.1"
+            placeholder="e.g. 24 PPT"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Gel Used (Dry)"
-            value={vuLbs.toFixed(1)}
+            value={showWhen(vuReady, vuLbs, 1)}
             unit="LBS"
             emphasize
           />
           <ResultTile
             label="LGA Equivalent"
-            value={vuLga.toFixed(1)}
+            value={showWhen(vuReady, vuLga, 1)}
             unit="GAL"
           />
         </div>
@@ -525,43 +641,43 @@ export function HydrationPage() {
 
       {/* Increase Tub Viscosity */}
       <ToolCard
-        title="Gel Used to Increase Tub Viscosity"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.increaseVisc}
+        example={tvEx}
         formula="Gel Used (lbs) = Tub Volume × 0.042 × (Target cp − Current cp)"
       >
         <div className="grid-3 mb-3">
           <NumField
             label="Tub Volume (BBL)"
-            value={tvVol}
-            onChange={setTvVol}
+            field={tvVol}
             step="0.1"
+            placeholder="e.g. 80 BBL"
             className=""
           />
           <NumField
             label="Current Visc (CP)"
-            value={tvCurrent}
-            onChange={setTvCurrent}
+            field={tvCurrent}
             step="0.1"
+            placeholder="e.g. 12 cp"
             className=""
           />
           <NumField
             label="Target Visc (CP)"
-            value={tvTarget}
-            onChange={setTvTarget}
+            field={tvTarget}
             step="0.1"
+            placeholder="e.g. 18 cp"
             className=""
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Gel Needed (Dry)"
-            value={tvDryLbs.toFixed(1)}
+            value={showWhen(tvReady, tvDryLbs, 1)}
             unit="LBS"
             emphasize
           />
           <ResultTile
             label="LGA Needed"
-            value={tvLga.toFixed(1)}
+            value={showWhen(tvReady, tvLga, 1)}
             unit="GAL"
           />
         </div>
@@ -569,34 +685,34 @@ export function HydrationPage() {
 
       {/* Design Gel for Stage */}
       <ToolCard
-        title="Design Gel Used for Stage"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.designGel}
+        example={dgEx}
         formula="Design Gel (lbs) = Stage Volume (bbl) × 0.042 × PPT"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="Gel Stage Volume (BBL)"
-            value={dgBbl}
-            onChange={setDgBbl}
+            field={dgBbl}
             step="0.1"
+            placeholder="e.g. 650 BBL"
           />
           <NumField
             label="PPT / Gel Loading"
-            value={dgPpt}
-            onChange={setDgPpt}
+            field={dgPpt}
             step="0.1"
+            placeholder="e.g. 20 PPT"
           />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Design Gel Used"
-            value={dgLbs.toFixed(1)}
+            value={showWhen(dgReady, dgLbs, 1)}
             unit="LBS"
             emphasize
           />
           <ResultTile
             label="Design LGA"
-            value={dgLga.toFixed(1)}
+            value={showWhen(dgReady, dgLga, 1)}
             unit="GAL"
           />
         </div>
@@ -604,27 +720,22 @@ export function HydrationPage() {
 
       {/* LGA Tote Volume */}
       <ToolCard
-        title="LGA Tote Volume from Strap"
-        tab={TAB}
-        formula="LGA Tote Volume (gal) = Cap Factor × Strap (in) — default 12.33 (750-gal gel tote)"
+        tool={HYDRATION_TOOLS.lgaTote}
+        example={lgaToteEx}
+        formula="LGA Tote Volume (gal) = Cap Factor × Strap (in) — 12.33 gal/in for a 750-gal gel tote"
       >
         <div className="flex gap-3 mb-3">
           <NumField
             label="LGA Strap (IN)"
-            value={lgaStrap}
-            onChange={setLgaStrap}
+            field={lgaStrap}
             step="0.1"
+            placeholder="e.g. 18 in"
           />
-          <NumField
-            label="Cap Factor (GAL/IN)"
-            value={lgaCap}
-            onChange={setLgaCap}
-            step="0.01"
-          />
+          <ToteSelect choice={lgaToteType} />
         </div>
         <ResultTile
           label="LGA Tote Volume"
-          value={lgaToteGal.toFixed(1)}
+          value={showWhen(lgaToteReady, lgaToteGal, 1)}
           unit="GAL"
           emphasize
           className="tile"
@@ -633,59 +744,49 @@ export function HydrationPage() {
 
       {/* End LGA Tote Volume */}
       <ToolCard
-        title="End LGA Tote Volume"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.endTote}
+        example={endEx}
         formula="End Volume = Start Volume − LGA Needed · End Strap = End Vol / Cap Factor"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Start Strap (IN)"
-            value={endStrap}
-            onChange={setEndStrap}
+            field={endStrap}
             step="0.1"
+            placeholder="e.g. 40 in"
             className=""
           />
-          <NumField
-            label="Cap Factor (GAL/IN)"
-            value={endCap}
-            onChange={setEndCap}
-            step="0.01"
-            className=""
-          />
+          <ToteSelect choice={endToteType} />
           <NumField
             label="LGA Needed (GAL)"
-            value={endNeed}
-            onChange={setEndNeed}
+            field={endNeed}
             step="0.1"
+            placeholder="e.g. 50 gal"
             className=""
           />
-          <div>
-            <label className="lbl">Or Start Volume (GAL)</label>
-            <input
-              type="number"
-              className="field"
-              value={endStartVolManual}
-              step="0.1"
-              placeholder="auto from strap"
-              onChange={(e) => setEndStartVolManual(e.target.value)}
-            />
-          </div>
+          <NumField
+            label="Or Start Volume (GAL)"
+            field={endStartVolManual}
+            step="0.1"
+            placeholder="auto from strap"
+            className=""
+          />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Start Volume"
-            value={endStartVol.toFixed(1)}
+            value={showWhen(endStartReady, endStartVol, 1)}
             unit="GAL"
           />
           <ResultTile
             label="End Volume"
-            value={endVol.toFixed(1)}
+            value={showWhen(endReady, endVol, 1)}
             unit="GAL"
             emphasize
           />
           <ResultTile
             label="End Strap"
-            value={endStrapOut.toFixed(1)}
+            value={showWhen(endReady && endCap > 0, endStrapOut, 1)}
             unit="IN"
           />
         </div>
@@ -693,62 +794,56 @@ export function HydrationPage() {
 
       {/* Mid-Stage Tote Swap */}
       <ToolCard
-        title="Mid-Stage Tote Swap Predictor"
-        tab={TAB}
+        tool={HYDRATION_TOOLS.toteSwap}
+        example={swapEx}
         formula="T1 Gel = (T1 Start − T1 Swap) × Fac · T2 End = T2 Start − max(0, Total − T1 Gel) / Fac"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Tote 1 Start Strap (IN)"
-            value={ts1Start}
-            onChange={setTs1Start}
+            field={ts1Start}
             step="0.5"
+            placeholder="e.g. 10 in"
             className=""
           />
           <NumField
             label="Tote 1 Swap Strap (IN)"
-            value={ts1Swap}
-            onChange={setTs1Swap}
+            field={ts1Swap}
             step="0.5"
+            placeholder="e.g. 3.5 in"
             className=""
           />
           <NumField
             label="Tote 2 Start Strap (IN)"
-            value={ts2Start}
-            onChange={setTs2Start}
+            field={ts2Start}
             step="0.5"
+            placeholder="e.g. 58 in"
             className=""
           />
           <NumField
             label="Stage Gel Used (GAL)"
-            value={tsTotal}
-            onChange={setTsTotal}
+            field={tsTotal}
+            placeholder="e.g. 200 gal"
             className=""
           />
         </div>
         <div className="mb-3">
-          <NumField
-            label="Tote Capacity Factor (GAL/IN)"
-            value={tsFac}
-            onChange={setTsFac}
-            step="0.01"
-            className=""
-          />
+          <ToteSelect choice={tsToteType} />
         </div>
         <div className="flex gap-3">
           <ResultTile
             label="Gel From Tote 1"
-            value={ts1Gel.toFixed(1)}
+            value={showWhen(ts1Ready, ts1Gel, 1)}
             unit="GAL"
           />
           <ResultTile
             label="Tote 2 Ending Strap"
-            value={ts2End.toFixed(1)}
+            value={showWhen(ts2Ready, ts2EndStrap, 1)}
             unit="IN"
             emphasize
           />
         </div>
       </ToolCard>
-    </div>
+    </ToolSection>
   );
 }
