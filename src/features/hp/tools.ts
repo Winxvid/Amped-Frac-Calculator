@@ -59,14 +59,8 @@ export const HP_TOOLS = defineTools('hp', {
     title: 'High-Rate Gear Optimizer',
     subtitle: 'Best gear mix for a target total rate',
     category: 'pumps',
-    keywords: 'gear optimizer pumps inline target rate bpm extreme mode 5th gear mid-band optimize',
-    ampedOnly: true,
-  },
-  gearAssignment: {
-    title: 'Gear Assignment',
-    subtitle: 'Pumps per gear for the selected solution',
-    category: 'pumps',
-    keywords: 'gear assignment pumps per gear contribution fleet optimizer',
+    keywords:
+      'gear optimizer pumps inline target rate bpm extreme mode 5th gear mid-band optimize gear assignment pumps per gear contribution fleet',
     ampedOnly: true,
   },
   fieldNotes: {

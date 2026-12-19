@@ -185,8 +185,8 @@ html[data-theme='dark'] .field {
   right: 4px;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
   background: transparent;
@@ -212,13 +212,14 @@ html[data-theme='dark'] .field {
   background: var(--card);
   color: var(--text2);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 10px 16px;
   font-size: 12px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  min-height: 34px;
+  min-height: 44px;
+  min-width: 44px;
 }
 .tool-pill.is-active {
   background: var(--brand);
@@ -294,17 +295,24 @@ html[data-theme='dark'] .field {
   gap: 8px;
   margin-bottom: 12px;
 }
-.example-btn {
+.example-btn,
+.copy-card-btn {
   border: 1px dashed var(--text3);
   background: transparent;
   color: var(--text2);
   border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: 10px 14px;
+  font-size: 12px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
 }
+.copy-card-btn {
+  border-style: solid;
+}
+.copy-card-btn:hover,
 .example-btn:hover {
   color: var(--brand);
   border-color: var(--brand);
@@ -403,7 +411,8 @@ html[data-theme='dark'] .field {
   gap: 8px;
   background: none;
   border: none;
-  padding: 4px 0;
+  padding: 8px 0;
+  min-height: 44px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
@@ -468,4 +477,41 @@ html[data-theme='dark'] .field {
 
 [hidden] {
   display: none !important;
+}
+
+/* iOS Safari zooms focused inputs under 16px */
+input,
+select,
+textarea {
+  font-size: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.error-boundary {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+  color: var(--text);
+}
+.error-boundary h1 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--title-color);
+}
+.error-boundary p {
+  max-width: 28rem;
+  color: var(--text2);
+  line-height: 1.45;
+}
+.error-boundary .btn {
+  min-height: 44px;
+  min-width: 44px;
 }

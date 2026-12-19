@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { F } from '../../lib/formulas';
+import { F, diluteHcl, hclDensityFromPct, hclPctFromDensity } from '../../lib/formulas';
 import { ToolCard } from '../../components/tools/ToolCard';
 import { ToolSection, ToolBlock } from '../../components/tools/ToolSection';
 import { LinkBadge, NumField, ResultTile } from '../../components/ui/NumField';
@@ -54,14 +54,8 @@ const MULTI_TOTE_SAMPLE: Omit<MultiToteRow, 'id'>[] = [
   { strap: '36', bottoms: '2', tote: TOTE_TYPES[1].label },
 ];
 
-function hclDensFromPct(pct: number) {
-  return 8.33 * (1 + 0.0051 * pct);
-}
-
-function hclPctFromDens(dens: number) {
-  if (dens <= 0) return 0;
-  return ((dens / 8.33) - 1) / 0.0051;
-}
+const hclDensFromPct = hclDensityFromPct;
+const hclPctFromDens = hclPctFromDensity;
 
 /** Numeric input for dynamic rows whose value is held as a raw string. */
 function RowNumField({
@@ -279,8 +273,8 @@ export function ChemPage() {
     [hclDens, String(Number(hclDensFromPct(15).toFixed(3)))],
   ]);
   const exDilution = useExample([
-    [adVol, '20'],
-    [adRawPct, '50'],
+    [adVol, '1000'],
+    [adRawPct, '28'],
     [adTgtPct, '15'],
     [adDens, '9.52'],
   ]);
@@ -380,10 +374,18 @@ export function ChemPage() {
   const ggReady = allFilled(ggRate, ggGpt);
   const ggGpm = F.gpm(ggRate.num, ggGpt.num);
 
-  const adReady = allFilled(adVol, adRawPct, adTgtPct, adDens);
-  const adDilute =
-    adVol.num * ((adDens.num / 8.34) * (adRawPct.num - adTgtPct.num) + 1);
-  const adWater = Math.max(0, adDilute - adVol.num);
+  const adFilled = allFilled(adVol, adRawPct, adTgtPct, adDens);
+  const adResult = adFilled
+    ? diluteHcl(adVol.num, adRawPct.num, adTgtPct.num, adDens.num)
+    : null;
+  const adReady = !!adResult?.ok;
+  const adDilute = adResult?.ok ? adResult.finalVolGal : NaN;
+  const adWater = adResult?.ok ? adResult.waterGal : NaN;
+  const adError = adResult && !adResult.ok ? adResult.error : null;
+  const adPctInvalid =
+    (adRawPct.filled && (adRawPct.num <= 0 || adRawPct.num > 37)) ||
+    (adTgtPct.filled && (adTgtPct.num <= 0 || adTgtPct.num > 37)) ||
+    (adRawPct.filled && adTgtPct.filled && adTgtPct.num >= adRawPct.num);
 
   const bufReady = allFilled(bufBbl, bufGpt);
   const bufferGal = bufBbl.num * 0.042 * bufGpt.num;
@@ -498,6 +500,16 @@ export function ChemPage() {
       hclDens.set(r.filled ? String(Number(hclDensFromPct(r.num).toFixed(3))) : '');
     },
   };
+  const adRawPctField: NumInput = {
+    ...adRawPct,
+    set: (v) => {
+      adRawPct.set(v);
+      const r = resolveNum(v);
+      if (r.filled && r.num > 0) {
+        adDens.set(String(Number(hclDensFromPct(r.num).toFixed(3))));
+      }
+    },
+  };
   const hclDensField: NumInput = {
     ...hclDens,
     set: (v) => {
@@ -595,7 +607,7 @@ export function ChemPage() {
         category="rates"
         search="channels channel gpt gpm fine adjust batch config clean rate"
       >
-        <div className="grid-2 mb-4">
+        <div className="channel-grid mb-4">
           {channels.length === 0 ? (
             <div
               style={{
@@ -637,11 +649,13 @@ export function ChemPage() {
                       background: 'transparent',
                       border: 'none',
                       outline: 'none',
-                      fontSize: 11,
+                      fontSize: 16,
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       color: 'var(--text)',
-                      flex: 1,
+                      flex: '1 1 0',
+                      minWidth: 0,
+                      width: '100%',
                       fontFamily: 'inherit',
                     }}
                     aria-label="Channel name"
@@ -830,20 +844,20 @@ export function ChemPage() {
       <ToolCard
         tool={CHEM_TOOLS.acidDilution}
         example={exDilution}
-        formula="Dilute Vol = Raw Vol × ((Dens / 8.34) × (Raw% − Target%) + 1)"
+        formula="Water (gal) = Raw Vol × Raw Density × (Raw% / Target% − 1) / 8.34 · Dilute Vol = Raw Vol + Water"
       >
         <div className="grid-2 mb-3">
           <NumField
             label="Raw Volume (GAL)"
             field={adVol}
-            placeholder="e.g. 20 gal"
+            placeholder="e.g. 1000 gal"
             className=""
           />
           <NumField
             label="Raw % HCL"
-            field={adRawPct}
+            field={adRawPctField}
             step="1"
-            placeholder="e.g. 50 %"
+            placeholder="e.g. 28 %"
             className=""
           />
           <NumField
@@ -861,6 +875,14 @@ export function ChemPage() {
             className=""
           />
         </div>
+        {adError || adPctInvalid ? (
+          <div className="field-error mb-3" role="alert">
+            {adError ??
+              (adRawPct.filled && adTgtPct.filled && adTgtPct.num >= adRawPct.num
+                ? 'Target % must be lower than raw %'
+                : 'HCl percentages must be greater than 0 and no more than 37%')}
+          </div>
+        ) : null}
         <div className="flex gap-3">
           <ResultTile
             label="Dilute Volume"
