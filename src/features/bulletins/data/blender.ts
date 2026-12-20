@@ -1,0 +1,120 @@
+import type { FieldBulletin } from '../types';
+
+export const BLENDER_BULLETIN: FieldBulletin = {
+  id: 'blender',
+  sectionLabel: 'Blender',
+  title: 'Blender Ops, Timed Bucket Tests & Suction Management',
+  subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
+  readMinutes: 5,
+  accent: '#5b21b6',
+  accentSoft: '#ede9fe',
+  tldr: [
+    'Estimated bucket time (sec) = 60 × gallons filled ÷ (clean BPM × 0.042 × GPT).',
+    'New fine adjust = old fine adjust × estimated time ÷ actual time. Fast buckets mean the pump is over-delivering.',
+    'Keep suction pressure healthy. A starving blender cavitates, loses rate, and sends air to the frac pumps.',
+  ],
+  concepts: [
+    'A timed bucket test measures how long the additive pump takes to fill a known volume. Compare that stopwatch time to the theoretical time for the current rate and GPT.',
+    'Theoretical GPM = clean BPM × 0.042 × GPT × (efficiency ÷ 100). At 100% efficiency, 50 BPM and 2.0 GPT is 4.2 GPM.',
+    'Percent error = (estimated time ÷ actual time − 1) × 100. A positive error means the bucket filled faster than estimated, so the pump is running rich.',
+    'Fine adjust is a multiplier on the chemical pump. If the last test was fast, lower the fine adjust: new FA = old FA × estimated ÷ actual.',
+    'The blender sits between the hydration/suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps.',
+    'Watch tub level and slurry density together. A falling tub with a steady dirty rate usually means suction is not keeping up, not that the well suddenly took more fluid.',
+  ],
+  examples: [
+    {
+      id: 'bl-bucket-time',
+      title: 'Estimated bucket-test time',
+      scenario:
+        'Clay stabilizer is set at 1.00 GPT. You will fill 5.00 gal at 34.5 BPM clean. How long should the bucket take?',
+      formula: 'Time (sec) = 60 × gallons ÷ (BPM × 0.042 × GPT)',
+      steps: [
+        { label: 'Step 1 — Target GPM', detail: '34.5 × 0.042 × 1.00 = 1.449 GPM.' },
+        { label: 'Step 2 — Minutes to fill 5 gal', detail: '5 ÷ 1.449 = 3.4507 min.' },
+        { label: 'Step 3 — Seconds', detail: '3.4507 × 60 = 207.04 sec.' },
+      ],
+      answer: '207.0 seconds estimated fill time',
+    },
+    {
+      id: 'bl-error-fa',
+      title: 'Percent error and new fine adjust',
+      scenario:
+        'Estimated time was 207.0 sec and the bucket actually filled in 200 sec. Old fine adjust is 1.00. Find % error and the new fine adjust.',
+      formula:
+        '% Error = (Estimated ÷ Actual − 1) × 100. New FA = Old FA × Estimated ÷ Actual.',
+      steps: [
+        { label: 'Step 1 — Time ratio', detail: '207.0 ÷ 200 = 1.035.' },
+        { label: 'Step 2 — Percent error', detail: '(1.035 − 1) × 100 = 3.50%.' },
+        { label: 'Step 3 — New fine adjust', detail: '1.00 × 207.0 ÷ 200 = 1.035. This is the same estimated ÷ actual multiplier the Blender bucket-test card uses for new efficiency.' },
+      ],
+      answer: '3.50% error; new fine adjust 1.035',
+    },
+    {
+      id: 'bl-fr-bucket',
+      title: 'FR bucket test with a fine-adjust update',
+      scenario:
+        'FR setpoint is 1.25 GPT, fill volume 4.00 gal, clean rate 25.0 BPM, actual time 188 sec, old fine adjust 1.01.',
+      formula: 'Estimated sec = 60 × gal ÷ (BPM × 0.042 × GPT). New FA = Old FA × est ÷ actual.',
+      steps: [
+        { label: 'Step 1 — Target GPM', detail: '25 × 0.042 × 1.25 = 1.3125 GPM.' },
+        { label: 'Step 2 — Estimated time', detail: '60 × 4 ÷ 1.3125 = 182.86 sec.' },
+        { label: 'Step 3 — New fine adjust', detail: '1.01 × 182.86 ÷ 188 = 0.982.' },
+      ],
+      answer: '182.9 sec estimated; new fine adjust 0.982',
+    },
+    {
+      id: 'bl-rate-check',
+      title: 'Actual vs target chemical rate from a stopwatch',
+      scenario:
+        'You catch 2.00 gal in 16.5 sec. Clean rate is 99 BPM and the setpoint is 1.75 GPT. Compare actual GPM to target GPM.',
+      formula: 'Actual GPM = gallons × 60 ÷ seconds. Target GPM = BPM × 0.042 × GPT.',
+      steps: [
+        { label: 'Step 1 — Actual GPM', detail: '2.00 × 60 ÷ 16.5 = 7.273 GPM.' },
+        { label: 'Step 2 — Target GPM', detail: '99 × 0.042 × 1.75 = 7.2765 GPM.' },
+        { label: 'Step 3 — Estimated time', detail: '60 × 2 ÷ 7.2765 = 16.49 sec.' },
+        { label: 'Step 4 — Compare', detail: '16.5 vs 16.49 sec is essentially on target (about 0.1% error).' },
+      ],
+      answer: 'Actual 7.27 GPM vs target 7.28 GPM — on rate',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Bucket fills much faster than estimated',
+      cause: 'Fine adjust high, wrong GPT entered, or the catch volume is short',
+      action: 'Repeat the test with a clean catch, then correct fine adjust using estimated ÷ actual.',
+    },
+    {
+      see: 'Suction pressure falling and tub level dropping',
+      cause: 'Not enough suction hoses, a pinched hose, low pit level, or a hydrator restriction',
+      action: 'Reduce rate if needed, add suction capacity, and restore tub level before the pumps cavitate.',
+    },
+    {
+      see: 'Discharge manifold pressure low while pumps are at rate',
+      cause: 'Blender not keeping up, air in the dirty line, or a dump valve cracked open',
+      action: 'Check tub, blender RPM/boost, and dirty-side lineup. Do not let the frac pumps pull a vacuum.',
+    },
+    {
+      see: 'Densometer and tub look fine but dirty rate is noisy',
+      cause: 'Cavitation, sand slugging, or a failing rate meter',
+      action: 'Compare clean, dirty, and auger delivery. Steady screws with a jumping dirty meter is a meter or air problem.',
+    },
+  ],
+  safety: [
+    {
+      tone: 'amber',
+      title: 'Catch buckets away from rotating equipment',
+      body: 'Keep the catch point clear of augers and drive lines. Use the designated sample port and PPE on the JSA.',
+    },
+    {
+      tone: 'red',
+      title: 'Cavitation is a pump-destroyer',
+      body: 'If suction pressure collapses, come down on rate. Running cavitating pumps damages fluid ends and can send a pressure spike when the tub recovers.',
+    },
+  ],
+  calculatorLinks: [
+    { label: 'Open Blender calculators', tab: 'blender' },
+    { label: 'Bucket Test Time & Adjustments', tab: 'blender', toolId: 'blender__bucket-test-time-adjustments' },
+  ],
+  keywords:
+    'blender bucket test fine adjust suction discharge cavitation tub density gpm gpt error',
+};

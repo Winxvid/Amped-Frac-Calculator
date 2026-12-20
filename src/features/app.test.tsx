@@ -368,3 +368,82 @@ describe('High-Rate Gear Optimizer', () => {
     }
   });
 });
+
+describe('Field Bulletins', () => {
+  it('opens from the Home card, sidebar, and a section banner', async () => {
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: /Field Bulletins/i }));
+    await waitFor(() => {
+      expect(section('bulletins').classList.contains('active')).toBe(true);
+      expect(within(section('bulletins')).getByLabelText('Search field bulletins')).toBeTruthy();
+    });
+    expect(within(section('bulletins')).getByText('Field Bulletins')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    fireEvent.click(document.querySelector('#sidebar-nav [data-tab="math"]') as HTMLElement);
+    expect(section('math').classList.contains('active')).toBe(true);
+    fireEvent.click(within(section('math')).getByRole('button', { name: /Read Math Bulletin/i }));
+    await waitFor(() => {
+      expect(section('bulletins').classList.contains('active')).toBe(true);
+      expect(within(section('bulletins')).getByRole('button', { name: /Back/ })).toBeTruthy();
+      expect(within(section('bulletins')).getByText(/Frac Field Math/)).toBeTruthy();
+    });
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /Back/ }));
+    expect(section('math').classList.contains('active')).toBe(true);
+  });
+
+  it('filters and searches the bulletin index', async () => {
+    renderApp();
+    fireEvent.click(document.getElementById('field-bulletins-home-card') as HTMLElement);
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Proppant Ops/)).toBeTruthy();
+    });
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'Chem' }));
+    expect(within(section('bulletins')).getByText(/Chemical Dosing/)).toBeTruthy();
+    expect(within(section('bulletins')).queryByText(/Proppant Ops/)).toBeNull();
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'All' }));
+    fireEvent.change(within(section('bulletins')).getByLabelText('Search field bulletins'), {
+      target: { value: 'rod load' },
+    });
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Rod Loads/)).toBeTruthy();
+    });
+    expect(within(section('bulletins')).queryByText(/Chemical Dosing/)).toBeNull();
+  });
+});
+
+describe('Rod Load & Max PSI Checker', () => {
+  it('loads the sample pump and shows rod load, percent, and governing max PSI', () => {
+    renderApp();
+    const card = section('hp').querySelector(
+      '[data-tool-id="hp__rod-load-pump-curve-calculator"]',
+    ) as HTMLElement;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByText('Load example'));
+    expect(within(card).getByText('Current Rod Load').parentElement?.textContent).toMatch(/135,187/);
+    expect(card.textContent).toMatch(/60\.1%/);
+    expect(within(card).getByText('Max Safe Pressure').parentElement?.textContent).toMatch(/12,400/);
+    expect(card.textContent).toMatch(/fluid-end max PSI/i);
+    expect(within(card).getByText('Gear Rate').parentElement?.textContent).toMatch(/9\.75/);
+    expect(card.querySelector('.pump-curve-svg')).not.toBeNull();
+    expect(card.textContent).not.toMatch(BAD);
+  });
+
+  it('shows a higher rod load on a 5.0 in plunger at 10,000 psi', () => {
+    renderApp();
+    const card = section('hp').querySelector(
+      '[data-tool-id="hp__rod-load-pump-curve-calculator"]',
+    ) as HTMLElement;
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.change(within(card).getByLabelText('Pump / Fluid End'), {
+      target: { value: 'SPM_TWS_2250' },
+    });
+    fireEvent.click(within(card).getByRole('button', { name: '5.0"' }));
+    fireEvent.change(within(card).getByLabelText(/Treating \/ Discharge PSI/), {
+      target: { value: '10000' },
+    });
+    expect(within(card).getByText('Current Rod Load').parentElement?.textContent).toMatch(/196,350/);
+    expect(within(card).getByText('Max Safe Pressure').parentElement?.textContent).toMatch(/12,159/);
+    expect(card.textContent).toMatch(/Governing limit:\s*rod load/i);
+  });
+});

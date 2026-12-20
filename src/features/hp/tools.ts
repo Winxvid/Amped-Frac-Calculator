@@ -19,6 +19,13 @@ export const HP_TOOLS = defineTools('hp', {
     category: 'power',
     keywords: 'fleet capacity load factor engine bhp hhp per pump location pumps utilization efficiency',
   },
+  rodLoad: {
+    title: 'Rod Load & Pump Curve Calculator',
+    subtitle: 'Rod load, max PSI, gear rate, and rate–pressure curve',
+    category: 'power',
+    keywords:
+      'rod load max psi plunger bore area treating pressure fluid end pump curve gear rpm rate hhp tws ws255 2500q power end rating',
+  },
   hoseCount: {
     title: 'Suction / Discharge Hose Count',
     subtitle: 'Hoses needed for max clean and dirty rates',

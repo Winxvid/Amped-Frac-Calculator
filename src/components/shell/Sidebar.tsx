@@ -47,6 +47,8 @@ export function Sidebar() {
                 <span className="snav-icon">
                   {t.id === 'dashboard' ? (
                     '🏠'
+                  ) : t.id === 'bulletins' ? (
+                    '📘'
                   ) : iconSrc ? (
                     <img src={iconSrc} alt="" />
                   ) : null}

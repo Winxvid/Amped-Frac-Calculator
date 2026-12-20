@@ -1,5 +1,7 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AppProviders } from './context/AppProviders';
 import { useTheme } from './context/ThemeContext';
+import { useNavigation } from './context/NavigationContext';
 import { Header } from './components/shell/Header';
 import { Sidebar } from './components/shell/Sidebar';
 import { SettingsPanel } from './components/shell/SettingsPanel';
@@ -14,6 +16,35 @@ import { LimePage } from './features/lime/LimePage';
 import { WellborePage } from './features/wellbore/WellborePage';
 import { HpPage } from './features/hp/HpPage';
 import { WelcomePage } from './features/welcome/WelcomePage';
+
+const BulletinsPage = lazy(() =>
+  import('./features/bulletins/BulletinsPage').then((m) => ({ default: m.BulletinsPage })),
+);
+
+function BulletinsHost() {
+  const { tab } = useNavigation();
+  const [mounted, setMounted] = useState(tab === 'bulletins');
+
+  useEffect(() => {
+    if (tab === 'bulletins') setMounted(true);
+  }, [tab]);
+
+  if (!mounted) {
+    return <div className={`section${tab === 'bulletins' ? ' active' : ''}`} id="s-bulletins" />;
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div className={`section${tab === 'bulletins' ? ' active' : ''}`} id="s-bulletins">
+          <div className="tool-empty">Loading field bulletins…</div>
+        </div>
+      }
+    >
+      <BulletinsPage />
+    </Suspense>
+  );
+}
 
 function AppShell() {
   return (
@@ -32,6 +63,7 @@ function AppShell() {
         <LimePage />
         <WellborePage />
         <HpPage />
+        <BulletinsHost />
       </div>
     </div>
   );
