@@ -93,7 +93,7 @@ Home, the side menu, and each calculator section open **Field Bulletins** — ni
 
 ## Suction / Discharge Hose Count
 
-The HP **Suction / Discharge Hose Count** card sizes 4", 6", and 8" hoses independently. Standards are anchored to fluid velocity (~10.7 ft/s suction, ~16.0 ft/s discharge): 4" at 10 / 15 BPM, 6" at 22 / 30 BPM, and 8" at 40 / 55 BPM. An optional −18% suction derate covers long runs, tight bends, and low tank head.
+The HP **Suction / Discharge Hose Count** card matches real blender manifolds: pick the available 6" and 8" ports, then auto-fill the remaining rate with 4" hoses. Standards stay anchored to fluid velocity (~10.7 ft/s suction, ~16.0 ft/s discharge): 4" at 10 / 15 BPM, 6" at 22 / 30 BPM, and 8" at 40 / 55 BPM. The blender port layout is saved on the device. An optional −18% suction derate covers long runs, tight bends, and low tank head.
 
 ## Rod Load & Max PSI Checker
 

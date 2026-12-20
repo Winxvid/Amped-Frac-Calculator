@@ -17,9 +17,10 @@ export const HOSES_BULLETIN: FieldBulletin = {
     'Centrifugal blender and frac-pump suction wants a modest fluid velocity. The 4" baseline of 10 BPM is about 10.7 ft/s. Stay in the ~10–12 ft/s suction band so the pump does not pull a vacuum, cavitate, or collapse a soft hose.',
     'Discharge can run faster because the blender is pushing, not pulling. The 4" baseline of 15 BPM is about 16.0 ft/s. The useful discharge window is about 15–18 ft/s: fast enough to keep slurry moving, slow enough to limit friction spikes, coupling blowouts, and liner washout.',
     'Inside area = π × (ID ÷ 2)², so capacity at a fixed velocity scales with diameter squared. A 6" hose has (6/4)² = 2.25× the area of a 4" hose. An 8" hose has (8/4)² = 4.0× the area, so it carries 4× the BPM at the same ft/s.',
-    'That is why high-rate pads mix sizes. An 8" or 6" suction feed can replace a bundle of 4" hoses, while discharge may still be 4" or 6" depending on iron, unions, and slurry PPA. Size suction and discharge independently.',
+    'Real blenders rarely have unlimited 6" or 8" ports. A common manifold is one 8" port or one or two 6" ports, with the rest 4". Pick the big ports the blender actually has, hook those first, then auto-fill the remaining rate with 4" hoses. Size suction and discharge independently.',
+    'On a low-rate job, do not hook every available big port. If the blender has 2× 8" ports and the job is only 35 BPM, one 8" hose covers the rate. Leave the second 8" port capped unless you actually need it.',
     'Velocity shortcut used on location: v (ft/s) ≈ 17.16 × Q (BPM) ÷ D². Check it against the anchors: 4" at 10 BPM ≈ 10.73 ft/s, 4" at 15 BPM ≈ 16.09 ft/s, 6" at 22 BPM ≈ 10.49 ft/s, 6" at 30 BPM ≈ 14.30 ft/s, 8" at 40 BPM ≈ 10.73 ft/s, 8" at 55 BPM ≈ 14.75 ft/s.',
-    'Hose count = ceil(target BPM ÷ effective BPM per hose). After you pick the count, actual BPM per hose = rate ÷ count, and actual velocity uses that per-hose rate. Always round hose count up — a partial hose is not a hose.',
+    'In a parallel manifold, flow splits with area. Area weights are 4"=16, 6"=36, 8"=64, so totalAreaWeight = n8×64 + n6×36 + n4×16. Every hooked hose then sees the same velocity: v ≈ 17.16 × total BPM ÷ totalAreaWeight. Always round the 4" fill count up — a partial hose is not a hose.',
     'Long suction runs (50+ ft), tight bends, or low tank head steal NPSH. Derate suction capacity 15–20% (the hose-count card uses −18%) so the blender still sees a flooded suction.',
     'At 2+ PPA, stay on the lower end of the discharge standard. In 6" and 8" slurry bores, keep velocity above ~8–10 ft/s so sand does not settle, and below 18–20 ft/s so rubber liners, camlocks, and hammer unions do not wash out.',
   ],
@@ -47,83 +48,85 @@ export const HOSES_BULLETIN: FieldBulletin = {
   examples: [
     {
       id: 'hose-100-bpm-compare',
-      title: 'Size 4", 6", and 8" hoses for a 100 BPM job',
+      title: 'Rig a 100 BPM job on a blender with one 8" port',
       scenario:
-        'The pad needs 100 BPM clean on suction and 100 BPM slurry on discharge. Compare hose counts if both sides stay on 4", then if both sides step up to 6" or 8".',
-      formula: 'Hoses = ceil(rate ÷ standard BPM per hose). 4": 10 / 15. 6": 22 / 30. 8": 40 / 55.',
+        'The pad needs 100 BPM clean and 100 BPM slurry. The blender has one 8" suction port and one 8" discharge port. The rest of the manifold is 4".',
+      formula:
+        'Hook the 8" port first, then 4" fill = ceil(remaining BPM ÷ 4" standard). Suction 4" = 10 BPM. Discharge 4" = 15 BPM.',
       steps: [
         {
-          label: 'Step 1 — 4" suction and discharge',
-          detail: 'Suction = ceil(100 ÷ 10) = 10 hoses. Discharge = ceil(100 ÷ 15) = 7 hoses.',
+          label: 'Step 1 — 8" suction covers 40 BPM',
+          detail: 'Remaining suction = 100 − 40 = 60 BPM. 4" fill = ceil(60 ÷ 10) = 6. Rig-up: 1 × 8" + 6 × 4" (7 hoses, 40 + 60 BPM).',
         },
         {
-          label: 'Step 2 — 6" suction and discharge',
-          detail: 'Suction = ceil(100 ÷ 22) = 5 hoses. Discharge = ceil(100 ÷ 30) = 4 hoses.',
+          label: 'Step 2 — 8" discharge covers 55 BPM',
+          detail: 'Remaining discharge = 100 − 55 = 45 BPM. 4" fill = ceil(45 ÷ 15) = 3. Rig-up: 1 × 8" + 3 × 4" (4 hoses, 55 + 45 BPM).',
         },
         {
-          label: 'Step 3 — 8" suction and discharge',
-          detail: 'Suction = ceil(100 ÷ 40) = 3 hoses. Discharge = ceil(100 ÷ 55) = 2 hoses.',
+          label: 'Step 3 — All-4" fallback',
+          detail: 'If the blender has no big ports: suction = ceil(100 ÷ 10) = 10 × 4". Discharge = ceil(100 ÷ 15) = 7 × 4".',
         },
         {
-          label: 'Step 4 — Check actual BPM per hose',
+          label: 'Step 4 — Shared suction velocity',
           detail:
-            '4" suction runs 10.0 BPM/hose. 6" suction runs 20.0 BPM/hose. 8" suction runs 33.3 BPM/hose. All sit at or under the standard, which is the point of rounding up.',
+            'Area weight = 64 + 6×16 = 160. v ≈ 17.16 × 100 ÷ 160 = 10.73 ft/s across all 7 suction hoses. The 8" carries 40 BPM and each 4" carries 10 BPM.',
         },
       ],
-      answer: 'At 100 BPM: 10× 4" / 5× 6" / 3× 8" suction; 7× 4" / 4× 6" / 2× 8" discharge',
+      answer: '100 BPM on 1× 8" ports: suction 1 × 8" + 6 × 4"; discharge 1 × 8" + 3 × 4"',
     },
     {
       id: 'hose-velocity-math',
-      title: 'Check fluid velocity with v ≈ 17.16 × Q / D²',
+      title: 'Why parallel hoses share one velocity',
       scenario:
-        'A 6" suction hose is carrying 22 BPM and a 6" discharge hose is carrying 30 BPM. Confirm both velocities before the stage.',
-      formula: 'v (ft/s) ≈ 17.16 × Q (BPM) ÷ D². Exact geometry uses 42 gal/bbl and 7.48052 gal/ft³.',
+        'A 100 BPM suction manifold is 2 × 6" + 6 × 4". Show the D² split and the shared fluid velocity.',
+      formula:
+        'totalAreaWeight = n8×64 + n6×36 + n4×16. BPM on a size-D hose = rate × D² / totalAreaWeight. v ≈ 17.16 × rate / totalAreaWeight.',
       steps: [
         {
-          label: 'Step 1 — 6" suction at the 22 BPM standard',
-          detail: '17.16 × 22 ÷ 36 = 10.49 ft/s. That sits in the ~10–12 ft/s suction band.',
+          label: 'Step 1 — 2× 6" suction fill',
+          detail: 'Two 6" hoses cover 44 BPM. Remaining = 56 BPM. 4" fill = ceil(56 ÷ 10) = 6. Rig-up: 2 × 6" + 6 × 4".',
         },
         {
-          label: 'Step 2 — 6" discharge at the 30 BPM standard',
-          detail: '17.16 × 30 ÷ 36 = 14.30 ft/s. That is under the ~16 ft/s 4" discharge anchor and leaves room for slurry.',
+          label: 'Step 2 — Area weight',
+          detail: '2×36 + 6×16 = 72 + 96 = 168.',
         },
         {
-          label: 'Step 3 — Same check on the 4" baselines',
-          detail: '4" at 10 BPM: 17.16 × 10 ÷ 16 = 10.73 ft/s. 4" at 15 BPM: 17.16 × 15 ÷ 16 = 16.09 ft/s.',
+          label: 'Step 3 — Flow split',
+          detail: 'Each 6" carries 100 × 36 / 168 = 21.4 BPM. Each 4" carries 100 × 16 / 168 = 9.5 BPM.',
         },
         {
-          label: 'Step 4 — 8" standards',
-          detail: '8" at 40 BPM: 17.16 × 40 ÷ 64 = 10.73 ft/s suction. 8" at 55 BPM: 17.16 × 55 ÷ 64 = 14.75 ft/s discharge.',
+          label: 'Step 4 — Shared velocity',
+          detail: 'v ≈ 17.16 × 100 ÷ 168 = 10.21 ft/s. Every hose in the parallel manifold sees that same velocity because flow followed D².',
         },
       ],
-      answer: '6" suction 10.49 ft/s; 6" discharge 14.30 ft/s — both inside the safe velocity windows',
+      answer: '2 × 6" + 6 × 4" at 100 BPM shares about 10.2 ft/s across all 8 suction hoses',
     },
     {
       id: 'hose-long-suction-derate',
-      title: 'Derate a 50+ ft / low-head 6" suction run',
+      title: 'Derate a 50+ ft / low-head mixed suction run',
       scenario:
-        'Clean rate is 80 BPM. Suction is 6" hardwall, but the run is 60 ft with two tight bends and the frac tanks are only half full. Apply the long-run derate.',
+        'Clean rate is 80 BPM. The blender has one 8" suction port. The run is 60 ft with tight bends and the frac tanks are only half full. Apply the −18% suction derate to every size.',
       formula:
-        'Effective suction BPM/hose = standard × (1 − 0.18). Hoses = ceil(clean BPM ÷ effective BPM/hose).',
+        'Derated capacity = standard × 0.82. 8" → 32.8 BPM. 4" → 8.2 BPM. Fill remaining rate with 4" hoses.',
       steps: [
         {
-          label: 'Step 1 — Open-run count',
-          detail: 'Without derate, 6" suction is 22 BPM/hose. ceil(80 ÷ 22) = 4 hoses.',
+          label: 'Step 1 — Open-run rig-up',
+          detail: 'Without derate, 8" covers 40 BPM and remaining 40 BPM needs 4 × 4". Rig-up: 1 × 8" + 4 × 4".',
         },
         {
           label: 'Step 2 — Apply the −18% derate',
-          detail: '22 × 0.82 = 18.04 BPM/hose effective. The field range is 15–20%; this handbook uses 18%.',
+          detail: '8" effective = 32.8 BPM. 4" effective = 8.2 BPM. Field range is 15–20%; this handbook uses 18%.',
         },
         {
-          label: 'Step 3 — Derated hose count',
-          detail: 'ceil(80 ÷ 18.04) = 5 hoses. The extra hose buys back the head lost to length, bends, and low tank level.',
+          label: 'Step 3 — Derated 4" fill',
+          detail: 'Remaining = 80 − 32.8 = 47.2 BPM. ceil(47.2 ÷ 8.2) = 6. Rig-up: 1 × 8" + 6 × 4".',
         },
         {
-          label: 'Step 4 — Recheck velocity',
-          detail: '80 ÷ 5 = 16.0 BPM/hose. 17.16 × 16 ÷ 36 = 7.63 ft/s, comfortably under the 6" suction ceiling.',
+          label: 'Step 4 — Why the extra hoses',
+          detail: 'The extra 4" hoses buy back the head lost to length, bends, and low tank level so the blender still sees a flooded suction.',
         },
       ],
-      answer: 'Use 5× 6" suction hoses on the derated 80 BPM run (4× would be the open-run count)',
+      answer: 'Derated 80 BPM on 1× 8" suction: 1 × 8" + 6 × 4" (open-run count was 1 × 8" + 4 × 4")',
     },
   ],
   troubleshooting: [

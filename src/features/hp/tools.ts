@@ -28,10 +28,10 @@ export const HP_TOOLS = defineTools('hp', {
   },
   hoseCount: {
     title: 'Suction / Discharge Hose Count',
-    subtitle: '4", 6", and 8" hose counts, velocity, and long-run suction derate',
+    subtitle: 'Pick blender 6"/8" ports, fill the rest with 4", and check velocity',
     category: 'iron',
     keywords:
-      'suction discharge hose count clean dirty rate bpm manifold 4 inch 6 inch 8 inch velocity ft/s derate cavitation slurry',
+      'suction discharge hose count clean dirty rate bpm manifold blender ports 4 inch 6 inch 8 inch velocity ft/s derate cavitation slurry',
   },
   torqueHp: {
     title: 'Engine Torque ↔ Horsepower Calculator',

@@ -101,9 +101,8 @@ describe('worked-example math checks', () => {
     expect(hoseVelocityFtS(22, 6)).toBeCloseTo(10.49, 1);
     const hoses = FIELD_BULLETINS.find((b) => b.id === 'hoses');
     const compare = hoses?.examples.find((ex) => ex.id === 'hose-100-bpm-compare');
-    expect(compare?.answer).toMatch(/10× 4"/);
-    expect(compare?.answer).toMatch(/5× 6"/);
-    expect(compare?.answer).toMatch(/3× 8"/);
+    expect(compare?.answer).toMatch(/1 × 8" \+ 6 × 4"/);
+    expect(compare?.answer).toMatch(/1 × 8" \+ 3 × 4"/);
     expect(hoses?.calculatorLinks.some((l) => l.toolId === 'hp__suction-discharge-hose-count')).toBe(
       true,
     );

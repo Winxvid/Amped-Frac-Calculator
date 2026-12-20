@@ -477,12 +477,18 @@ describe('Suction / Discharge Hose Count', () => {
     const card = hoseCard();
     fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
     fireEvent.click(within(card).getByText('Load example'));
-    expect(within(card).getByText('# Suction Hoses').parentElement?.textContent).toContain('12');
-    expect(within(card).getByText('# Discharge Hoses').parentElement?.textContent).toContain('7');
+    expect(within(card).getByText('Suction rig-up').parentElement?.textContent).toContain('10 × 4"');
+    expect(within(card).getByText('Discharge rig-up').parentElement?.textContent).toContain('7 × 4"');
     expect(within(card).getByText('Suction Velocity').parentElement?.textContent).not.toContain('—');
 
-    fireEvent.click(within(card).getByRole('button', { name: 'Suction Hose Size 6 inch' }));
-    expect(within(card).getByText('# Suction Hoses').parentElement?.textContent).toMatch(/6/);
+    fireEvent.click(within(card).getByRole('button', { name: 'Suction blender ports 1× 8"' }));
+    expect(within(card).getByText('Suction rig-up').parentElement?.textContent).toContain(
+      '1 × 8" + 6 × 4"',
+    );
+    expect(JSON.parse(localStorage.getItem('ampdFrac_hose_ports_v1') ?? '{}').suction).toEqual({
+      ports8: 1,
+      ports6: 0,
+    });
 
     fireEvent.click(within(card).getByLabelText(/Long suction run derate/));
     expect(card.textContent).toMatch(/−18%/);

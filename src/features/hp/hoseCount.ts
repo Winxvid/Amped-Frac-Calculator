@@ -1,10 +1,12 @@
 /**
- * Suction / discharge hose count, fluid velocity, and long-run derate.
+ * Suction / discharge hose count for mixed blender manifolds.
  *
- * Hose counts use the field standard BPM per hose for 4", 6", and 8" ID.
- * Fluid velocity uses exact hydraulic geometry:
- *   v (ft/s) = [Q (BPM) × 42 gal/bbl / (60 × 7.48052 gal/ft³)] / [π (D/24)²]
- *            ≈ 17.16 × Q / D²
+ * Real blenders rarely have unlimited 6" or 8" ports. The hand picks the
+ * available big ports; remaining rate is auto-filled with 4" hoses.
+ *
+ * Parallel hoses share velocity because flow splits with D²:
+ *   totalAreaWeight = n8×64 + n6×36 + n4×16
+ *   v (ft/s) ≈ 17.16 × rate / totalAreaWeight
  */
 export const HOSE_SIZES = [4, 6, 8] as const;
 export type HoseSizeIn = (typeof HOSE_SIZES)[number];
@@ -18,8 +20,12 @@ export const SLURRY_SETTLE_WARN_FT_S = 10;
 export const DISCHARGE_WASHOUT_FT_S = 18;
 export const DISCHARGE_HAMMER_FT_S = 16;
 
+export const MAX_BIG_PORTS = 4;
+export const HOSE_PORTS_STORAGE_KEY = 'ampdFrac_hose_ports_v1';
+
 export type HoseSpec = {
   idIn: HoseSizeIn;
+  areaWeight: number;
   areaRatioVs4: number;
   suctionStandardBpm: number;
   suctionMaxBpm: number;
@@ -32,6 +38,7 @@ export type HoseSpec = {
 export const HOSE_SPECS: Record<HoseSizeIn, HoseSpec> = {
   4: {
     idIn: 4,
+    areaWeight: 16,
     areaRatioVs4: 1,
     suctionStandardBpm: 10,
     suctionMaxBpm: 10,
@@ -42,6 +49,7 @@ export const HOSE_SPECS: Record<HoseSizeIn, HoseSpec> = {
   },
   6: {
     idIn: 6,
+    areaWeight: 36,
     areaRatioVs4: 2.25,
     suctionStandardBpm: 22,
     suctionMaxBpm: 25,
@@ -52,6 +60,7 @@ export const HOSE_SPECS: Record<HoseSizeIn, HoseSpec> = {
   },
   8: {
     idIn: 8,
+    areaWeight: 64,
     areaRatioVs4: 4,
     suctionStandardBpm: 40,
     suctionMaxBpm: 40,
@@ -62,8 +71,54 @@ export const HOSE_SPECS: Record<HoseSizeIn, HoseSpec> = {
   },
 };
 
+export type PortLayout = {
+  ports8: number;
+  ports6: number;
+};
+
+export type BlenderPortState = {
+  suction: PortLayout;
+  discharge: PortLayout;
+};
+
+export const ALL_FOUR_PORTS: PortLayout = { ports8: 0, ports6: 0 };
+
+export const DEFAULT_BLENDER_PORTS: BlenderPortState = {
+  suction: { ...ALL_FOUR_PORTS },
+  discharge: { ...ALL_FOUR_PORTS },
+};
+
+export const PORT_PRESETS = [
+  { id: 'all4', label: 'All 4"', ports8: 0, ports6: 0 },
+  { id: '1x6', label: '1× 6"', ports8: 0, ports6: 1 },
+  { id: '2x6', label: '2× 6"', ports8: 0, ports6: 2 },
+  { id: '1x8', label: '1× 8"', ports8: 1, ports6: 0 },
+  { id: '2x8', label: '2× 8"', ports8: 2, ports6: 0 },
+] as const;
+
+export type PortPresetId = (typeof PORT_PRESETS)[number]['id'] | 'custom';
+
+export type CustomCaps = Partial<Record<HoseSizeIn, number | null>>;
+
 export function isHoseSize(n: number): n is HoseSizeIn {
   return n === 4 || n === 6 || n === 8;
+}
+
+export function clampPorts(n: number): number {
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(MAX_BIG_PORTS, Math.round(n)));
+}
+
+export function normalizeLayout(layout: Partial<PortLayout> | null | undefined): PortLayout {
+  return {
+    ports8: clampPorts(layout?.ports8 ?? 0),
+    ports6: clampPorts(layout?.ports6 ?? 0),
+  };
+}
+
+export function presetIdForLayout(layout: PortLayout): PortPresetId {
+  const hit = PORT_PRESETS.find((p) => p.ports8 === layout.ports8 && p.ports6 === layout.ports6);
+  return hit?.id ?? 'custom';
 }
 
 const GAL_PER_BBL = 42;
@@ -125,48 +180,163 @@ export type HoseGuardrail = {
   body: string;
 };
 
-export type HoseSideResult = {
+export type SizeSplit = {
   size: HoseSizeIn;
-  rateBpm: number;
-  standardBpm: number;
-  maxBpm: number;
-  capacityBpm: number;
-  derated: boolean;
-  count: number;
+  available: number | null;
+  used: number;
+  capacityEach: number;
   bpmEach: number;
+};
+
+export type MixedRigUp = {
+  side: HoseSide;
+  rateBpm: number;
+  layout: PortLayout;
+  derated: boolean;
+  n8: number;
+  n6: number;
+  n4: number;
+  totalHoses: number;
+  unused8: number;
+  unused6: number;
+  capacityBpm: number;
+  areaWeight: number;
   velocityFtS: number;
-  ceilingVelocityFtS: number;
+  splits: SizeSplit[];
+  headline: string;
+  capacityNote: string;
+  unusedNote: string | null;
   guardrails: HoseGuardrail[];
 };
 
-function suctionGuardrails(result: Omit<HoseSideResult, 'guardrails'>): HoseGuardrail[] {
-  const notes: HoseGuardrail[] = [];
-  const { bpmEach, maxBpm, velocityFtS, ceilingVelocityFtS, size } = result;
-  if (bpmEach > maxBpm + 1e-9) {
-    notes.push({
-      tone: 'danger',
-      title: 'Suction velocity over the ceiling',
-      body: `${bpmEach.toFixed(1)} BPM/hose is above the ${maxBpm} BPM ceiling for ${size}" suction (~${ceilingVelocityFtS.toFixed(1)} ft/s). Cavitation, vacuum, and hose collapse risk climb fast — add hoses or drop rate.`,
-    });
-  } else if (bpmEach > result.standardBpm + 1e-9) {
-    notes.push({
-      tone: 'warn',
-      title: 'Suction approaching the velocity ceiling',
-      body: `${velocityFtS.toFixed(1)} ft/s is above the ${result.standardBpm} BPM standard and near the ${size}" suction ceiling (~${ceilingVelocityFtS.toFixed(1)} ft/s). Stay at or under the standard rate unless the run is short and the tank head is flooded.`,
-    });
-  } else {
-    notes.push({
-      tone: 'ok',
-      title: 'Suction velocity in the safe band',
-      body: `${velocityFtS.toFixed(1)} ft/s at ${bpmEach.toFixed(1)} BPM/hose. Target is about 10–12 ft/s so the blender and frac pumps do not pull a vacuum.`,
-    });
-  }
-  return notes;
+function capFor(
+  side: HoseSide,
+  size: HoseSizeIn,
+  custom: CustomCaps | undefined,
+  derate: boolean,
+): number {
+  const customBpm = custom?.[size];
+  return side === 'suction'
+    ? suctionCapacityBpm(size, { customBpm, derate })
+    : dischargeCapacityBpm(size, { customBpm });
 }
 
-function dischargeGuardrails(result: Omit<HoseSideResult, 'guardrails'>): HoseGuardrail[] {
+function maxFor(side: HoseSide, size: HoseSizeIn): number {
+  return side === 'suction' ? HOSE_SPECS[size].suctionMaxBpm : HOSE_SPECS[size].dischargeMaxBpm;
+}
+
+function standardFor(side: HoseSide, size: HoseSizeIn): number {
+  return side === 'suction'
+    ? HOSE_SPECS[size].suctionStandardBpm
+    : HOSE_SPECS[size].dischargeStandardBpm;
+}
+
+/** Greedy largest-first: hook 8" then 6" only while rate remains, then fill with 4". */
+export function planMixedHoses(opts: {
+  rateBpm: number;
+  layout: PortLayout;
+  cap8: number;
+  cap6: number;
+  cap4: number;
+}): { n8: number; n6: number; n4: number; unused8: number; unused6: number } {
+  const layout = normalizeLayout(opts.layout);
+  if (!Number.isFinite(opts.rateBpm) || opts.rateBpm <= 0) {
+    return { n8: 0, n6: 0, n4: 0, unused8: layout.ports8, unused6: layout.ports6 };
+  }
+
+  let remaining = opts.rateBpm;
+  let n8 = 0;
+  while (n8 < layout.ports8 && remaining > 1e-9 && opts.cap8 > 0) {
+    n8 += 1;
+    remaining -= opts.cap8;
+  }
+  let n6 = 0;
+  while (n6 < layout.ports6 && remaining > 1e-9 && opts.cap6 > 0) {
+    n6 += 1;
+    remaining -= opts.cap6;
+  }
+  const n4 = remaining > 1e-9 ? hoseCount(remaining, opts.cap4) : 0;
+  return {
+    n8,
+    n6,
+    n4,
+    unused8: layout.ports8 - n8,
+    unused6: layout.ports6 - n6,
+  };
+}
+
+export function areaWeight(n8: number, n6: number, n4: number): number {
+  return n8 * HOSE_SPECS[8].areaWeight + n6 * HOSE_SPECS[6].areaWeight + n4 * HOSE_SPECS[4].areaWeight;
+}
+
+/** Shared parallel-manifold velocity. All hooked hoses see the same ft/s. */
+export function mixedVelocityFtS(rateBpm: number, n8: number, n6: number, n4: number): number {
+  const weight = areaWeight(n8, n6, n4);
+  if (weight <= 0 || !Number.isFinite(rateBpm) || rateBpm === 0) return 0;
+  return hoseVelocityFtS(rateBpm * (16 / weight), 4);
+}
+
+export function bpmThroughSize(
+  rateBpm: number,
+  size: HoseSizeIn,
+  n8: number,
+  n6: number,
+  n4: number,
+): number {
+  const weight = areaWeight(n8, n6, n4);
+  if (weight <= 0) return 0;
+  return (rateBpm * HOSE_SPECS[size].areaWeight) / weight;
+}
+
+export function formatRigUp(n8: number, n6: number, n4: number): string {
+  const parts: string[] = [];
+  if (n8 > 0) parts.push(`${n8} × 8"`);
+  if (n6 > 0) parts.push(`${n6} × 6"`);
+  if (n4 > 0) parts.push(`${n4} × 4"`);
+  return parts.length > 0 ? parts.join(' + ') : '0 hoses';
+}
+
+function unusedNote(layout: PortLayout, unused8: number, unused6: number, n8: number, n6: number) {
+  const bits: string[] = [];
+  if (layout.ports8 > 0 && unused8 > 0) {
+    bits.push(`${n8} of ${layout.ports8} available 8" ports needed`);
+  }
+  if (layout.ports6 > 0 && unused6 > 0) {
+    bits.push(`${n6} of ${layout.ports6} available 6" ports needed`);
+  }
+  return bits.length > 0 ? bits.join(' · ') : null;
+}
+
+function mixedGuardrails(result: Omit<MixedRigUp, 'guardrails' | 'headline' | 'capacityNote' | 'unusedNote'>): HoseGuardrail[] {
   const notes: HoseGuardrail[] = [];
-  const { bpmEach, maxBpm, velocityFtS, size } = result;
+  const { side, velocityFtS, splits, n6, n8 } = result;
+
+  if (side === 'suction') {
+    const over = splits.find((s) => s.used > 0 && s.bpmEach > maxFor('suction', s.size) + 1e-9);
+    const overStd = splits.find(
+      (s) => s.used > 0 && s.bpmEach > standardFor('suction', s.size) + 1e-9,
+    );
+    if (over) {
+      notes.push({
+        tone: 'danger',
+        title: 'Suction velocity over the ceiling',
+        body: `${velocityFtS.toFixed(1)} ft/s across the manifold. ${over.size}" is at ${over.bpmEach.toFixed(1)} BPM/hose, above the ${maxFor('suction', over.size)} BPM ceiling. Cavitation, vacuum, and hose collapse risk climb fast — add hoses or drop rate.`,
+      });
+    } else if (overStd) {
+      notes.push({
+        tone: 'warn',
+        title: 'Suction approaching the velocity ceiling',
+        body: `${velocityFtS.toFixed(1)} ft/s is above the ${overStd.size}" standard. Stay at or under the standard rate unless the run is short and the tank head is flooded.`,
+      });
+    } else {
+      notes.push({
+        tone: 'ok',
+        title: 'Suction velocity in the safe band',
+        body: `~${velocityFtS.toFixed(1)} ft/s across all ${result.totalHoses} hoses. Target is about 10–12 ft/s so the blender and frac pumps do not pull a vacuum.`,
+      });
+    }
+    return notes;
+  }
 
   notes.push({
     tone: 'ok',
@@ -174,97 +344,193 @@ function dischargeGuardrails(result: Omit<HoseSideResult, 'guardrails'>): HoseGu
     body: 'At 2+ PPA, hold discharge toward the standard rate. Keep slurry above ~8–10 ft/s in 6"/8" bores so sand does not settle, and below 18–20 ft/s to limit liner, camlock, and hammer-union washout.',
   });
 
-  if (bpmEach > maxBpm + 1e-9 || velocityFtS > DISCHARGE_WASHOUT_FT_S) {
+  const over = splits.find((s) => s.used > 0 && s.bpmEach > maxFor('discharge', s.size) + 1e-9);
+  if (over || velocityFtS > DISCHARGE_WASHOUT_FT_S) {
     notes.push({
       tone: 'danger',
       title: 'Discharge velocity is high',
-      body: `${velocityFtS.toFixed(1)} ft/s (${bpmEach.toFixed(1)} BPM/hose) is above the ${size}" discharge ceiling of ${maxBpm} BPM. Friction, coupling blowouts, and slurry washout risk rise quickly.`,
+      body: `${velocityFtS.toFixed(1)} ft/s across the manifold. Friction, coupling blowouts, and slurry washout risk rise quickly above 18–20 ft/s.`,
     });
   } else if (velocityFtS >= DISCHARGE_HAMMER_FT_S) {
     notes.push({
       tone: 'warn',
-      title: size === 8 ? 'Watch water hammer on 8" discharge' : 'Discharge velocity is on the high side',
+      title: n8 > 0 ? 'Watch water hammer on 8" discharge' : 'Discharge velocity is on the high side',
       body:
-        size === 8
+        n8 > 0
           ? `${velocityFtS.toFixed(1)} ft/s. Above ~16 ft/s, an 8" slurry column carries massive momentum — a sudden shutdown can water-hammer iron and hoses.`
           : `${velocityFtS.toFixed(1)} ft/s is in the 16–18 ft/s band. Fine for clean water; back off if the stage is 2+ PPA.`,
     });
   }
 
-  if ((size === 6 || size === 8) && velocityFtS > 0 && velocityFtS < SLURRY_SETTLE_WARN_FT_S) {
+  if ((n6 > 0 || n8 > 0) && velocityFtS > 0 && velocityFtS < SLURRY_SETTLE_WARN_FT_S) {
     notes.push({
       tone: velocityFtS < SLURRY_MIN_FT_S ? 'danger' : 'warn',
       title: 'Low slurry velocity in a large discharge bore',
-      body: `${velocityFtS.toFixed(1)} ft/s in ${size}" discharge. Below ~8–10 ft/s, sand can settle in the hose — add rate per hose or drop to a smaller ID.`,
+      body: `${velocityFtS.toFixed(1)} ft/s across the mixed discharge manifold. Below ~8–10 ft/s, sand can settle in 6"/8" hose — add rate or drop a large hose if the remaining 4" lines can carry the job.`,
     });
   }
 
   return notes;
 }
 
-export function evaluateHoseSide(opts: {
+export function evaluateMixedRigUp(opts: {
   side: HoseSide;
-  size: HoseSizeIn;
   rateBpm: number;
-  customBpm?: number | null;
+  layout: PortLayout;
+  customCaps?: CustomCaps;
   derate?: boolean;
-}): HoseSideResult {
-  const spec = HOSE_SPECS[opts.size];
+}): MixedRigUp {
+  const layout = normalizeLayout(opts.layout);
   const derated = opts.side === 'suction' && !!opts.derate;
-  const standardBpm =
-    opts.side === 'suction' ? spec.suctionStandardBpm : spec.dischargeStandardBpm;
-  const maxBpm = opts.side === 'suction' ? spec.suctionMaxBpm : spec.dischargeMaxBpm;
-  const capacityBpm =
-    opts.side === 'suction'
-      ? suctionCapacityBpm(opts.size, { customBpm: opts.customBpm, derate: derated })
-      : dischargeCapacityBpm(opts.size, { customBpm: opts.customBpm });
-  const count = hoseCount(opts.rateBpm, capacityBpm);
-  const bpmEach = bpmPerHose(opts.rateBpm, count);
-  const velocityFtS = hoseVelocityFtS(bpmEach, opts.size);
-  const ceilingVelocityFtS = hoseVelocityFtS(maxBpm, opts.size);
-  const base = {
-    size: opts.size,
+  const cap8 = capFor(opts.side, 8, opts.customCaps, derated);
+  const cap6 = capFor(opts.side, 6, opts.customCaps, derated);
+  const cap4 = capFor(opts.side, 4, opts.customCaps, derated);
+  const planned = planMixedHoses({
     rateBpm: opts.rateBpm,
-    standardBpm,
-    maxBpm,
-    capacityBpm,
+    layout,
+    cap8,
+    cap6,
+    cap4,
+  });
+  const { n8, n6, n4 } = planned;
+  const totalHoses = n8 + n6 + n4;
+  const weight = areaWeight(n8, n6, n4);
+  const velocityFtS = mixedVelocityFtS(opts.rateBpm, n8, n6, n4);
+  const splits: SizeSplit[] = (
+    [
+      [8, n8, layout.ports8, cap8],
+      [6, n6, layout.ports6, cap6],
+      [4, n4, null, cap4],
+    ] as const
+  )
+    .filter(([, used]) => used > 0)
+    .map(([size, used, available, capacityEach]) => ({
+      size,
+      available,
+      used,
+      capacityEach,
+      bpmEach: bpmThroughSize(opts.rateBpm, size, n8, n6, n4),
+    }));
+
+  const bigCap = n8 * cap8 + n6 * cap6;
+  const remainingAfterBig = Math.max(0, opts.rateBpm - bigCap);
+  const capacityBpm = bigCap + n4 * cap4;
+  const fmtCap = (n: number) => (Math.abs(n % 1) < 1e-9 ? String(Math.round(n)) : n.toFixed(1));
+  const base = {
+    side: opts.side,
+    rateBpm: opts.rateBpm,
+    layout,
     derated,
-    count,
-    bpmEach,
+    n8,
+    n6,
+    n4,
+    totalHoses,
+    unused8: planned.unused8,
+    unused6: planned.unused6,
+    capacityBpm,
+    areaWeight: weight,
     velocityFtS,
-    ceilingVelocityFtS,
+    splits,
   };
+
   return {
     ...base,
-    guardrails: opts.side === 'suction' ? suctionGuardrails(base) : dischargeGuardrails(base),
+    headline: formatRigUp(n8, n6, n4),
+    capacityNote:
+      totalHoses > 0
+        ? n8 + n6 > 0
+          ? `${totalHoses} hose${totalHoses === 1 ? '' : 's'} total — ${fmtCap(Math.min(bigCap, opts.rateBpm))} + ${fmtCap(remainingAfterBig)} BPM`
+          : `${totalHoses} hose${totalHoses === 1 ? '' : 's'} total — ${fmtCap(opts.rateBpm)} BPM`
+        : 'Enter a rate to size the manifold',
+    unusedNote: unusedNote(layout, planned.unused8, planned.unused6, n8, n6),
+    guardrails: mixedGuardrails(base),
   };
 }
 
-export type HoseCompareRow = {
-  size: HoseSizeIn;
-  suctionCount: number;
-  dischargeCount: number;
-  suctionCapacityBpm: number;
-  dischargeCapacityBpm: number;
+export type BlenderCompareRow = {
+  id: string;
+  label: string;
+  layout: PortLayout;
+  suction: MixedRigUp | null;
+  discharge: MixedRigUp | null;
 };
 
-/** Compare 4" / 6" / 8" hose counts for the entered clean and dirty rates. */
-export function compareHoseSizes(opts: {
+export const COMPARE_LAYOUTS: { id: string; label: string; layout: PortLayout }[] = [
+  { id: 'all4', label: 'All 4"', layout: { ports8: 0, ports6: 0 } },
+  { id: '1x6', label: '1×6" + 4"', layout: { ports8: 0, ports6: 1 } },
+  { id: '2x6', label: '2×6" + 4"', layout: { ports8: 0, ports6: 2 } },
+  { id: '1x8', label: '1×8" + 4"', layout: { ports8: 1, ports6: 0 } },
+  { id: '2x8', label: '2×8" + 4"', layout: { ports8: 2, ports6: 0 } },
+];
+
+export function compareBlenderSetups(opts: {
   cleanBpm?: number | null;
   dirtyBpm?: number | null;
   derate?: boolean;
-}): HoseCompareRow[] {
-  return HOSE_SIZES.map((size) => {
-    const suctionCap = suctionCapacityBpm(size, { derate: opts.derate });
-    const dischargeCap = dischargeCapacityBpm(size);
-    return {
-      size,
-      suctionCapacityBpm: suctionCap,
-      dischargeCapacityBpm: dischargeCap,
-      suctionCount:
-        opts.cleanBpm != null && opts.cleanBpm > 0 ? hoseCount(opts.cleanBpm, suctionCap) : 0,
-      dischargeCount:
-        opts.dirtyBpm != null && opts.dirtyBpm > 0 ? hoseCount(opts.dirtyBpm, dischargeCap) : 0,
-    };
-  });
+}): BlenderCompareRow[] {
+  return COMPARE_LAYOUTS.map((row) => ({
+    ...row,
+    suction:
+      opts.cleanBpm != null && opts.cleanBpm > 0
+        ? evaluateMixedRigUp({
+            side: 'suction',
+            rateBpm: opts.cleanBpm,
+            layout: row.layout,
+            derate: opts.derate,
+          })
+        : null,
+    discharge:
+      opts.dirtyBpm != null && opts.dirtyBpm > 0
+        ? evaluateMixedRigUp({
+            side: 'discharge',
+            rateBpm: opts.dirtyBpm,
+            layout: row.layout,
+          })
+        : null,
+  }));
+}
+
+function parsePortState(raw: unknown): BlenderPortState {
+  if (!raw || typeof raw !== 'object') {
+    return { suction: { ...ALL_FOUR_PORTS }, discharge: { ...ALL_FOUR_PORTS } };
+  }
+  const src = raw as Record<string, unknown>;
+  const side = (value: unknown): PortLayout => {
+    if (!value || typeof value !== 'object') return { ...ALL_FOUR_PORTS };
+    const v = value as Record<string, unknown>;
+    return normalizeLayout({
+      ports8: typeof v.ports8 === 'number' ? v.ports8 : Number(v.ports8),
+      ports6: typeof v.ports6 === 'number' ? v.ports6 : Number(v.ports6),
+    });
+  };
+  return { suction: side(src.suction), discharge: side(src.discharge) };
+}
+
+export function loadBlenderPorts(
+  storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage,
+): BlenderPortState {
+  try {
+    const raw = storage?.getItem(HOSE_PORTS_STORAGE_KEY);
+    if (!raw) return { suction: { ...ALL_FOUR_PORTS }, discharge: { ...ALL_FOUR_PORTS } };
+    return parsePortState(JSON.parse(raw));
+  } catch {
+    return { suction: { ...ALL_FOUR_PORTS }, discharge: { ...ALL_FOUR_PORTS } };
+  }
+}
+
+export function saveBlenderPorts(
+  state: BlenderPortState,
+  storage: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage,
+) {
+  try {
+    storage?.setItem(
+      HOSE_PORTS_STORAGE_KEY,
+      JSON.stringify({
+        suction: normalizeLayout(state.suction),
+        discharge: normalizeLayout(state.discharge),
+      }),
+    );
+  } catch {
+    /* storage full / unavailable */
+  }
 }
