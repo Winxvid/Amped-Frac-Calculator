@@ -1,10 +1,26 @@
-import type { TabId } from '../../lib/constants';
+import type { CalcTabId } from '../../lib/constants';
 
 export const BULLETIN_DISCLAIMER =
   'Educational reference only — always follow your company\'s SOPs, supervisor instructions, and JSA.';
 
-/** Calculator sections that each have a matching field bulletin. */
-export type BulletinSectionId = Exclude<TabId, 'dashboard' | 'bulletins'>;
+/** Pocket-handbook ids: one per calculator section, plus the dedicated hose bulletin. */
+export const BULLETIN_IDS = [
+  'math',
+  'sand',
+  'chem',
+  'hydration',
+  'blender',
+  'lime',
+  'wellbore',
+  'hp',
+  'hoses',
+] as const;
+
+export type BulletinSectionId = (typeof BULLETIN_IDS)[number];
+
+export function isBulletinSectionId(value: string): value is BulletinSectionId {
+  return (BULLETIN_IDS as readonly string[]).includes(value);
+}
 
 export type WorkedStep = {
   label: string;
@@ -34,8 +50,14 @@ export type SafetyNote = {
 
 export type BulletinLink = {
   label: string;
-  tab: BulletinSectionId;
+  tab: CalcTabId;
   toolId?: string;
+};
+
+export type BulletinTable = {
+  caption: string;
+  headers: string[];
+  rows: string[][];
 };
 
 export type FieldBulletin = {
@@ -48,6 +70,8 @@ export type FieldBulletin = {
   accentSoft: string;
   tldr: [string, string, string];
   concepts: string[];
+  /** Optional field tables rendered under Key Concepts. */
+  referenceTables?: BulletinTable[];
   examples: WorkedExample[];
   troubleshooting: TroubleRow[];
   safety: SafetyNote[];

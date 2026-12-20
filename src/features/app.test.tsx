@@ -468,6 +468,40 @@ describe('Field Bulletins', () => {
   });
 });
 
+describe('Suction / Discharge Hose Count', () => {
+  const hoseCard = () =>
+    section('hp').querySelector('[data-tool-id="hp__suction-discharge-hose-count"]') as HTMLElement;
+
+  it('sizes 4/6/8 hoses, shows velocity, and opens the hose bulletin', async () => {
+    renderApp();
+    const card = hoseCard();
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByText('Load example'));
+    expect(within(card).getByText('# Suction Hoses').parentElement?.textContent).toContain('12');
+    expect(within(card).getByText('# Discharge Hoses').parentElement?.textContent).toContain('7');
+    expect(within(card).getByText('Suction Velocity').parentElement?.textContent).not.toContain('—');
+
+    fireEvent.click(within(card).getByRole('button', { name: 'Suction Hose Size 6 inch' }));
+    expect(within(card).getByText('# Suction Hoses').parentElement?.textContent).toMatch(/6/);
+
+    fireEvent.click(within(card).getByLabelText(/Long suction run derate/));
+    expect(card.textContent).toMatch(/−18%/);
+
+    fireEvent.click(within(card).getByRole('button', { name: /Read Suction & Discharge Hose Bulletin/ }));
+    await waitFor(() => {
+      expect(section('bulletins').classList.contains('active')).toBe(true);
+      expect(within(section('bulletins')).getByText(/Suction & Discharge Hoses/)).toBeTruthy();
+    });
+    expect(within(section('bulletins')).getByText(/Safe standard rates and ceilings/)).toBeTruthy();
+    fireEvent.click(
+      within(section('bulletins')).getByRole('button', { name: 'Suction / Discharge Hose Count' }),
+    );
+    await waitFor(() => {
+      expect(section('hp').classList.contains('active')).toBe(true);
+    });
+  });
+});
+
 describe('Rod Load & Max PSI Checker', () => {
   it('loads the sample pump and shows rod load, percent, and governing max PSI', () => {
     renderApp();

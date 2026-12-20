@@ -1365,4 +1365,106 @@
       .wellcap-totals { grid-template-columns: 1fr; }
       .wellcap-section { padding: 14px; }
     }
+
+    /* ── Hose count calculator ── */
+    .hose-size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+    .hose-size-row .quick-btn {
+      min-height: 44px;
+      min-width: 64px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hose-size-row .quick-btn.sel {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .hose-std-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text2);
+      margin: 0 0 12px;
+    }
+    .hose-derate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      margin: 0 0 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 44px;
+    }
+    .hose-derate-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .hose-derate-sub {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .hose-callout-stack { display: grid; gap: 8px; margin-bottom: 10px; }
+    .hose-callout {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .hose-callout strong { display: block; margin-bottom: 4px; }
+    .hose-callout.ok {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.4);
+    }
+    .hose-callout.ok strong { color: #166534; }
+    .hose-callout.warn {
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+    .hose-callout.warn strong { color: #92400e; }
+    .hose-callout.danger {
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+    }
+    .hose-callout.danger strong { color: #991b1b; }
+    html[data-theme="dark"] .hose-callout.ok strong { color: #4ade80; }
+    html[data-theme="dark"] .hose-callout.warn strong { color: #fbbf24; }
+    html[data-theme="dark"] .hose-callout.danger strong { color: #f87171; }
+    .hose-compare-tbl td { font-weight: 700; }
+    .hose-ref {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin: 4px 0 8px;
+    }
+    .hose-ref > summary {
+      cursor: pointer;
+      min-height: 44px;
+      padding: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .hose-ref-body { padding: 0 12px 12px; }
+    .hose-ref-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .hose-ref-list li { margin-bottom: 8px; }
   

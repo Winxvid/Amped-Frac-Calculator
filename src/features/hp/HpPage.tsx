@@ -32,6 +32,7 @@ import {
   pumpRateBpm,
 } from './pumpCurve';
 import { PumpCurveChart } from './PumpCurveChart';
+import { HoseCountCard } from './HoseCountCard';
 import {
   hhpPerPump,
   maxSafePsi,
@@ -255,10 +256,6 @@ export function HpPage() {
   const rlEff = useNum();
   const rlRate = useNum();
 
-  // Hose counts
-  const hoseClean = useNum();
-  const hoseDirty = useNum();
-
   // Torque
   const tRpm = useNum();
   const tLbFt = useNum();
@@ -337,10 +334,6 @@ export function HpPage() {
       setRlEngine('2500');
     },
   );
-  const exHose = useExample([
-    [hoseClean, '120'],
-    [hoseDirty, '95'],
-  ]);
   const exTorque = useExample([
     [tRpm, '2100'],
     [tLbFt, '5625'],
@@ -394,10 +387,6 @@ export function HpPage() {
   const totalLoad = locAvail > 0 ? (totalHhp / locAvail) * 100 : 0;
   const reqBhpReady = hhpReady && mechEff.filled && mechEff.num > 0;
   const reqBhp = mechEff.num > 0 ? totalHhp / (mechEff.num / 100) : totalHhp;
-
-  // Hoses
-  const suction = Math.ceil(hoseClean.num / 10);
-  const discharge = Math.ceil(hoseDirty.num / 15);
 
   // Torque
   const tBhpReady = allFilled(tRpm, tLbFt);
@@ -853,25 +842,7 @@ export function HpPage() {
         </button>
       </ToolCard>
 
-      <ToolCard tool={HP_TOOLS.hoseCount} example={exHose}>
-        <div className="grid-2 mb-3">
-          <NumField label="Max Clean Rate (BPM)" field={hoseClean} placeholder="e.g. 120 BPM" />
-          <NumField label="Max Dirty Rate (BPM)" field={hoseDirty} placeholder="e.g. 95 BPM" />
-        </div>
-        <div className="flex gap-3">
-          <ResultTile
-            label="# Suction Hoses"
-            value={hoseClean.filled ? String(suction) : DASH}
-            unit="(Clean ÷ 10)"
-            emphasize
-          />
-          <ResultTile
-            label="# Discharge Hoses"
-            value={hoseDirty.filled ? String(discharge) : DASH}
-            unit="(Dirty ÷ 15)"
-          />
-        </div>
-      </ToolCard>
+      <HoseCountCard />
 
       <ToolCard tool={HP_TOOLS.torqueHp} example={exTorque}>
         <div className="grid-2 mb-3">

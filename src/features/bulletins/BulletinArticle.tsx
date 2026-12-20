@@ -65,6 +65,31 @@ export function BulletinArticle({
               <li key={line}>{line}</li>
             ))}
           </ul>
+          {bulletin.referenceTables?.map((table) => (
+            <div key={table.caption} className="bulletin-table-block">
+              <div className="bulletin-table-caption">{table.caption}</div>
+              <div className="tbl-wrap">
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      {table.headers.map((h) => (
+                        <th key={h}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr key={row.join('|')}>
+                        {row.map((cell, i) => (
+                          <td key={`${row[0]}-${i}`}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
         </div>
       </details>
 

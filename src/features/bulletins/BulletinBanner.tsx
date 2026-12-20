@@ -1,3 +1,4 @@
+import { isCalcTabId } from '../../lib/constants';
 import { catalogForTab } from './catalog';
 import { useNavigation } from '../../context/NavigationContext';
 
@@ -10,7 +11,7 @@ export function BulletinBanner({ tab }: { tab: string }) {
     <button
       type="button"
       className="bulletin-banner"
-      onClick={() => openBulletin(item.id, item.id)}
+      onClick={() => openBulletin(item.id, isCalcTabId(item.id) ? item.id : undefined)}
     >
       <span>
         <span className="bulletin-banner-kicker">Field Bulletin · {item.readMinutes} min read</span>

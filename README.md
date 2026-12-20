@@ -89,7 +89,11 @@ Profiles: **Default**, **Amped**, **Liberty** (A/B color variants).
 
 ## Field Bulletins
 
-Home, the side menu, and each calculator section open **Field Bulletins** — eight offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. The index can filter by section or search across all eight bulletins. Each article links back to the matching calculators.
+Home, the side menu, and each calculator section open **Field Bulletins** — nine offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. The index can filter by section or search across all nine bulletins, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Each article links back to the matching calculators.
+
+## Suction / Discharge Hose Count
+
+The HP **Suction / Discharge Hose Count** card sizes 4", 6", and 8" hoses independently. Standards are anchored to fluid velocity (~10.7 ft/s suction, ~16.0 ft/s discharge): 4" at 10 / 15 BPM, 6" at 22 / 30 BPM, and 8" at 40 / 55 BPM. An optional −18% suction derate covers long runs, tight bends, and low tank head.
 
 ## Rod Load & Max PSI Checker
 
