@@ -75,9 +75,11 @@ public/                    # Manifest, PWA icons & logos
 - **Empty inputs** — fields start empty with grey `e.g.` hints and results show `—` until required inputs are valid. Negative / non-numeric entries show an inline message. A subtle **Load example** button fills a card with sample values and badges the output as sample data (sample values never touch the shared stage).
 - **Active Stage** — Clean Rate, Slurry Rate, Treating Pressure, PPA, Proppant SG/type, Stage Clean Volume, pump counts / HP / efficiency, GPT and tote type are shared across calculators and saved in `localStorage`. Fields fed by it show a **Linked** pill; tap it to unlink that one field for a what-if (tap **Unlinked** to re-link). **Clear / New Stage** (side menu, or the Active Stage bar under the header) wipes everything between stages or pads.
 
-## Adding real tank strap charts
+## Tank strap charts
 
-Flat tote multipliers (`TOTE_TYPES`) still drive today's tote calculators. To add an inch-by-inch chart, append a `StrapChart` (`{ id, label, points: [{ inches, gallons }, …] }`) to `STRAP_CHARTS` in `src/features/shared/fieldData.ts`, then use `strapToGallons`, `gallonsToStrap` or `volumeFromStrap` from `src/lib/formulas.ts` (linear interpolation between marks; `null` outside the chart unless `extrapolate` is set).
+The Chem **Tank Strap Lookup** card uses the built-in inch-by-inch charts in `STRAP_CHARTS` (`src/features/shared/fieldData.ts`): DAST acid tank, National Tank 500 bbl, T&C 500 bbl frac, and Tankspan 25000 L. Lookup barrels are gallons ÷ 42. Between marks the strap is a straight line (`strapToGallons` / `gallonsToStrap`). Crews can also paste a custom inch/gallon chart; those charts stay in `localStorage` on the device.
+
+Flat tote multipliers (`TOTE_TYPES`) still drive the tote cards. `strapToGallons` returns `null` outside a chart unless `extrapolate` is set; the Tank Strap Lookup clamps to the first or last chart mark the same way the field workbook does, and warns when a strap is off the printed table.
 
 ## Company profiles & favorites
 

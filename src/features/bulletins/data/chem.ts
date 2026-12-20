@@ -112,6 +112,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
   ],
   calculatorLinks: [
     { label: 'Open Chem calculators', tab: 'chem' },
+    { label: 'Tank Strap Lookup', tab: 'chem', toolId: 'chem__tank-strap-lookup' },
     { label: 'Acid Dilution (HCL)', tab: 'chem', toolId: 'chem__acid-dilution-hcl' },
     { label: 'GPT ↔ GPM Converter', tab: 'chem', toolId: 'chem__gpt-gpm-converter' },
   ],

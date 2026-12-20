@@ -15,6 +15,13 @@ export const CHEM_TOOLS = defineTools('chem', {
     keywords:
       'channel channels gpt gpm clean rate bpm fine adjust init total injection synthesis chemical pump setpoint',
   },
+  tankStrapLookup: {
+    title: 'Tank Strap Lookup',
+    subtitle: 'Pull to an ending strap, or gallons used between two tank straps',
+    category: 'totes',
+    keywords:
+      'tank strap lookup DAST acid National Tank 500 bbl T&C TC frac Tankspan 25000 L DANA chemical tanker frac tank pull ending strap gallons barrels interpolate chart custom',
+  },
   chemUsed: {
     title: 'Chemical Used from Straps',
     subtitle: 'Gallons or inches consumed between two straps',
