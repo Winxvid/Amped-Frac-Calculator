@@ -84,7 +84,7 @@ export const HP_BULLETIN: FieldBulletin = {
   troubleshooting: [
     {
       see: 'Rod-load percent in the amber or red band',
-      cause: 'Pressure climbed, a larger plunger is installed, or the rating in the checker is wrong',
+      cause: 'Pressure climbed, a larger plunger is installed, or the rating in the calculator is wrong',
       action: 'Confirm bore and OEM rod-load rating. Come down on pressure or rate before the power end is overloaded.',
     },
     {
@@ -107,7 +107,7 @@ export const HP_BULLETIN: FieldBulletin = {
     {
       tone: 'red',
       title: 'Never exceed rod load or fluid-end PSI',
-      body: 'Overloading the power end or fluid end can crack iron and injure the deck. The checker is a field aid — the OEM datasheet and company limits win.',
+      body: 'Overloading the power end or fluid end can crack iron and injure the deck. The pump-curve calculator is a field aid — the OEM datasheet and company limits win.',
     },
     {
       tone: 'amber',

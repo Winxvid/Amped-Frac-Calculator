@@ -128,9 +128,9 @@
   cursor: pointer;
 }
 .bulletin-chip.sel {
-  background: var(--brand-dim);
-  color: var(--brand);
-  border-color: var(--brand);
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
 }
 
 .bulletin-index-card {
@@ -325,8 +325,8 @@
   margin-top: 8px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--text);
+  color: var(--bg);
   font-weight: 800;
   font-size: 14px;
   line-height: 1.4;
@@ -385,6 +385,15 @@
 .bulletin-actions .btn {
   min-height: 44px;
 }
+.bulletin-actions .btn-brand {
+  background: var(--text);
+  color: var(--bg);
+}
+.bulletin-actions .btn-ghost {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--card);
+}
 .bulletin-disclaimer {
   margin: 8px 0 20px;
   font-size: 12px;
@@ -433,6 +442,10 @@ html[data-theme='dark'] .rod-load-status.red { color: #f87171; }
   min-height: 44px;
   min-width: 52px;
   font-size: 14px;
+}
+.rod-preset-row .quick-btn.sel {
+  background: var(--text);
+  color: var(--bg);
 }
 .rod-note {
   font-size: 12px;
