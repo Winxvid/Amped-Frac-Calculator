@@ -10,6 +10,37 @@ import { F } from '../../lib/formulas';
 import { DASH, allFilled, fmtInt, fmtNum, showWhen } from '../../lib/numeric';
 import { BASE_GEARS, EXTRA_GEARS } from '../shared/fieldData';
 import { HP_CATEGORIES, HP_TOOLS } from './tools';
+import {
+  DEFAULT_PUMP_EFFICIENCY,
+  FLUID_ENDS,
+  FLUID_END_IDS,
+  isFluidEndId,
+  isPumpTypeId,
+  isTransmissionId,
+  PLUNGER_PRESETS,
+  PUMP_SPECS,
+  TRANSMISSION_GEARS,
+  TRANSMISSION_IDS,
+  bblPerRev,
+  type EngineRating,
+} from './pumps';
+import {
+  availableHhp,
+  gearCurvePoints,
+  gearRatio as lookupGearRatio,
+  pressureLimitPsi,
+  pumpRateBpm,
+} from './pumpCurve';
+import { PumpCurveChart } from './PumpCurveChart';
+import {
+  hhpPerPump,
+  maxSafePsi,
+  plungerAreaIn2,
+  rodLoadBand,
+  rodLoadLbf,
+  rodLoadPercent,
+} from './rodLoad';
+import { useNavigation } from '../../context/NavigationContext';
 
 const TAB = 'hp';
 
@@ -29,16 +60,6 @@ const GEAR_RATIOS: Record<string, Record<number, number>> = {
     9: 1.0,
   },
   TH350: { 1: 2.52, 2: 1.52, 3: 1.0 },
-};
-
-const PUMP_SPECS: Record<
-  string,
-  { bore: number; stroke: number; plungers: number; bblPerRev: number; maxPsi: number }
-> = {
-  SPM_TWS_2250: { bore: 4.5, stroke: 8, plungers: 3, bblPerRev: 0.0393, maxPsi: 15000 },
-  SPM_TWS_2500: { bore: 4.5, stroke: 10, plungers: 3, bblPerRev: 0.0492, maxPsi: 15000 },
-  CAT_WS255: { bore: 4.5, stroke: 8, plungers: 5, bblPerRev: 0.0656, maxPsi: 12100 },
-  GD_2500Q: { bore: 4.5, stroke: 8, plungers: 5, bblPerRev: 0.0656, maxPsi: 12400 },
 };
 
 const ALL_GEARS = [...BASE_GEARS, ...EXTRA_GEARS];
@@ -207,6 +228,7 @@ function goSolve(
 
 export function HpPage() {
   const { theme } = useTheme();
+  const { openBulletin } = useNavigation();
   const isAmped = theme.profileId === 'amped';
 
   // Stage energy
@@ -216,6 +238,22 @@ export function HpPage() {
   const totPumps = useStageField('pumpsOnLocation', { min: 1 });
   const rating = useStageField('pumpHp');
   const mechEff = useStageField('pumpEff');
+
+  // Rod load / pump curve checker
+  const [rlPump, setRlPump] = useState('');
+  const [rlTrans, setRlTrans] = useState('');
+  const [rlGear, setRlGear] = useState('');
+  const [rlEngine, setRlEngine] = useState<EngineRating>('2500');
+  const rlBore = useNum();
+  const rlStroke = useNum();
+  const rlPlungers = useNum('', { min: 1 });
+  const rlPsi = useStageField('treatingPressure');
+  const rlMaxLoad = useNum();
+  const rlFluidPsi = useNum();
+  const rlPinion = useNum();
+  const rlRpm = useNum();
+  const rlEff = useNum();
+  const rlRate = useNum();
 
   // Hose counts
   const hoseClean = useNum();
@@ -268,6 +306,37 @@ export function HpPage() {
     [rating, '2500'],
     [mechEff, '90'],
   ]);
+  const applyPumpDefaults = (type: string) => {
+    setRlPump(type);
+    if (isFluidEndId(type)) {
+      const spec = FLUID_ENDS[type];
+      rlBore.set(String(spec.bore));
+      rlStroke.set(String(spec.stroke));
+      rlPlungers.set(String(spec.plungers));
+      rlMaxLoad.set(String(spec.maxRodLoadLbf));
+      rlFluidPsi.set(String(spec.maxPsi));
+      rlPinion.set(String(spec.pinionRatio));
+    }
+  };
+  const exRod = useExample(
+    [
+      [rlBore, '4.5'],
+      [rlStroke, '8'],
+      [rlPlungers, '5'],
+      [rlPsi, '8500'],
+      [rlMaxLoad, '225000'],
+      [rlFluidPsi, '12400'],
+      [rlPinion, '6.353'],
+      [rlRpm, '1800'],
+      [rlEff, '95'],
+    ],
+    () => {
+      setRlPump('GD_2500Q');
+      setRlTrans('CX48-P2300/TH48');
+      setRlGear('4');
+      setRlEngine('2500');
+    },
+  );
   const exHose = useExample([
     [hoseClean, '120'],
     [hoseDirty, '95'],
@@ -360,9 +429,86 @@ export function HpPage() {
   const transOutput = gearRatio > 0 ? transEngine.num / gearRatio : 0;
 
   // Pump rate
-  const spec = PUMP_SPECS[prType];
+  const spec = isPumpTypeId(prType) ? PUMP_SPECS[prType] : undefined;
   const prReady = !!spec && allFilled(prEff, prPe);
   const prBpm = spec ? (prEff.num / 100) * spec.bblPerRev * prPe.num : 0;
+
+  const rlSpec = isFluidEndId(rlPump) ? FLUID_ENDS[rlPump] : undefined;
+  const rlAreaReady = rlBore.filled && rlBore.num > 0;
+  const rlArea = plungerAreaIn2(rlBore.num);
+  const rlLoadReady = rlAreaReady && rlPsi.filled;
+  const rlLoad = rodLoadLbf(rlBore.num, rlPsi.num);
+  const rlPctReady = rlLoadReady && rlMaxLoad.filled && rlMaxLoad.num > 0;
+  const rlPct = rodLoadPercent(rlLoad, rlMaxLoad.num);
+  const rlBand = rodLoadBand(rlPct);
+  const rlMax = rlAreaReady && rlMaxLoad.filled
+    ? maxSafePsi(rlMaxLoad.num, rlBore.num, rlFluidPsi.filled ? rlFluidPsi.num : rlSpec?.maxPsi)
+    : null;
+  const rlEffFrac = rlEff.filled ? rlEff.num / 100 : DEFAULT_PUMP_EFFICIENCY;
+  const rlDispReady = allFilled(rlPlungers, rlBore, rlStroke);
+  const rlDisp = rlDispReady ? bblPerRev(rlPlungers.num, rlBore.num, rlStroke.num) : 0;
+  const rlGearRatio =
+    isTransmissionId(rlTrans) && rlGear ? lookupGearRatio(rlTrans, Number(rlGear)) : null;
+  const rlCurveRate =
+    rlGearRatio && rlRpm.filled && rlPinion.filled && rlDispReady
+      ? pumpRateBpm({
+          engineRpm: rlRpm.num,
+          gearRatio: rlGearRatio,
+          pinionRatio: rlPinion.num,
+          plungers: rlPlungers.num,
+          boreIn: rlBore.num,
+          strokeIn: rlStroke.num,
+          efficiency: rlEffFrac,
+        })
+      : null;
+  const rlRateUsed = rlRate.filled ? rlRate.num : rlCurveRate;
+  const rlHhpReady = rlRateUsed != null && rlRateUsed > 0 && rlPsi.filled;
+  const rlHhp = rlHhpReady ? hhpPerPump(rlRateUsed, rlPsi.num) : 0;
+  const rlAvailHhp = rlRpm.filled ? availableHhp(rlRpm.num, rlEngine) : null;
+  const rlPsiLimit =
+    rlAvailHhp != null && rlRateUsed != null && rlFluidPsi.filled
+      ? pressureLimitPsi(rlFluidPsi.num, rlAvailHhp, rlRateUsed)
+      : null;
+  const rlBarWidth = Math.max(0, Math.min(100, rlPct));
+  const rlCurves = useMemo(() => {
+    if (!isTransmissionId(rlTrans) || !rlPinion.filled || !rlDispReady || !rlFluidPsi.filled) {
+      return [];
+    }
+    return TRANSMISSION_GEARS[rlTrans]
+      .map((ratio, idx) => {
+        if (ratio == null) return null;
+        const gear = idx + 1;
+        return {
+          gear,
+          active: String(gear) === rlGear,
+          points: gearCurvePoints({
+            transmission: rlTrans,
+            gear,
+            pinionRatio: rlPinion.num,
+            plungers: rlPlungers.num,
+            boreIn: rlBore.num,
+            strokeIn: rlStroke.num,
+            efficiency: rlEffFrac,
+            maxPsi: rlFluidPsi.num,
+            engineRating: rlEngine,
+          }),
+        };
+      })
+      .filter((c): c is NonNullable<typeof c> => !!c && c.points.length > 0);
+  }, [
+    rlTrans,
+    rlGear,
+    rlPinion.filled,
+    rlPinion.num,
+    rlDispReady,
+    rlPlungers.num,
+    rlBore.num,
+    rlStroke.num,
+    rlEffFrac,
+    rlFluidPsi.filled,
+    rlFluidPsi.num,
+    rlEngine,
+  ]);
 
   // Gear range display
   const goN = Math.floor(goPumps.num);
@@ -492,6 +638,219 @@ export function HpPage() {
             unit="% LOAD"
           />
         </div>
+      </ToolCard>
+
+      <ToolCard
+        tool={HP_TOOLS.rodLoad}
+        example={exRod}
+        formula="bbl/rev = plungers × π × bore² × stroke / 38,808 · Rate = RPM / (gear × pinion) × bbl/rev × eff · Rod load = Area × PSI · PSI limit = MIN(max PSI, HHP × 40.8 / rate)"
+      >
+        <div className="mb-3">
+          <label className="lbl" htmlFor="rl-pump">
+            Pump / Fluid End
+          </label>
+          <select
+            id="rl-pump"
+            className="field"
+            value={rlPump}
+            onChange={(e) => applyPumpDefaults(e.target.value)}
+          >
+            <option value="">Select fluid end…</option>
+            {FLUID_END_IDS.map((id) => (
+              <option key={id} value={id}>
+                {FLUID_ENDS[id].label}
+              </option>
+            ))}
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div className="lbl">Plunger Bore (IN)</div>
+        <div className="rod-preset-row">
+          {PLUNGER_PRESETS.map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={`quick-btn${rlBore.filled && rlBore.num === n ? ' sel' : ''}`}
+              onClick={() => rlBore.set(String(n))}
+            >
+              {n.toFixed(1)}"
+            </button>
+          ))}
+        </div>
+        <div className="grid-3 mb-3">
+          <NumField label="Plunger Bore (IN)" field={rlBore} step="0.25" placeholder="e.g. 4.5 in" />
+          <NumField label="Stroke (IN)" field={rlStroke} step="0.5" placeholder="e.g. 8 in" />
+          <NumField label="Plungers" field={rlPlungers} step="1" placeholder="e.g. 5" />
+        </div>
+        <div className="grid-2 mb-3">
+          <NumField label="Treating / Discharge PSI" field={rlPsi} placeholder="e.g. 8500 psi" />
+          <NumField
+            label="Pump Rate (BPM, optional)"
+            field={rlRate}
+            step="0.1"
+            placeholder="or use gear / RPM"
+          />
+        </div>
+        <div className="grid-2 mb-3">
+          <NumField
+            label="Max Rod Load Rating (LBF)"
+            field={rlMaxLoad}
+            placeholder="e.g. 225000 lbf"
+          />
+          <NumField
+            label="Fluid-End Max PSI"
+            field={rlFluidPsi}
+            placeholder="e.g. 12400 psi"
+          />
+        </div>
+        <div className="grid-2 mb-3">
+          <div>
+            <label className="lbl" htmlFor="rl-trans">
+              Transmission
+            </label>
+            <select
+              id="rl-trans"
+              className="field"
+              value={rlTrans}
+              onChange={(e) => {
+                setRlTrans(e.target.value);
+                setRlGear('');
+              }}
+            >
+              <option value="">Select transmission…</option>
+              {TRANSMISSION_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {id}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="lbl" htmlFor="rl-gear">
+              Gear
+            </label>
+            <select
+              id="rl-gear"
+              className="field"
+              value={rlGear}
+              disabled={!isTransmissionId(rlTrans)}
+              onChange={(e) => setRlGear(e.target.value)}
+            >
+              <option value="">Select gear…</option>
+              {isTransmissionId(rlTrans)
+                ? TRANSMISSION_GEARS[rlTrans].map((ratio, idx) =>
+                    ratio == null ? null : (
+                      <option key={idx + 1} value={idx + 1}>
+                        {idx + 1} ({ratio}:1)
+                      </option>
+                    ),
+                  )
+                : null}
+            </select>
+          </div>
+        </div>
+        <div className="grid-3 mb-3">
+          <NumField label="Engine RPM" field={rlRpm} placeholder="e.g. 1800 RPM" />
+          <NumField label="Pinion Ratio" field={rlPinion} step="0.001" placeholder="e.g. 6.353" />
+          <NumField label="Efficiency (%)" field={rlEff} placeholder="e.g. 95 %" />
+        </div>
+        <div className="mb-3">
+          <label className="lbl" htmlFor="rl-engine">
+            Engine Rating
+          </label>
+          <select
+            id="rl-engine"
+            className="field"
+            value={rlEngine}
+            onChange={(e) => setRlEngine(e.target.value as EngineRating)}
+          >
+            <option value="2500">2500 BHP dyno curve</option>
+            <option value="2250">2250 BHP dyno curve</option>
+          </select>
+        </div>
+        <div className="rod-note">
+          Verify against your OEM datasheet. Fluid-end pressures, rod-load ratings, gear
+          ratios, and the engine curve follow the field pump workbook defaults and stay
+          editable.
+          {rlSpec ? ` Oil: ${rlSpec.oilPsi}, ${rlSpec.oilTemp}.` : ''}
+        </div>
+        <div className="grid-2 gap-2 mb-3">
+          <ResultTile
+            label="Plunger Area"
+            value={showWhen(rlAreaReady, rlArea, 3)}
+            unit="IN²"
+          />
+          <ResultTile
+            label="Current Rod Load"
+            value={rlLoadReady ? fmtInt(rlLoad) : DASH}
+            unit="LBF"
+            emphasize
+          />
+        </div>
+        <div className="mb-3">
+          <div className="lbl">% of Max Rod Load</div>
+          <div className={`rod-load-bar ${rlPctReady ? rlBand : ''}`}>
+            <span style={{ width: rlPctReady ? `${rlBarWidth}%` : '0%' }} />
+          </div>
+          {rlPctReady ? (
+            <span className={`rod-load-status ${rlBand}`}>
+              {fmtNum(rlPct, 1)}% ·{' '}
+              {rlBand === 'green' ? 'Within range' : rlBand === 'amber' ? 'Approaching limit' : 'Over limit'}
+            </span>
+          ) : (
+            <span className="rod-note">Enter bore, treating PSI, and max rod load.</span>
+          )}
+        </div>
+        <div className="grid-2 gap-2 mb-3">
+          <ResultTile
+            label="Max Safe Pressure"
+            value={rlMax ? fmtInt(rlMax.governingPsi) : DASH}
+            unit="PSI"
+            emphasize
+          />
+          <ResultTile
+            label="HHP per Pump"
+            value={rlHhpReady ? fmtInt(rlHhp) : DASH}
+            unit="HHP"
+          />
+        </div>
+        <div className="grid-3 gap-2 mb-3">
+          <ResultTile label="BBL / REV" value={showWhen(rlDispReady, rlDisp, 4)} unit="BBL/REV" />
+          <ResultTile
+            label="Gear Rate"
+            value={rlCurveRate != null ? fmtNum(rlCurveRate, 2) : DASH}
+            unit="BPM"
+          />
+          <ResultTile
+            label="Curve PSI Limit"
+            value={rlPsiLimit != null ? fmtInt(rlPsiLimit) : DASH}
+            unit="PSI"
+          />
+        </div>
+        {rlMax ? (
+          <div className="rod-note">
+            Rod-load limit {fmtInt(rlMax.rodLoadPsi)} psi
+            {rlMax.fluidEndPsi != null ? ` · Fluid-end limit ${fmtInt(rlMax.fluidEndPsi)} psi` : ''}.
+            Governing limit:{' '}
+            {rlMax.governing === 'fluid-end' ? 'fluid-end max PSI' : 'rod load'}.
+            {rlAvailHhp != null ? ` Available HHP at RPM: ${fmtInt(rlAvailHhp)}.` : ''}
+          </div>
+        ) : null}
+        <PumpCurveChart
+          curves={rlCurves}
+          operatingRate={rlRateUsed}
+          operatingPsi={rlPsi.filled ? rlPsi.num : null}
+          rodLoadPsi={rlMax?.rodLoadPsi}
+          fluidEndPsi={rlFluidPsi.filled ? rlFluidPsi.num : rlMax?.fluidEndPsi}
+        />
+        <button
+          type="button"
+          className="btn btn-ghost"
+          style={{ minHeight: 44, marginTop: 8 }}
+          onClick={() => openBulletin('hp', 'hp')}
+        >
+          Read HP Bulletin
+        </button>
       </ToolCard>
 
       <ToolCard tool={HP_TOOLS.hoseCount} example={exHose}>

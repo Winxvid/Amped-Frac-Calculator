@@ -10,6 +10,7 @@ import {
   type ToolSearchFields,
 } from '../../features/shared/toolMeta';
 import { ToolToolbar } from './ToolToolbar';
+import { BulletinBanner } from '../../features/bulletins/BulletinBanner';
 
 type ToolSectionProps = {
   tab: string;
@@ -52,6 +53,7 @@ export function ToolSection({
         total={tools.length}
         matches={matchCount}
       />
+      <BulletinBanner tab={tab} />
       <div className="tool-list">
         {children}
         {filtering && matchCount === 0 ? (

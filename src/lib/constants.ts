@@ -7,7 +7,29 @@ export type TabId =
   | 'blender'
   | 'lime'
   | 'wellbore'
-  | 'hp';
+  | 'hp'
+  | 'bulletins';
+
+export const CALC_TAB_IDS = [
+  'math',
+  'sand',
+  'chem',
+  'hydration',
+  'blender',
+  'lime',
+  'wellbore',
+  'hp',
+] as const;
+
+export type CalcTabId = (typeof CALC_TAB_IDS)[number];
+
+export function isCalcTabId(value: string): value is CalcTabId {
+  return (CALC_TAB_IDS as readonly string[]).includes(value);
+}
+
+export function isTabId(value: string): value is TabId {
+  return value === 'dashboard' || value === 'bulletins' || isCalcTabId(value);
+}
 
 import ampedLogo from '../assets/logos/amped-logo.png';
 import libertyLogo from '../assets/logos/liberty-logo.png';
@@ -27,12 +49,13 @@ export const TABS: { id: TabId; label: string }[] = [
   { id: 'lime', label: 'LIME' },
   { id: 'wellbore', label: 'Wellbore' },
   { id: 'hp', label: 'HP' },
+  { id: 'bulletins', label: 'Field Bulletins' },
 ];
 
 // Icons live in src/lib/icons.ts (Vite-bundled assets)
 
 export const DASH_CARDS: {
-  id: Exclude<TabId, 'dashboard'>;
+  id: CalcTabId;
   label: string;
   bg: string;
   tc: string;
@@ -57,6 +80,7 @@ export const TAB_LABELS: Record<string, string> = {
   wellbore: 'Wellbore',
   hp: 'Horsepower',
   dashboard: 'Home',
+  bulletins: 'Field Bulletins',
 };
 
 export type CompanyProfile = {

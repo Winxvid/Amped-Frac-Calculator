@@ -50,6 +50,7 @@ src/
     lime/                  # LIME calibration
     wellbore/              # Wellbore
     hp/                    # Horsepower / pumps
+    bulletins/             # Offline field bulletins (one handbook per section)
     <section>/tools.ts     # Tool titles, subtitles, categories, search keywords
     toolCatalog.ts         # All tools (Home search, section empty states)
     shared/fieldData.ts    # Shared tables (proppant, totes, tubulars…) + strap chart schema
@@ -83,6 +84,14 @@ Flat tote multipliers (`TOTE_TYPES`) still drive today's tote calculators. To ad
 Available in **Settings (⚙)** and **Home → Favorites**. Preferences stay in `localStorage` on the device.
 
 Profiles: **Default**, **Amped**, **Liberty** (A/B color variants).
+
+## Field Bulletins
+
+Home, the side menu, and each calculator section open **Field Bulletins** — eight offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. The index can filter by section or search across all eight bulletins. Each article links back to the matching calculators.
+
+## Rod Load & Max PSI Checker
+
+The HP section includes a live rod-load and pump-curve calculator. Pick a fluid end (or Custom), set plunger bore, stroke, plungers, treating pressure, transmission, gear, and engine RPM. The card shows rod load, governing max PSI, gear rate, and a rate–pressure curve with the operating point. Fluid-end pressures, rod-load ratings, gear ratios, and the engine dyno curve follow the field pump workbook and stay editable. Verify every rating against the OEM datasheet for the pump on location.
 
 The High-Rate Gear Optimizer is shown only when the Amped company profile is selected.
 Profiles are locally selected appearance settings, not employee authentication.

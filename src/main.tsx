@@ -13,6 +13,7 @@ import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import './styles/app.css';
 import './styles/react-shell.css';
+import './features/bulletins/bulletins.css';
 
 const el = document.getElementById('root');
 if (!el) {

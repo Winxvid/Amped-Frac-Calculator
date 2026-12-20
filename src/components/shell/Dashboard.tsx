@@ -252,6 +252,27 @@ export function Dashboard() {
           );
         })}
       </div>
+
+      <button
+        type="button"
+        className="bulletin-home-card mb-4"
+        id="field-bulletins-home-card"
+        hidden={searching}
+        onClick={() => navigate('bulletins')}
+      >
+        <span className="bulletin-home-icon" aria-hidden="true">
+          📘
+        </span>
+        <span className="bulletin-home-copy">
+          <span className="bulletin-home-title">Field Bulletins</span>
+          <span className="bulletin-home-sub">
+            Eight pocket handbooks — worked math, deck troubleshooting, and safety for every section.
+          </span>
+        </span>
+        <span className="bulletin-home-go" aria-hidden="true">
+          →
+        </span>
+      </button>
     </div>
   );
 }
