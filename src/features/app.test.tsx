@@ -316,6 +316,62 @@ describe('Active Stage UI', () => {
   });
 });
 
+describe('Tank Strap Lookup', () => {
+  const strapCard = () =>
+    cards(section('chem')).find((c) => c.dataset.toolId === 'chem__tank-strap-lookup')!;
+
+  it('is searchable by tank names and loads the National pull example', () => {
+    renderApp();
+    const root = section('chem');
+    fireEvent.change(within(root).getByLabelText('Search tools in this section'), {
+      target: { value: 'DAST' },
+    });
+    expect(cards(root).map((c) => c.dataset.toolLabel)).toContain('Tank Strap Lookup');
+
+    fireEvent.change(within(root).getByLabelText('Search tools in this section'), {
+      target: { value: '' },
+    });
+    const card = strapCard();
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByText('Load example'));
+    expect((within(card).getByLabelText('Tank') as HTMLSelectElement).value).toBe(
+      'national-tank-500-bbl',
+    );
+    expect(within(card).getByText('Ending Strap').parentElement?.textContent).not.toContain('—');
+    expect(within(card).getByText('Starting Volume').parentElement?.textContent).toMatch(/4,?119/);
+    expect(card.textContent).not.toMatch(BAD);
+
+    fireEvent.click(within(card).getByRole('tab', { name: /Start & End Strap/ }));
+    expect(within(card).getByText('Volume Used').parentElement?.textContent).not.toContain('—');
+
+    fireEvent.click(within(card).getByRole('button', { name: 'View Full Strap Chart' }));
+    expect(card.querySelector('table')).not.toBeNull();
+    expect(card.querySelector('table')?.textContent).toMatch(/4119/);
+  });
+
+  it('saves a custom chart from pasted rows and can delete it', () => {
+    renderApp();
+    const card = strapCard();
+    fireEvent.click(card.querySelector('.tool-card-head') as HTMLElement);
+    fireEvent.click(within(card).getByRole('button', { name: '+ Add Custom Chart' }));
+    fireEvent.change(within(card).getByLabelText('Tank name'), {
+      target: { value: 'Pad tank' },
+    });
+    fireEvent.change(within(card).getByLabelText('Inch, gallons rows'), {
+      target: { value: '0, 0\n10, 100\n20, 250' },
+    });
+    fireEvent.click(within(card).getByRole('button', { name: 'Save custom chart' }));
+    expect((within(card).getByLabelText('Tank') as HTMLSelectElement).selectedOptions[0]?.textContent).toMatch(
+      /Pad tank/,
+    );
+    fireEvent.click(within(card).getByRole('button', { name: '+ Add Custom Chart' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'Delete' }));
+    expect((within(card).getByLabelText('Tank') as HTMLSelectElement).textContent).not.toMatch(
+      /Pad tank/,
+    );
+  });
+});
+
 describe('Acid Dilution', () => {
   const dilutionCard = () =>
     cards(section('chem')).find((c) => c.dataset.toolId === 'chem__acid-dilution-hcl')!;

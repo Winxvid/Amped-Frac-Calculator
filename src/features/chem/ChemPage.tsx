@@ -18,6 +18,7 @@ import {
   type NumOpts,
 } from '../../lib/numeric';
 import { CHEM_CATEGORIES, CHEM_TOOLS } from './tools';
+import { TankStrapLookupCard } from './TankStrapLookup';
 
 const TAB = 'chem';
 
@@ -570,6 +571,8 @@ export function ChemPage() {
           </div>
         </div>
       </ToolBlock>
+
+      <TankStrapLookupCard />
 
       {/* Batch Config */}
       <ToolCard tool={CHEM_TOOLS.batchConfig} example={exBatch}>

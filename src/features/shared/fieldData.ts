@@ -1,3 +1,5 @@
+import { BUILTIN_STRAP_CHARTS } from './strapChartData';
+
 export const PROPPANT_DATA = [
   { type: 'Natural Brown Sand', bulk: 91, sg: 2.65 },
   { type: 'Natural White Sand', bulk: 95, sg: 2.65 },
@@ -85,24 +87,37 @@ export function proppantByType(type: string) {
 /**
  * Real tank strap charts (inch-by-inch tables).
  *
- * Flat tote multipliers above (TOTE_TYPES) stay the default. To add a real
- * chart, append an entry to STRAP_CHARTS with `points` of
- * `{ inches, gallons }` marks (any order; they are sorted on use) and use
- * `strapToGallons` / `gallonsToStrap` from `src/lib/formulas.ts`, which
- * interpolate linearly between marks.
+ * Flat tote multipliers above (TOTE_TYPES) stay the default for tote cards.
+ * Built-in tank charts live in STRAP_CHARTS. Use `strapToGallons` /
+ * `gallonsToStrap` from `src/lib/formulas.ts` for straight-line interpolation
+ * between marks.
  */
-export type StrapPoint = { inches: number; gallons: number };
+export type StrapPoint = {
+  inches: number;
+  gallons: number;
+  /** Printed barrel column from the paper chart, when the sheet has one. */
+  barrels?: number;
+  /** Printed liter column (Tankspan). */
+  liters?: number;
+  note?: string;
+};
 
 export type StrapChart = {
-  /** Stable key, e.g. "frac-tank-500bbl-a". */
+  /** Stable key, e.g. "national-tank-500-bbl". */
   id: string;
   label: string;
   /** Strap marks measured from the tank bottom. At least two points. */
   points: StrapPoint[];
+  /** DAST acid tank: straps above this inch mark overfill the tank. */
+  overfillAboveInches?: number;
+  /** Tankspan rated capacity in liters, used for Volume %. */
+  capacityLiters?: number;
+  /** True for crew-saved charts stored in localStorage. */
+  custom?: boolean;
 };
 
-export const STRAP_CHARTS: StrapChart[] = [];
+export { BUILTIN_STRAP_CHARTS as STRAP_CHARTS } from './strapChartData';
 
 export function findStrapChart(id: string): StrapChart | undefined {
-  return STRAP_CHARTS.find((c) => c.id === id);
+  return BUILTIN_STRAP_CHARTS.find((c) => c.id === id);
 }
