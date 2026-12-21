@@ -123,6 +123,21 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     ],
     keywords: 'hp hhp rod load plunger gear fluid end',
   },
+  {
+    id: 'hoses',
+    sectionLabel: 'Hoses',
+    title: 'Suction & Discharge Hoses: 4", 6", and 8" Sizing',
+    subtitle: 'Fluid velocity, D² area scaling, safe BPM standards, and high-rate rig-up checks',
+    readMinutes: 6,
+    accent: '#0f4c5c',
+    accentSoft: '#cffafe',
+    tldr: [
+      'Hose count is a velocity problem: keep suction near ~10.7 ft/s and discharge near ~16.0 ft/s.',
+      'Flow area scales with D². 6" is 2.25× a 4" hose; 8" is 4.0×, so it moves 4× the volume at the same velocity.',
+      'Standards: 4" 10 / 15 BPM, 6" 22 / 30 BPM, 8" 40 / 55 BPM. Derate suction 15–20% on long or low-head runs.',
+    ],
+    keywords: 'suction discharge hose 4 6 8 velocity bpm cavitation slurry derate',
+  },
 ];
 
 export const BULLETIN_CATALOG_BY_ID: Record<BulletinSectionId, BulletinCatalogItem> =

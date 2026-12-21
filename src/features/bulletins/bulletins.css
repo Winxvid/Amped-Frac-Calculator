@@ -400,6 +400,36 @@
   line-height: 1.4;
   color: var(--text2);
 }
+.bulletin-table-block {
+  margin-top: 12px;
+}
+.bulletin-table-caption {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.bulletin-table-block .tbl td,
+.bulletin-table-block .tbl th {
+  color: var(--text);
+}
+.bulletin-table-block .tbl td:nth-child(1),
+.bulletin-table-block .tbl td:nth-child(2),
+.bulletin-table-block .tbl th:nth-child(1),
+.bulletin-table-block .tbl th:nth-child(2) {
+  white-space: nowrap;
+}
+.bulletin-table-block .tbl th {
+  color: var(--text2);
+}
+html[data-theme='dark'] .bulletin-callout {
+  color: var(--text);
+}
+html[data-theme='dark'] .bulletin-hero p {
+  color: #1c1c1e;
+}
 
 .rod-load-bar {
   height: 12px;

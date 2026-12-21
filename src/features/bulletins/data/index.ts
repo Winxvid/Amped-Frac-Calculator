@@ -1,6 +1,7 @@
 import type { BulletinSectionId, FieldBulletin } from '../types';
 import { BLENDER_BULLETIN } from './blender';
 import { CHEM_BULLETIN } from './chem';
+import { HOSES_BULLETIN } from './hoses';
 import { HP_BULLETIN } from './hp';
 import { HYDRATION_BULLETIN } from './hydration';
 import { LIME_BULLETIN } from './lime';
@@ -17,6 +18,7 @@ export const FIELD_BULLETINS: FieldBulletin[] = [
   LIME_BULLETIN,
   WELLBORE_BULLETIN,
   HP_BULLETIN,
+  HOSES_BULLETIN,
 ];
 
 export const BULLETIN_BY_ID: Record<BulletinSectionId, FieldBulletin> = {
@@ -28,11 +30,15 @@ export const BULLETIN_BY_ID: Record<BulletinSectionId, FieldBulletin> = {
   lime: LIME_BULLETIN,
   wellbore: WELLBORE_BULLETIN,
   hp: HP_BULLETIN,
+  hoses: HOSES_BULLETIN,
 };
 
 export function bulletinHaystack(b: FieldBulletin): string {
   const exampleText = b.examples
     .map((ex) => `${ex.title} ${ex.scenario} ${ex.formula} ${ex.answer} ${ex.steps.map((s) => s.detail).join(' ')}`)
+    .join(' ');
+  const tableText = (b.referenceTables ?? [])
+    .map((t) => `${t.caption} ${t.headers.join(' ')} ${t.rows.flat().join(' ')}`)
     .join(' ');
   const trouble = b.troubleshooting.map((r) => `${r.see} ${r.cause} ${r.action}`).join(' ');
   const safety = b.safety.map((s) => `${s.title} ${s.body}`).join(' ');
@@ -43,6 +49,7 @@ export function bulletinHaystack(b: FieldBulletin): string {
     b.keywords,
     b.tldr.join(' '),
     b.concepts.join(' '),
+    tableText,
     exampleText,
     trouble,
     safety,

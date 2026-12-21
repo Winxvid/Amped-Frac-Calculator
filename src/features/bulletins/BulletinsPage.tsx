@@ -15,6 +15,7 @@ const SECTIONS: { id: BulletinSectionId | 'all'; label: string }[] = [
   { id: 'lime', label: 'LIME' },
   { id: 'wellbore', label: 'Wellbore' },
   { id: 'hp', label: 'HP' },
+  { id: 'hoses', label: 'Hoses' },
 ];
 
 export function BulletinsPage() {

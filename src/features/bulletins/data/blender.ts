@@ -18,7 +18,7 @@ export const BLENDER_BULLETIN: FieldBulletin = {
     'Theoretical GPM = clean BPM × 0.042 × GPT × (efficiency ÷ 100). At 100% efficiency, 50 BPM and 2.0 GPT is 4.2 GPM.',
     'Percent error = (estimated time ÷ actual time − 1) × 100. A positive error means the bucket filled faster than estimated, so the pump is running rich.',
     'Fine adjust is a multiplier on the chemical pump. If the last test was fast, lower the fine adjust: new FA = old FA × estimated ÷ actual.',
-    'The blender sits between the hydration/suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps.',
+    'The blender sits between the hydration/suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps. Size suction for about 10.7 ft/s: 10 BPM on 4", 22 BPM on 6", 40 BPM on 8". Derate 15–20% on long or low-head runs.',
     'Watch tub level and slurry density together. A falling tub with a steady dirty rate usually means suction is not keeping up, not that the well suddenly took more fluid.',
   ],
   examples: [
@@ -86,7 +86,8 @@ export const BLENDER_BULLETIN: FieldBulletin = {
     {
       see: 'Suction pressure falling and tub level dropping',
       cause: 'Not enough suction hoses, a pinched hose, low pit level, or a hydrator restriction',
-      action: 'Reduce rate if needed, add suction capacity, and restore tub level before the pumps cavitate.',
+      action:
+        'Reduce rate if needed, add suction capacity (4" ≈ 10 BPM, 6" ≈ 22 BPM, 8" ≈ 40 BPM per hose), and restore tub level before the pumps cavitate.',
     },
     {
       see: 'Discharge manifold pressure low while pumps are at rate',

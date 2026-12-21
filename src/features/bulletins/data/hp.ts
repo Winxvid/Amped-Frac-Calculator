@@ -20,7 +20,7 @@ export const HP_BULLETIN: FieldBulletin = {
     'Max pressure from rod load = max rod load ÷ plunger area. The governing limit is the lower of that value and the fluid-end max PSI. Bigger plungers make more rate and hit the rod-load ceiling sooner.',
     'Workbook fluid-end defaults used by the Rod Load & Pump Curve calculator: CAT WS255 4.5 in / 12,100 psi / 238,000 lbf; TWS 2250 4.5 in / 15,000 psi / 238,750 lbf; TWS 2500 4.5 in / 15,000 psi / 273,000 lbf; GD 2500 Q 4.5 in / 12,400 psi / 225,000 lbf; QWS 2500 4.0 or 4.5 in / 13,015 psi / 207,000 lbf; HD3000 5.0 in / 14,006 psi / 350,000 lbf. Verify the exact pump on location.',
     'Displacement uses bbl/rev = plungers × π × bore² × stroke / 38,808. Pump rate = engine RPM / (gear ratio × pinion ratio) × bbl/rev × efficiency. Pressure limit = MIN(fluid-end max PSI, available HHP × 40.8 / rate). Available HHP = engine BHP × (1 − 0.15 driveline loss).',
-    'Suction hoses ≈ ceil(max clean BPM ÷ 10). Discharge hoses ≈ ceil(max slurry BPM ÷ 15). Max rate per iron line ≈ 2 × ID² BPM.',
+    'Hose count = ceil(rate ÷ BPM per hose). 4" standards are 10 BPM suction / 15 BPM discharge. 6" is 22 / 30 BPM (2.25× area). 8" is 40 / 55 BPM (4.0× area). Derate suction 15–20% on long or low-head runs. Max rate per iron line ≈ 2 × ID² BPM. See the Suction & Discharge Hoses bulletin for velocity limits.',
     'Gear ratio = engine RPM ÷ pinion RPM. Mid-band 4th–6th gear gives the deck room to add or drop a tenth without jumping to extreme gears.',
     'Watch valve washouts (rate fade, wash noise, falling efficiency), cavitation (knock, suction collapse, erratic rate), and lube-oil temperature/pressure on every pump, every stage.',
   ],
@@ -119,7 +119,8 @@ export const HP_BULLETIN: FieldBulletin = {
     { label: 'Open HP calculators', tab: 'hp' },
     { label: 'Rod Load & Pump Curve Calculator', tab: 'hp', toolId: 'hp__rod-load-pump-curve-calculator' },
     { label: 'Stage Energy Analysis', tab: 'hp', toolId: 'hp__stage-energy-analysis' },
+    { label: 'Suction / Discharge Hose Count', tab: 'hp', toolId: 'hp__suction-discharge-hose-count' },
   ],
   keywords:
-    'hp hhp rod load plunger psi fluid end gear torque cavitation valve washout lube tws ws255 2500q',
+    'hp hhp rod load plunger psi fluid end gear torque cavitation valve washout lube tws ws255 2500q suction discharge hose 6 inch 8 inch',
 };

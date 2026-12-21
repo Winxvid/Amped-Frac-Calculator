@@ -4,15 +4,19 @@ import { ALL_TOOLS } from '../toolCatalog';
 import { diluteHcl } from '../../lib/formulas';
 import { BULLETIN_CATALOG, searchCatalog } from './catalog';
 import { FIELD_BULLETINS, searchBulletins } from './data';
-import { BULLETIN_DISCLAIMER } from './types';
+import { BULLETIN_DISCLAIMER, BULLETIN_IDS } from './types';
 import { plungerAreaIn2, rodLoadLbf } from '../hp/rodLoad';
+import { hoseVelocityFtS } from '../hp/hoseCount';
 
 describe('bulletin catalog and data integrity', () => {
-  it('covers every calculator section exactly once', () => {
-    expect(FIELD_BULLETINS).toHaveLength(8);
-    expect(BULLETIN_CATALOG).toHaveLength(8);
-    expect(FIELD_BULLETINS.map((b) => b.id)).toEqual([...CALC_TAB_IDS]);
-    expect(BULLETIN_CATALOG.map((b) => b.id)).toEqual([...CALC_TAB_IDS]);
+  it('covers every calculator section plus the dedicated hose handbook', () => {
+    expect(FIELD_BULLETINS).toHaveLength(9);
+    expect(BULLETIN_CATALOG).toHaveLength(9);
+    expect(FIELD_BULLETINS.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
+    expect(BULLETIN_CATALOG.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
+    for (const tab of CALC_TAB_IDS) {
+      expect(BULLETIN_IDS).toContain(tab);
+    }
   });
 
   it('gives every bulletin the required handbook sections and 2–4 worked examples', () => {
@@ -51,6 +55,8 @@ describe('bulletin catalog and data integrity', () => {
     expect(searchBulletins('mass balance').map((b) => b.id)).toContain('chem');
     expect(searchBulletins('bucket', 'blender').map((b) => b.id)).toEqual(['blender']);
     expect(searchBulletins('zzzz-no-match')).toEqual([]);
+    expect(searchCatalog('hose velocity').map((b) => b.id)).toContain('hoses');
+    expect(searchBulletins('17.16').map((b) => b.id)).toContain('hoses');
   });
 
   it('keeps the educational disclaimer wording available to the UI', () => {
@@ -87,5 +93,18 @@ describe('worked-example math checks', () => {
     expect(8.4 / (100 * 0.042)).toBeCloseTo(2, 10);
     expect(2581 * 42 * 1.25).toBeCloseTo(135502.5, 6);
     expect(110 * 12500 / 40.8).toBeCloseTo(33700.98, 2);
+  });
+
+  it('matches the hose bulletin velocity anchors and 100 BPM comparison', () => {
+    expect(hoseVelocityFtS(10, 4)).toBeCloseTo(10.73, 1);
+    expect(hoseVelocityFtS(15, 4)).toBeCloseTo(16.09, 1);
+    expect(hoseVelocityFtS(22, 6)).toBeCloseTo(10.49, 1);
+    const hoses = FIELD_BULLETINS.find((b) => b.id === 'hoses');
+    const compare = hoses?.examples.find((ex) => ex.id === 'hose-100-bpm-compare');
+    expect(compare?.answer).toMatch(/1 × 8" \+ 6 × 4"/);
+    expect(compare?.answer).toMatch(/1 × 8" \+ 3 × 4"/);
+    expect(hoses?.calculatorLinks.some((l) => l.toolId === 'hp__suction-discharge-hose-count')).toBe(
+      true,
+    );
   });
 });

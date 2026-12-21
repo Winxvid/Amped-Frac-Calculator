@@ -266,7 +266,7 @@ export function Dashboard() {
         <span className="bulletin-home-copy">
           <span className="bulletin-home-title">Field Bulletins</span>
           <span className="bulletin-home-sub">
-            Eight pocket handbooks — worked math, deck troubleshooting, and safety for every section.
+            Nine pocket handbooks — worked math, deck troubleshooting, and safety for every section.
           </span>
         </span>
         <span className="bulletin-home-go" aria-hidden="true">
