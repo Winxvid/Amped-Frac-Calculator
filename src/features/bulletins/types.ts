@@ -192,6 +192,8 @@ export const BULLETIN_FIGURE_IDS = [
   'head-to-psi',
   'parallel-series',
   'bucket-fill-time',
+  'acid-dilution-water',
+  'acid-spot-volume',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

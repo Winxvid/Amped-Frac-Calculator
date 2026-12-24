@@ -162,6 +162,18 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Parallel and series centrifugal arrangements with the ideal rate and head.',
     assumptions: 'Ideal case with matched pumps and no manifold loss. Real series head is lower because of friction between the pumps. Case pressure limits still apply.',
   },
+  'acid-dilution-water': {
+    title: 'A lower target strength needs more dilution water',
+    caption: 'The marked point is 750 gal of 28% acid cut to 20%, 342.4 gal of water.',
+    description: 'Dilution water versus target hydrochloric acid strength.',
+    assumptions: 'Water gal = raw gal × raw density × (raw% ÷ target% − 1) ÷ 8.34. Raw acid is 750 gal at 28% and 9.52 lb/gal. Always add acid to water.',
+  },
+  'acid-spot-volume': {
+    title: 'Spot volume follows tubing capacity, not a guessed barrel count',
+    caption: 'The marked point is 2.441 inch tubing, 8,200 ft, 47.46 barrels.',
+    description: 'Tubing capacity versus length for spotting acid.',
+    assumptions: 'Capacity in barrels = ID² × 0.0009714 × length in feet. The constant matches the wellbore calculator. Measured depth is used only when it is the length being filled.',
+  },
   'bucket-fill-time': {
     title: 'A higher clean rate fills the same catch faster',
     caption: 'The marked point is 5.00 gal at 40 BPM and 1.00 GPT, 178.6 seconds.',
@@ -650,7 +662,7 @@ function RodLoadChart() {
             px={plotX(cross, 0, psiMax)}
             py={plotY(ROD_RATING, 0, lbfMax)}
             text={`${bore.toFixed(1)} in, ${formatTick(Math.round(cross))} psi`}
-            side={bore === 4.5 ? 'right' : 'left'}
+            side="left"
             below={bore === 4.5}
           />
         );
@@ -1255,6 +1267,76 @@ function BucketFillChart() {
   );
 }
 
+function AcidDilutionChart() {
+  const pctMin = 8;
+  const pctMax = 28;
+  const waterMax = 2400;
+  const rawGal = 750;
+  const rawPct = 28;
+  const dens = 9.52;
+  const waterAt = (target: number) => (rawGal * dens * (rawPct / target - 1)) / 8.34;
+  const example = waterAt(20);
+  const series = axisTicks(8, 28, 2).map((target) => ({
+    x: plotX(target, pctMin, pctMax),
+    y: plotY(waterAt(target), 0, waterMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['acid-dilution-water'].description}
+      xTicks={axisTicks(8, 28, 4)}
+      yTicks={axisTicks(0, waterMax, 600)}
+      xMin={pctMin}
+      xMax={pctMax}
+      yMax={waterMax}
+      xTitle="Target HCl, percent"
+      yTitle="Water to add, gal"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(0, 0, waterMax) - 10} text="28% raw" />
+      <circle cx={plotX(20, pctMin, pctMax)} cy={plotY(example, 0, waterMax)} r="4" className="fig-point" />
+      <PointLabel
+        px={plotX(20, pctMin, pctMax)}
+        py={plotY(example, 0, waterMax)}
+        text={`20%, ${example.toFixed(1)} gal`}
+        side="left"
+        below
+      />
+    </ChartFrame>
+  );
+}
+
+function AcidSpotChart() {
+  const lenMax = 12000;
+  const bblMax = 80;
+  const id = 2.441;
+  const example = id * id * 0.0009714 * 8200;
+  const series = axisTicks(0, lenMax, 1000).map((len) => ({
+    x: plotX(len, 0, lenMax),
+    y: plotY(id * id * 0.0009714 * len, 0, bblMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['acid-spot-volume'].description}
+      xTicks={axisTicks(0, lenMax, 2000)}
+      yTicks={axisTicks(0, bblMax, 20)}
+      xMax={lenMax}
+      yMax={bblMax}
+      xTitle="Tubing length, ft"
+      yTitle="Capacity, bbl"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(id * id * 0.0009714 * lenMax, 0, bblMax)} text="2.441 in" />
+      <circle cx={plotX(8200, 0, lenMax)} cy={plotY(example, 0, bblMax)} r="4" className="fig-point" />
+      <PointLabel
+        px={plotX(8200, 0, lenMax)}
+        py={plotY(example, 0, bblMax)}
+        text={`8,200 ft, ${example.toFixed(2)} bbl`}
+        side="left"
+      />
+    </ChartFrame>
+  );
+}
+
 export function figureReaderText(id: BulletinFigureId, number = 1): string {
   const copy = COPY[id];
   const parts =
@@ -1290,5 +1372,7 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'head-to-psi') return <FigureShell id={id} number={number}><HeadToPsiChart /></FigureShell>;
   if (id === 'parallel-series') return <FigureShell id={id} number={number}><ParallelSeries /></FigureShell>;
   if (id === 'bucket-fill-time') return <FigureShell id={id} number={number}><BucketFillChart /></FigureShell>;
+  if (id === 'acid-dilution-water') return <FigureShell id={id} number={number}><AcidDilutionChart /></FigureShell>;
+  if (id === 'acid-spot-volume') return <FigureShell id={id} number={number}><AcidSpotChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

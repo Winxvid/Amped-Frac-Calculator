@@ -336,7 +336,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Acid and Chemical Stimulation for New Hands',
     subtitle: 'What the acids do, how to stay out of them, and when to stop',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -354,7 +354,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Running Acid Jobs',
     subtitle: 'Matrix versus fracture acid, spotting math, scale types, and mix QC',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -372,7 +372,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Acid System Selection and Placement',
     subtitle: 'Carbonate versus sandstone systems, precipitation, diverters, and balanced spots',
-    readMinutes: 14,
+    readMinutes: 12,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
