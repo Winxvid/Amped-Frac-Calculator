@@ -224,9 +224,11 @@ function plotY(value: number, min: number, max: number): number {
   return 28 + 188 - ((value - min) / (max - min)) * 188;
 }
 
-function Callout({ n, x, y }: { n: number; x: number; y: number }) {
+function Callout({ n, x, y, tx, ty }: { n: number | string; x: number; y: number; tx: number; ty: number }) {
   return (
     <g>
+      <line x1={x} y1={y} x2={tx} y2={ty} className="fig-leader" />
+      <circle cx={tx} cy={ty} r="2.2" className="fig-leader-dot" />
       <circle cx={x} cy={y} r="8" className="fig-callout" />
       <text x={x} y={y + 3.5} textAnchor="middle" className="fig-callout-num">
         {n}
@@ -235,80 +237,123 @@ function Callout({ n, x, y }: { n: number; x: number; y: number }) {
   );
 }
 
-function StrokeDrawing({ discharge }: { discharge: boolean }) {
-  const marker = discharge ? 'flow-discharge' : 'flow-suction';
-  const plungerX = discharge ? 196 : 168;
-  const rodEnd = discharge ? 132 : 112;
-  const crossX = discharge ? 118 : 98;
-  const suctionValveY = discharge ? 188 : 172;
-  const dischargeValveY = discharge ? 62 : 78;
+function Spring({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
+  const top = Math.min(y1, y2);
+  const height = Math.abs(y2 - y1);
+  const steps = 5;
+  let d = `M${x} ${top}`;
+  for (let i = 0; i < steps; i++) {
+    const y = top + ((i + 0.5) * height) / steps;
+    d += ` L${x + (i % 2 === 0 ? 5 : -5)} ${y}`;
+  }
+  d += ` L${x} ${top + height}`;
+  return <path d={d} className="fig-spring" />;
+}
+
+function PumpSection({
+  discharge,
+  callouts,
+  markers,
+  markerId,
+}: {
+  discharge: boolean;
+  callouts: boolean;
+  markers?: boolean;
+  markerId: string;
+}) {
+  const crankX = discharge ? 86 : 58;
+  const crossX = discharge ? 136 : 104;
+  const plungerLeft = discharge ? 228 : 176;
+  const plungerRight = plungerLeft + 112;
+  const suctionLift = discharge ? 0 : 16;
+  const dischargeLift = discharge ? 16 : 0;
+  const suctionValveY = 216 - suctionLift;
+  const dischargeValveY = 106 - dischargeLift;
   return (
-    <svg viewBox="0 0 440 304" role="img" aria-label={discharge ? 'Discharge stroke section' : 'Suction stroke section'}>
-      <text x="220" y="18" textAnchor="middle" className="fig-label">
-        {discharge ? 'Discharge stroke: plunger forward' : 'Suction stroke: plunger retracted'}
+    <svg viewBox="0 0 560 372" role="img" aria-label={discharge ? 'Discharge stroke section' : 'Suction stroke section'}>
+      <text x="280" y="18" textAnchor="middle" className="fig-label">
+        {discharge ? 'Discharge stroke: plunger advanced into the bore' : 'Suction stroke: plunger retracted'}
       </text>
-      <rect x="16" y="96" width="132" height="100" className="fig-housing" />
-      <circle cx="58" cy="146" r="24" className="fig-part" />
-      <circle cx="58" cy="146" r="5" className="fig-solid" />
-      <line x1="58" y1="146" x2={rodEnd} y2="146" className="fig-rod" />
-      <rect x={crossX} y="128" width="30" height="36" className="fig-part" />
-      <line x1="148" y1="112" x2="236" y2="112" className="fig-stay" />
-      <line x1="148" y1="180" x2="236" y2="180" className="fig-stay" />
-      <rect x="150" y="138" width="70" height="16" className="fig-rod-fill" />
-      <rect x={plungerX} y="132" width="86" height="28" className="fig-plunger" />
-      <rect x="236" y="88" width="168" height="128" className="fig-housing" />
-      <rect x="226" y="128" width="20" height="36" className="fig-gland" />
-      <rect x="276" y="136" width="92" height="20" className="fig-bore" />
-      <rect x="292" y="36" width="56" height="16" className="fig-part" />
-      <path d={`M320 52 V${dischargeValveY}`} className="fig-spring" />
-      <rect x="300" y={dischargeValveY} width="40" height="12" className={discharge ? 'fig-valve-open' : 'fig-valve-shut'} />
-      <polygon points="300,96 340,96 332,106 308,106" className="fig-seat" />
-      <rect x="292" y="236" width="56" height="16" className="fig-part" />
-      <path d={`M320 236 V${suctionValveY + 12}`} className="fig-spring" />
-      <rect x="300" y={suctionValveY} width="40" height="12" className={discharge ? 'fig-valve-shut' : 'fig-valve-open'} />
-      <polygon points="300,196 340,196 332,186 308,186" className="fig-seat" />
-      <rect x="276" y="256" width="96" height="18" className="fig-manifold" />
-      <path d="M348 56 H392" className="fig-hp" />
-      <rect x="392" y="48" width="36" height="16" className="fig-part" />
+      <rect x="16" y="118" width="156" height="112" className="fig-housing" />
+      <circle cx={crankX} cy="174" r="28" className="fig-part" />
+      <circle cx={crankX} cy="174" r="6" className="fig-solid" />
+      <circle cx={crankX + 22} cy="174" r="5" className="fig-solid" />
+      <line x1={crankX + 22} y1="174" x2={crossX} y2="174" className="fig-rod" />
+      <rect x={crossX} y="154" width="34" height="40" className="fig-part" />
+      <line x1="172" y1="136" x2="248" y2="136" className="fig-stay" />
+      <line x1="172" y1="212" x2="248" y2="212" className="fig-stay" />
+      <rect x={crossX + 34} y="166" width={plungerLeft - (crossX + 34)} height="16" className="fig-rod-fill" />
+      <rect x="248" y="78" width="196" height="196" className="fig-housing" />
+      <rect x="236" y="156" width="28" height="36" className="fig-gland" />
+      <rect x="248" y="160" width="18" height="28" className="fig-packing" />
+      <rect x="266" y="158" width="150" height="32" className="fig-bore" />
+      <rect x={plungerLeft} y="162" width={plungerRight - plungerLeft} height="24" className="fig-plunger" />
+      <rect x="318" y="42" width="52" height="16" className="fig-part" />
+      <Spring x={344} y1={58} y2={dischargeValveY} />
+      <rect x="324" y={dischargeValveY} width="40" height="12" rx="1" className={discharge ? 'fig-valve-open' : 'fig-valve-shut'} />
+      <polygon points="322,118 366,118 356,132 332,132" className="fig-seat" />
+      <path d="M344 132 V158" className="fig-bore-line" />
+      <rect x="318" y="292" width="52" height="16" className="fig-part" />
+      <Spring x={344} y1={suctionValveY + 12} y2={292} />
+      <rect x="324" y={suctionValveY} width="40" height="12" rx="1" className={discharge ? 'fig-valve-shut' : 'fig-valve-open'} />
+      <polygon points="322,228 366,228 356,242 332,242" className="fig-seat" />
+      <path d="M344 190 V228" className="fig-bore-line" />
+      <rect x="300" y="312" width="96" height="22" className="fig-manifold" />
+      <path d="M344 242 V312" className="fig-bore-line" />
+      <rect x="444" y="86" width="18" height="56" className="fig-bore" />
+      <path d="M366 100 H444" className="fig-bore-line" />
       {discharge ? (
-        <path d="M330 168 V70 H388" className="fig-flow" markerEnd={`url(#${marker})`} />
+        <path d="M318 174 H344 V112 H430" className="fig-flow" markerEnd={`url(#${markerId})`} />
       ) : (
-        <path d="M324 256 V204 H312" className="fig-flow" markerEnd={`url(#${marker})`} />
+        <path d="M348 323 V250 H344 V174 H300" className="fig-flow" markerEnd={`url(#${markerId})`} />
       )}
       <defs>
-        <marker id={marker} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <marker id={markerId} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
           <path d="M0 0 L7 3.5 L0 7 Z" className="fig-flow-head" />
         </marker>
       </defs>
-      {!discharge ? (
+      {callouts ? (
         <>
-          <Callout n={1} x={58} y={88} />
-          <Callout n={2} x={92} y={128} />
-          <Callout n={3} x={112} y={112} />
-          <Callout n={4} x={168} y={124} />
-          <Callout n={5} x={196} y={100} />
-          <Callout n={6} x={188} y={176} />
-          <Callout n={7} x={236} y={112} />
-          <Callout n={8} x={392} y={100} />
-          <Callout n={9} x={368} y={168} />
-          <Callout n={10} x={268} y={214} />
-          <Callout n={11} x={276} y={64} />
-          <Callout n={12} x={248} y={268} />
-          <Callout n={13} x={416} y={36} />
-          <Callout n={14} x={360} y={244} />
+          <Callout n={1} x={36} y={96} tx={crankX} ty={174} />
+          <Callout n={2} x={92} y={96} tx={(crankX + 22 + crossX) / 2} ty={174} />
+          <Callout n={3} x={128} y={96} tx={crossX + 16} ty={174} />
+          <Callout n={4} x={176} y={96} tx={168} ty={174} />
+          <Callout n={5} x={168} y={268} tx={200} ty={212} />
+          <Callout n={6} x={236} y={268} tx={214} ty={174} />
+          <Callout n={7} x={214} y={132} tx={252} ty={174} />
+          <Callout n={8} x={430} y={64} tx={430} ty={200} />
+          <Callout n={9} x={408} y={250} tx={392} ty={174} />
+          <Callout n={10} x={292} y={268} tx={344} ty={206} />
+          <Callout n={11} x={292} y={64} tx={344} ty={112} />
+          <Callout n={12} x={286} y={348} tx={348} ty={323} />
+          <Callout n={13} x={500} y={64} tx={453} ty={100} />
+          <Callout n={14} x={392} y={36} tx={344} ty={50} />
         </>
       ) : null}
-      <text x="82" y="214" textAnchor="middle" className="fig-small">
-        Power end
-      </text>
-      <text x="348" y="228" textAnchor="middle" className="fig-small">
-        Fluid end
-      </text>
-      <text x="220" y="296" textAnchor="middle" className="fig-small">
-        {discharge ? 'Suction valve seated. Discharge valve lifted off its seat.' : 'Suction valve lifted off its seat. Discharge valve seated.'}
+      {markers ? (
+        <>
+          <Callout n="A" x={214} y={132} tx={257} ty={174} />
+          <Callout n="B" x={250} y={268} tx={214} ty={174} />
+          <Callout n="C" x={318} y={268} tx={344} ty={234} />
+          <Callout n="D" x={292} y={64} tx={344} ty={124} />
+          <Callout n="E" x={448} y={250} tx={392} ty={174} />
+          <Callout n="F" x={400} y={36} tx={344} ty={50} />
+          <Callout n="G" x={188} y={268} tx={210} ty={212} />
+        </>
+      ) : null}
+      <text x="94" y="248" textAnchor="middle" className="fig-small">Power end</text>
+      <text x="400" y="286" textAnchor="middle" className="fig-small">Fluid end</text>
+      <text x="280" y="362" textAnchor="middle" className="fig-small">
+        {discharge
+          ? 'Suction valve seated. Discharge valve lifted. Flow leaves through the open discharge valve.'
+          : 'Suction valve lifted. Discharge valve seated. Flow enters through the open suction valve.'}
       </text>
     </svg>
   );
+}
+
+function StrokeDrawing({ discharge }: { discharge: boolean }) {
+  return <PumpSection discharge={discharge} callouts={!discharge} markerId={discharge ? 'flow-discharge' : 'flow-suction'} />;
 }
 
 function Cutaway() {
@@ -351,38 +396,44 @@ function PartsTable() {
 }
 
 function FluidPath() {
-  const top = [
-    { x: 12, label: 'Tanks' },
-    { x: 92, label: 'Blender' },
-    { x: 172, label: 'Suction' },
-    { x: 252, label: 'Pump' },
-    { x: 332, label: 'Check' },
-  ];
   return (
-    <svg viewBox="0 0 440 242" role="img" aria-label={COPY['fluid-path'].description}>
-      <text x="16" y="28" className="fig-small">Low pressure, dashed</text>
-      <text x="250" y="28" className="fig-small">High pressure, solid</text>
-      <path d="M64 62 H92 M144 62 H172 M224 62 H252" className="fig-lp" />
-      <path d="M304 62 H332" className="fig-hp" />
-      <path d="M384 62 H412 V128 H384" className="fig-hp" />
-      <path d="M332 128 H292" className="fig-hp" />
-      {top.map((node) => (
-        <g key={node.label}>
-          <rect x={node.x} y="44" width="52" height="36" rx="3" className="fig-equip" />
-          <text x={node.x + 26} y="66" textAnchor="middle" className="fig-small">{node.label}</text>
-        </g>
-      ))}
-      <rect x="332" y="110" width="52" height="36" rx="3" className="fig-equip" />
-      <text x="358" y="132" textAnchor="middle" className="fig-small">Missile</text>
-      <rect x="240" y="110" width="52" height="36" rx="3" className="fig-equip" />
-      <text x="266" y="132" textAnchor="middle" className="fig-small">Wellhead</text>
-      <path d="M358 80 V110" className="fig-hp" />
-      <path d="M278 80 V98 H250" className="fig-relief" />
-      <text x="366" y="100" className="fig-small">Bleed-off</text>
-      <text x="214" y="96" className="fig-small">Relief</text>
-      <text x="220" y="188" textAnchor="middle" className="fig-small">Check valve stops well pressure from feeding back through a stopped pump.</text>
-      <text x="220" y="206" textAnchor="middle" className="fig-small">Bleed-off and relief are shown in general. The site layout controls.</text>
-      <text x="220" y="224" textAnchor="middle" className="fig-small">Stay clear while either side can still hold pressure.</text>
+    <svg viewBox="0 0 560 292" role="img" aria-label={COPY['fluid-path'].description}>
+      <text x="16" y="18" className="fig-small">Low pressure, dashed</text>
+      <text x="300" y="18" className="fig-small">High pressure, solid</text>
+      <ellipse cx="46" cy="52" rx="24" ry="9" className="fig-equip" />
+      <path d="M22 52 V88 Q46 100 70 88 V52" className="fig-equip" />
+      <text x="46" y="118" textAnchor="middle" className="fig-small">Tanks</text>
+      <path d="M70 74 H98" className="fig-lp" />
+      <path d="M110 46 H154 L144 86 H120 Z" className="fig-equip" />
+      <rect x="118" y="86" width="26" height="14" className="fig-equip" />
+      <text x="132" y="118" textAnchor="middle" className="fig-small">Blender</text>
+      <path d="M154 74 H184" className="fig-lp" />
+      <rect x="184" y="66" width="58" height="16" rx="8" className="fig-equip" />
+      <text x="213" y="104" textAnchor="middle" className="fig-small">Suction</text>
+      <path d="M242 74 H268" className="fig-lp" />
+      <rect x="268" y="52" width="38" height="44" className="fig-housing" />
+      <rect x="306" y="60" width="30" height="28" className="fig-housing" />
+      <circle cx="287" cy="74" r="8" className="fig-part" />
+      <text x="302" y="132" textAnchor="middle" className="fig-small">Pump</text>
+      <path d="M336 74 H364" className="fig-hp" />
+      <polygon points="364,62 364,86 388,74" className="fig-equip" />
+      <line x1="388" y1="60" x2="388" y2="88" className="fig-axis" />
+      <text x="376" y="108" textAnchor="middle" className="fig-small">Check</text>
+      <path d="M388 74 H470 V168 H430" className="fig-hp" />
+      <rect x="348" y="160" width="82" height="16" rx="8" className="fig-equip" />
+      <text x="389" y="196" textAnchor="middle" className="fig-small">Missile</text>
+      <path d="M348 168 H254" className="fig-hp" />
+      <rect x="236" y="150" width="18" height="40" className="fig-equip" />
+      <path d="M226 150 H264 L256 132 H234 Z" className="fig-equip" />
+      <rect x="242" y="190" width="6" height="16" className="fig-equip" />
+      <text x="245" y="222" textAnchor="middle" className="fig-small">Wellhead</text>
+      <path d="M430 74 V96" className="fig-hp" />
+      <text x="478" y="108" className="fig-small">Bleed-off</text>
+      <path d="M302 96 V118" className="fig-relief" />
+      <text x="318" y="114" className="fig-small">Relief</text>
+      <text x="280" y="248" textAnchor="middle" className="fig-small">The check valve stops well pressure from feeding back through a stopped pump.</text>
+      <text x="280" y="266" textAnchor="middle" className="fig-small">Bleed-off and relief are shown in general. The site layout controls.</text>
+      <text x="280" y="284" textAnchor="middle" className="fig-small">Stay clear while either side can still hold pressure.</text>
     </svg>
   );
 }
@@ -502,13 +553,13 @@ function RodLoadChart() {
       <text x={plotX(400, 0, psiMax)} y={plotY(300000, 0, lbfMax)} className="fig-small">
         Over rating
       </text>
-      <text x={plotX(9000, 0, psiMax)} y={plotY(70000, 0, lbfMax)} className="fig-small">
+      <text x={plotX(10400, 0, psiMax)} y={plotY(62000, 0, lbfMax)} className="fig-small">
         5.0 in at {formatTick(Math.round(rodLoadPressurePsi(5, ROD_RATING)))} psi
       </text>
-      <text x={plotX(9000, 0, psiMax)} y={plotY(48000, 0, lbfMax)} className="fig-small">
+      <text x={plotX(10400, 0, psiMax)} y={plotY(40000, 0, lbfMax)} className="fig-small">
         4.5 in at {formatTick(Math.round(rodLoadPressurePsi(4.5, ROD_RATING)))} psi
       </text>
-      <text x={plotX(9000, 0, psiMax)} y={plotY(26000, 0, lbfMax)} className="fig-small">
+      <text x={plotX(10400, 0, psiMax)} y={plotY(18000, 0, lbfMax)} className="fig-small">
         4.0 in: no cross on scale
       </text>
     </ChartFrame>
@@ -552,7 +603,11 @@ function HhpChart() {
         return (
           <g key={hhp}>
             <path d={linePath(points)} className={styles[index]} />
-            <text x="378" y={48 + index * 14} className="fig-small">
+            <text
+              x={plotX(index === 1 ? 7000 : 5000, psiMin, psiMax)}
+              y={plotY(rateAtConstantHhp(hhp, index === 1 ? 7000 : 5000) + (index === 0 ? -4.6 : index === 2 ? 3.6 : 3.4), 0, bpmMax)}
+              className="fig-small fig-curve-label"
+            >
               {formatTick(hhp)} HHP
             </text>
           </g>
@@ -583,7 +638,7 @@ function HhpChart() {
       <text x={plotX(4200, psiMin, psiMax)} y={plotY(26.2, 0, bpmMax)} className="fig-small">
         Horsepower-limited
       </text>
-      <text x={plotX(12320, psiMin, psiMax)} y={plotY(18, 0, bpmMax)} className="fig-small">
+      <text x={plotX(12440, psiMin, psiMax)} y={plotY(3.2, 0, bpmMax)} className="fig-small">
         Over pressure
       </text>
     </ChartFrame>
@@ -623,7 +678,7 @@ function RippleChart() {
       <text x={plotX(8, 0, 360)} y={plotY(112, yMin, yMax)} className="fig-small">
         Quintuplex, solid
       </text>
-      <text x={plotX(168, 0, 360)} y={plotY(94, yMin, yMax)} className="fig-small">
+      <text x={plotX(12, 0, 360)} y={plotY(76, yMin, yMax)} className="fig-small">
         Average 100%
       </text>
     </ChartFrame>
@@ -659,7 +714,7 @@ function RateSpeedChart() {
         );
       })}
       <circle cx={plotX(180, 0, rpmMax)} cy={plotY(RATE_180, 0, bpmMax)} r="4" className="fig-point" />
-      <text x={plotX(180, 0, rpmMax) - 8} y={plotY(RATE_180, 0, bpmMax) - 8} textAnchor="end" className="fig-small">
+      <text x={plotX(180, 0, rpmMax) + 8} y={plotY(6.2, 0, bpmMax)} className="fig-small">
         180 rpm, {RATE_180.toFixed(1)} BPM
       </text>
     </ChartFrame>
@@ -668,41 +723,21 @@ function RateSpeedChart() {
 
 function FailureMap() {
   const marks = [
-    ['A', 78, 'Packing: hot, leaking, or dry'],
-    ['B', 108, 'Plunger: scored or tapered'],
-    ['C', 168, 'Suction seat: washed'],
-    ['D', 214, 'Discharge seat: washed or stuck'],
-    ['E', 250, 'Bore intersection: crack or wash'],
-    ['F', 292, 'Cover seal: weep'],
-    ['G', 330, 'Stay rod: loose or broken'],
+    ['A', 'Packing: hot, leaking, or dry'],
+    ['B', 'Plunger: scored or tapered'],
+    ['C', 'Suction seat: washed'],
+    ['D', 'Discharge seat: washed or stuck'],
+    ['E', 'Bore intersection: crack or wash'],
+    ['F', 'Cover seal: weep'],
+    ['G', 'Stay rod: loose or broken'],
   ] as const;
   return (
     <div>
-      <svg viewBox="0 0 400 210" role="img" aria-label={COPY['failure-map'].description}>
-        <rect x="36" y="58" width="250" height="100" className="fig-housing" />
-        <rect x="70" y="96" width="150" height="24" className="fig-bore" />
-        <rect x="48" y="90" width="22" height="36" className="fig-gland" />
-        <rect x="150" y="28" width="36" height="30" className="fig-part" />
-        <rect x="150" y="158" width="36" height="30" className="fig-part" />
-        <line x1="28" y1="48" x2="28" y2="168" className="fig-stay" />
-        {marks.map(([letter, x]) => {
-          const y = letter === 'D' ? 42 : letter === 'C' ? 174 : letter === 'G' ? 48 : letter === 'F' ? 108 : 108;
-          const cx = letter === 'G' ? 28 : letter === 'D' ? 168 : letter === 'F' ? 286 : x;
-          return (
-            <g key={letter}>
-              <circle cx={cx} cy={y} r="9" className="fig-callout" />
-              <text x={cx} y={y + 4} textAnchor="middle" className="fig-callout-num">
-                {letter}
-              </text>
-            </g>
-          );
-        })}
-        <text x="160" y="200" textAnchor="middle" className="fig-small">
-          Fluid end, after isolation and bleed
-        </text>
-      </svg>
+      <div className="fig-failure-map">
+        <PumpSection discharge={false} callouts={false} markers markerId="flow-failure" />
+      </div>
       <ul className="manual-figure-legend">
-        {marks.map(([letter, , text]) => (
+        {marks.map(([letter, text]) => (
           <li key={letter}>
             <strong>{letter}.</strong> {text}
           </li>

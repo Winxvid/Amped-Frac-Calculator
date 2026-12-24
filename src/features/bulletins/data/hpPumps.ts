@@ -863,7 +863,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Suction pulsation is the other source of shake. A suction dampener is there to reduce that pulse. A dampener that is flat, or a charge that cannot keep the manifold full, lets the pulse and the knock grow. The sources support the link between flow variation and vibration. They do not give a harmonic frequency for a pad, so this manual does not invent one. If the iron is shaking, drop rate, check suction and restraints, and follow the site procedure.',
+          text: 'Suction pulsation is the other source of shake. A suction dampener is there to reduce that pulse. A dampener that is flat, or a charge that cannot keep the manifold full, lets the pulse and the knock grow. If the iron is shaking, drop rate, check suction and restraints, and follow the site procedure.',
         },
       ],
     },

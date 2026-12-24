@@ -6,7 +6,7 @@
   margin: 0 0 18px;
   padding: 16px 16px 14px;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--fig-green, #0f6b3c);
+  border-left: 4px solid #4c3d6b;
   background: var(--card);
 }
 .bulletin-manual .manual-kicker {
@@ -47,6 +47,15 @@
 }
 .bulletin-manual .manual-critical {
   margin: 0 0 16px;
+}
+.bulletin-manual .manual-section,
+.bulletin-manual .manual-figure,
+.bulletin-manual .bulletin-tldr,
+.bulletin-manual #bulletin-examples,
+.bulletin-manual #bulletin-safety,
+.bulletin-manual #bulletin-trouble,
+.bulletin-manual #bulletin-self-check {
+  scroll-margin-top: 96px;
 }
 .bulletin-manual .manual-section {
   margin: 0 0 28px;
@@ -109,16 +118,18 @@
   margin: 0;
 }
 .manual-figure {
-  --fig-green: #0f6b3c;
-  --fig-blue: #1a4f86;
+  --fig-ink: #1c1c1e;
+  --fig-purple: #4c3d6b;
+  --fig-muted: #5c5c62;
   --fig-warn: #8f1d1d;
   --fig-grid: color-mix(in srgb, var(--text) 18%, transparent);
   margin: 18px 0 22px;
   max-width: 52rem;
 }
 html[data-theme='dark'] .manual-figure {
-  --fig-green: #8ee0b0;
-  --fig-blue: #9ec4f2;
+  --fig-ink: #f4f4f5;
+  --fig-purple: #c4b5e0;
+  --fig-muted: #c8c8ce;
   --fig-warn: #f0b0b0;
 }
 .manual-figure figcaption {
@@ -156,6 +167,19 @@ html[data-theme='dark'] .manual-figure {
   display: grid;
   gap: 14px;
 }
+@media (max-width: 640px) {
+  .manual-figure-plot:has(.fig-strokes),
+  .manual-figure-plot:has(.fig-failure-map) {
+    overflow-x: auto;
+  }
+  .fig-strokes svg,
+  .fig-failure-map,
+  .fig-failure-map svg {
+    width: 540px;
+    max-width: none;
+    min-width: 540px;
+  }
+}
 .manual-figure .fig-label,
 .manual-figure .fig-small,
 .manual-figure .fig-tick,
@@ -181,12 +205,12 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-line-a {
   fill: none;
-  stroke: var(--fig-green);
+  stroke: var(--fig-purple);
   stroke-width: 2.4;
 }
 .manual-figure .fig-line-b {
   fill: none;
-  stroke: var(--fig-blue);
+  stroke: var(--fig-ink);
   stroke-width: 2;
   stroke-dasharray: 6 3;
 }
@@ -204,7 +228,7 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-ceiling {
   fill: none;
-  stroke: var(--fig-blue);
+  stroke: var(--fig-ink);
   stroke-width: 1.6;
   stroke-dasharray: 2 2;
 }
@@ -212,7 +236,7 @@ html[data-theme='dark'] .manual-figure {
   fill: color-mix(in srgb, var(--fig-warn) 16%, transparent);
 }
 .manual-figure .fig-hhp-band {
-  fill: color-mix(in srgb, var(--fig-green) 14%, transparent);
+  fill: color-mix(in srgb, var(--fig-purple) 14%, transparent);
 }
 .manual-figure .fig-point {
   fill: var(--fig-warn);
@@ -228,10 +252,34 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-solid { fill: var(--text); }
 .manual-figure .fig-rod,
-.manual-figure .fig-spring {
+.manual-figure .fig-spring,
+.manual-figure .fig-leader,
+.manual-figure .fig-bore-line {
   fill: none;
   stroke: var(--text);
-  stroke-width: 2;
+  stroke-width: 1.2;
+}
+.manual-figure .fig-leader-dot { fill: var(--text); }
+.manual-figure .fig-packing {
+  fill: color-mix(in srgb, var(--fig-muted) 35%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.fig-failure-map {
+  position: relative;
+}
+.manual-figure .fig-failure-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.manual-figure .fig-curve-label {
+  paint-order: stroke fill;
+  stroke: var(--card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 .manual-figure .fig-stay {
   fill: none;
@@ -240,12 +288,12 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-rod-fill,
 .manual-figure .fig-plunger {
-  fill: color-mix(in srgb, var(--fig-blue) 18%, var(--card));
+  fill: color-mix(in srgb, var(--fig-purple) 16%, var(--card));
   stroke: var(--text);
   stroke-width: 1.2;
 }
 .manual-figure .fig-gland {
-  fill: color-mix(in srgb, var(--fig-green) 22%, var(--card));
+  fill: color-mix(in srgb, var(--fig-muted) 22%, var(--card));
   stroke: var(--text);
   stroke-width: 1.2;
 }
@@ -256,7 +304,7 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-valve-open {
   fill: var(--card);
-  stroke: var(--fig-green);
+  stroke: var(--fig-purple);
   stroke-width: 1.6;
 }
 .manual-figure .fig-valve-shut {
@@ -276,18 +324,18 @@ html[data-theme='dark'] .manual-figure {
 }
 .manual-figure .fig-flow {
   fill: none;
-  stroke: var(--fig-blue);
+  stroke: var(--fig-ink);
   stroke-width: 1.8;
 }
-.manual-figure .fig-flow-head { fill: var(--fig-blue); }
+.manual-figure .fig-flow-head { fill: var(--fig-purple); }
 .manual-figure .fig-callout {
-  fill: var(--fig-green);
+  fill: var(--fig-purple);
   stroke: var(--card);
   stroke-width: 1;
 }
 .manual-figure .fig-lp {
   fill: none;
-  stroke: var(--fig-blue);
+  stroke: var(--fig-ink);
   stroke-width: 1.6;
   stroke-dasharray: 5 3;
 }
@@ -303,19 +351,22 @@ html[data-theme='dark'] .manual-figure {
   stroke-dasharray: 3 2;
 }
 .manual-figure .fig-bar {
-  fill: color-mix(in srgb, var(--fig-blue) 55%, var(--card));
-  stroke: var(--fig-blue);
+  fill: color-mix(in srgb, var(--fig-muted) 45%, var(--card));
+  stroke: var(--fig-ink);
 }
 .manual-figure .fig-bar-on {
-  fill: color-mix(in srgb, var(--fig-green) 55%, var(--card));
-  stroke: var(--fig-green);
+  fill: color-mix(in srgb, var(--fig-purple) 45%, var(--card));
+  stroke: var(--fig-purple);
 }
+.bulletin-manual .manual-section .manual-figure-caption,
+.bulletin-manual .manual-section .manual-figure-note,
+.bulletin-manual .manual-section .manual-figure-desc,
 .manual-figure-caption,
 .manual-figure-note,
 .manual-figure-desc {
   margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--text2);
 }
 .manual-figure-desc {
@@ -361,6 +412,9 @@ html[data-theme='dark'] .manual-figure {
   vertical-align: top;
   color: var(--text);
 }
+.manual-figure-table {
+  overflow-x: auto;
+}
 .bulletin-manual .manual-parts caption {
   caption-side: top;
   text-align: left;
@@ -394,14 +448,17 @@ html[data-theme='dark'] .manual-figure {
   margin: 0 0 12px;
 }
 @media (max-width: 420px) {
-  .bulletin-manual .tbl,
-  .bulletin-manual .tbl thead,
-  .bulletin-manual .tbl tbody,
-  .bulletin-manual .tbl th,
-  .bulletin-manual .tbl td,
-  .bulletin-manual .tbl tr {
+  .bulletin-manual .tbl:not(.manual-parts),
+  .bulletin-manual .tbl:not(.manual-parts) thead,
+  .bulletin-manual .tbl:not(.manual-parts) tbody,
+  .bulletin-manual .tbl:not(.manual-parts) th,
+  .bulletin-manual .tbl:not(.manual-parts) td,
+  .bulletin-manual .tbl:not(.manual-parts) tr {
     display: block;
     width: 100%;
+  }
+  .bulletin-manual .manual-parts {
+    min-width: 34rem;
   }
   .bulletin-manual .tbl thead {
     position: absolute;
