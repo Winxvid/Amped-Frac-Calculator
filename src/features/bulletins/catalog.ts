@@ -84,12 +84,12 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender',
     title: 'Blender Ops, Timed Bucket Tests & Suction Management',
     subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
       'Estimated bucket time (sec) = 60 × gallons filled ÷ (clean BPM × 0.042 × GPT).',
-      'New fine adjust = old fine adjust × estimated time ÷ actual time. Fast buckets mean the pump is over-delivering.',
+      'New efficiency = current efficiency × estimated time ÷ actual time. A fast bucket means the pump is over-delivering.',
       'Keep suction pressure healthy. A starving blender cavitates, loses rate, and sends air to the frac pumps.',
     ],
     keywords: 'blender bucket test fine adjust suction discharge cavitation tub density gpm gpt error',
@@ -233,7 +233,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     accentSoft: '#ede9fe',
     tldr: [
       'The blender pulls fluid from the tanks, adds chemical and sand, and feeds the high-pressure pumps.',
-      'Suction hoses must stay flooded. Owner rates: 4" 10 BPM, 6" 22 BPM, 8" 40 BPM on suction.',
+      'Suction hoses must stay flooded. Hose-count rates are 4 inch 10 BPM, 6 inch 22 BPM, and 8 inch 40 BPM on suction.',
       'Never put a hand on a hydraulic leak, and never open a radioactive densometer source.',
     ],
     keywords: 'blender aux green hat suction discharge hose centrifugal densometer silica sand screw tub agitator',
@@ -252,7 +252,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     tldr: [
       'Size suction and discharge independently with the hose rates on the hose-count card, then derate long or low-head suction runs.',
       'Centrifugal cavitation shows up as falling boost, noise, and air to the frac pumps. Restore suction before you chase rate.',
-      'Calibrate screws and additive pumps for the material actually on location. A bucket test beats a guessed fine-adjust.',
+      'Calibrate screws and additive pumps for the material actually on location. A bucket test beats a guessed efficiency.',
     ],
     keywords: 'blender experienced suction derate cavitation bucket test screw ppr coriolis turbine hydraulic silica',
   },

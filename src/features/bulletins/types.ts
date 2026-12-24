@@ -187,6 +187,11 @@ export const BULLETIN_FIGURE_IDS = [
   'hydrostatic-depth',
   'capacity-length',
   'hhp-versus-rate',
+  'blender-flow',
+  'hose-velocity',
+  'head-to-psi',
+  'parallel-series',
+  'bucket-fill-time',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

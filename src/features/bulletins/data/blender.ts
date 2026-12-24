@@ -8,393 +8,338 @@ export const BLENDER_BULLETIN: FieldBulletin = {
   sectionLabel: 'Blender',
   title: 'Blender Ops, Timed Bucket Tests & Suction Management',
   subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
-  readMinutes: 5,
+  readMinutes: 15,
   accent: '#5b21b6',
   accentSoft: '#ede9fe',
+  presentation: 'manual',
+  outcomes: [
+    'Calculate the stopwatch time a catch should take at the current clean rate and setpoint.',
+    'Read the new efficiency from a timed catch and repeat the catch after the change.',
+    'Recognize a starving blender before the high-pressure pumps lose prime.',
+  ],
   tldr: [
-    'Estimated bucket time (sec) = 60 × gallons filled ÷ (clean BPM × 0.042 × GPT).',
-    'New fine adjust = old fine adjust × estimated time ÷ actual time. Fast buckets mean the pump is over-delivering.',
-    'Keep suction pressure healthy. A starving blender cavitates, loses rate, and sends air to the frac pumps.'
+    'Estimated bucket time in seconds is 60 times gallons filled, divided by clean BPM times 0.042 times GPT.',
+    'New efficiency equals current efficiency times estimated time divided by actual time. A fast bucket means the pump is over-delivering.',
+    'Keep suction pressure healthy. A starving blender cavitates, loses rate, and sends air to the frac pumps.',
   ],
   concepts: [
-    'A timed bucket test measures how long the additive pump takes to fill a known volume. Compare that stopwatch time to the theoretical time for the current rate and GPT.',
-    'Theoretical GPM = clean BPM × 0.042 × GPT × (efficiency ÷ 100). At 100% efficiency, 50 BPM and 2.0 GPT is 4.2 GPM.',
-    'Percent error = (estimated time ÷ actual time − 1) × 100. A positive error means the bucket filled faster than estimated, so the pump is running rich.',
-    'Fine adjust is a multiplier on the chemical pump. If the last test was fast, lower the fine adjust: new FA = old FA × estimated ÷ actual.',
-    'The blender sits between the hydration/suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps. Size suction for about 10.7 ft/s: 10 BPM on 4", 22 BPM on 6", 40 BPM on 8". Derate 15–20% on long or low-head runs.',
-    'Watch tub level and slurry density together. A falling tub with a steady dirty rate usually means suction is not keeping up, not that the well suddenly took more fluid.'
-  ],
-  examples: [
-    {
-      id: 'bl-bucket-time',
-      title: 'Estimated bucket-test time',
-      scenario:
-        'Clay stabilizer is set at 1.00 GPT. You will fill 5.00 gal at 34.5 BPM clean. How long should the bucket take?',
-      formula: 'Time (sec) = 60 × gallons ÷ (BPM × 0.042 × GPT)',
-      steps: [
-        { label: 'Step 1 — Target GPM', detail: '34.5 × 0.042 × 1.00 = 1.449 GPM.' },
-        { label: 'Step 2 — Minutes to fill 5 gal', detail: '5 ÷ 1.449 = 3.4507 min.' },
-        { label: 'Step 3 — Seconds', detail: '3.4507 × 60 = 207.04 sec.' }
-      ],
-      answer: '207.0 seconds estimated fill time',
-    },
-    {
-      id: 'bl-error-fa',
-      title: 'Percent error and new fine adjust',
-      scenario:
-        'Estimated time was 207.0 sec and the bucket actually filled in 200 sec. Old fine adjust is 1.00. Find % error and the new fine adjust.',
-      formula:
-        '% Error = (Estimated ÷ Actual − 1) × 100. New FA = Old FA × Estimated ÷ Actual.',
-      steps: [
-        { label: 'Step 1 — Time ratio', detail: '207.0 ÷ 200 = 1.035.' },
-        { label: 'Step 2 — Percent error', detail: '(1.035 − 1) × 100 = 3.50%.' },
-        { label: 'Step 3 — New fine adjust', detail: '1.00 × 207.0 ÷ 200 = 1.035. This is the same estimated ÷ actual multiplier the Blender bucket-test card uses for new efficiency.' }
-      ],
-      answer: '3.50% error; new fine adjust 1.035',
-    },
-    {
-      id: 'bl-fr-bucket',
-      title: 'FR bucket test with a fine-adjust update',
-      scenario:
-        'FR setpoint is 1.25 GPT, fill volume 4.00 gal, clean rate 25.0 BPM, actual time 188 sec, old fine adjust 1.01.',
-      formula: 'Estimated sec = 60 × gal ÷ (BPM × 0.042 × GPT). New FA = Old FA × est ÷ actual.',
-      steps: [
-        { label: 'Step 1 — Target GPM', detail: '25 × 0.042 × 1.25 = 1.3125 GPM.' },
-        { label: 'Step 2 — Estimated time', detail: '60 × 4 ÷ 1.3125 = 182.86 sec.' },
-        { label: 'Step 3 — New fine adjust', detail: '1.01 × 182.86 ÷ 188 = 0.982.' }
-      ],
-      answer: '182.9 sec estimated; new fine adjust 0.982',
-    },
-    {
-      id: 'bl-rate-check',
-      title: 'Actual vs target chemical rate from a stopwatch',
-      scenario:
-        'You catch 2.00 gal in 16.5 sec. Clean rate is 99 BPM and the setpoint is 1.75 GPT. Compare actual GPM to target GPM.',
-      formula: 'Actual GPM = gallons × 60 ÷ seconds. Target GPM = BPM × 0.042 × GPT.',
-      steps: [
-        { label: 'Step 1 — Actual GPM', detail: '2.00 × 60 ÷ 16.5 = 7.273 GPM.' },
-        { label: 'Step 2 — Target GPM', detail: '99 × 0.042 × 1.75 = 7.2765 GPM.' },
-        { label: 'Step 3 — Estimated time', detail: '60 × 2 ÷ 7.2765 = 16.49 sec.' },
-        { label: 'Step 4 — Compare', detail: '16.5 vs 16.49 sec is essentially on target (about 0.1% error).' }
-      ],
-      answer: 'Actual 7.27 GPM vs target 7.28 GPM — on rate',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Bucket fills much faster than estimated',
-      cause: 'Fine adjust high, wrong GPT entered, or the catch volume is short',
-      action: 'Repeat the test with a clean catch, then correct fine adjust using estimated ÷ actual.',
-    },
-    {
-      see: 'Suction pressure falling and tub level dropping',
-      cause: 'Not enough suction hoses, a pinched hose, low pit level, or a hydrator restriction',
-      action:
-        'Reduce rate if needed, add suction capacity (4" ≈ 10 BPM, 6" ≈ 22 BPM, 8" ≈ 40 BPM per hose), and restore tub level before the pumps cavitate.',
-    },
-    {
-      see: 'Discharge manifold pressure low while pumps are at rate',
-      cause: 'Blender not keeping up, air in the dirty line, or a dump valve cracked open',
-      action: 'Check tub, blender RPM/boost, and dirty-side lineup. Do not let the frac pumps pull a vacuum.',
-    },
-    {
-      see: 'Densometer and tub look fine but dirty rate is noisy',
-      cause: 'Cavitation, sand slugging, or a failing rate meter',
-      action: 'Compare clean, dirty, and auger delivery. Steady screws with a jumping dirty meter is a meter or air problem.',
-    }
+    'A timed catch checks the additive pump against the setpoint.',
+    'Target GPM follows clean rate, the GPT setpoint, and efficiency.',
+    'Percent error compares estimated fill time with the stopwatch.',
+    'Suction hose count uses the hose-count card rates.',
+    'Tub level and slurry density are read together.',
   ],
   safety: [
     {
       tone: 'amber',
       title: 'Catch buckets away from rotating equipment',
-      body: 'Keep the catch point clear of augers and drive lines. Use the designated sample port and PPE on the JSA.',
+      body: 'Keep the catch point clear of augers and drive lines. Use the designated sample port and the PPE on the JSA.',
     },
     {
       tone: 'red',
-      title: 'Cavitation is a pump-destroyer',
+      title: 'Cavitation damages the pumps',
       body: 'If suction pressure collapses, come down on rate. Running cavitating pumps damages fluid ends and can send a pressure spike when the tub recovers.',
-    }
+    },
   ],
   sections: [
     {
-      "id": "blender-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'blender-catch',
+      heading: 'The catch is a stopwatch check, not a guess',
+      blocks: [
         {
-          "type": "p",
-          "text": "A timed bucket test measures how long the additive pump takes to fill a known volume. Compare that stopwatch time to the theoretical time for the current rate and GPT."
-        }
-      ]
+          type: 'p',
+          text: 'A timed bucket test measures how long the additive pump takes to fill a known volume. The theoretical time comes from the clean rate, the gallons-per-thousand setpoint, and the catch volume. If the stopwatch and the theory disagree, the pump, the setpoint, or the catch is wrong. The meter on the blender is a second opinion, not a substitute for the catch.',
+        },
+        {
+          type: 'formula',
+          expression: 'GPM = clean BPM × 0.042 × GPT × (efficiency ÷ 100)',
+          variables: [
+            { symbol: 'BPM', meaning: 'Clean rate while the catch is taken' },
+            { symbol: 'GPT', meaning: 'Gallons of additive per thousand gallons of clean fluid' },
+            { symbol: 'efficiency', meaning: 'Pump efficiency as a fraction. The card uses 100 as the baseline, so 100 enters the formula as 1.00' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'At efficiency 100, 36 BPM and 2.0 GPT is 36 × 0.042 × 2.0 = 3.024 GPM. One barrel is 42 gallons, so 0.042 is thousands of gallons in one barrel. Keep the clean rate steady during the catch. A rate change in the middle of the stopwatch makes the comparison useless.',
+        },
+        { type: 'figure', figure: 'bucket-fill-time' },
+        {
+          type: 'p',
+          text: 'The chart is a 5.00 gallon catch at 1.00 GPT. Fill time falls as clean rate rises, because the additive pump is supposed to speed up with the job. At 40 BPM the calculated time is 178.6 seconds. Use the chart to see the shape. Use the formula for the catch in front of you.',
+        },
+      ],
     },
     {
-      "id": "blender-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'blender-time',
+      heading: 'Turn the target rate into seconds',
+      blocks: [
         {
-          "type": "p",
-          "text": "Theoretical GPM = clean BPM × 0.042 × GPT × (efficiency ÷ 100). At 100% efficiency, 50 BPM and 2.0 GPT is 4.2 GPM."
+          type: 'formula',
+          expression: 'Seconds = 60 × gallons ÷ target GPM',
+          variables: [
+            { symbol: 'gallons', meaning: 'Volume you intend to catch' },
+            { symbol: 'target GPM', meaning: 'Additive rate the setpoint requires' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Percent error = (estimated time ÷ actual time − 1) × 100. A positive error means the bucket filled faster than estimated, so the pump is running rich."
+          type: 'p',
+          text: 'Work one catch all the way through. Clean rate is 32 BPM, the setpoint is 1.25 GPT, and the catch is 4.00 gallons. Target GPM is 32 × 0.042 × 1.25 = 1.68. Time is 60 × 4.00 ÷ 1.68 = 142.9 seconds. Write 142.9 on the ticket before you start the watch. A time remembered from the last stage is not this stage’s target.',
         },
         {
-          "type": "p",
-          "text": "Worked example, Estimated bucket-test time. Clay stabilizer is set at 1.00 GPT. You will fill 5.00 gal at 34.5 BPM clean. How long should the bucket take?"
+          type: 'list',
+          items: [
+            'Use a clean, marked vessel. A short catch reads as a fast pump.',
+            'Start the watch when the stream hits the mark, not when the valve cracks.',
+            'Stop the watch at the same mark you used for the volume.',
+            'Record clean rate, setpoint, efficiency, volume, and seconds.',
+          ],
         },
-        {
-          "type": "p",
-          "text": "The relationship used is: Time (sec) = 60 × gallons ÷ (BPM × 0.042 × GPT)"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Target GPM: 34.5 × 0.042 × 1.00 = 1.449 GPM. Step 2 — Minutes to fill 5 gal: 5 ÷ 1.449 = 3.4507 min. Step 3 — Seconds: 3.4507 × 60 = 207.04 sec."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 207.0 seconds estimated fill time. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "blender-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'blender-adjust',
+      heading: 'Read the new efficiency from the two times',
+      blocks: [
         {
-          "type": "p",
-          "text": "Fine adjust is a multiplier on the chemical pump. If the last test was fast, lower the fine adjust: new FA = old FA × estimated ÷ actual."
+          type: 'p',
+          text: 'Percent error is the time ratio minus 1, times 100. A positive error means the bucket filled faster than estimated, so the pump delivered more than the theoretical rate. The bucket-test card then multiplies current efficiency by estimated seconds and divides by actual seconds. Estimated time on that card does not include the efficiency entry. Efficiency is applied on the configuration card, where 100 is the baseline.',
         },
         {
-          "type": "p",
-          "text": "The blender sits between the hydration/suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps. Size suction for about 10.7 ft/s: 10 BPM on 4\", 22 BPM on 6\", 40 BPM on 8\". Derate 15–20% on long or low-head runs."
-        }
-      ]
+          type: 'formula',
+          expression: 'New efficiency = current efficiency × estimated seconds ÷ actual seconds',
+          variables: [
+            { symbol: 'estimated seconds', meaning: 'Time from gallons, clean rate, and GPT' },
+            { symbol: 'actual seconds', meaning: 'Stopwatch time for the same volume' },
+            { symbol: 'current efficiency', meaning: 'The efficiency entered on the configuration card' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'If the 142.9 second catch finishes in 136 seconds and current efficiency is 100, new efficiency is 100 × 142.9 ÷ 136 = 105.1. The catch was fast, so the card raises the efficiency number. Enter the value the card returns. Do not invert the ratio from memory. Then take a second catch at the same rate and setpoint. If the second catch is still off, the setpoint, the meter, or the pump calibration is still wrong.',
+        },
+        {
+          type: 'callout',
+          tone: 'amber',
+          title: 'Use the card, then repeat the catch',
+          body: 'Open the bucket-test calculator and enter the same rate, setpoint, volume, and times. Use the new efficiency the card returns. One catch is not a calibration.',
+        },
+      ],
     },
     {
-      "id": "blender-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'blender-suction',
+      heading: 'Suction keeps the blender and the pumps full',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Bucket fills much faster than estimated. A likely cause is fine adjust high, wrong GPT entered, or the catch volume is short. The action is repeat the test with a clean catch, then correct fine adjust using estimated ÷ actual."
+          type: 'p',
+          text: 'The blender sits between the tanks and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps. Size suction for the hose-count rates: 10 BPM on 4 inch hose, 22 BPM on 6 inch hose, and 40 BPM on 8 inch hose. Derate 15 to 20 percent on long or low-head runs. The card uses 18 percent when that toggle is on.',
+        },
+        { type: 'figure', figure: 'hose-velocity' },
+        {
+          type: 'p',
+          text: 'One 4 inch hose at 10 BPM is about 10.7 ft/s. That is the suction rate on the card, not a suggestion to run one hose harder. Discharge rates are higher: 15, 30, and 55 BPM. Count the two sides separately. A job can have enough discharge hose and still starve on suction.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Suction pressure falling and tub level dropping. A likely cause is not enough suction hoses, a pinched hose, low pit level, or a hydrator restriction. The action is reduce rate if needed, add suction capacity (4\" ≈ 10 BPM, 6\" ≈ 22 BPM, 8\" ≈ 40 BPM per hose), and restore tub level before the pumps cavitate."
+          type: 'p',
+          text: 'Watch tub level and slurry density together. A falling tub with a steady dirty-rate demand usually means suction is not keeping up. A density drop with sand screws at speed is a sand or meter problem, not a reason to open the suction valve farther and hope. Restore the side that is short.',
         },
-        {
-          "type": "p",
-          "text": "Trouble sign 3: Discharge manifold pressure low while pumps are at rate. A likely cause is blender not keeping up, air in the dirty line, or a dump valve cracked open. The action is check tub, blender RPM/boost, and dirty-side lineup. Do not let the frac pumps pull a vacuum."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 4: Densometer and tub look fine but dirty rate is noisy. A likely cause is cavitation, sand slugging, or a failing rate meter. The action is compare clean, dirty, and auger delivery. Steady screws with a jumping dirty meter is a meter or air problem."
-        },
-        {
-          "type": "p",
-          "text": "Watch tub level and slurry density together. A falling tub with a steady dirty rate usually means suction is not keeping up, not that the well suddenly took more fluid."
-        }
-      ]
+      ],
     },
     {
-      "id": "blender-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'blender-tub',
+      heading: 'The tub is the buffer between clean and dirty',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Percent error and new fine adjust. Estimated time was 207.0 sec and the bucket actually filled in 200 sec. Old fine adjust is 1.00. Find % error and the new fine adjust."
+          type: 'p',
+          text: 'The tub holds mixed fluid so the discharge pump can feed the high-pressure pumps without pulling air. If clean rate falls behind dirty rate, the tub drops. If the agitator pulls a vortex, air goes into the slurry and boost falls. If sand piles on the bottom, the next pickup can send a slug to the pumps.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: % Error = (Estimated ÷ Actual − 1) × 100. New FA = Old FA × Estimated ÷ Actual."
+          type: 'p',
+          text: 'Call the blender operator when the tub is low, aerated, or packed. Do not add water with a hose unless that is the assigned recovery. An unplanned water add changes density, flush volume, and the chemical concentration the well receives.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Time ratio: 207.0 ÷ 200 = 1.035. Step 2 — Percent error: (1.035 − 1) × 100 = 3.50%. Step 3 — New fine adjust: 1.00 × 207.0 ÷ 200 = 1.035. This is the same estimated ÷ actual multiplier the Blender bucket-test card uses for new efficiency."
+          type: 'table',
+          table: {
+            caption: 'Tub and suction checks during the stage',
+            headers: ['Observation', 'What it usually means'],
+            rows: [
+              ['Tub falling, suction pressure low', 'Clean side is not keeping up'],
+              ['Tub full, boost falling', 'Discharge cavitation, air, or a dump path'],
+              ['Vortex in the tub', 'Agitator too fast or tub too low'],
+              ['Sand visible on the tub bottom', 'Agitator too slow or sand rate too high for the fluid'],
+            ],
+          },
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 3.50% error; new fine adjust 1.035. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, FR bucket test with a fine-adjust update. FR setpoint is 1.25 GPT, fill volume 4.00 gal, clean rate 25.0 BPM, actual time 188 sec, old fine adjust 1.01."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Estimated sec = 60 × gal ÷ (BPM × 0.042 × GPT). New FA = Old FA × est ÷ actual."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Target GPM: 25 × 0.042 × 1.25 = 1.3125 GPM. Step 2 — Estimated time: 60 × 4 ÷ 1.3125 = 182.86 sec. Step 3 — New fine adjust: 1.01 × 182.86 ÷ 188 = 0.982."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 182.9 sec estimated; new fine adjust 0.982. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Actual vs target chemical rate from a stopwatch. You catch 2.00 gal in 16.5 sec. Clean rate is 99 BPM and the setpoint is 1.75 GPT. Compare actual GPM to target GPM."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Actual GPM = gallons × 60 ÷ seconds. Target GPM = BPM × 0.042 × GPT."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Actual GPM: 2.00 × 60 ÷ 16.5 = 7.273 GPM. Step 2 — Target GPM: 99 × 0.042 × 1.75 = 7.2765 GPM. Step 3 — Estimated time: 60 × 2 ÷ 7.2765 = 16.49 sec. Step 4 — Compare: 16.5 vs 16.49 sec is essentially on target (about 0.1% error)."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Actual 7.27 GPM vs target 7.28 GPM — on rate. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "blender-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'blender-derate',
+      heading: 'Recount suction when the run is long or the tank is low',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Catch buckets away from rotating equipment: Keep the catch point clear of augers and drive lines. Use the designated sample port and PPE on the JSA."
+          type: 'p',
+          text: 'A 70 BPM clean rate on 6 inch suction needs 70 ÷ 22 = 3.18, so 4 hoses, when the card rates are in force. If the run is long and the tank head is low, turn the derate on. Six-inch suction then carries 22 × 0.82 = 18.04 BPM. The same 70 BPM needs 70 ÷ 18.04 = 3.88, so 4 hoses still cover it, with less spare. At 80 BPM the derated count is 80 ÷ 18.04 = 4.43, so 5 hoses. The water count would have said 4. That missing hose is how a blender starves on a long suction.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Cavitation is a pump-destroyer: If suction pressure collapses, come down on rate. Running cavitating pumps damages fluid ends and can send a pressure spike when the tub recovers."
+          type: 'p',
+          text: 'Thick gel and high-vapor-pressure fluid need the same caution. If the hose starts to flatten after the fluid changes, the water hose count is no longer enough. Add hose or drop rate. Do not wait for the high-pressure pumps to knock before the suction side is corrected.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Discharge count uses slurry rate, not clean rate. Sand raises slurry rate above clean rate. A discharge count made at the clean rate can be short once the sand starts. Recheck the dirty side when the ramp steepens, and keep slurry moving fast enough that sand does not settle in a large hose.',
+        },
+      ],
     },
     {
-      "id": "blender-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'blender-meter',
+      heading: 'Use the meter and the catch as two witnesses',
+      blocks: [
         {
-          "type": "p",
-          "text": "A blender radio call names clean rate, suction pressure, and tub level. On the handoff, the next hand hears the last bucket-test result, the fine adjust, and whether suction is flooded."
-        }
-      ]
+          type: 'p',
+          text: 'The blender meter shows what the instrument believes the additive pump is doing. The catch shows what actually left the hose in a measured time. When the two agree and both match the setpoint, the additive is on rate. When they disagree, do not average them. Find which witness is wrong.',
+        },
+        {
+          type: 'p',
+          text: 'A meter that reads high while the catch is on time is often air, a wrong K-factor, or a meter ranged for a different rate. A catch that is fast while the meter matches the setpoint can mean the catch volume was short or the watch started late. Repeat the catch with a clean vessel before the efficiency is changed.',
+        },
+        {
+          type: 'p',
+          text: 'Clean rate has to be the rate during the catch, not the rate planned for later in the stage. If the pumps step from 32 BPM to 40 BPM while the bucket is filling, the target time no longer matches the fluid that passed the blender. Hold rate, or throw the catch out and start again.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Catch and meter disagree',
+            headers: ['Catch', 'Meter', 'First check'],
+            rows: [
+              ['On time', 'High or jumping', 'Air, K-factor, meter range'],
+              ['Fast', 'Matches setpoint', 'Catch volume and watch timing'],
+              ['Fast', 'Also high', 'Efficiency, setpoint, pump calibration'],
+              ['Slow', 'Also low', 'Empty tank, dry suction, wrong GPT'],
+            ],
+          },
+        },
+      ],
     },
     {
-      "id": "blender-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'blender-record',
+      heading: 'Write the catch so the next hand can repeat it',
+      blocks: [
         {
-          "type": "p",
-          "text": "A bucket test is a stopwatch check of the chemical pump, not a guess from the blender screen. If the catch volume is wrong, the percent error is wrong even when the pump is healthy."
+          type: 'p',
+          text: 'A bucket test that lives only in one person’s head cannot be checked. Record the chemical, the setpoint, the clean rate, the efficiency, the catch volume, the estimated seconds, and the actual seconds. Note whether the catch was repeated after a change. If the stage is later reviewed, those numbers show whether the additive was on rate.',
         },
         {
-          "type": "p",
-          "text": "Theoretical GPM uses clean rate, GPT, and efficiency. Using slurry rate in that formula makes a correct pump look lean as soon as sand is added."
+          type: 'p',
+          text: 'Repeat the catch after a tote swap, a setpoint change, or an efficiency change. A pump that was honest on the first tote can run rich or lean on the next tote if viscosity or suction changes. The second catch is the proof.',
         },
         {
-          "type": "p",
-          "text": "A fast fill means the pump is rich. Lower fine adjust by the ratio of estimated time to actual time. Do not change K-factor and fine adjust in the same step or you will not know which one moved."
+          type: 'p',
+          text: 'Company procedure controls who takes the catch, which chemicals are bucket-tested, and what error is accepted. This handbook gives the arithmetic and the checks. The job procedure decides when a miss stops the stage.',
         },
-        {
-          "type": "p",
-          "text": "Low suction, a collapsed hose, or a low tub cavitates the blender first and then the frac pumps. Fix the suction before you add blender RPM."
-        },
-        {
-          "type": "p",
-          "text": "Keep the catch point clear of augers and drive lines. A bucket test is not a reason to reach across rotating equipment."
-        },
-        {
-          "type": "p",
-          "text": "Record the GPT, the clean rate, the catch volume, and both times. A test with no numbers cannot be used on the next stage."
-        },
-        {
-          "type": "p",
-          "text": "Theoretical GPM equals clean BPM times 0.042 times GPT times efficiency divided by 100. At 100 percent efficiency, 50 BPM and 2.0 GPT is 4.2 GPM. Use clean rate, not slurry rate."
-        },
-        {
-          "type": "p",
-          "text": "Percent error equals estimated time divided by actual time, minus 1, times 100. A positive error means the bucket filled faster than estimated, so the pump is running rich."
-        },
-        {
-          "type": "p",
-          "text": "If the last test was fast, lower fine adjust. New fine adjust equals old fine adjust times estimated time divided by actual time. Change one adjustment at a time."
-        },
-        {
-          "type": "p",
-          "text": "The blender sits between the suction manifold and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps."
-        },
-        {
-          "type": "p",
-          "text": "Catch buckets away from rotating equipment. Use the designated sample port and the PPE on the JSA."
-        },
-        {
-          "type": "p",
-          "text": "Run the bucket test at the rate the stage will actually use. A test at a low rate does not prove the pump at the design rate."
-        },
-        {
-          "type": "p",
-          "text": "If suction pressure falls during the test, the catch is not a clean chemical check. Fix suction first, then repeat the test."
-        },
-        {
-          "type": "p",
-          "text": "Keep the chemical suction flooded during the catch. A pump that gulps air will look lean on the stopwatch and rich on the next minute."
-        },
-        {
-          "type": "p",
-          "text": "Write the efficiency used in the theoretical time. A 95 percent assumption and a 100 percent assumption will not give the same fine-adjust move."
-        },
-        {
-          "type": "p",
-          "text": "Repeat the bucket test after any fine-adjust change, at the stage rate."
-        },
-        {
-          "type": "p",
-          "text": "A suction problem invalidates the catch. Fix suction, then test again."
-        },
-        {
-          "type": "p",
-          "text": "Do the first bucket test before sand, then repeat it if clean rate or GPT changes. A test from the last well does not cover this stage."
-        },
-        {
-          "type": "p",
-          "text": "If the catch and the blender screen disagree, trust neither until the meter, the K-factor, and the stopwatch have been checked against the same volume."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'bl-bucket-time',
+      title: 'Estimated bucket-test time',
+      scenario: 'Friction reducer is set at 1.25 GPT. You will fill 4.00 gal at 32 BPM clean. How long should the bucket take?',
+      formula: 'Time (sec) = 60 × gallons ÷ (BPM × 0.042 × GPT)',
+      steps: [
+        { label: 'Target GPM', detail: '32 × 0.042 × 1.25 = 1.68 GPM.' },
+        { label: 'Seconds', detail: '60 × 4.00 ÷ 1.68 = 142.857 seconds.' },
+      ],
+      answer: '142.9 seconds estimated fill time',
+    },
+    {
+      id: 'bl-error-fa',
+      title: 'Percent error and new efficiency on a fast catch',
+      scenario: 'Estimated time was 142.9 sec and the bucket actually filled in 136 sec. Current efficiency is 100. Find the percent error and the new efficiency.',
+      formula: '% Error = (Estimated ÷ Actual − 1) × 100. New efficiency = current efficiency × estimated ÷ actual.',
+      steps: [
+        { label: 'Time ratio', detail: '142.9 ÷ 136 = 1.0507.' },
+        { label: 'Percent error', detail: '(1.0507 − 1) × 100 = 5.1 percent.' },
+        { label: 'New efficiency', detail: '100 × 142.9 ÷ 136 = 105.1.' },
+      ],
+      answer: 'About 5.1 percent fast; new efficiency 105.1',
+    },
+    {
+      id: 'bl-rate-check',
+      title: 'Actual versus target chemical rate from a stopwatch',
+      scenario: 'You catch 2.50 gal in 48.0 sec. Clean rate is 45 BPM and the setpoint is 1.40 GPT. Compare actual GPM with target GPM.',
+      formula: 'Actual GPM = gallons × 60 ÷ seconds. Target GPM = BPM × 0.042 × GPT.',
+      steps: [
+        { label: 'Actual GPM', detail: '2.50 × 60 ÷ 48.0 = 3.125 GPM.' },
+        { label: 'Target GPM', detail: '45 × 0.042 × 1.40 = 2.646 GPM.' },
+        { label: 'Compare', detail: 'The catch is faster than the target, so the pump is delivering high.' },
+      ],
+      answer: 'Actual 3.125 GPM versus target 2.646 GPM',
+    },
+    {
+      id: 'bl-suction-count',
+      title: 'Suction hoses for a 70 BPM clean rate',
+      scenario: 'Clean rate will be 70 BPM. Suction is on 6 inch hose at 22 BPM. How many 6 inch suction hoses?',
+      formula: 'Hose count = rate ÷ BPM per hose, rounded up',
+      steps: [
+        { label: 'Divide', detail: '70 ÷ 22 = 3.18.' },
+        { label: 'Round up', detail: 'Use 4 hoses.' },
+      ],
+      answer: '4 × 6 inch suction hoses',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Bucket fills much faster than estimated',
+      cause: 'Fine adjust high, wrong GPT entered, or the catch volume is short',
+      action: 'Repeat the test with a clean catch, then enter the new efficiency from the calculator card.',
+    },
+    {
+      see: 'Suction pressure falling and tub level dropping',
+      cause: 'Not enough suction hoses, a pinched hose, low tank level, or a restriction',
+      action: 'Reduce rate if needed, add suction capacity, and restore tub level before the pumps cavitate.',
+    },
+    {
+      see: 'Discharge manifold pressure low while pumps are at rate',
+      cause: 'Blender not keeping up, air in the dirty line, or a dump valve cracked open',
+      action: 'Check tub, blender boost, and dirty-side lineup. Do not let the frac pumps pull a vacuum.',
+    },
+    {
+      see: 'Densometer and tub look fine but dirty rate is noisy',
+      cause: 'Cavitation, sand slugging, or a failing rate meter',
+      action: 'Compare clean, dirty, and auger delivery. Steady screws with a jumping dirty meter is a meter or air problem.',
+    },
   ],
   selfCheck: [
     {
-      "question": "What does a timed bucket test actually compare?",
-      "answer": "It compares the stopwatch time to fill a known volume with the theoretical time for the current clean rate and GPT."
+      question: 'What is the estimated fill time for 4.00 gal at 32 BPM and 1.25 GPT?',
+      answer: '142.9 seconds.',
     },
     {
-      "question": "At 100 percent efficiency, what chemical rate should 50 BPM and 2.0 GPT produce?",
-      "answer": "4.2 GPM. Theoretical GPM is clean BPM times 0.042 times GPT times efficiency divided by 100."
+      question: 'A catch finishes faster than the estimated time. What does that say about the pump?',
+      answer: 'The pump is delivering more additive than the setpoint.',
     },
     {
-      "question": "The bucket fills faster than the estimated time. Is the pump running rich or lean?",
-      "answer": "Rich. A positive percent error means the measured fill was faster than the estimate, so the pump is putting out more than the setpoint."
+      question: 'Which rate do you use for suction hose count on 6 inch hose?',
+      answer: '22 BPM per hose, before any long-run derate.',
     },
     {
-      "question": "The last bucket test was fast. Which way do you move fine adjust?",
-      "answer": "Lower it. New fine adjust equals old fine adjust times estimated time divided by actual time."
+      question: 'The tub is falling and suction pressure is low. What is usually short?',
+      answer: 'The clean side is not keeping up with the dirty-side demand.',
     },
     {
-      "question": "Where do you catch a bucket sample, and what equipment do you stay clear of?",
-      "answer": "Use the designated sample port and the PPE on the JSA. Keep the catch point clear of augers and drive lines."
+      question: 'Why must clean rate stay steady during a bucket test?',
+      answer: 'The target additive rate follows clean rate. A rate change makes the stopwatch comparison useless.',
     },
     {
-      "question": "What estimated fill time does the bucket-test example produce?",
-      "answer": "207.0 seconds."
-    }
+      question: 'Where do you confirm a new efficiency after a catch?',
+      answer: 'On the bucket-test calculator card, then with a second catch.',
+    },
   ],
   calculatorLinks: [
     { label: 'Open Blender calculators', tab: 'blender' },
-    { label: 'Bucket Test Time & Adjustments', tab: 'blender', toolId: 'blender__bucket-test-time-adjustments' }
+    { label: 'Bucket Test Time & Adjustments', tab: 'blender', toolId: 'blender__bucket-test-time-adjustments' },
+    { label: 'Suction / discharge hose count', tab: 'hp', toolId: 'hp__suction-discharge-hose-count' },
   ],
-  keywords:
-    'blender bucket test fine adjust suction discharge cavitation tub density gpm gpt error',
+  keywords: 'blender bucket test efficiency suction discharge cavitation tub density gpm gpt error',
 };

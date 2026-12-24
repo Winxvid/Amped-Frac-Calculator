@@ -163,6 +163,19 @@ describe('worked-example math checks', () => {
     const pumps = FIELD_BULLETINS.find((b) => b.id === 'hp-pumps-experienced');
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-rod')?.answer).toMatch(/143,139/);
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-limit')?.answer).toMatch(/12,100/);
+    expect(10.2 * 120 * 0.05195).toBeCloseTo(63.5868, 3);
+    expect(8.34 * 120 * 0.05195).toBeCloseTo(51.99156, 4);
+    expect((60 * 5) / (40 * 0.042 * 1)).toBeCloseTo(178.571, 2);
+    expect((60 * 4) / (32 * 0.042 * 1.25)).toBeCloseTo(142.857, 2);
+    expect(100 * 142.9 / 136).toBeCloseTo(105.07, 1);
+    expect(10 * (1 - 0.18)).toBeCloseTo(8.2, 10);
+    expect(44 * 42 * 2).toBe(3696);
+    expect(3696 / 38).toBeCloseTo(97.263, 2);
+    const auxSeasoned = FIELD_BULLETINS.find((b) => b.id === 'aux-equip-seasoned');
+    expect(auxSeasoned?.examples.find((ex) => ex.id === 'aux-s-head-psi')?.answer).toMatch(/63\.6/);
+    const blender = FIELD_BULLETINS.find((b) => b.id === 'blender');
+    expect(blender?.examples.find((ex) => ex.id === 'bl-bucket-time')?.answer).toMatch(/142\.9/);
+    expect(blender?.examples.find((ex) => ex.id === 'bl-error-fa')?.answer).toMatch(/105\.1/);
   });
 
   it('matches seasoned diagnostic net pressure and frac gradient examples', () => {
@@ -211,6 +224,10 @@ describe('worked-example math checks', () => {
       'field-calc-green',
       'field-calc-experienced',
       'field-calc-seasoned',
+      'aux-equip-green',
+      'aux-equip-experienced',
+      'aux-equip-seasoned',
+      'blender',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BulletinFigureId } from '../types';
+import { hoseVelocityFtS } from '../../hp/hoseCount';
 import {
   bulletinRodLoadLbf,
   FIGURE_EFFICIENCY,
@@ -136,6 +137,36 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     caption: 'The marked point is 48 BPM at 7,600 psi, 8,941 HHP.',
     description: 'Hydraulic horsepower versus pump rate at two treating pressures.',
     assumptions: 'HHP = BPM × psi ÷ 40.8. These lines are calculated, not a fleet rating.',
+  },
+  'blender-flow': {
+    title: 'Clean fluid enters the blender, and slurry leaves for the pumps',
+    caption: 'Suction is the dashed path. Discharge slurry is the solid path. Sand and chemical join the fluid in the tub.',
+    description: 'Process path through a blender, from the tanks to the high-pressure pumps.',
+    assumptions: 'Layout sketch, not a pad drawing. Hose count, meter location, and additive injection points follow the unit on location.',
+  },
+  'hose-velocity': {
+    title: 'The same rate moves faster in a smaller hose',
+    caption: 'The marked point is one 4 inch hose at 10 BPM, 10.7 ft/s. The shaded band is above 16 ft/s.',
+    description: 'Fluid velocity versus rate for one 4 inch, 6 inch, and 8 inch hose.',
+    assumptions: 'Velocity uses the hose-count calculator. Suction rates on the card are 10, 22, and 40 BPM. Discharge rates are 15, 30, and 55 BPM. One hose is plotted; a job uses several hoses in parallel.',
+  },
+  'head-to-psi': {
+    title: 'The same head makes more psi on a heavier fluid',
+    caption: 'The marked point is 120 ft of head on 10.2 lb/gal slurry, 63.6 psi.',
+    description: 'Discharge pressure versus fluid density at a constant 120 ft of head.',
+    assumptions: 'Psi = density × head in feet × 0.05195. The pump curve is drawn in head. Sand and viscosity can cut the head the pump actually delivers.',
+  },
+  'parallel-series': {
+    title: 'Parallel pumps add rate. Series pumps add head.',
+    caption: 'Two equal pumps, each 500 gal/min at 120 ft of head. Parallel keeps 120 ft. Series keeps 500 gal/min.',
+    description: 'Parallel and series centrifugal arrangements with the ideal rate and head.',
+    assumptions: 'Ideal case with matched pumps and no manifold loss. Real series head is lower because of friction between the pumps. Case pressure limits still apply.',
+  },
+  'bucket-fill-time': {
+    title: 'A higher clean rate fills the same catch faster',
+    caption: 'The marked point is 5.00 gal at 40 BPM and 1.00 GPT, 178.6 seconds.',
+    description: 'Bucket fill time versus clean rate for a 5 gallon catch at 1.00 GPT.',
+    assumptions: 'Seconds = 60 × gallons ÷ (BPM × 0.042 × GPT). Efficiency on the card is 100. A real catch that finishes early means the pump is delivering more than the setpoint.',
   },
 };
 
@@ -966,6 +997,219 @@ function HhpRateChart() {
   );
 }
 
+function BlenderFlow() {
+  return (
+    <svg viewBox="0 0 620 280" role="img" aria-label={COPY['blender-flow'].description}>
+      <ellipse cx="52" cy="118" rx="28" ry="11" className="fig-equip" />
+      <path d="M24 118 V168 Q52 184 80 168 V118" className="fig-equip" />
+      <text x="52" y="204" textAnchor="middle" className="fig-small">
+        Tanks
+      </text>
+      <path d="M80 146 H128" className="fig-lp" />
+      <text x="104" y="136" textAnchor="middle" className="fig-small">
+        Suction
+      </text>
+      <rect x="128" y="96" width="196" height="108" rx="8" className="fig-housing" />
+      <text x="156" y="88" textAnchor="middle" className="fig-small">
+        Blender
+      </text>
+      <path d="M168 128 H248 V176 H168 Z" className="fig-equip" />
+      <line x1="208" y1="136" x2="208" y2="168" className="fig-rod" />
+      <line x1="190" y1="162" x2="226" y2="162" className="fig-rod" />
+      <text x="208" y="196" textAnchor="middle" className="fig-small">
+        Tub
+      </text>
+      <path d="M268 24 H328 L316 54 H280 Z" className="fig-equip" />
+      <path d="M298 54 V148 H248" className="fig-rod" />
+      <text x="338" y="40" className="fig-small">
+        Sand screw
+      </text>
+      <rect x="300" y="214" width="62" height="28" rx="3" className="fig-equip" />
+      <path d="M300 228 H248 V176" className="fig-lp" />
+      <text x="372" y="232" className="fig-small">
+        Chemical
+      </text>
+      <path d="M324 150 H368" className="fig-hp" />
+      <circle cx="392" cy="150" r="18" className="fig-equip" />
+      <path d="M392 132 V168 M374 150 H410" className="fig-rod" />
+      <text x="392" y="186" textAnchor="middle" className="fig-small">
+        Meter
+      </text>
+      <path d="M410 150 H456" className="fig-hp" />
+      <circle cx="492" cy="150" r="26" className="fig-equip" />
+      <path d="M492 124 V150 H518" className="fig-rod" />
+      <rect x="518" y="138" width="36" height="24" className="fig-housing" />
+      <text x="510" y="196" textAnchor="middle" className="fig-small">
+        Pumps
+      </text>
+      <text x="310" y="262" textAnchor="middle" className="fig-small">
+        Stay clear of the tub, the screws, and any hose that can still hold pressure.
+      </text>
+    </svg>
+  );
+}
+
+function HoseVelocityChart() {
+  const bpmMax = 60;
+  const velMax = 24;
+  const example = hoseVelocityFtS(10, 4);
+  const series = (id: number) =>
+    axisTicks(0, bpmMax, 5).map((bpm) => ({
+      x: plotX(bpm, 0, bpmMax),
+      y: plotY(hoseVelocityFtS(bpm, id), 0, velMax),
+    }));
+  return (
+    <ChartFrame
+      label={COPY['hose-velocity'].description}
+      xTicks={axisTicks(0, bpmMax, 10)}
+      yTicks={axisTicks(0, velMax, 4)}
+      xMax={bpmMax}
+      yMax={velMax}
+      xTitle="Rate in one hose, BPM"
+      yTitle="Velocity, ft/s"
+    >
+      <rect
+        x={plotX(0, 0, bpmMax)}
+        y={plotY(velMax, 0, velMax)}
+        width={292}
+        height={plotY(16, 0, velMax) - plotY(velMax, 0, velMax)}
+        className="fig-over"
+      />
+      <defs>
+        <clipPath id="hose-velocity-clip">
+          <rect x="74" y="28" width="292" height="188" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#hose-velocity-clip)">
+        <path d={linePath(series(4))} className="fig-line-a" />
+        <path d={linePath(series(6))} className="fig-line-b" />
+        <path d={linePath(series(8))} className="fig-line-a" strokeDasharray="2 3" />
+      </g>
+      <text x={plotX(18, 0, bpmMax)} y={plotY(hoseVelocityFtS(18, 4), 0, velMax) - 8} className="fig-small fig-curve-label">
+        4 in
+      </text>
+      <text x={plotX(36, 0, bpmMax)} y={plotY(hoseVelocityFtS(36, 6), 0, velMax) - 8} className="fig-small fig-curve-label">
+        6 in
+      </text>
+      <text x={plotX(52, 0, bpmMax)} y={plotY(hoseVelocityFtS(52, 8), 0, velMax) + 14} className="fig-small fig-curve-label">
+        8 in
+      </text>
+      <circle cx={plotX(10, 0, bpmMax)} cy={plotY(example, 0, velMax)} r="4" className="fig-point" />
+      <text x={plotX(36, 0, bpmMax)} y={plotY(2.2, 0, velMax)} className="fig-small">
+        10 BPM, {example.toFixed(1)} ft/s
+      </text>
+    </ChartFrame>
+  );
+}
+
+function HeadToPsiChart() {
+  const densMin = 8;
+  const densMax = 12;
+  const psiMax = 80;
+  const headFt = 120;
+  const example = 10.2 * headFt * 0.05195;
+  const series = axisTicks(densMin, densMax, 0.5).map((dens) => ({
+    x: plotX(dens, densMin, densMax),
+    y: plotY(dens * headFt * 0.05195, 0, psiMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['head-to-psi'].description}
+      xTicks={axisTicks(densMin, densMax, 1)}
+      yTicks={axisTicks(0, psiMax, 20)}
+      xMin={densMin}
+      xMax={densMax}
+      yMax={psiMax}
+      xTitle="Fluid density, lb/gal"
+      yTitle="Pressure at 120 ft head, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <circle cx={plotX(10.2, densMin, densMax)} cy={plotY(example, 0, psiMax)} r="4" className="fig-point" />
+      <text x={plotX(8.3, densMin, densMax)} y={plotY(70, 0, psiMax)} className="fig-small">
+        10.2 lb/gal, {example.toFixed(1)} psi
+      </text>
+    </ChartFrame>
+  );
+}
+
+function Volute({ x, y, tag }: { x: number; y: number; tag: string }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r="20" className="fig-equip" />
+      <path d={`M${x} ${y - 20} V${y} H${x + 28}`} className="fig-rod" />
+      <text x={x} y={y + 34} textAnchor="middle" className="fig-small">
+        {tag}
+      </text>
+    </g>
+  );
+}
+
+function ParallelSeries() {
+  return (
+    <svg viewBox="0 0 620 260" role="img" aria-label={COPY['parallel-series'].description}>
+      <text x="150" y="24" textAnchor="middle" className="fig-label">
+        Parallel
+      </text>
+      <Volute x={78} y={78} tag="A" />
+      <Volute x={78} y={158} tag="B" />
+      <path d="M106 78 H150 V118 H196" className="fig-hp" />
+      <path d="M106 158 H150 V118" className="fig-hp" />
+      <text x="206" y="112" className="fig-small">
+        1,000 gal/min
+      </text>
+      <text x="206" y="128" className="fig-small">
+        120 ft head
+      </text>
+      <text x="450" y="24" textAnchor="middle" className="fig-label">
+        Series
+      </text>
+      <Volute x={360} y={118} tag="A" />
+      <Volute x={460} y={118} tag="B" />
+      <path d="M388 118 H432" className="fig-hp" />
+      <path d="M488 118 H530" className="fig-hp" />
+      <text x="450" y="168" textAnchor="middle" className="fig-small">
+        500 gal/min
+      </text>
+      <text x="450" y="184" textAnchor="middle" className="fig-small">
+        240 ft head, ideal
+      </text>
+      <text x="310" y="224" textAnchor="middle" className="fig-small">
+        Match the pumps. A weak pump in parallel can be pushed backward.
+      </text>
+      <text x="310" y="242" textAnchor="middle" className="fig-small">
+        In series, the second case sees the first pump's discharge pressure.
+      </text>
+    </svg>
+  );
+}
+
+function BucketFillChart() {
+  const bpmMax = 80;
+  const secMax = 800;
+  const example = (60 * 5) / (40 * 0.042 * 1);
+  const series = axisTicks(10, bpmMax, 5).map((bpm) => ({
+    x: plotX(bpm, 0, bpmMax),
+    y: plotY((60 * 5) / (bpm * 0.042 * 1), 0, secMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['bucket-fill-time'].description}
+      xTicks={axisTicks(0, bpmMax, 20)}
+      yTicks={axisTicks(0, secMax, 200)}
+      xMax={bpmMax}
+      yMax={secMax}
+      xTitle="Clean rate, BPM"
+      yTitle="Fill time, seconds"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <circle cx={plotX(40, 0, bpmMax)} cy={plotY(example, 0, secMax)} r="4" className="fig-point" />
+      <text x={plotX(46, 0, bpmMax)} y={plotY(example, 0, secMax) - 10} className="fig-small">
+        40 BPM, {example.toFixed(1)} s
+      </text>
+    </ChartFrame>
+  );
+}
+
 export function figureReaderText(id: BulletinFigureId, number = 1): string {
   const copy = COPY[id];
   const parts =
@@ -996,5 +1240,10 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'hydrostatic-depth') return <FigureShell id={id} number={number}><HydroChart /></FigureShell>;
   if (id === 'capacity-length') return <FigureShell id={id} number={number}><CapacityChart /></FigureShell>;
   if (id === 'hhp-versus-rate') return <FigureShell id={id} number={number}><HhpRateChart /></FigureShell>;
+  if (id === 'blender-flow') return <FigureShell id={id} number={number}><BlenderFlow /></FigureShell>;
+  if (id === 'hose-velocity') return <FigureShell id={id} number={number}><HoseVelocityChart /></FigureShell>;
+  if (id === 'head-to-psi') return <FigureShell id={id} number={number}><HeadToPsiChart /></FigureShell>;
+  if (id === 'parallel-series') return <FigureShell id={id} number={number}><ParallelSeries /></FigureShell>;
+  if (id === 'bucket-fill-time') return <FigureShell id={id} number={number}><BucketFillChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }
