@@ -119,6 +119,24 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Calculated rate in each gear at lockup speed.',
     assumptions: `Crank speed equals lockup rpm divided by gear ratio and pinion ratio ${FIGURE_QUINT.pinionRatio}. Rate uses barrels per revolution and efficiency. These rates are examples at one engine speed, not a job plan.`,
   },
+  'hydrostatic-depth': {
+    title: 'Hydrostatic pressure rises with depth and with density',
+    caption: 'The marked point is the worked example: 8.60 lb/gal at 6,850 ft true vertical depth.',
+    description: 'Hydrostatic pressure versus true vertical depth for two fluid densities.',
+    assumptions: 'Hydrostatic psi = density × TVD × 0.05195. Hole size does not enter the calculation. Measured depth is not used.',
+  },
+  'capacity-length': {
+    title: 'A larger inside diameter holds more barrels in the same length',
+    caption: 'The marked point is 2.441 inch tubing, 6,400 ft, 37.04 barrels.',
+    description: 'Pipe capacity versus length for two inside diameters.',
+    assumptions: 'Capacity in barrels = ID² × 0.0009714 × length in feet. The constant matches the wellbore calculator. The 4.892 inch line is casing capacity, not the tubing example.',
+  },
+  'hhp-versus-rate': {
+    title: 'At a fixed pressure, hydraulic horsepower rises with rate',
+    caption: 'The marked point is 48 BPM at 7,600 psi, 8,941 HHP.',
+    description: 'Hydraulic horsepower versus pump rate at two treating pressures.',
+    assumptions: 'HHP = BPM × psi ÷ 40.8. These lines are calculated, not a fleet rating.',
+  },
 };
 
 function FigureShell({
@@ -843,6 +861,111 @@ function GearChart() {
   );
 }
 
+function HydroChart() {
+  const tvdMax = 10000;
+  const psiMax = 6000;
+  const examplePsi = 8.6 * 6850 * 0.05195;
+  const series = (dens: number) =>
+    axisTicks(0, tvdMax, 1000).map((tvd) => ({
+      x: plotX(tvd, 0, tvdMax),
+      y: plotY(dens * tvd * 0.05195, 0, psiMax),
+    }));
+  return (
+    <ChartFrame
+      label={COPY['hydrostatic-depth'].description}
+      xTicks={axisTicks(0, tvdMax, 2000)}
+      yTicks={axisTicks(0, psiMax, 1000)}
+      xMax={tvdMax}
+      yMax={psiMax}
+      xTitle="True vertical depth, ft"
+      yTitle="Hydrostatic, psi"
+    >
+      <path d={linePath(series(8.6))} className="fig-line-a" />
+      <path d={linePath(series(10.2))} className="fig-line-b" />
+      <text x={plotX(6200, 0, tvdMax)} y={plotY(8.6 * 6200 * 0.05195, 0, psiMax) + 16} className="fig-small fig-curve-label">
+        8.60 lb/gal
+      </text>
+      <text x={plotX(900, 0, tvdMax)} y={plotY(1680, 0, psiMax)} className="fig-small fig-curve-label">
+        10.2 lb/gal
+      </text>
+      <circle cx={plotX(6850, 0, tvdMax)} cy={plotY(examplePsi, 0, psiMax)} r="4" className="fig-point" />
+      <text x={plotX(7200, 0, tvdMax)} y={plotY(1800, 0, psiMax)} className="fig-small">
+        6,850 ft, {examplePsi.toFixed(1)} psi
+      </text>
+    </ChartFrame>
+  );
+}
+
+function CapacityChart() {
+  const lenMax = 10000;
+  const bblMax = 240;
+  const example = 2.441 * 2.441 * 0.0009714 * 6400;
+  const series = (id: number) =>
+    axisTicks(0, lenMax, 1000).map((len) => ({
+      x: plotX(len, 0, lenMax),
+      y: plotY(id * id * 0.0009714 * len, 0, bblMax),
+    }));
+  return (
+    <ChartFrame
+      label={COPY['capacity-length'].description}
+      xTicks={axisTicks(0, lenMax, 2000)}
+      yTicks={axisTicks(0, bblMax, 40)}
+      xMax={lenMax}
+      yMax={bblMax}
+      xTitle="Length, ft"
+      yTitle="Capacity, bbl"
+    >
+      <path d={linePath(series(2.441))} className="fig-line-a" />
+      <path d={linePath(series(4.892))} className="fig-line-b" />
+      <text x={plotX(8600, 0, lenMax)} y={plotY(2.441 * 2.441 * 0.0009714 * 8600, 0, bblMax) - 8} className="fig-small fig-curve-label">
+        2.441 in
+      </text>
+      <text x={plotX(5200, 0, lenMax)} y={plotY(4.892 * 4.892 * 0.0009714 * 5200, 0, bblMax) - 10} className="fig-small fig-curve-label">
+        4.892 in
+      </text>
+      <circle cx={plotX(6400, 0, lenMax)} cy={plotY(example, 0, bblMax)} r="4" className="fig-point" />
+      <text x={plotX(4700, 0, lenMax)} y={plotY(12, 0, bblMax)} className="fig-small">
+        6,400 ft, {example.toFixed(2)} bbl
+      </text>
+    </ChartFrame>
+  );
+}
+
+function HhpRateChart() {
+  const bpmMax = 80;
+  const hhpMax = 20000;
+  const example = (48 * 7600) / 40.8;
+  const series = (psi: number) =>
+    axisTicks(0, bpmMax, 10).map((bpm) => ({
+      x: plotX(bpm, 0, bpmMax),
+      y: plotY((bpm * psi) / 40.8, 0, hhpMax),
+    }));
+  return (
+    <ChartFrame
+      label={COPY['hhp-versus-rate'].description}
+      xTicks={axisTicks(0, bpmMax, 20)}
+      yTicks={axisTicks(0, hhpMax, 4000)}
+      xMax={bpmMax}
+      yMax={hhpMax}
+      xTitle="Rate, BPM"
+      yTitle="Hydraulic horsepower"
+    >
+      <path d={linePath(series(7600))} className="fig-line-a" />
+      <path d={linePath(series(5200))} className="fig-line-b" />
+      <text x={plotX(52, 0, bpmMax)} y={plotY((52 * 7600) / 40.8, 0, hhpMax) - 8} className="fig-small fig-curve-label">
+        7,600 psi
+      </text>
+      <text x={plotX(58, 0, bpmMax)} y={plotY((58 * 5200) / 40.8, 0, hhpMax) + 16} className="fig-small fig-curve-label">
+        5,200 psi
+      </text>
+      <circle cx={plotX(48, 0, bpmMax)} cy={plotY(example, 0, hhpMax)} r="4" className="fig-point" />
+      <text x={plotX(8, 0, bpmMax)} y={plotY(16000, 0, hhpMax)} className="fig-small">
+        48 BPM, {Math.round(example).toLocaleString('en-US')} HHP
+      </text>
+    </ChartFrame>
+  );
+}
+
 export function figureReaderText(id: BulletinFigureId, number = 1): string {
   const copy = COPY[id];
   const parts =
@@ -870,5 +993,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'rate-vs-speed') return <FigureShell id={id} number={number}><RateSpeedChart /></FigureShell>;
   if (id === 'failure-map') return <FigureShell id={id} number={number}><FailureMap /></FigureShell>;
   if (id === 'rate-falling-tree') return <FigureShell id={id} number={number}><RateFallingTree /></FigureShell>;
+  if (id === 'hydrostatic-depth') return <FigureShell id={id} number={number}><HydroChart /></FigureShell>;
+  if (id === 'capacity-length') return <FigureShell id={id} number={number}><CapacityChart /></FigureShell>;
+  if (id === 'hhp-versus-rate') return <FigureShell id={id} number={number}><HhpRateChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

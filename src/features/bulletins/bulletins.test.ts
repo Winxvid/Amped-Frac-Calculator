@@ -149,12 +149,17 @@ describe('worked-example math checks', () => {
   });
 
   it('matches training-bulletin hydrostatic, HHP, iron velocity, and rod-load examples', () => {
-    expect(8.4 * 7200 * 0.05195).toBeCloseTo(3141.936, 3);
+    expect(8.6 * 6850 * 0.05195).toBeCloseTo(3060.3745, 3);
     expect(48 * 7600 / 40.8).toBeCloseTo(8941.176, 2);
     expect(F.ironVel(8, 2)).toBeCloseTo(34.314, 2);
     expect(rodLoadLbf(4.5, 9000)).toBeCloseTo(143138.815, 2);
     const green = FIELD_BULLETINS.find((b) => b.id === 'field-calc-green');
-    expect(green?.examples.find((ex) => ex.id === 'fc-g-hydro')?.answer).toMatch(/3,141\.9/);
+    expect(green?.examples.find((ex) => ex.id === 'fc-g-hydro')?.answer).toMatch(/3,060\.4/);
+    expect(2.441 ** 2 * 0.0009714 * 6400).toBeCloseTo(37.044, 2);
+    expect((6.276 ** 2 - 2.875 ** 2) * 0.0009714 * 7500).toBeCloseTo(226.74, 1);
+    const experienced = FIELD_BULLETINS.find((b) => b.id === 'field-calc-experienced');
+    expect(experienced?.examples.find((ex) => ex.id === 'fc-e-annulus')?.answer).toMatch(/226\.7/);
+    expect(9.2 * 8100 * 0.05195).toBeCloseTo(3871.314, 3);
     const pumps = FIELD_BULLETINS.find((b) => b.id === 'hp-pumps-experienced');
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-rod')?.answer).toMatch(/143,139/);
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-limit')?.answer).toMatch(/12,100/);
@@ -198,8 +203,15 @@ describe('worked-example math checks', () => {
     expect(repeats).toEqual([]);
   });
 
-  it('keeps repeated 8-word sequences out of the rewritten pump bulletins', () => {
-    const strictIds = new Set(['hp-pumps-green', 'hp-pumps-experienced', 'hp-pumps-seasoned']);
+  it('keeps repeated 8-word sequences out of rewritten bulletins', () => {
+    const strictIds = new Set([
+      'hp-pumps-green',
+      'hp-pumps-experienced',
+      'hp-pumps-seasoned',
+      'field-calc-green',
+      'field-calc-experienced',
+      'field-calc-seasoned',
+    ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
       const words = bulletinVisibleText(bulletin)
