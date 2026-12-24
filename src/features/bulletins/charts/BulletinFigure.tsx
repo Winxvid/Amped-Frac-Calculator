@@ -203,6 +203,24 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Fluid velocity versus rate for 2.0, 2.56, 3.0, and 4.0 inch treating iron.',
     assumptions: 'Velocity uses the iron-velocity calculator: barrels per minute times 5.6146, divided by 60, divided by the flow area. The 35 ft/s band is the course erosion limit for abrasive slurry in steel iron. Hose limits are a different rule.',
   },
+  'fluid-fr-gallons': {
+    title: 'Friction-reducer gallons rise with stage volume',
+    caption: 'The marked point is 2,400 bbl at 0.50 GPT, 50.4 gal.',
+    description: 'Friction-reducer gallons versus clean stage volume at 0.50 GPT.',
+    assumptions: 'Gallons = clean barrels × 0.042 × GPT. The line is 0.50 GPT. A different setpoint moves the line.',
+  },
+  'fluid-viscosity-time': {
+    title: 'A broken gel loses viscosity as the breaker works',
+    caption: 'The marked point is 30 minutes, 270 cp at 170 reciprocal seconds.',
+    description: 'Lab apparent viscosity versus time at 170 reciprocal seconds.',
+    assumptions: 'Points are the lab sheet values at 170 sec⁻¹: 297, 299, 302, 270, 167, 37, and 0 cp at 0, 10, 20, 30, 40, 50, and 60 minutes. This is one fluid at 165 °F, not a universal curve.',
+  },
+  'fluid-efficiency-leakoff': {
+    title: 'Lower efficiency means more of the pumped fluid has leaked off',
+    caption: 'The marked point is 10,000 bbl pumped at 50% efficiency, 5,000 bbl still in the fracture.',
+    description: 'Fluid still in the fracture versus fluid efficiency for a 10,000 barrel treatment.',
+    assumptions: 'Fluid still in the fracture = barrels pumped × efficiency. Efficiency is the share of injected fluid that has not leaked off. The 40 to 60% band is the textbook balance range.',
+  },
   'iron-lines-split': {
     title: 'More rate needs more lines once each line is at its limit',
     caption: 'The marked point is 40 BPM on 3.0 inch iron, three lines, so each line stays at or under 18 BPM.',
@@ -1146,6 +1164,103 @@ function AcidSpotChart() {
   );
 }
 
+function FluidFrChart() {
+  const bblMax = 4000;
+  const galMax = 90;
+  const example = 2400 * 0.042 * 0.5;
+  const series = axisTicks(0, bblMax, 200).map((bbl) => ({
+    x: plotX(bbl, 0, bblMax),
+    y: plotY(bbl * 0.042 * 0.5, 0, galMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['fluid-fr-gallons'].description}
+      xTicks={axisTicks(0, bblMax, 1000)}
+      yTicks={axisTicks(0, galMax, 15)}
+      xMax={bblMax}
+      yMax={galMax}
+      xTitle="Clean stage volume, bbl"
+      yTitle="Friction reducer, gal"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(bblMax * 0.042 * 0.5, 0, galMax)} text="0.50 GPT" />
+      <circle cx={plotX(2400, 0, bblMax)} cy={plotY(example, 0, galMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(2400, 0, bblMax)} py={plotY(example, 0, galMax)} text={`2,400 bbl, ${example.toFixed(1)} gal`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function FluidViscosityChart() {
+  const minMax = 60;
+  const cpMax = 360;
+  const points = [
+    [0, 297],
+    [10, 299],
+    [20, 302],
+    [30, 270],
+    [40, 167],
+    [50, 37],
+    [60, 0],
+  ] as const;
+  const series = points.map(([minute, cp]) => ({
+    x: plotX(minute, 0, minMax),
+    y: plotY(cp, 0, cpMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['fluid-viscosity-time'].description}
+      xTicks={axisTicks(0, minMax, 10)}
+      yTicks={axisTicks(0, cpMax, 60)}
+      xMax={minMax}
+      yMax={cpMax}
+      xTitle="Time, minutes"
+      yTitle="Viscosity, cp"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(0, 0, cpMax) - 8} text="170 s⁻¹" />
+      <circle cx={plotX(30, 0, minMax)} cy={plotY(270, 0, cpMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(30, 0, minMax)} py={plotY(270, 0, cpMax)} text="30 min, 270 cp" side="left" below />
+    </ChartFrame>
+  );
+}
+
+function FluidEfficiencyChart() {
+  const effMax = 100;
+  const bblMax = 10000;
+  const pumped = 10000;
+  const example = pumped * 0.5;
+  const series = axisTicks(0, effMax, 5).map((eff) => ({
+    x: plotX(eff, 0, effMax),
+    y: plotY(pumped * (eff / 100), 0, bblMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['fluid-efficiency-leakoff'].description}
+      xTicks={axisTicks(0, effMax, 20)}
+      yTicks={axisTicks(0, bblMax, 2000)}
+      xMax={effMax}
+      yMax={bblMax}
+      xTitle="Fluid efficiency, percent"
+      yTitle="Fluid still in fracture, bbl"
+    >
+      <rect
+        x={plotX(40, 0, effMax)}
+        y={PLOT_TOP}
+        width={plotX(60, 0, effMax) - plotX(40, 0, effMax)}
+        height={PLOT_HEIGHT}
+        className="fig-over"
+      />
+      <path d={linePath(series)} className="fig-line-a" />
+      <text x={plotX(42, 0, effMax)} y={PLOT_TOP + 16} className="fig-small">
+        40 to 60%
+      </text>
+      <CurveEnd y={plotY(pumped, 0, bblMax)} text="10,000 bbl" />
+      <circle cx={plotX(50, 0, effMax)} cy={plotY(example, 0, bblMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(50, 0, effMax)} py={plotY(example, 0, bblMax)} text="50%, 5,000 bbl" side="left" />
+    </ChartFrame>
+  );
+}
+
 function IronUnionMatch() {
   return (
     <svg viewBox="0 0 500 244" role="img" aria-label={COPY['iron-union-match'].description} className="fig-chart">
@@ -1419,5 +1534,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'iron-union-match') return <FigureShell id={id} number={number}><IronUnionMatch /></FigureShell>;
   if (id === 'iron-velocity-rate') return <FigureShell id={id} number={number}><IronVelocityChart /></FigureShell>;
   if (id === 'iron-lines-split') return <FigureShell id={id} number={number}><IronLinesChart /></FigureShell>;
+  if (id === 'fluid-fr-gallons') return <FigureShell id={id} number={number}><FluidFrChart /></FigureShell>;
+  if (id === 'fluid-viscosity-time') return <FigureShell id={id} number={number}><FluidViscosityChart /></FigureShell>;
+  if (id === 'fluid-efficiency-leakoff') return <FigureShell id={id} number={number}><FluidEfficiencyChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

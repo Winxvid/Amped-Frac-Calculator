@@ -198,6 +198,9 @@ export const BULLETIN_FIGURE_IDS = [
   'iron-union-match',
   'iron-velocity-rate',
   'iron-lines-split',
+  'fluid-fr-gallons',
+  'fluid-viscosity-time',
+  'fluid-efficiency-leakoff',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

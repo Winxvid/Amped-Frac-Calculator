@@ -273,6 +273,9 @@ describe('worked-example math checks', () => {
       'iron-green',
       'iron-experienced',
       'iron-seasoned',
+      'frac-fluids-green',
+      'frac-fluids-experienced',
+      'frac-fluids-seasoned',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
