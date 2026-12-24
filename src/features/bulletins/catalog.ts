@@ -444,7 +444,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Iron',
     title: 'Treating Iron, Valves, and Manifolds for New Hands',
     subtitle: 'What the iron is, how to read a wing union, and why nobody hammers a live line',
-    readMinutes: 15,
+    readMinutes: 16,
     accent: '#0f4c5c',
     accentSoft: '#cffafe',
     tldr: [

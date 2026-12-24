@@ -4,6 +4,8 @@ import { F } from '../../../lib/formulas';
 import { hoseVelocityFtS } from '../../hp/hoseCount';
 import pumpCutawaySvg from './pump-cutaway.svg?raw';
 import pumpFailureMapSvg from './pump-failure-map.svg?raw';
+import pumpFluidPathSvg from './pump-fluid-path.svg?raw';
+import blenderFlowSvg from './blender-flow.svg?raw';
 import {
   bulletinRodLoadLbf,
   FIGURE_EFFICIENCY,
@@ -71,9 +73,9 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
   },
   'fluid-path': {
     title: 'The frac pump can only move what the suction side delivers',
-    caption: 'Low-pressure flow is the thinner dashed line. High-pressure flow is the heavier solid line.',
-    description: 'Process path from the tanks to the wellhead.',
-    assumptions: 'Layout sketch, not a pad drawing. The site layout controls where the check valve, bleed-off, and relief sit.',
+    caption: 'Low-pressure flow is the dashed line. High-pressure flow is the solid line. Relief and bleed-off are the marked branches.',
+    description: 'Process path from the frac tanks to the wellhead.',
+    assumptions: 'Owner layout drawing. Pump discharge check sits before the missile. Relief valve is upstream of the main-line check. Main-line check is near the wellhead. Bleed-off sits between that check and the wellhead.',
   },
   'pressure-traces': {
     title: 'A washed valve and a lost prime do not draw the same pressure trace',
@@ -144,8 +146,8 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
   'blender-flow': {
     title: 'Clean fluid enters the blender, and slurry leaves for the pumps',
     caption: 'Suction is the dashed path. Discharge slurry is the solid path. Sand and chemical join the fluid in the tub.',
-    description: 'Process path through a blender, from the tanks to the high-pressure pumps.',
-    assumptions: 'Layout sketch, not a pad drawing. Hose count, meter location, and additive injection points follow the unit on location.',
+    description: 'Process path through a blender, from the frac tanks to the frac pumps.',
+    assumptions: 'Owner layout drawing. Frac tanks are square-cornered trailers. The chemical tank is round. Densometer and flow meter sit on the discharge side.',
   },
   'hose-velocity': {
     title: 'The same rate moves faster in a smaller hose',
@@ -388,46 +390,7 @@ function PartsTable() {
 }
 
 function FluidPath() {
-  return (
-    <svg viewBox="0 0 560 292" role="img" aria-label={COPY['fluid-path'].description}>
-      <text x="16" y="18" className="fig-small">Low pressure, dashed</text>
-      <text x="300" y="18" className="fig-small">High pressure, solid</text>
-      <ellipse cx="46" cy="52" rx="24" ry="9" className="fig-equip" />
-      <path d="M22 52 V88 Q46 100 70 88 V52" className="fig-equip" />
-      <text x="46" y="118" textAnchor="middle" className="fig-small">Tanks</text>
-      <path d="M70 74 H98" className="fig-lp" />
-      <path d="M110 46 H154 L144 86 H120 Z" className="fig-equip" />
-      <rect x="118" y="86" width="26" height="14" className="fig-equip" />
-      <text x="132" y="118" textAnchor="middle" className="fig-small">Blender</text>
-      <path d="M154 74 H184" className="fig-lp" />
-      <rect x="184" y="66" width="58" height="16" rx="8" className="fig-equip" />
-      <text x="213" y="104" textAnchor="middle" className="fig-small">Suction</text>
-      <path d="M242 74 H268" className="fig-lp" />
-      <rect x="268" y="52" width="38" height="44" className="fig-housing" />
-      <rect x="306" y="60" width="30" height="28" className="fig-housing" />
-      <circle cx="287" cy="74" r="8" className="fig-part" />
-      <text x="302" y="132" textAnchor="middle" className="fig-small">Pump</text>
-      <path d="M336 74 H364" className="fig-hp" />
-      <polygon points="364,62 364,86 388,74" className="fig-equip" />
-      <line x1="388" y1="60" x2="388" y2="88" className="fig-axis" />
-      <text x="376" y="108" textAnchor="middle" className="fig-small">Check</text>
-      <path d="M388 74 H470 V168 H430" className="fig-hp" />
-      <rect x="348" y="160" width="82" height="16" rx="8" className="fig-equip" />
-      <text x="389" y="196" textAnchor="middle" className="fig-small">Missile</text>
-      <path d="M348 168 H254" className="fig-hp" />
-      <rect x="236" y="150" width="18" height="40" className="fig-equip" />
-      <path d="M226 150 H264 L256 132 H234 Z" className="fig-equip" />
-      <rect x="242" y="190" width="6" height="16" className="fig-equip" />
-      <text x="245" y="222" textAnchor="middle" className="fig-small">Wellhead</text>
-      <path d="M430 74 V96" className="fig-hp" />
-      <text x="478" y="108" className="fig-small">Bleed-off</text>
-      <path d="M302 96 V118" className="fig-relief" />
-      <text x="318" y="114" className="fig-small">Relief</text>
-      <text x="280" y="248" textAnchor="middle" className="fig-small">The check valve stops well pressure from feeding back through a stopped pump.</text>
-      <text x="280" y="266" textAnchor="middle" className="fig-small">Bleed-off and relief are shown in general. The site layout controls.</text>
-      <text x="280" y="284" textAnchor="middle" className="fig-small">Stay clear while either side can still hold pressure.</text>
-    </svg>
-  );
+  return <OwnerDrawing markup={pumpFluidPathSvg} label={COPY['fluid-path'].description} />;
 }
 
 function TracePanel({
@@ -940,55 +903,7 @@ function HhpRateChart() {
 }
 
 function BlenderFlow() {
-  return (
-    <svg viewBox="0 0 620 280" role="img" aria-label={COPY['blender-flow'].description}>
-      <ellipse cx="52" cy="118" rx="28" ry="11" className="fig-equip" />
-      <path d="M24 118 V168 Q52 184 80 168 V118" className="fig-equip" />
-      <text x="52" y="204" textAnchor="middle" className="fig-small">
-        Tanks
-      </text>
-      <path d="M80 146 H128" className="fig-lp" />
-      <text x="104" y="136" textAnchor="middle" className="fig-small">
-        Suction
-      </text>
-      <rect x="128" y="96" width="196" height="108" rx="8" className="fig-housing" />
-      <text x="156" y="88" textAnchor="middle" className="fig-small">
-        Blender
-      </text>
-      <path d="M168 128 H248 V176 H168 Z" className="fig-equip" />
-      <line x1="208" y1="136" x2="208" y2="168" className="fig-rod" />
-      <line x1="190" y1="162" x2="226" y2="162" className="fig-rod" />
-      <text x="208" y="196" textAnchor="middle" className="fig-small">
-        Tub
-      </text>
-      <path d="M268 24 H328 L316 54 H280 Z" className="fig-equip" />
-      <path d="M298 54 V148 H248" className="fig-rod" />
-      <text x="338" y="40" className="fig-small">
-        Sand screw
-      </text>
-      <rect x="300" y="214" width="62" height="28" rx="3" className="fig-equip" />
-      <path d="M300 228 H248 V176" className="fig-lp" />
-      <text x="372" y="232" className="fig-small">
-        Chemical
-      </text>
-      <path d="M324 150 H368" className="fig-hp" />
-      <circle cx="392" cy="150" r="18" className="fig-equip" />
-      <path d="M392 132 V168 M374 150 H410" className="fig-rod" />
-      <text x="392" y="186" textAnchor="middle" className="fig-small">
-        Meter
-      </text>
-      <path d="M410 150 H456" className="fig-hp" />
-      <circle cx="492" cy="150" r="26" className="fig-equip" />
-      <path d="M492 124 V150 H518" className="fig-rod" />
-      <rect x="518" y="138" width="36" height="24" className="fig-housing" />
-      <text x="510" y="196" textAnchor="middle" className="fig-small">
-        Pumps
-      </text>
-      <text x="310" y="262" textAnchor="middle" className="fig-small">
-        Stay clear of the tub, the screws, and any hose that can still hold pressure.
-      </text>
-    </svg>
-  );
+  return <OwnerDrawing markup={blenderFlowSvg} label={COPY['blender-flow'].description} />;
 }
 
 function HoseVelocityChart() {

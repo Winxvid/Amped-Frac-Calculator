@@ -59,6 +59,11 @@ export const IRON_GREEN: FieldBulletin = {
           type: 'p',
           text: 'Treating iron is the temporary steel path that carries stimulation fluid from the high-pressure pump to the wellhead. The path includes straight discharge joints, swivel joints, tees, crosses, plug valves, check valves, the ground manifold, and the frac head. The course that this handbook follows treats that equipment as high-pressure iron, 6,000 psi and above.',
         },
+        { type: 'figure', figure: 'fluid-path' },
+        {
+          type: 'p',
+          text: 'On that path, each pump discharge check sits before the missile. After the missile, the relief valve comes before the main-line check. That main-line check is near the wellhead. The bleed-off sits between that check and the wellhead master valve.',
+        },
         {
           type: 'p',
           text: 'Suction hose and discharge hose are a different job. Hose has its own rate limits, and those limits stay with the hose handbook. A treating-iron rate limit does not apply to a 4 inch suction hose, and a hose rate does not apply to a 3 inch discharge joint.',
@@ -124,11 +129,11 @@ export const IRON_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A check valve is a one-way valve. Fluid from the pumps can pass toward the well. If flow tries to reverse, the check closes. On a well that can flow, the check belongs as close to the wellhead as practical, so a broken discharge line does not leave the well open to the location.',
+          text: 'A check valve is a one-way valve. Fluid from the pumps can pass toward the well. If flow tries to reverse, the check closes. The main-line check belongs near the wellhead, so a broken discharge line does not leave the well open to the location.',
         },
         {
           type: 'p',
-          text: 'A bleeder tee and a stop belong between the check valve and the master valve. That bleeder is how the crew lets trapped pressure out of the short piece of iron between the check and the well. Without it, the only way to open that iron is to take a connection apart while it still holds pressure.',
+          text: 'The bleed-off belongs between the main-line check and the wellhead master valve. That bleed-off is how the crew lets trapped pressure out of the short piece of iron between the check and the well. Without it, the only way to open that iron is to take a connection apart while it still holds pressure.',
         },
         {
           type: 'list',
@@ -420,7 +425,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
     'Velocity, not outside diameter, is what wears treating iron.',
     'Figure 1002 drops from 10,000 psi to 7,500 psi on 5 inch and 6 inch sizes.',
     'Sour-gas Figure 1502 is 10,000 psi, not 15,000 psi.',
-    'The wellhead check needs a bleed path on the well side so trapped pressure can leave.',
+    'The relief valve sits upstream of the main-line check, and the bleed-off sits on the well side of that check.',
     'Inspection happens when a connection is broken, and again at rig-down.',
   ],
   safety: [

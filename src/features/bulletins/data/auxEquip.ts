@@ -61,7 +61,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         { type: 'figure', figure: 'blender-flow' },
         {
           type: 'p',
-          text: 'Walk the path before the job if you are assigned to it. Tanks, suction hoses, blender suction, tub, sand screws, chemical pumps, discharge hoses, and the pump suction manifold are one chain. A kink, a closed valve, or a low tank anywhere on that chain shows up later as falling boost or a noisy pump.',
+          text: 'Walk the path before the job if you are assigned to it. Frac tanks, suction hoses, the suction manifold, and the suction pump feed the tub. Sand screws lift proppant into the tub. Dry additive drops in from above, and liquid additive comes from the round chemical tank. The discharge pump sends slurry through the densometer and flow meter to the hoses that feed the frac pumps.',
         },
         {
           type: 'list',

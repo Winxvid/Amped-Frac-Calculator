@@ -53,7 +53,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Clean fluid leaves the frac tanks and enters the blender. Those frac tanks are square-cornered 500 barrel trailers, not round tanks. The blender adds sand and chemicals, then sends slurry toward the high-pressure pumps. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through a check valve, joins the other pumps at the missile, and goes to the wellhead.',
+          text: 'Clean fluid leaves the frac tanks and enters the blender. Those frac tanks are square-cornered 500 barrel trailers, not round tanks. The blender adds sand and chemicals, then sends slurry to the low-pressure side of the missile. The low-pressure side feeds the pump suction. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through the pump discharge check, then joins the high-pressure side of the missile.',
         },
         { type: 'figure', figure: 'fluid-path' },
         {
@@ -62,7 +62,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A relief device protects the high-pressure side if pressure tries to go past the plan. The bleed-off is how the crew takes pressure off after the pumps stop. Where those fittings sit is a site layout question. Your job is to know they exist and to stay clear of them while they can still hold pressure.',
+          text: 'From the high-pressure side of the missile, the main line runs through a relief valve and then the main-line check near the wellhead. The relief valve is upstream of that main-line check. The bleed-off sits between the main-line check and the wellhead master valve. Stay clear of the relief and the bleed-off while either can still hold pressure.',
         },
       ],
     },
