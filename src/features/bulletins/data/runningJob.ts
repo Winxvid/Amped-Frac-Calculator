@@ -114,19 +114,19 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-green, Put the job steps in order. A new hand is asked what comes first: pressure test, flush the lines, or pump the stage."
+          "text": "Worked example, Put the job steps in order. A new hand is asked what comes first: pressure test, flush the lines, or pump the stage."
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-green is: Rig up, then prime and flush, then pressure test, then pump."
+          "text": "The relationship used is: Rig up, then prime and flush, then pressure test, then pump."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-green in order. Step 1 — Flush first: Lines must be full and clean before the test, or the test can hide a problem. Step 2 — Test before the stage: The stage starts only after the test holds and the supervisor clears the pumps."
+          "text": "Walk the arithmetic in order. Step 1 — Flush first: Lines must be full and clean before the test, or the test can hide a problem. Step 2 — Test before the stage: The stage starts only after the test holds and the supervisor clears the pumps."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-green is: Flush, then pressure test, then pump the stage. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Flush, then pressure test, then pump the stage. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -150,15 +150,15 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on running-job-green: A union weeps during the pressure test. A likely cause on running-job-green is Loose iron, a cut seal, or a mismatched half. The action on running-job-green is Stay clear. The line is bled before anyone hammers a union."
+          "text": "Trouble sign 1: A union weeps during the pressure test. A likely cause is loose iron, a cut seal, or a mismatched half. The action is stay clear. The line is bled before anyone hammers a union."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on running-job-green: Treating pressure jumps and rate falls. A likely cause on running-job-green is Possible screen-out or packed perforations. The action on running-job-green is Call the supervisor. Do not chase rate into a rising pressure."
+          "text": "Trouble sign 2: Treating pressure jumps and rate falls. A likely cause is possible screen-out or packed perforations. The action is call the supervisor. Do not chase rate into a rising pressure."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on running-job-green: Someone starts rig-down while a gauge still shows pressure. A likely cause on running-job-green is The line was not bled, or a check valve trapped pressure. The action on running-job-green is Stop the work. Bleed and confirm zero before iron is broken."
+          "text": "Trouble sign 3: Someone starts rig-down while a gauge still shows pressure. A likely cause is the line was not bled, or a check valve trapped pressure. The action is stop the work. Bleed and confirm zero before iron is broken."
         },
         {
           "type": "p",
@@ -172,35 +172,35 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on running-job-green, What a kickout trip means. During a stage, a pump kicks out and treating pressure is still high. What do you do?"
+          "text": "Worked example, What a kickout trip means. During a stage, a pump kicks out and treating pressure is still high. What do you do?"
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-green is: Get clear, tell the supervisor, and do not reset the kickout until the procedure allows it."
+          "text": "The relationship used is: Get clear, tell the supervisor, and do not reset the kickout until the procedure allows it."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-green in order. Step 1 — Clear the area: A kickout means pressure reached the shutdown setting. Stay out of the line of fire. Step 2 — Report: Tell the pump operator or supervisor. Do not raise the setting to keep pumping."
+          "text": "Walk the arithmetic in order. Step 1 — Clear the area: A kickout means pressure reached the shutdown setting. Stay out of the line of fire. Step 2 — Report: Tell the pump operator or supervisor. Do not raise the setting to keep pumping."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-green is: Clear the area and report the kickout. Do not raise the setting.. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Clear the area and report the kickout. Do not raise the setting.. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-green, Bleed before rig-down. The stage is over and a joint needs to come apart. The gauge still shows 200 psi. What has to happen first?"
+          "text": "Worked example, Bleed before rig-down. The stage is over and a joint needs to come apart. The gauge still shows 200 psi. What has to happen first?"
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-green is: Bleed off and confirm zero before breaking iron."
+          "text": "The relationship used is: Bleed off and confirm zero before breaking iron."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-green in order. Step 1 — Bleed: Open the bleeder and watch the gauge fall. Step 2 — Confirm: If pressure stays, stop and call the supervisor. Do not hammer a live union."
+          "text": "Walk the arithmetic in order. Step 1 — Bleed: Open the bleeder and watch the gauge fall. Step 2 — Confirm: If pressure stays, stop and call the supervisor. Do not hammer a live union."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-green is: Zero pressure, confirmed, before rig-down. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Zero pressure, confirmed, before rig-down. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -210,18 +210,18 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on running-job-green, Stay out during the test: The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says otherwise."
+          "text": "Safety check, Stay out during the test: The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says otherwise."
         },
         {
           "type": "p",
-          "text": "Safety check on running-job-green, Do not change a kickout or pop-off: Those settings protect the weakest piece of iron, casing, or tree. Only the job procedure and the supervisor change them."
+          "text": "Safety check, Do not change a kickout or pop-off: Those settings protect the weakest piece of iron, casing, or tree. Only the job procedure and the supervisor change them."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on running-job-green, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on running-job-green, call rate and pressure with the units attached.",
-            "After the step on running-job-green, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -232,11 +232,11 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on running-job-green names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on running-job-green."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Running Job Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on running-job-green: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Running Job Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -246,11 +246,11 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on running-job-green is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on running-job-green."
+          "text": "A common miss is fixing the symptom. On the Running Job Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on running-job-green is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on running-job-green."
+          "text": "Another miss is trusting a number copied from the last well. The Running Job Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -258,78 +258,78 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "After the stage, the flush pushes the last slurry to the perforations. Then the well is shut in or handed to the next operation per the procedure. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "After the stage, the flush pushes the last slurry to the perforations. Then the well is shut in or handed to the next operation per the procedure. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Rig-down starts only after lines are bled to zero and the supervisor releases the iron. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "Rig-down starts only after lines are bled to zero and the supervisor releases the iron. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise. On running-job-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-green, and an unchecked figure is not carried into the next step."
+          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise. On running-job-green, the green hand applies that Running Job Green Hat point before the next ticket line is accepted. On the Running Job Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On running-job-green, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Running Job handbook?",
       "answer": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps."
     },
     {
-      "question": "On running-job-green, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Running Job handbook?",
       "answer": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve."
     },
     {
-      "question": "On running-job-green, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Running Job handbook?",
       "answer": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits."
     },
     {
-      "question": "On running-job-green, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Running Job handbook?",
       "answer": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component."
     },
     {
-      "question": "On running-job-green, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Running Job handbook?",
       "answer": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise."
     },
     {
-      "question": "On running-job-green, what answer does the example 'Put the job steps in order' produce?",
+      "question": "What answer does the Running Job example Put the job steps in order produce?",
       "answer": "Flush, then pressure test, then pump the stage"
     }
   ],
@@ -461,19 +461,19 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-experienced, Lowest-rated component sets the ceiling. The procedure lists a 9,200 psi treating line, a 10,000 psi wellhead, and a casing limit of 8,600 psi. What is the highest pressure any test, kickout, or pop-off may use?"
+          "text": "Worked example, Lowest-rated component sets the ceiling. The procedure lists a 9,200 psi treating line, a 10,000 psi wellhead, and a casing limit of 8,600 psi. What is the highest pressure any test, kickout, or pop-off may use?"
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-experienced is: Ceiling = the lowest rating among iron, wellhead, casing, and tree."
+          "text": "The relationship used is: Ceiling = the lowest rating among iron, wellhead, casing, and tree."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-experienced in order. Step 1 — Compare: 8,600 psi is lower than 9,200 and 10,000. Step 2 — Apply: No test or relief setting may exceed 8,600 psi. The procedure may set a lower value."
+          "text": "Walk the arithmetic in order. Step 1 — Compare: 8,600 psi is lower than 9,200 and 10,000. Step 2 — Apply: No test or relief setting may exceed 8,600 psi. The procedure may set a lower value."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-experienced is: 8,600 psi is the ceiling; the job procedure may set the working values lower. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 8,600 psi is the ceiling; the job procedure may set the working values lower. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -497,15 +497,15 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on running-job-experienced: Pressure will not hold on the test. A likely cause on running-job-experienced is A leak, an open valve, or a check valve passing. The action on running-job-experienced is Bleed off, find the leak, and retest. Do not start the stage on a failed test."
+          "text": "Trouble sign 1: Pressure will not hold on the test. A likely cause is a leak, an open valve, or a check valve passing. The action is bleed off, find the leak, and retest. Do not start the stage on a failed test."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on running-job-experienced: Pop-off opens below the planned treating pressure. A likely cause on running-job-experienced is Setting too low, a weak spring, or treating pressure higher than planned. The action on running-job-experienced is Shut down. Reset only to the procedure value, and only after the cause is known."
+          "text": "Trouble sign 2: Pop-off opens below the planned treating pressure. A likely cause is setting too low, a weak spring, or treating pressure higher than planned. The action is shut down. Reset only to the procedure value, and only after the cause is known."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on running-job-experienced: Flush ends and casing still shows sand on the densometer trend. A likely cause on running-job-experienced is Short flush, wrong capacity, or sand left above the perforations. The action on running-job-experienced is Stop and call the treater. Do not guess an extra flush."
+          "text": "Trouble sign 3: Flush ends and casing still shows sand on the densometer trend. A likely cause is short flush, wrong capacity, or sand left above the perforations. The action is stop and call the treater. Do not guess an extra flush."
         },
         {
           "type": "p",
@@ -519,35 +519,35 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on running-job-experienced, Flush volume from casing capacity. Casing capacity to the top perforation is 186 bbl. Surface iron holds 8 bbl. The procedure calls for flush to the top perforation with no overflush. Find flush volume."
+          "text": "Worked example, Flush volume from casing capacity. Casing capacity to the top perforation is 186 bbl. Surface iron holds 8 bbl. The procedure calls for flush to the top perforation with no overflush. Find flush volume."
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-experienced is: Flush = casing capacity + surface iron"
+          "text": "The relationship used is: Flush = casing capacity + surface iron"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-experienced in order. Step 1 — Add: 186 + 8 = 194 bbl. Step 2 — Confirm: Use the tally if the ticket disagrees. Do not invent a capacity."
+          "text": "Walk the arithmetic in order. Step 1 — Add: 186 + 8 = 194 bbl. Step 2 — Confirm: Use the tally if the ticket disagrees. Do not invent a capacity."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-experienced is: 194 bbl flush. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 194 bbl flush. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-experienced, HHP check before the stage. The stage plan is 78 BPM at 8,900 psi. Find required hydraulic horsepower with the app constant."
+          "text": "Worked example, HHP check before the stage. The stage plan is 78 BPM at 8,900 psi. Find required hydraulic horsepower with the app constant."
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-experienced is: HHP = BPM × psi ÷ 40.8"
+          "text": "The relationship used is: HHP = BPM × psi ÷ 40.8"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-experienced in order. Step 1 — Multiply: 78 × 8,900 = 694,200. Step 2 — Divide: 694,200 ÷ 40.8 = 17,014.7 HHP."
+          "text": "Walk the arithmetic in order. Step 1 — Multiply: 78 × 8,900 = 694,200. Step 2 — Divide: 694,200 ÷ 40.8 = 17,014.7 HHP."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-experienced is: About 17,015 HHP. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 17,015 HHP. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -557,18 +557,18 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on running-job-experienced, Test and relief settings: Pressure test, kickout, and pop-off values all stay at or below the lowest-rated component, including casing and tree limits. The job procedure sets the actual numbers."
+          "text": "Safety check, Test and relief settings: Pressure test, kickout, and pop-off values all stay at or below the lowest-rated component, including casing and tree limits. The job procedure sets the actual numbers."
         },
         {
           "type": "p",
-          "text": "Safety check on running-job-experienced, Pickle and acid returns: If the job includes a pickle or acid spearhead, treat returns as live acid. Follow the SDS, PPE, and flush plan."
+          "text": "Safety check, Pickle and acid returns: If the job includes a pickle or acid spearhead, treat returns as live acid. Follow the SDS, PPE, and flush plan."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on running-job-experienced, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on running-job-experienced, call rate and pressure with the units attached.",
-            "After the step on running-job-experienced, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -579,11 +579,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on running-job-experienced names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on running-job-experienced."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Running Job Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on running-job-experienced: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Running Job Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -593,11 +593,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on running-job-experienced is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on running-job-experienced."
+          "text": "A common miss is fixing the symptom. On the Running Job Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on running-job-experienced is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on running-job-experienced."
+          "text": "Another miss is trusting a number copied from the last well. The Running Job Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -609,78 +609,78 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Pumping: follow the rate and sand schedule. Call out rate, pressure, and density changes. If pressure climbs and rate falls, stop the sand and follow the screen-out procedure. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Pumping: follow the rate and sand schedule. Call out rate, pressure, and density changes. If pressure climbs and rate falls, stop the sand and follow the screen-out procedure. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Flush: pump the designed flush volume so sand does not sit in the casing. Then shut in or move to the next stage as directed. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Flush: pump the designed flush volume so sand does not sit in the casing. Then shut in or move to the next stage as directed. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Post-job: bleed off, rig down only after zero pressure, and review what the charts showed against the design. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Post-job: bleed off, rig down only after zero pressure, and review what the charts showed against the design. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure. On running-job-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure. On running-job-experienced, the experienced hand applies that Running Job Experienced Hand point before the next ticket line is accepted. On the Running Job Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On running-job-experienced, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Running Job handbook?",
       "answer": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends."
     },
     {
-      "question": "On running-job-experienced, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Running Job handbook?",
       "answer": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard."
     },
     {
-      "question": "On running-job-experienced, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Running Job handbook?",
       "answer": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log."
     },
     {
-      "question": "On running-job-experienced, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Running Job handbook?",
       "answer": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure."
     },
     {
-      "question": "On running-job-experienced, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Running Job handbook?",
       "answer": "Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating."
     },
     {
-      "question": "On running-job-experienced, what answer does the example 'Lowest-rated component sets the ceiling' produce?",
+      "question": "What answer does the Running Job example Lowest-rated component sets the ceiling produce?",
       "answer": "8,600 psi is the ceiling; the job procedure may set the working values lower"
     }
   ],
@@ -813,19 +813,19 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-seasoned, Order of test, kickout, and pop-off. Lowest-rated component is 9,000 psi. The procedure sets kickouts at 8,300 psi, pop-offs at 8,600 psi, and the pressure test at 8,800 psi. Do these settings respect the ceiling?"
+          "text": "Worked example, Order of test, kickout, and pop-off. Lowest-rated component is 9,000 psi. The procedure sets kickouts at 8,300 psi, pop-offs at 8,600 psi, and the pressure test at 8,800 psi. Do these settings respect the ceiling?"
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-seasoned is: Test, kickout, and pop-off must each be ≤ lowest-rated component."
+          "text": "The relationship used is: Test, kickout, and pop-off must each be ≤ lowest-rated component."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-seasoned in order. Step 1 — Compare each setting: 8,300, 8,600, and 8,800 are all below 9,000, and each step is higher than the one before it. Step 2 — Check the order: Kickout is below pop-off, so the pumps should shut down before the relief opens, if both are set and working."
+          "text": "Walk the arithmetic in order. Step 1 — Compare each setting: 8,300, 8,600, and 8,800 are all below 9,000, and each step is higher than the one before it. Step 2 — Check the order: Kickout is below pop-off, so the pumps should shut down before the relief opens, if both are set and working."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-seasoned is: Yes. Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000.. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Yes. Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000.. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
@@ -847,7 +847,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The pad, the sand ramp, and the flush are one schedule. Starting sand early, or cutting the flush short, changes propped width even if the total pounds match the design on running-job-seasoned."
+          "text": "The pad, the sand ramp, and the flush are one schedule. Starting sand early, or cutting the flush short, changes propped width even if the total pounds match the design."
         }
       ]
     },
@@ -857,15 +857,15 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on running-job-seasoned: Pop-off opens while pumps are still running. A likely cause on running-job-seasoned is Kickout failed, kickout set too high, or pop-off set too low. The action on running-job-seasoned is Shut down. Do not keep pumping against an open relief. Recheck settings against the procedure."
+          "text": "Trouble sign 1: Pop-off opens while pumps are still running. A likely cause is kickout failed, kickout set too high, or pop-off set too low. The action is shut down. Do not keep pumping against an open relief. Recheck settings against the procedure."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on running-job-seasoned: Offset well pressure jumps during the stage. A likely cause on running-job-seasoned is Possible frac hit or pressure communication. The action on running-job-seasoned is Tell the treater. Follow the pad procedure for rate, diverter, or shutdown."
+          "text": "Trouble sign 2: Offset well pressure jumps during the stage. A likely cause is possible frac hit or pressure communication. The action is tell the treater. Follow the pad procedure for rate, diverter, or shutdown."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on running-job-seasoned: Chart shows sand still rising when flush starts. A likely cause on running-job-seasoned is Late sand cut or a blender lag. The action on running-job-seasoned is Confirm the flush volume with the treater before calling the stage complete."
+          "text": "Trouble sign 3: Chart shows sand still rising when flush starts. A likely cause is late sand cut or a blender lag. The action is confirm the flush volume with the treater before calling the stage complete."
         },
         {
           "type": "p",
@@ -873,7 +873,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Kickout stays below the pop-off, the pop-off stays below the tested pressure, and the tested pressure stays at or below the lowest-rated component on running-job-seasoned. One example set is 8,300 psi kickout, 8,600 psi pop-off, 8,800 psi test, and 9,000 psi lowest rating on running-job-seasoned. The job procedure sets the actual values."
+          "text": "Kickout stays below the pop-off, the pop-off stays below the tested pressure, and the tested pressure stays at or below the lowest-rated component. One example set is 8,300 psi kickout, 8,600 psi pop-off, 8,800 psi test, and 9,000 psi lowest rating. The job procedure sets the actual values."
         }
       ]
     },
@@ -883,35 +883,35 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on running-job-seasoned, Surface pressure versus bottom-hole pressure. Bottom-hole treating pressure is 7,400 psi. Fluid density is 8.60 lb/gal at 8,400 ft TVD. Friction is 1,180 psi. Find hydrostatic head and expected surface treating pressure. Use the app constant 0.05195."
+          "text": "Worked example, Surface pressure versus bottom-hole pressure. Bottom-hole treating pressure is 7,400 psi. Fluid density is 8.60 lb/gal at 8,400 ft TVD. Friction is 1,180 psi. Find hydrostatic head and expected surface treating pressure. Use the app constant 0.05195."
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-seasoned is: Hydrostatic = density × TVD × 0.05195. Surface = BHTP − hydrostatic + friction."
+          "text": "The relationship used is: Hydrostatic = density × TVD × 0.05195. Surface = BHTP − hydrostatic + friction."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-seasoned in order. Step 1 — Hydrostatic: 8.60 × 8,400 × 0.05195 = 3,752.868 psi. Step 2 — Surface pressure: 7,400 − 3,752.868 + 1,180 = 4,827.132 psi."
+          "text": "Walk the arithmetic in order. Step 1 — Hydrostatic: 8.60 × 8,400 × 0.05195 = 3,752.868 psi. Step 2 — Surface pressure: 7,400 − 3,752.868 + 1,180 = 4,827.132 psi."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-seasoned is: About 3,753 psi hydrostatic; about 4,827 psi surface treating pressure. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 3,753 psi hydrostatic; about 4,827 psi surface treating pressure. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on running-job-seasoned, ISIP right after shutdown. Pumps stop at the end of the flush. Surface pressure falls quickly, then levels. The first stable reading after the pumps stop is 2,350 psi. What is that reading called, and what do you do with it?"
+          "text": "Worked example, ISIP right after shutdown. Pumps stop at the end of the flush. Surface pressure falls quickly, then levels. The first stable reading after the pumps stop is 2,350 psi. What is that reading called, and what do you do with it?"
         },
         {
           "type": "p",
-          "text": "The relationship used on running-job-seasoned is: ISIP is the surface pressure right after shut-in, after friction has died."
+          "text": "The relationship used is: ISIP is the surface pressure right after shut-in, after friction has died."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on running-job-seasoned in order. Step 1 — Name it: The 2,350 psi reading is the instantaneous shut-in pressure. Step 2 — Use it: Record it. Do not bleed it off just to make the chart look quiet. The treater uses it with hydrostatic head."
+          "text": "Walk the arithmetic in order. Step 1 — Name it: The 2,350 psi reading is the instantaneous shut-in pressure. Step 2 — Use it: Record it. Do not bleed it off just to make the chart look quiet. The treater uses it with hydrostatic head."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on running-job-seasoned is: ISIP is 2,350 psi; record it and leave the well as the procedure directs. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: ISIP is 2,350 psi; record it and leave the well as the procedure directs. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -921,18 +921,18 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on running-job-seasoned, Screen-out shutdown: Stay out of the iron during a rapid pressure climb. Follow the shutdown steps. Do not hammer a pressurized union to clear a packed line."
+          "text": "Safety check, Screen-out shutdown: Stay out of the iron during a rapid pressure climb. Follow the shutdown steps. Do not hammer a pressurized union to clear a packed line."
         },
         {
           "type": "p",
-          "text": "Safety check on running-job-seasoned, Simultaneous operations: Zipper and simul-frac pads have more than one live well. Exclusion zones apply to every live line, not only the well being pumped."
+          "text": "Safety check, Simultaneous operations: Zipper and simul-frac pads have more than one live well. Exclusion zones apply to every live line, not only the well being pumped."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on running-job-seasoned, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on running-job-seasoned, call rate and pressure with the units attached.",
-            "After the step on running-job-seasoned, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -943,11 +943,11 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on running-job-seasoned names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on running-job-seasoned."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Running Job Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on running-job-seasoned: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Running Job Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -957,11 +957,11 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on running-job-seasoned is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on running-job-seasoned."
+          "text": "A common miss is fixing the symptom. On the Running Job Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on running-job-seasoned is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on running-job-seasoned."
+          "text": "Another miss is trusting a number copied from the last well. The Running Job Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -969,58 +969,58 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The job procedure sets the exact value. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The job procedure sets the exact value. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a rising pressure. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a rising pressure. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A step-rate or mini-frac, when the procedure calls for one, is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "A step-rate or mini-frac, when the procedure calls for one, is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "After the job, compare design versus actual sand, fluid, flush, and pressures. A short flush or a missed sand cut is easier to fix before the next stage than after the well is flowed back. On running-job-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on running-job-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "After the job, compare design versus actual sand, fluid, flush, and pressures. A short flush or a missed sand cut is easier to fix before the next stage than after the well is flowed back. On running-job-seasoned, the seasoned hand applies that Running Job Seasoned Hand point before the next ticket line is accepted. On the Running Job Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On running-job-seasoned, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Running Job handbook?",
       "answer": "The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The job procedure sets the exact value."
     },
     {
-      "question": "On running-job-seasoned, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Running Job handbook?",
       "answer": "An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage."
     },
     {
-      "question": "On running-job-seasoned, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Running Job handbook?",
       "answer": "If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check."
     },
     {
-      "question": "On running-job-seasoned, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Running Job handbook?",
       "answer": "Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a rising pressure."
     },
     {
-      "question": "On running-job-seasoned, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Running Job handbook?",
       "answer": "On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells."
     },
     {
-      "question": "On running-job-seasoned, what answer does the example 'Order of test, kickout, and pop-off' produce?",
+      "question": "What answer does the Running Job example Order of test, kickout, and pop-off produce?",
       "answer": "Yes. Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000."
     }
   ],

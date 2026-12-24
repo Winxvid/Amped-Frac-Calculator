@@ -102,7 +102,7 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Skin collects every near-wellbore restriction into one number. Positive skin means extra pressure drop. Partial completion, too few open perforations, crushed zones around the holes, and formation damage can all add skin on completions-seasoned. A frac or an acid job is aimed at part of that restriction, not at the whole well history on completions-seasoned."
+          "text": "Skin collects every near-wellbore restriction into one number. Positive skin means extra pressure drop. Partial completion, too few open perforations, crushed zones around the holes, and formation damage can all add skin. A frac or an acid job is aimed at part of that restriction, not at the whole well history."
         }
       ]
     },
@@ -120,23 +120,23 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on completions-seasoned, Perforation friction from the app formula. f_perf is 0.090 and the stage rate is 70 BPM. Find perforation friction."
+          "text": "Worked example, Perforation friction from the app formula. f_perf is 0.090 and the stage rate is 70 BPM. Find perforation friction."
         },
         {
           "type": "p",
-          "text": "The relationship used on completions-seasoned is: Perf friction = f_perf × rate²"
+          "text": "The relationship used is: Perf friction = f_perf × rate²"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on completions-seasoned in order. Step 1 — Square the rate: 70² = 4,900. Step 2 — Multiply: 0.090 × 4,900 = 441 psi."
+          "text": "Walk the arithmetic in order. Step 1 — Square the rate: 70² = 4,900. Step 2 — Multiply: 0.090 × 4,900 = 441 psi."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on completions-seasoned is: 441 psi perforation friction. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 441 psi perforation friction. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Perforations are not an open pipe. Flow has to turn into each hole, so a short perforated interval or too few open holes adds skin even when the rock itself is clean on completions-seasoned. On a frac, those same holes also set the perforation friction the step-down test is trying to measure on completions-seasoned."
+          "text": "Perforations are not an open pipe. Flow has to turn into each hole, so a short perforated interval or too few open holes adds skin even when the rock itself is clean. On a frac, those same holes also set the perforation friction the step-down test is trying to measure."
         }
       ]
     },
@@ -154,7 +154,7 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A gravel pack places sized gravel between the formation and a screen. The screen holds the gravel. The gravel holds formation sand. The gravel is larger than the average formation grain, so formation sand is retained while fluid can still pass on completions-seasoned. If the pack is incomplete, formation sand reaches the screen and can erode it."
+          "text": "A gravel pack places sized gravel between the formation and a screen. The screen holds the gravel. The gravel holds formation sand. The gravel is larger than the average formation grain, so formation sand is retained while fluid can still pass. If the pack is incomplete, formation sand reaches the screen and can erode it."
         }
       ]
     },
@@ -164,15 +164,15 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on completions-seasoned: Treating pressure falls during the sand ramp while rate holds. A likely cause on completions-seasoned is Perforations eroding, a cluster opening up, or friction reducer improving. The action on completions-seasoned is Tell the treater. Do not assume the well is breaking down in a useful way."
+          "text": "Trouble sign 1: Treating pressure falls during the sand ramp while rate holds. A likely cause is perforations eroding, a cluster opening up, or friction reducer improving. The action is tell the treater. Do not assume the well is breaking down in a useful way."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on completions-seasoned: Returns stop while circulating a gravel pack. A likely cause on completions-seasoned is Tool moved out of circulate, a plug, or fluid going to the formation. The action on completions-seasoned is Stop and confirm tool position with the tool hand. Do not keep pumping blind."
+          "text": "Trouble sign 2: Returns stop while circulating a gravel pack. A likely cause is tool moved out of circulate, a plug, or fluid going to the formation. The action is stop and confirm tool position with the tool hand. Do not keep pumping blind."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on completions-seasoned: Annulus pressure drops while moving pipe on an open-hole pack. A likely cause on completions-seasoned is Swab or loss of hydrostatic overbalance. The action on completions-seasoned is Stop moving pipe and follow the gravel-pack procedure. Protect the filter cake."
+          "text": "Trouble sign 3: Annulus pressure drops while moving pipe on an open-hole pack. A likely cause is swab or loss of hydrostatic overbalance. The action is stop moving pipe and follow the gravel-pack procedure. Protect the filter cake."
         },
         {
           "type": "p",
@@ -190,47 +190,47 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on completions-seasoned, Rate per cluster if every cluster takes fluid. A stage has 6 clusters and the pump rate is 84 BPM. If every cluster takes the same share, what is the rate per cluster?"
+          "text": "Worked example, Rate per cluster if every cluster takes fluid. A stage has 6 clusters and the pump rate is 84 BPM. If every cluster takes the same share, what is the rate per cluster?"
         },
         {
           "type": "p",
-          "text": "The relationship used on completions-seasoned is: Rate per cluster = total rate ÷ cluster count"
+          "text": "The relationship used is: Rate per cluster = total rate ÷ cluster count"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on completions-seasoned in order. Step 1 — Divide: 84 ÷ 6 = 14 BPM per cluster. Step 2 — What it means: If only 3 clusters are open, those 3 would each see about 28 BPM, and friction and erosion would rise on those holes."
+          "text": "Walk the arithmetic in order. Step 1 — Divide: 84 ÷ 6 = 14 BPM per cluster. Step 2 — What it means: If only 3 clusters are open, those 3 would each see about 28 BPM, and friction and erosion would rise on those holes."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on completions-seasoned is: 14 BPM per cluster if all 6 take fluid evenly. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 14 BPM per cluster if all 6 take fluid evenly. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on completions-seasoned, Surface pressure ceiling from the casing limit. The procedure lists a casing burst limit of 8,200 psi at surface equivalent, a tree rating of 10,000 psi, and treating iron rated 9,500 psi. What is the surface-pressure ceiling?"
+          "text": "Worked example, Surface pressure ceiling from the casing limit. The procedure lists a casing burst limit of 8,200 psi at surface equivalent, a tree rating of 10,000 psi, and treating iron rated 9,500 psi. What is the surface-pressure ceiling?"
         },
         {
           "type": "p",
-          "text": "The relationship used on completions-seasoned is: Ceiling = the lowest of the listed limits"
+          "text": "The relationship used is: Ceiling = the lowest of the listed limits"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on completions-seasoned in order. Step 1 — Compare: 8,200 is lower than 10,000 and 9,500. Step 2 — Apply: Treating pressure, test pressure, kickouts, and pop-offs stay at or below 8,200 psi, or lower if the procedure says so."
+          "text": "Walk the arithmetic in order. Step 1 — Compare: 8,200 is lower than 10,000 and 9,500. Step 2 — Apply: Treating pressure, test pressure, kickouts, and pop-offs stay at or below 8,200 psi, or lower if the procedure says so."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on completions-seasoned is: 8,200 psi, unless the job procedure sets a lower limit. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 8,200 psi, unless the job procedure sets a lower limit. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Returns, circulating pressure, and whether the annulus is taking fluid are what the pump operator can see while the crossover is in position on completions-seasoned. A sudden change in those readings is a tool or pack problem until the tool hand says otherwise on completions-seasoned."
+          "text": "Returns, circulating pressure, and whether the annulus is taking fluid are what the pump operator can see while the crossover is in position. A sudden change in those readings is a tool or pack problem until the tool hand says otherwise."
         },
         {
           "type": "p",
-          "text": "A choked fracture or a damaged fracture face can make a completed well flow poorly even after the perforations and the pack look acceptable on completions-seasoned. High treating pressure with modest rate is a clue during the job. Poor cleanup is a clue afterward."
+          "text": "A choked fracture or a damaged fracture face can make a completed well flow poorly even after the perforations and the pack look acceptable. High treating pressure with modest rate is a clue during the job. Poor cleanup is a clue afterward."
         },
         {
           "type": "p",
-          "text": "On a modern plug-and-perf horizontal, limited entry and cluster efficiency sit on top of the same perforation physics on completions-seasoned. Too little perforation friction lets the easy clusters take the slurry. The design rate and hole count come from the completion design."
+          "text": "On a modern plug-and-perf horizontal, limited entry and cluster efficiency sit on top of the same perforation physics. Too little perforation friction lets the easy clusters take the slurry. The design rate and hole count come from the completion design."
         }
       ]
     },
@@ -240,18 +240,18 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on completions-seasoned, Casing and tree limits: Do not exceed the casing, tree, or packer limits on the job procedure. A surface gauge below the iron rating can still be above a casing limit."
+          "text": "Safety check, Casing and tree limits: Do not exceed the casing, tree, or packer limits on the job procedure. A surface gauge below the iron rating can still be above a casing limit."
         },
         {
           "type": "p",
-          "text": "Safety check on completions-seasoned, Tool positions: Squeeze, circulate, and reverse change where the fluid goes. Confirm the position before changing rate. Do not reverse without the returns path the procedure requires."
+          "text": "Safety check, Tool positions: Squeeze, circulate, and reverse change where the fluid goes. Confirm the position before changing rate. Do not reverse without the returns path the procedure requires."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on completions-seasoned, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on completions-seasoned, call rate and pressure with the units attached.",
-            "After the step on completions-seasoned, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -262,11 +262,11 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on completions-seasoned names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on completions-seasoned."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Completions Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on completions-seasoned: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Completions Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -276,11 +276,11 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on completions-seasoned is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on completions-seasoned."
+          "text": "A common miss is fixing the symptom. On the Completions Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on completions-seasoned is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on completions-seasoned."
+          "text": "Another miss is trusting a number copied from the last well. The Completions Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -292,46 +292,46 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little. On completions-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on completions-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little. On completions-seasoned, the seasoned hand applies that Completions Seasoned Hand point before the next ticket line is accepted. On the Completions Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck. On completions-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on completions-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck. On completions-seasoned, the seasoned hand applies that Completions Seasoned Hand point before the next ticket line is accepted. On the Completions Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Perforation friction in this app is f_perf × rate². If holes erode, the real friction falls even if the coefficient on the ticket stays the same. Watch treating pressure during the sand ramp. On completions-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on completions-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Perforation friction in this app is f_perf × rate². If holes erode, the real friction falls even if the coefficient on the ticket stays the same. Watch treating pressure during the sand ramp. On completions-seasoned, the seasoned hand applies that Completions Seasoned Hand point before the next ticket line is accepted. On the Completions Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly. On completions-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on completions-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly. On completions-seasoned, the seasoned hand applies that Completions Seasoned Hand point before the next ticket line is accepted. On the Completions Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On completions-seasoned, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Completions handbook?",
       "answer": "Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little."
     },
     {
-      "question": "On completions-seasoned, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Completions handbook?",
       "answer": "Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck."
     },
     {
-      "question": "On completions-seasoned, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Completions handbook?",
       "answer": "Perforation friction in this app is f_perf × rate². If holes erode, the real friction falls even if the coefficient on the ticket stays the same. Watch treating pressure during the sand ramp."
     },
     {
-      "question": "On completions-seasoned, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Completions handbook?",
       "answer": "Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly."
     },
     {
-      "question": "On completions-seasoned, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Completions handbook?",
       "answer": "Casing burst, collapse, and the tree rating are load cases, not suggestions. Surface treating pressure plus hydrostatic differences can load the casing even when the wellhead gauge looks acceptable. The job procedure names the limits."
     },
     {
-      "question": "On completions-seasoned, what answer does the example 'Perforation friction from the app formula' produce?",
+      "question": "What answer does the Completions example Perforation friction from the app formula produce?",
       "answer": "441 psi perforation friction"
     }
   ],

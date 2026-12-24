@@ -118,19 +118,19 @@ export const N2_FOAM_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-green, What 70 quality means. A foam job is called 70 quality. What fraction of the foam volume is gas, and what fraction is liquid?"
+          "text": "Worked example, What 70 quality means. A foam job is called 70 quality. What fraction of the foam volume is gas, and what fraction is liquid?"
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-green is: Quality = gas volume ÷ foam volume. Liquid fraction = 1 − quality."
+          "text": "The relationship used is: Quality = gas volume ÷ foam volume. Liquid fraction = 1 − quality."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-green in order. Step 1 — Gas: 70 quality means 70% gas. Step 2 — Liquid: 100% − 70% = 30% liquid."
+          "text": "Walk the arithmetic in order. Step 1 — Gas: 70 quality means 70% gas. Step 2 — Liquid: 100% − 70% = 30% liquid."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-green is: 70% gas and 30% liquid by volume at the stated pressure and temperature. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 70% gas and 30% liquid by volume at the stated pressure and temperature. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -154,15 +154,15 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on n2-foam-green: White vapor cloud at a fitting. A likely cause on n2-foam-green is A leak of cold gas or liquid. The action on n2-foam-green is Stay upwind and uphill of CO2. Do not walk into the cloud. Tell the supervisor."
+          "text": "Trouble sign 1: White vapor cloud at a fitting. A likely cause is a leak of cold gas or liquid. The action is stay upwind and uphill of CO2. Do not walk into the cloud. Tell the supervisor."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on n2-foam-green: A line between two closed valves starting to frost and sweat. A likely cause on n2-foam-green is Trapped cryogenic liquid warming up. The action on n2-foam-green is Clear the area. Do not open a valve blindly. Follow the cryogenic SOP."
+          "text": "Trouble sign 2: A line between two closed valves starting to frost and sweat. A likely cause is trapped cryogenic liquid warming up. The action is clear the area. Do not open a valve blindly. Follow the cryogenic SOP."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on n2-foam-green: Someone feeling dizzy near a pit or tank after a nitrogen job. A likely cause on n2-foam-green is Possible oxygen deficiency. The action on n2-foam-green is Get people out, do not enter to rescue without supplied air and a plan, and call for help."
+          "text": "Trouble sign 3: Someone feeling dizzy near a pit or tank after a nitrogen job. A likely cause is possible oxygen deficiency. The action is get people out, do not enter to rescue without supplied air and a plan, and call for help."
         },
         {
           "type": "p",
@@ -176,35 +176,35 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on n2-foam-green, Cryogenic splash first aid. Liquid nitrogen splashes a worker’s forearm. What is the first aid?"
+          "text": "Worked example, Cryogenic splash first aid. Liquid nitrogen splashes a worker’s forearm. What is the first aid?"
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-green is: Thaw with lukewarm water. Do not rub. Get medical help."
+          "text": "The relationship used is: Thaw with lukewarm water. Do not rub. Get medical help."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-green in order. Step 1 — Water: Flush or soak with lukewarm water. Do not use hot water. Step 2 — Clothing: Remove clothing that is not frozen to the skin. Do not rub the burn."
+          "text": "Walk the arithmetic in order. Step 1 — Water: Flush or soak with lukewarm water. Do not use hot water. Step 2 — Clothing: Remove clothing that is not frozen to the skin. Do not rub the burn."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-green is: Lukewarm water, no rubbing, medical help. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Lukewarm water, no rubbing, medical help. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-green, Cryogenic splash. Liquid nitrogen splashes a forearm. What is the first aid?"
+          "text": "Worked example, Cryogenic splash. Liquid nitrogen splashes a forearm. What is the first aid?"
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-green is: Thaw with lukewarm water. Do not rub. Get medical help."
+          "text": "The relationship used is: Thaw with lukewarm water. Do not rub. Get medical help."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-green in order. Step 1 — Water: Flush with lukewarm water. Do not use hot water. Step 2 — Skin: Do not rub. Remove clothing that is not frozen to the skin."
+          "text": "Walk the arithmetic in order. Step 1 — Water: Flush with lukewarm water. Do not use hot water. Step 2 — Skin: Do not rub. Remove clothing that is not frozen to the skin."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-green is: Lukewarm water, no rubbing, medical help. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Lukewarm water, no rubbing, medical help. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -214,22 +214,22 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on n2-foam-green, Asphyxiation: Nitrogen and CO2 can displace oxygen. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric checks in the SOP. Rescue needs supplied air."
+          "text": "Safety check, Asphyxiation: Nitrogen and CO2 can displace oxygen. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric checks in the SOP. Rescue needs supplied air."
         },
         {
           "type": "p",
-          "text": "Safety check on n2-foam-green, Trapped liquid: Never close both ends of a cryogenic line without a relief path. Expanding liquid can burst the pipe."
+          "text": "Safety check, Trapped liquid: Never close both ends of a cryogenic line without a relief path. Expanding liquid can burst the pipe."
         },
         {
           "type": "p",
-          "text": "Safety check on n2-foam-green, Cryogenic PPE and first aid: Wear cryogenic gloves, face shield, and the clothing on the JSA. For a burn, use lukewarm water, do not rub, and get medical help."
+          "text": "Safety check, Cryogenic PPE and first aid: Wear cryogenic gloves, face shield, and the clothing on the JSA. For a burn, use lukewarm water, do not rub, and get medical help."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on n2-foam-green, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on n2-foam-green, call rate and pressure with the units attached.",
-            "After the step on n2-foam-green, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -240,11 +240,11 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on n2-foam-green names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on n2-foam-green."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the N2 / CO2 Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on n2-foam-green: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the N2 / CO2 Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -254,90 +254,90 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on n2-foam-green is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on n2-foam-green."
+          "text": "A common miss is fixing the symptom. On the N2 / CO2 Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on n2-foam-green is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on n2-foam-green."
+          "text": "Another miss is trusting a number copied from the last well. The N2 / CO2 Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
-          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-green, and an unchecked figure is not carried into the next step."
+          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning. On n2-foam-green, the green hand applies that N2 / CO2 Green Hat point before the next ticket line is accepted. On the N2 / CO2 Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On n2-foam-green, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this N2 / CO2 handbook?",
       "answer": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning."
     },
     {
-      "question": "On n2-foam-green, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this N2 / CO2 handbook?",
       "answer": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools."
     },
     {
-      "question": "On n2-foam-green, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this N2 / CO2 handbook?",
       "answer": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires."
     },
     {
-      "question": "On n2-foam-green, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this N2 / CO2 handbook?",
       "answer": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help."
     },
     {
-      "question": "On n2-foam-green, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this N2 / CO2 handbook?",
       "answer": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path."
     },
     {
-      "question": "On n2-foam-green, what answer does the example 'What 70 quality means' produce?",
+      "question": "What answer does the N2 / CO2 example What 70 quality means produce?",
       "answer": "70% gas and 30% liquid by volume at the stated pressure and temperature"
     }
   ],
@@ -462,19 +462,19 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-experienced, Foam rate at 80 quality. Liquid rate is 12 BPM and foam quality is 80%. Find foam rate and gas rate at that quality."
+          "text": "Worked example, Foam rate at 80 quality. Liquid rate is 12 BPM and foam quality is 80%. Find foam rate and gas rate at that quality."
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-experienced is: Foam rate = liquid rate ÷ (1 − quality). Gas rate = foam rate − liquid rate."
+          "text": "The relationship used is: Foam rate = liquid rate ÷ (1 − quality). Gas rate = foam rate − liquid rate."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-experienced in order. Step 1 — Foam rate: 1 − 0.80 = 0.20. Then 12 ÷ 0.20 = 60 BPM foam. Step 2 — Gas rate: 60 − 12 = 48 BPM of gas at that quality."
+          "text": "Walk the arithmetic in order. Step 1 — Foam rate: 1 − 0.80 = 0.20. Then 12 ÷ 0.20 = 60 BPM foam. Step 2 — Gas rate: 60 − 12 = 48 BPM of gas at that quality."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-experienced is: 60 BPM foam; 48 BPM gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 60 BPM foam; 48 BPM gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -498,15 +498,15 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on n2-foam-experienced: Foam quality swinging. A likely cause on n2-foam-experienced is Liquid rate or gas rate drifting, or a foamer problem. The action on n2-foam-experienced is Hold one rate steady, check the other, and confirm foamer delivery."
+          "text": "Trouble sign 1: Foam quality swinging. A likely cause is liquid rate or gas rate drifting, or a foamer problem. The action is hold one rate steady, check the other, and confirm foamer delivery."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on n2-foam-experienced: CO2 pump icing or losing prime. A likely cause on n2-foam-experienced is Cooldown incomplete, vapor lock, or a supply problem. The action on n2-foam-experienced is Follow the CO2 unit procedure. Do not force a pump that is not cooled down."
+          "text": "Trouble sign 2: CO2 pump icing or losing prime. A likely cause is cooldown incomplete, vapor lock, or a supply problem. The action is follow the CO2 unit procedure. Do not force a pump that is not cooled down."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on n2-foam-experienced: Flowback hose jumping. A likely cause on n2-foam-experienced is Energized fluid in a hose that should not be in that service. The action on n2-foam-experienced is Shut in per the SOP. Flow back through rigid iron."
+          "text": "Trouble sign 3: Flowback hose jumping. A likely cause is energized fluid in a hose that should not be in that service. The action is shut in per the SOP. Flow back through rigid iron."
         },
         {
           "type": "p",
@@ -520,35 +520,35 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on n2-foam-experienced, PPA on the foam. Sand is added at 2.0 PPA on the liquid. Foam quality is 70%. What is PPA on the foam?"
+          "text": "Worked example, PPA on the foam. Sand is added at 2.0 PPA on the liquid. Foam quality is 70%. What is PPA on the foam?"
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-experienced is: PPA on foam = PPA on liquid × (1 − quality)"
+          "text": "The relationship used is: PPA on foam = PPA on liquid × (1 − quality)"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-experienced in order. Step 1 — Liquid fraction: 1 − 0.70 = 0.30. Step 2 — Foam PPA: 2.0 × 0.30 = 0.60 PPA on the foam."
+          "text": "Walk the arithmetic in order. Step 1 — Liquid fraction: 1 − 0.70 = 0.30. Step 2 — Foam PPA: 2.0 × 0.30 = 0.60 PPA on the foam."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-experienced is: 0.60 PPA on the foam. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 0.60 PPA on the foam. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-experienced, Foam volume from 120 bbl of liquid at 80 quality. 120 bbl of liquid is foamed to 80 quality. Find foam volume and gas volume at that quality."
+          "text": "Worked example, Foam volume from 120 bbl of liquid at 80 quality. 120 bbl of liquid is foamed to 80 quality. Find foam volume and gas volume at that quality."
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-experienced is: Foam volume = liquid volume ÷ (1 − quality). Gas volume = foam × quality."
+          "text": "The relationship used is: Foam volume = liquid volume ÷ (1 − quality). Gas volume = foam × quality."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-experienced in order. Step 1 — Foam: 120 ÷ 0.20 = 600 bbl foam. Step 2 — Gas: 600 × 0.80 = 480 bbl gas at that quality."
+          "text": "Walk the arithmetic in order. Step 1 — Foam: 120 ÷ 0.20 = 600 bbl foam. Step 2 — Gas: 600 × 0.80 = 480 bbl gas at that quality."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-experienced is: 600 bbl foam; 480 bbl gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 600 bbl foam; 480 bbl gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -558,18 +558,18 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on n2-foam-experienced, No rubber hose on energized flowback: Gas-cut returns can surge and whip hose. Use rigid iron, restraints, and the flowback exclusion zone."
+          "text": "Safety check, No rubber hose on energized flowback: Gas-cut returns can surge and whip hose. Use rigid iron, restraints, and the flowback exclusion zone."
         },
         {
           "type": "p",
-          "text": "Safety check on n2-foam-experienced, CO2 dry ice plugs: A sudden pressure drop can freeze CO2 into a plug. Treat a plugged CO2 line as pressurized until it is proven otherwise."
+          "text": "Safety check, CO2 dry ice plugs: A sudden pressure drop can freeze CO2 into a plug. Treat a plugged CO2 line as pressurized until it is proven otherwise."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on n2-foam-experienced, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on n2-foam-experienced, call rate and pressure with the units attached.",
-            "After the step on n2-foam-experienced, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -580,11 +580,11 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on n2-foam-experienced names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on n2-foam-experienced."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the N2 / CO2 Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on n2-foam-experienced: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the N2 / CO2 Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -594,15 +594,15 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On n2-foam-experienced, nitrogen rate and liquid rate together set foam quality. A change in either one changes what the well sees. The experienced hand on n2-foam-experienced calls both rates with units, watches returns, and does not raise nitrogen on a guess when the foam at the sample point does not match the ticket."
+          "text": "On n2-foam-experienced, nitrogen rate and liquid rate together set foam quality. A change in either one changes what the well sees. The experienced hand calls both rates with units, watches returns, and does not raise nitrogen on a guess when the foam at the sample point does not match the ticket."
         },
         {
           "type": "p",
-          "text": "A common miss on n2-foam-experienced is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on n2-foam-experienced."
+          "text": "A common miss is fixing the symptom. On the N2 / CO2 Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on n2-foam-experienced is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on n2-foam-experienced."
+          "text": "Another miss is trusting a number copied from the last well. The N2 / CO2 Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -610,86 +610,86 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac. On n2-foam-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac. On n2-foam-experienced, the experienced hand applies that N2 / CO2 Experienced Hand point before the next ticket line is accepted. On the N2 / CO2 Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On n2-foam-experienced, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this N2 / CO2 handbook?",
       "answer": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses."
     },
     {
-      "question": "On n2-foam-experienced, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this N2 / CO2 handbook?",
       "answer": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate."
     },
     {
-      "question": "On n2-foam-experienced, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this N2 / CO2 handbook?",
       "answer": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase."
     },
     {
-      "question": "On n2-foam-experienced, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this N2 / CO2 handbook?",
       "answer": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check."
     },
     {
-      "question": "On n2-foam-experienced, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this N2 / CO2 handbook?",
       "answer": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem."
     },
     {
-      "question": "On n2-foam-experienced, what answer does the example 'Foam rate at 80 quality' produce?",
+      "question": "What answer does the N2 / CO2 example Foam rate at 80 quality produce?",
       "answer": "60 BPM foam; 48 BPM gas at 80 quality"
     }
   ],
@@ -816,19 +816,19 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-seasoned, Approximate foam hydrostatic. Base liquid is 8.40 lb/gal. Foam quality is 70%, so liquid fraction is 0.30. Ignore gas density and estimate foam density and hydrostatic at 6,000 ft TVD."
+          "text": "Worked example, Approximate foam hydrostatic. Base liquid is 8.40 lb/gal. Foam quality is 70%, so liquid fraction is 0.30. Ignore gas density and estimate foam density and hydrostatic at 6,000 ft TVD."
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-seasoned is: Foam density ≈ liquid density × (1 − quality). Hydrostatic = density × TVD × 0.05195."
+          "text": "The relationship used is: Foam density ≈ liquid density × (1 − quality). Hydrostatic = density × TVD × 0.05195."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-seasoned in order. Step 1 — Foam density: 8.40 × 0.30 = 2.52 lb/gal. Step 2 — Hydrostatic: 2.52 × 6,000 × 0.05195 = 785.5 psi."
+          "text": "Walk the arithmetic in order. Step 1 — Foam density: 8.40 × 0.30 = 2.52 lb/gal. Step 2 — Hydrostatic: 2.52 × 6,000 × 0.05195 = 785.5 psi."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-seasoned is: About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -852,15 +852,15 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on n2-foam-seasoned: Wellhead pressure lower than the model on a foam job. A likely cause on n2-foam-seasoned is Quality higher than planned, or hydrostatic overestimated. The action on n2-foam-seasoned is Recheck liquid and gas rates, then recompute foam density."
+          "text": "Trouble sign 1: Wellhead pressure lower than the model on a foam job. A likely cause is quality higher than planned, or hydrostatic overestimated. The action is recheck liquid and gas rates, then recompute foam density."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on n2-foam-seasoned: Sudden unload during flowback. A likely cause on n2-foam-seasoned is Gas breaking out of the foam or the liquid. The action on n2-foam-seasoned is Follow the flowback SOP. Keep people off the iron and off rubber hose."
+          "text": "Trouble sign 2: Sudden unload during flowback. A likely cause is gas breaking out of the foam or the liquid. The action is follow the flowback SOP. Keep people off the iron and off rubber hose."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on n2-foam-seasoned: CO2 job with a frozen choke. A likely cause on n2-foam-seasoned is Joule-Thomson cooling and dry ice. The action on n2-foam-seasoned is Treat the choke as a pressure and cold hazard. Follow the CO2 flowback procedure."
+          "text": "Trouble sign 3: CO2 job with a frozen choke. A likely cause is joule-Thomson cooling and dry ice. The action is treat the choke as a pressure and cold hazard. Follow the CO2 flowback procedure."
         },
         {
           "type": "p",
@@ -874,35 +874,35 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on n2-foam-seasoned, Gas volume at the stated quality. A job will pump 180 bbl of liquid as 70 quality foam. Find foam volume and gas volume at that quality. This is a volume balance, not a standard-cubic-foot conversion."
+          "text": "Worked example, Gas volume at the stated quality. A job will pump 180 bbl of liquid as 70 quality foam. Find foam volume and gas volume at that quality. This is a volume balance, not a standard-cubic-foot conversion."
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-seasoned is: Foam volume = liquid ÷ (1 − quality). Gas volume = foam × quality."
+          "text": "The relationship used is: Foam volume = liquid ÷ (1 − quality). Gas volume = foam × quality."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-seasoned in order. Step 1 — Foam volume: 180 ÷ 0.30 = 600 bbl of foam. Step 2 — Gas volume: 600 × 0.70 = 420 bbl of gas at the stated pressure and temperature."
+          "text": "Walk the arithmetic in order. Step 1 — Foam volume: 180 ÷ 0.30 = 600 bbl of foam. Step 2 — Gas volume: 600 × 0.70 = 420 bbl of gas at the stated pressure and temperature."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-seasoned is: 600 bbl foam; 420 bbl gas at 70 quality. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 600 bbl foam; 420 bbl gas at 70 quality. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on n2-foam-seasoned, Compare with the liquid column. The same 8.40 lb/gal liquid fills 6,000 ft TVD with no gas. Find hydrostatic and compare with the foam case."
+          "text": "Worked example, Compare with the liquid column. The same 8.40 lb/gal liquid fills 6,000 ft TVD with no gas. Find hydrostatic and compare with the foam case."
         },
         {
           "type": "p",
-          "text": "The relationship used on n2-foam-seasoned is: Hydrostatic = density × TVD × 0.05195"
+          "text": "The relationship used is: Hydrostatic = density × TVD × 0.05195"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on n2-foam-seasoned in order. Step 1 — Liquid hydrostatic: 8.40 × 6,000 × 0.05195 = 2,618.3 psi. Step 2 — Difference: 2,618 − 786 = 1,832 psi less hydrostatic on the foam estimate."
+          "text": "Walk the arithmetic in order. Step 1 — Liquid hydrostatic: 8.40 × 6,000 × 0.05195 = 2,618.3 psi. Step 2 — Difference: 2,618 − 786 = 1,832 psi less hydrostatic on the foam estimate."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on n2-foam-seasoned is: 2,618 psi liquid hydrostatic versus about 786 psi on the 70 quality foam estimate. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 2,618 psi liquid hydrostatic versus about 786 psi on the 70 quality foam estimate. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -912,18 +912,18 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on n2-foam-seasoned, Energized flowback: Open the well only with the flowback iron, choke, and exclusion zone in place. Do not use rubber hose on energized returns."
+          "text": "Safety check, Energized flowback: Open the well only with the flowback iron, choke, and exclusion zone in place. Do not use rubber hose on energized returns."
         },
         {
           "type": "p",
-          "text": "Safety check on n2-foam-seasoned, After the pumps stop: Gas can still collect in low spots. Keep atmospheric checks and ignition control in place until the location is clear."
+          "text": "Safety check, After the pumps stop: Gas can still collect in low spots. Keep atmospheric checks and ignition control in place until the location is clear."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on n2-foam-seasoned, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on n2-foam-seasoned, call rate and pressure with the units attached.",
-            "After the step on n2-foam-seasoned, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -934,11 +934,11 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on n2-foam-seasoned names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on n2-foam-seasoned."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the N2 / CO2 Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on n2-foam-seasoned: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the N2 / CO2 Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -948,11 +948,11 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on n2-foam-seasoned is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on n2-foam-seasoned."
+          "text": "A common miss is fixing the symptom. On the N2 / CO2 Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on n2-foam-seasoned is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on n2-foam-seasoned."
+          "text": "Another miss is trusting a number copied from the last well. The N2 / CO2 Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -960,78 +960,78 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Do not use rubber hose on energized flowback. Debris, plugs, and gas slugs make hose a poor choice. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Do not use rubber hose on energized flowback. Debris, plugs, and gas slugs make hose a poor choice. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Low spots around the wellhead and tanks can hold nitrogen or CO2 after the job. Atmospheric checks still apply after the pumps stop. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Low spots around the wellhead and tanks can hold nitrogen or CO2 after the job. Atmospheric checks still apply after the pumps stop. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened. On n2-foam-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on n2-foam-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened. On n2-foam-seasoned, the seasoned hand applies that N2 / CO2 Seasoned Hand point before the next ticket line is accepted. On the N2 / CO2 Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On n2-foam-seasoned, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this N2 / CO2 handbook?",
       "answer": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water."
     },
     {
-      "question": "On n2-foam-seasoned, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this N2 / CO2 handbook?",
       "answer": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate."
     },
     {
-      "question": "On n2-foam-seasoned, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this N2 / CO2 handbook?",
       "answer": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards."
     },
     {
-      "question": "On n2-foam-seasoned, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this N2 / CO2 handbook?",
       "answer": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment."
     },
     {
-      "question": "On n2-foam-seasoned, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this N2 / CO2 handbook?",
       "answer": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened."
     },
     {
-      "question": "On n2-foam-seasoned, what answer does the example 'Approximate foam hydrostatic' produce?",
+      "question": "What answer does the N2 / CO2 example Approximate foam hydrostatic produce?",
       "answer": "About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density"
     }
   ],

@@ -119,19 +119,19 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-green, Friction-reducer gallons for a stage. A stage is 2,400 bbl of clean fluid. FR is set at 0.50 GPT. How many gallons of FR?"
+          "text": "Worked example, Friction-reducer gallons for a stage. A stage is 2,400 bbl of clean fluid. FR is set at 0.50 GPT. How many gallons of FR?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-green is: Gallons = clean barrels × 0.042 × GPT"
+          "text": "The relationship used is: Gallons = clean barrels × 0.042 × GPT"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-green in order. Step 1 — Thousand gallons: 2,400 × 0.042 = 100.8. Step 2 — FR gallons: 100.8 × 0.50 = 50.4 gal."
+          "text": "Walk the arithmetic in order. Step 1 — Thousand gallons: 2,400 × 0.042 = 100.8. Step 2 — FR gallons: 100.8 × 0.50 = 50.4 gal."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-green is: 50.4 gal of friction reducer. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 50.4 gal of friction reducer. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -155,15 +155,15 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on frac-fluids-green: Gel never gains viscosity. A likely cause on frac-fluids-green is Wrong pH, cold water, bacteria, or the gel never hydrated. The action on frac-fluids-green is Tell the blender operator and the supervisor. Do not add extra gel on your own."
+          "text": "Trouble sign 1: Gel never gains viscosity. A likely cause is wrong pH, cold water, bacteria, or the gel never hydrated. The action is tell the blender operator and the supervisor. Do not add extra gel on your own."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on frac-fluids-green: A chemical tote is unlabeled. A likely cause on frac-fluids-green is The GHS label is missing or unreadable. The action on frac-fluids-green is Do not use it. Quarantine the tote and call the supervisor."
+          "text": "Trouble sign 2: A chemical tote is unlabeled. A likely cause is the GHS label is missing or unreadable. The action is do not use it. Quarantine the tote and call the supervisor."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on frac-fluids-green: Oxidizer stored next to diesel or acid. A likely cause on frac-fluids-green is Incompatible chemicals were staged together. The action on frac-fluids-green is Separate them per the SDS and tell the supervisor."
+          "text": "Trouble sign 3: Oxidizer stored next to diesel or acid. A likely cause is incompatible chemicals were staged together. The action is separate them per the SDS and tell the supervisor."
         },
         {
           "type": "p",
@@ -177,35 +177,35 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-green, Where to look up PPE. A new tote of biocide arrives with a GHS label. Where do you find the required gloves and eye protection?"
+          "text": "Worked example, Where to look up PPE. A new tote of biocide arrives with a GHS label. Where do you find the required gloves and eye protection?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-green is: Use the SDS and the label. Do not copy PPE from a different chemical."
+          "text": "The relationship used is: Use the SDS and the label. Do not copy PPE from a different chemical."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-green in order. Step 1 — Label: Read the signal word, pictograms, and hazard statements. Step 2 — SDS: Section 8 of the SDS lists exposure controls and PPE."
+          "text": "Walk the arithmetic in order. Step 1 — Label: Read the signal word, pictograms, and hazard statements. Step 2 — SDS: Section 8 of the SDS lists exposure controls and PPE."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-green is: Use that product’s SDS and GHS label. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Use that product’s SDS and GHS label. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-green, PPE from the SDS. A tote of biocide arrives with a GHS label. Where do you find the glove and eye protection?"
+          "text": "Worked example, PPE from the SDS. A tote of biocide arrives with a GHS label. Where do you find the glove and eye protection?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-green is: Use that product SDS and label."
+          "text": "The relationship used is: Use that product SDS and label."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-green in order. Step 1 — Label: Read the signal word and hazard statements. Step 2 — SDS: Section 8 lists exposure controls and PPE."
+          "text": "Walk the arithmetic in order. Step 1 — Label: Read the signal word and hazard statements. Step 2 — SDS: Section 8 lists exposure controls and PPE."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-green is: Use that product SDS and GHS label. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: Use that product SDS and GHS label. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -215,22 +215,22 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-green, Biocide PPE: Biocides can be toxic by skin contact or inhalation. Wear the gloves, goggles, face shield, and other PPE on the SDS. Latex exam gloves are not a substitute for the glove the SDS names."
+          "text": "Safety check, Biocide PPE: Biocides can be toxic by skin contact or inhalation. Wear the gloves, goggles, face shield, and other PPE on the SDS. Latex exam gloves are not a substitute for the glove the SDS names."
         },
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-green, Oxidizers and fuels: Keep oxidizing breakers away from fuels, acids, and other incompatibles. Follow the SDS. An oxidizer can make a small fire much worse."
+          "text": "Safety check, Oxidizers and fuels: Keep oxidizing breakers away from fuels, acids, and other incompatibles. Follow the SDS. An oxidizer can make a small fire much worse."
         },
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-green, Methanol and hydrocarbons: Treat methanol, diesel, and gelled oil as fire hazards. Control ignition sources and wear flame-resistant clothing when the JSA requires it."
+          "text": "Safety check, Methanol and hydrocarbons: Treat methanol, diesel, and gelled oil as fire hazards. Control ignition sources and wear flame-resistant clothing when the JSA requires it."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on frac-fluids-green, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on frac-fluids-green, call rate and pressure with the units attached.",
-            "After the step on frac-fluids-green, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -241,11 +241,11 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on frac-fluids-green names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on frac-fluids-green."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on frac-fluids-green: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Frac Fluids Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -255,15 +255,15 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On frac-fluids-green, the fluid on the ticket is the fluid the crew mixes. Check the product name, the concentration, and the water source before the first barrel leaves the tank. If the fluid looks wrong at the blender, the green hand on frac-fluids-green stops and calls the supervisor instead of sending it to the pumps. Write the fluid name and the tank number on the ticket before the stage starts."
+          "text": "On frac-fluids-green, the fluid on the ticket is the fluid the crew mixes. Check the product name, the concentration, and the water source before the first barrel leaves the tank. If the fluid looks wrong at the blender, the green hand stops and calls the supervisor instead of sending it to the pumps. Write the fluid name and the tank number on the ticket before the stage starts."
         },
         {
           "type": "p",
-          "text": "A common miss on frac-fluids-green is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on frac-fluids-green."
+          "text": "A common miss is fixing the symptom. On the Frac Fluids Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on frac-fluids-green is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on frac-fluids-green."
+          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -271,82 +271,82 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-green, and an unchecked figure is not carried into the next step."
+          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On frac-fluids-green, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
       "answer": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria."
     },
     {
-      "question": "On frac-fluids-green, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
       "answer": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability."
     },
     {
-      "question": "On frac-fluids-green, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
       "answer": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up."
     },
     {
-      "question": "On frac-fluids-green, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
       "answer": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks."
     },
     {
-      "question": "On frac-fluids-green, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
       "answer": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess."
     },
     {
-      "question": "On frac-fluids-green, what answer does the example 'Friction-reducer gallons for a stage' produce?",
+      "question": "What answer does the Frac Fluids example Friction-reducer gallons for a stage produce?",
       "answer": "50.4 gal of friction reducer"
     }
   ],
@@ -458,7 +458,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The pad is pumped with no sand so the fracture has width before the first sand arrives. If the first sand hits and pressure turns up hard, the fracture may not have been wide enough yet on frac-fluids-experienced. Call it. Do not add rate on your own."
+          "text": "The pad is pumped with no sand so the fracture has width before the first sand arrives. If the first sand hits and pressure turns up hard, the fracture may not have been wide enough yet. Call it. Do not add rate on your own."
         }
       ]
     },
@@ -476,19 +476,19 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-experienced, Bucket-test GPM. You catch 1.50 gal of FR in 22 seconds. What is the actual GPM?"
+          "text": "Worked example, Bucket-test GPM. You catch 1.50 gal of FR in 22 seconds. What is the actual GPM?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-experienced is: GPM = gallons × 60 ÷ seconds"
+          "text": "The relationship used is: GPM = gallons × 60 ÷ seconds"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-experienced in order. Step 1 — Multiply: 1.50 × 60 = 90. Step 2 — Divide: 90 ÷ 22 = 4.091 GPM."
+          "text": "Walk the arithmetic in order. Step 1 — Multiply: 1.50 × 60 = 90. Step 2 — Divide: 90 ÷ 22 = 4.091 GPM."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-experienced is: 4.09 GPM. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 4.09 GPM. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -512,15 +512,15 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on frac-fluids-experienced: Crosslink never shows up at the wellhead sample. A likely cause on frac-fluids-experienced is pH out of range, wrong crosslinker rate, cold fluid, or a missed additive. The action on frac-fluids-experienced is Check pH, rates, and lineup. Do not keep pumping a fluid that will not carry sand."
+          "text": "Trouble sign 1: Crosslink never shows up at the wellhead sample. A likely cause is pH out of range, wrong crosslinker rate, cold fluid, or a missed additive. The action is check pH, rates, and lineup. Do not keep pumping a fluid that will not carry sand."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on frac-fluids-experienced: Gel breaks in the tanks overnight. A likely cause on frac-fluids-experienced is Bacteria, leftover enzyme, or heat. The action on frac-fluids-experienced is Check biocide, tank cleanliness, and viscosity before the next stage."
+          "text": "Trouble sign 2: Gel breaks in the tanks overnight. A likely cause is bacteria, leftover enzyme, or heat. The action is check biocide, tank cleanliness, and viscosity before the next stage."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on frac-fluids-experienced: FR bucket test disagrees with the meter. A likely cause on frac-fluids-experienced is Wrong K-factor, air, or a bad catch. The action on frac-fluids-experienced is Repeat the catch, then recalibrate. Do not “fix” a bad meter by changing GPT."
+          "text": "Trouble sign 3: FR bucket test disagrees with the meter. A likely cause is wrong K-factor, air, or a bad catch. The action is repeat the catch, then recalibrate. Do not “fix” a bad meter by changing GPT."
         },
         {
           "type": "p",
@@ -534,35 +534,35 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-experienced, GPT from that catch. The same 4.091 GPM is going into 78 BPM clean. What GPT is that?"
+          "text": "Worked example, GPT from that catch. The same 4.091 GPM is going into 78 BPM clean. What GPT is that?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-experienced is: GPT = GPM ÷ (BPM × 0.042)"
+          "text": "The relationship used is: GPT = GPM ÷ (BPM × 0.042)"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-experienced in order. Step 1 — Clean thousand-gal/min: 78 × 0.042 = 3.276. Step 2 — GPT: 4.091 ÷ 3.276 = 1.249 GPT."
+          "text": "Walk the arithmetic in order. Step 1 — Clean thousand-gal/min: 78 × 0.042 = 3.276. Step 2 — GPT: 4.091 ÷ 3.276 = 1.249 GPT."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-experienced is: 1.25 GPT. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 1.25 GPT. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-experienced, Dry gel pounds for a 20 lb system. A 160 bbl tub will be gelled to 20 lb per thousand gallons. How many pounds of dry gel?"
+          "text": "Worked example, Dry gel pounds for a 20 lb system. A 160 bbl tub will be gelled to 20 lb per thousand gallons. How many pounds of dry gel?"
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-experienced is: Pounds = tub barrels × 0.042 × lb per thousand gallons"
+          "text": "The relationship used is: Pounds = tub barrels × 0.042 × lb per thousand gallons"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-experienced in order. Step 1 — Thousand gallons: 160 × 0.042 = 6.72. Step 2 — Pounds: 6.72 × 20 = 134.4 lb."
+          "text": "Walk the arithmetic in order. Step 1 — Thousand gallons: 160 × 0.042 = 6.72. Step 2 — Pounds: 6.72 × 20 = 134.4 lb."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-experienced is: 134.4 lb of dry gel. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 134.4 lb of dry gel. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -572,18 +572,18 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-experienced, pH chemicals are corrosives: Caustic, acids, and buffers need the SDS PPE. Add chemicals in the order the mix procedure gives."
+          "text": "Safety check, pH chemicals are corrosives: Caustic, acids, and buffers need the SDS PPE. Add chemicals in the order the mix procedure gives."
         },
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-experienced, Do not mix oxidizer concentrates with stabilizers or fuels: Keep incompatible concentrates apart. Follow the SDS for storage and spill response."
+          "text": "Safety check, Do not mix oxidizer concentrates with stabilizers or fuels: Keep incompatible concentrates apart. Follow the SDS for storage and spill response."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on frac-fluids-experienced, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on frac-fluids-experienced, call rate and pressure with the units attached.",
-            "After the step on frac-fluids-experienced, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -594,11 +594,11 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on frac-fluids-experienced names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on frac-fluids-experienced."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on frac-fluids-experienced: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Frac Fluids Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -608,15 +608,15 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On frac-fluids-experienced, a fluid change during the job changes friction and sand transport together. Call the change, watch treating pressure and density, and do not treat the next pressure reading as if the old fluid were still in the pipe. The experienced hand on frac-fluids-experienced confirms the new fluid matches the ticket before the sand schedule continues."
+          "text": "On frac-fluids-experienced, a fluid change during the job changes friction and sand transport together. Call the change, watch treating pressure and density, and do not treat the next pressure reading as if the old fluid were still in the pipe. The experienced hand confirms the new fluid matches the ticket before the sand schedule continues."
         },
         {
           "type": "p",
-          "text": "A common miss on frac-fluids-experienced is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on frac-fluids-experienced."
+          "text": "A common miss is fixing the symptom. On the Frac Fluids Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on frac-fluids-experienced is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on frac-fluids-experienced."
+          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -624,90 +624,90 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-experienced, and an unchecked figure is not carried into the next step."
+          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On frac-fluids-experienced, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
       "answer": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same."
     },
     {
-      "question": "On frac-fluids-experienced, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
       "answer": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration."
     },
     {
-      "question": "On frac-fluids-experienced, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
       "answer": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture."
     },
     {
-      "question": "On frac-fluids-experienced, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
       "answer": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release."
     },
     {
-      "question": "On frac-fluids-experienced, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
       "answer": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products."
     },
     {
-      "question": "On frac-fluids-experienced, what answer does the example 'Bucket-test GPM' produce?",
+      "question": "What answer does the Frac Fluids example Bucket-test GPM produce?",
       "answer": "4.09 GPM"
     }
   ],
@@ -823,7 +823,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Fluid choice trades leakoff control, sand transport, pipe friction, and the residue left in the pack. A thin fluid leaks off faster and needs rate to carry sand. A thicker fluid carries sand at lower rate and can leave more residue if the breaker does not finish on frac-fluids-seasoned."
+          "text": "Fluid choice trades leakoff control, sand transport, pipe friction, and the residue left in the pack. A thin fluid leaks off faster and needs rate to carry sand. A thicker fluid carries sand at lower rate and can leave more residue if the breaker does not finish."
         }
       ]
     },
@@ -841,19 +841,19 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-seasoned, Planning volume to treat a proppant pack. A stage placed 80,000 lb of sand with AVF 0.0453 gal/lb. Estimate a pack-void treatment volume with the 3/7 planning factor."
+          "text": "Worked example, Planning volume to treat a proppant pack. A stage placed 80,000 lb of sand with AVF 0.0453 gal/lb. Estimate a pack-void treatment volume with the 3/7 planning factor."
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-seasoned is: Volume (gal) ≈ 3/7 × proppant lb × AVF"
+          "text": "The relationship used is: Volume (gal) ≈ 3/7 × proppant lb × AVF"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-seasoned in order. Step 1 — Proppant volume: 80,000 × 0.0453 = 3,624 gal. Step 2 — Void estimate: 3/7 × 3,624 = 1,553 gal."
+          "text": "Walk the arithmetic in order. Step 1 — Proppant volume: 80,000 × 0.0453 = 3,624 gal. Step 2 — Void estimate: 3/7 × 3,624 = 1,553 gal."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-seasoned is: About 1,553 gal as a pack-void planning volume. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 1,553 gal as a pack-void planning volume. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
@@ -885,15 +885,15 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on frac-fluids-seasoned: High treating pressure on a slickwater stage with produced water. A likely cause on frac-fluids-seasoned is FR not inverted, salt killing friction reduction, or iron/oil in the water. The action on frac-fluids-seasoned is Check water quality and FR hydration. Do not assume freshwater FR performance."
+          "text": "Trouble sign 1: High treating pressure on a slickwater stage with produced water. A likely cause is fR not inverted, salt killing friction reduction, or iron/oil in the water. The action is check water quality and FR hydration. Do not assume freshwater FR performance."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on frac-fluids-seasoned: Good pump chart, poor production. A likely cause on frac-fluids-seasoned is Residue, unbroken gel, or fluid-loss additive left in the pack. The action on frac-fluids-seasoned is Review breaker, shut-in, and cleanup. Conductivity is a fluid problem as well as a sand problem."
+          "text": "Trouble sign 2: Good pump chart, poor production. A likely cause is residue, unbroken gel, or fluid-loss additive left in the pack. The action is review breaker, shut-in, and cleanup. Conductivity is a fluid problem as well as a sand problem."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on frac-fluids-seasoned: Crosslinked fluid dies early on a hot well. A likely cause on frac-fluids-seasoned is Breaker too aggressive, stabilizer missing, or temperature higher than the design. The action on frac-fluids-seasoned is Compare BHST, breaker type, and stabilizer with the design before the next stage."
+          "text": "Trouble sign 3: Crosslinked fluid dies early on a hot well. A likely cause is breaker too aggressive, stabilizer missing, or temperature higher than the design. The action is compare BHST, breaker type, and stabilizer with the design before the next stage."
         },
         {
           "type": "p",
@@ -901,7 +901,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A fluid that looked slick on fresh water can lose friction reduction when produced water brings salt and iron on frac-fluids-seasoned. Check the water source before blaming the pumps for a treating-pressure increase."
+          "text": "A fluid that looked slick on fresh water can lose friction reduction when produced water brings salt and iron. Check the water source before blaming the pumps for a treating-pressure increase."
         }
       ]
     },
@@ -911,39 +911,39 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-seasoned, Bottom-hole static temperature. Surface temperature for the estimate is 80°F. Thermal gradient is 1.2°F per 100 ft. Mid-perf depth is 7,200 ft. Estimate BHST."
+          "text": "Worked example, Bottom-hole static temperature. Surface temperature for the estimate is 80°F. Thermal gradient is 1.2°F per 100 ft. Mid-perf depth is 7,200 ft. Estimate BHST."
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-seasoned is: BHST = surface temperature + (gradient ÷ 100) × depth"
+          "text": "The relationship used is: BHST = surface temperature + (gradient ÷ 100) × depth"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-seasoned in order. Step 1 — Temperature rise: 1.2 × 7,200 / 100 = 86.4°F. Step 2 — BHST: 80 + 86.4 = 166.4°F."
+          "text": "Walk the arithmetic in order. Step 1 — Temperature rise: 1.2 × 7,200 / 100 = 86.4°F. Step 2 — BHST: 80 + 86.4 = 166.4°F."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-seasoned is: 166.4°F estimated BHST. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 166.4°F estimated BHST. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on frac-fluids-seasoned, Breaker gallons from a GPT setpoint. Clean volume is 3,200 bbl. Breaker is designed at 0.40 GPT on the fly."
+          "text": "Worked example, Breaker gallons from a GPT setpoint. Clean volume is 3,200 bbl. Breaker is designed at 0.40 GPT on the fly."
         },
         {
           "type": "p",
-          "text": "The relationship used on frac-fluids-seasoned is: Gallons = bbl × 0.042 × GPT"
+          "text": "The relationship used is: Gallons = bbl × 0.042 × GPT"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on frac-fluids-seasoned in order. Step 1 — Thousand gallons: 3,200 × 0.042 = 134.4. Step 2 — Breaker: 134.4 × 0.40 = 53.76 gal."
+          "text": "Walk the arithmetic in order. Step 1 — Thousand gallons: 3,200 × 0.042 = 134.4. Step 2 — Breaker: 134.4 × 0.40 = 53.76 gal."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on frac-fluids-seasoned is: 53.76 gal of breaker. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 53.76 gal of breaker. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Proppant transport and fracture width are linked. If the fluid cannot hold sand until the fracture closes, sand settles and the propped height is less than the created height on frac-fluids-seasoned. Watch density and the sand schedule together when the fluid system changes mid-job."
+          "text": "Proppant transport and fracture width are linked. If the fluid cannot hold sand until the fracture closes, sand settles and the propped height is less than the created height. Watch density and the sand schedule together when the fluid system changes mid-job."
         }
       ]
     },
@@ -953,18 +953,18 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-seasoned, Diesel and hydrocarbon fluids: If a design still uses diesel or gelled oil, treat it as a fire hazard and confirm the UIC / permit status before pumping. Most current land work is water-based."
+          "text": "Safety check, Diesel and hydrocarbon fluids: If a design still uses diesel or gelled oil, treat it as a fire hazard and confirm the UIC / permit status before pumping. Most current land work is water-based."
         },
         {
           "type": "p",
-          "text": "Safety check on frac-fluids-seasoned, Do not swap fluid systems on the fly: A last-minute change in FR, gel, or water source can drop sand or damage the well. Get the design change from the treater."
+          "text": "Safety check, Do not swap fluid systems on the fly: A last-minute change in FR, gel, or water source can drop sand or damage the well. Get the design change from the treater."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on frac-fluids-seasoned, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on frac-fluids-seasoned, call rate and pressure with the units attached.",
-            "After the step on frac-fluids-seasoned, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -975,11 +975,11 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on frac-fluids-seasoned names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on frac-fluids-seasoned."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on frac-fluids-seasoned: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Frac Fluids Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -989,11 +989,11 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on frac-fluids-seasoned is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on frac-fluids-seasoned."
+          "text": "A common miss is fixing the symptom. On the Frac Fluids Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on frac-fluids-seasoned is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on frac-fluids-seasoned."
+          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -1005,70 +1005,70 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Fluid loss controls fracture size. Too much leakoff shortens the fracture; too much residue from a fluid-loss additive can hurt conductivity. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Fluid loss controls fracture size. Too much leakoff shortens the fracture; too much residue from a fluid-loss additive can hurt conductivity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Breaker loading versus conductivity: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture without killing the fluid in the pipe. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Breaker loading versus conductivity: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture without killing the fluid in the pipe. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Compatibility means the fluid, the crude, the clay, and the produced water can meet without emulsion, sludge, or scale. Test live and spent fluids when the design calls for it. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Compatibility means the fluid, the crude, the clay, and the produced water can meet without emulsion, sludge, or scale. Test live and spent fluids when the design calls for it. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Viscoelastic surfactant fluids thicken without a polymer residue. They still need a compatibility check with the water and the crude. A field viscometer reading is a QC check, not a substitute for the lab design. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Viscoelastic surfactant fluids thicken without a polymer residue. They still need a compatibility check with the water and the crude. A field viscometer reading is a QC check, not a substitute for the lab design. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on frac-fluids-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On frac-fluids-seasoned, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
       "answer": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity."
     },
     {
-      "question": "On frac-fluids-seasoned, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
       "answer": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits."
     },
     {
-      "question": "On frac-fluids-seasoned, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
       "answer": "Fluid loss controls fracture size. Too much leakoff shortens the fracture; too much residue from a fluid-loss additive can hurt conductivity."
     },
     {
-      "question": "On frac-fluids-seasoned, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
       "answer": "Breaker loading versus conductivity: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture without killing the fluid in the pipe."
     },
     {
-      "question": "On frac-fluids-seasoned, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
       "answer": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems."
     },
     {
-      "question": "On frac-fluids-seasoned, what answer does the example 'Planning volume to treat a proppant pack' produce?",
+      "question": "What answer does the Frac Fluids example Planning volume to treat a proppant pack produce?",
       "answer": "About 1,553 gal as a pack-void planning volume"
     }
   ],

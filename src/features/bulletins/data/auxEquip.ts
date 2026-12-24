@@ -135,19 +135,19 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-green, 4\" suction hoses for a 55 BPM job. The blender has only 4\" suction ports. Clean rate will be 55 BPM on water. How many 4\" suction hoses are required at the owner’s 10 BPM suction rate?"
+          "text": "Worked example, 4\" suction hoses for a 55 BPM job. The blender has only 4\" suction ports. Clean rate will be 55 BPM on water. How many 4\" suction hoses are required at the owner’s 10 BPM suction rate?"
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-green is: Hose count = rate ÷ BPM per hose, rounded up"
+          "text": "The relationship used is: Hose count = rate ÷ BPM per hose, rounded up"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-green in order. Step 1 — Divide: 55 ÷ 10 = 5.5. Step 2 — Round up: A partial hose is not a hose, so use 6 × 4\" suction hoses on aux-equip-green."
+          "text": "Walk the arithmetic in order. Step 1 — Divide: 55 ÷ 10 = 5.5. Step 2 — Round up: A partial hose is not a hose, so use 6 × 4\" suction hoses."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-green is: 6 × 4\" suction hoses. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 6 × 4\" suction hoses. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -171,15 +171,15 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on aux-equip-green: Suction hose flattening or blender shaking. A likely cause on aux-equip-green is Not enough suction hoses, a kink, low tank head, or a plugged hose. The action on aux-equip-green is Tell the blender operator. Do not keep pumping a starving blender."
+          "text": "Trouble sign 1: Suction hose flattening or blender shaking. A likely cause is not enough suction hoses, a kink, low tank head, or a plugged hose. The action is tell the blender operator. Do not keep pumping a starving blender."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on aux-equip-green: Hydraulic oil spraying or a wet hose. A likely cause on aux-equip-green is A pressurized hydraulic leak. The action on aux-equip-green is Do not touch it. Hydraulic fluid can inject through skin. Shut down and call the supervisor."
+          "text": "Trouble sign 2: Hydraulic oil spraying or a wet hose. A likely cause is a pressurized hydraulic leak. The action is do not touch it. Hydraulic fluid can inject through skin. Shut down and call the supervisor."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on aux-equip-green: Visible sand dust around the belt or hopper. A likely cause on aux-equip-green is Open transfer points, wind, or a missing dust control. The action on aux-equip-green is Stay upwind, keep unnecessary people out, and report it. Silica dust is a health hazard."
+          "text": "Trouble sign 3: Visible sand dust around the belt or hopper. A likely cause is open transfer points, wind, or a missing dust control. The action is stay upwind, keep unnecessary people out, and report it. Silica dust is a health hazard."
         },
         {
           "type": "p",
@@ -193,35 +193,35 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on aux-equip-green, 4\" discharge hoses for the same rate. Slurry rate is also 55 BPM. Discharge on 4\" hose is rated 15 BPM. How many 4\" discharge hoses?"
+          "text": "Worked example, 4\" discharge hoses for the same rate. Slurry rate is also 55 BPM. Discharge on 4\" hose is rated 15 BPM. How many 4\" discharge hoses?"
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-green is: Hose count = rate ÷ 15, rounded up"
+          "text": "The relationship used is: Hose count = rate ÷ 15, rounded up"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-green in order. Step 1 — Divide: 55 ÷ 15 = 3.67. Step 2 — Round up: Use 4 × 4\" discharge hoses."
+          "text": "Walk the arithmetic in order. Step 1 — Divide: 55 ÷ 15 = 3.67. Step 2 — Round up: Use 4 × 4\" discharge hoses."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-green is: 4 × 4\" discharge hoses. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 4 × 4\" discharge hoses. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-green, 4 inch discharge hoses. Slurry rate is 55 BPM. Owner discharge rate on 4 inch hose is 15 BPM. How many 4 inch discharge hoses?"
+          "text": "Worked example, 4 inch discharge hoses. Slurry rate is 55 BPM. Owner discharge rate on 4 inch hose is 15 BPM. How many 4 inch discharge hoses?"
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-green is: Count = rate divided by 15, rounded up."
+          "text": "The relationship used is: Count = rate divided by 15, rounded up."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-green in order. Step 1 — Divide: 55 divided by 15 = 3.67. Step 2 — Round up: Use 4 discharge hoses."
+          "text": "Walk the arithmetic in order. Step 1 — Divide: 55 divided by 15 = 3.67. Step 2 — Round up: Use 4 discharge hoses."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-green is: 4 by 4 inch discharge hoses. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 4 by 4 inch discharge hoses. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -231,22 +231,22 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on aux-equip-green, Radioactive densometer: Only authorized, trained people handle or service the source. Do not remove covers, stand against the housing, or try to “fix” a density reading by opening the gauge."
+          "text": "Safety check, Radioactive densometer: Only authorized, trained people handle or service the source. Do not remove covers, stand against the housing, or try to “fix” a density reading by opening the gauge."
         },
         {
           "type": "p",
-          "text": "Safety check on aux-equip-green, Hose care: Do not drag hoses by the coupling, drive over them, or stretch a short hose to reach. Inspect couplings, covers, and the inner tube when hoses are loaded or unloaded."
+          "text": "Safety check, Hose care: Do not drag hoses by the coupling, drive over them, or stretch a short hose to reach. Inspect couplings, covers, and the inner tube when hoses are loaded or unloaded."
         },
         {
           "type": "p",
-          "text": "Safety check on aux-equip-green, Gelled or gassy fluids need more suction: Thick gel and high-vapor-pressure fluids are harder to pull. If suction looks poor, add hoses or drop rate and call the supervisor. Do not use an old hose chart that fights the owner rates."
+          "text": "Safety check, Gelled or gassy fluids need more suction: Thick gel and high-vapor-pressure fluids are harder to pull. If suction looks poor, add hoses or drop rate and call the supervisor. Do not use an old hose chart that fights the owner rates."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on aux-equip-green, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on aux-equip-green, call rate and pressure with the units attached.",
-            "After the step on aux-equip-green, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -257,11 +257,11 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on aux-equip-green names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on aux-equip-green."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Blender Aux Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on aux-equip-green: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Blender Aux Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -271,11 +271,11 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on aux-equip-green is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on aux-equip-green."
+          "text": "A common miss is fixing the symptom. On the Blender Aux Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on aux-equip-green is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on aux-equip-green."
+          "text": "Another miss is trusting a number copied from the last well. The Blender Aux Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -283,70 +283,70 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A blender, sometimes called a proportioner, is the truck or trailer that mixes the frac fluid. Fluid comes in on the clean side, sand and additives go in, and slurry leaves on the dirty side. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "A blender, sometimes called a proportioner, is the truck or trailer that mixes the frac fluid. Fluid comes in on the clean side, sand and additives go in, and slurry leaves on the dirty side. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Suction hoses bring fluid from the frac tanks. They are wire-reinforced so they do not collapse under vacuum. Discharge hoses carry slurry from the blender to the pumps and run under boost pressure. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "Suction hoses bring fluid from the frac tanks. They are wire-reinforced so they do not collapse under vacuum. Discharge hoses carry slurry from the blender to the pumps and run under boost pressure. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A centrifugal pump moves fluid by spinning an impeller. Fluid enters at the center (the eye) and leaves at the rim. These pumps handle sand better than many other pump types, but they hate air. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "A centrifugal pump moves fluid by spinning an impeller. Fluid enters at the center (the eye) and leaves at the rim. These pumps handle sand better than many other pump types, but they hate air. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Sand screws, also called augers, carry proppant into the mixing tub. Belts or boxes may feed those screws on modern locations. Stay clear of rotating equipment. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "Sand screws, also called augers, carry proppant into the mixing tub. Belts or boxes may feed those screws on modern locations. Stay clear of rotating equipment. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "The tub agitator keeps sand suspended. Too slow and sand piles up; too fast and the tub pulls air, which drops boost pressure. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "The tub agitator keeps sand suspended. Too slow and sand piles up; too fast and the tub pulls air, which drops boost pressure. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Flow meters, pressure sensors, a densometer, and a pH probe tell the blender computer what the fluid is doing. If a reading jumps and you cannot explain it, call the supervisor. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "Flow meters, pressure sensors, a densometer, and a pH probe tell the blender computer what the fluid is doing. If a reading jumps and you cannot explain it, call the supervisor. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Sand dust can carry respirable crystalline silica. OSHA’s limit is 50 µg/m³ as an 8-hour average, with an action level of 25 µg/m³. Stay upwind of sand movers, belts, and the blender hopper, and wear the respirator on the JSA when the exposure plan requires it. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "Sand dust can carry respirable crystalline silica. OSHA’s limit is 50 µg/m³ as an 8-hour average, with an action level of 25 µg/m³. Stay upwind of sand movers, belts, and the blender hopper, and wear the respirator on the JSA when the exposure plan requires it. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A blender, sometimes called a proportioner, is the truck or trailer that mixes the frac fluid. Fluid comes in on the clean side, sand and additives go in, and slurry leaves on the dirty side. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "A blender, sometimes called a proportioner, is the truck or trailer that mixes the frac fluid. Fluid comes in on the clean side, sand and additives go in, and slurry leaves on the dirty side. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Suction hoses bring fluid from the frac tanks. They are wire-reinforced so they do not collapse under vacuum. Discharge hoses carry slurry from the blender to the pumps and run under boost pressure. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "Suction hoses bring fluid from the frac tanks. They are wire-reinforced so they do not collapse under vacuum. Discharge hoses carry slurry from the blender to the pumps and run under boost pressure. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A centrifugal pump moves fluid by spinning an impeller. Fluid enters at the center (the eye) and leaves at the rim. These pumps handle sand better than many other pump types, but they hate air. On aux-equip-green, the green hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-green, and an unchecked figure is not carried into the next step."
+          "text": "A centrifugal pump moves fluid by spinning an impeller. Fluid enters at the center (the eye) and leaves at the rim. These pumps handle sand better than many other pump types, but they hate air. On aux-equip-green, the green hand applies that Blender Aux Green Hat point before the next ticket line is accepted. On the Blender Aux Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On aux-equip-green, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Blender Aux handbook?",
       "answer": "A blender, sometimes called a proportioner, is the truck or trailer that mixes the frac fluid. Fluid comes in on the clean side, sand and additives go in, and slurry leaves on the dirty side."
     },
     {
-      "question": "On aux-equip-green, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Blender Aux handbook?",
       "answer": "Suction hoses bring fluid from the frac tanks. They are wire-reinforced so they do not collapse under vacuum. Discharge hoses carry slurry from the blender to the pumps and run under boost pressure."
     },
     {
-      "question": "On aux-equip-green, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Blender Aux handbook?",
       "answer": "A centrifugal pump moves fluid by spinning an impeller. Fluid enters at the center (the eye) and leaves at the rim. These pumps handle sand better than many other pump types, but they hate air."
     },
     {
-      "question": "On aux-equip-green, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Blender Aux handbook?",
       "answer": "Sand screws, also called augers, carry proppant into the mixing tub. Belts or boxes may feed those screws on modern locations. Stay clear of rotating equipment."
     },
     {
-      "question": "On aux-equip-green, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Blender Aux handbook?",
       "answer": "The tub agitator keeps sand suspended. Too slow and sand piles up; too fast and the tub pulls air, which drops boost pressure."
     },
     {
-      "question": "On aux-equip-green, what answer does the example '4\" suction hoses for a 55 BPM job' produce?",
+      "question": "What answer does the Blender Aux example 4\" suction hoses for a 55 BPM job produce?",
       "answer": "6 × 4\" suction hoses"
     }
   ],
@@ -487,19 +487,19 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-experienced, Derated 4\" suction count on a long run. Clean rate is 48 BPM. The suction run is long and the tanks are low, so apply the 18% derate to the 4\" suction standard of 10 BPM on aux-equip-experienced."
+          "text": "Worked example, Derated 4\" suction count on a long run. Clean rate is 48 BPM. The suction run is long and the tanks are low, so apply the 18% derate to the 4\" suction standard of 10 BPM."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-experienced is: Derated BPM per hose = 10 × 0.82. Count = ceil(rate ÷ derated BPM)."
+          "text": "The relationship used is: Derated BPM per hose = 10 × 0.82. Count = ceil(rate ÷ derated BPM)."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-experienced in order. Step 1 — Derate: 10 × 0.82 = 8.2 BPM per 4\" hose. Step 2 — Count: 48 ÷ 8.2 = 5.85, so 6 × 4\" suction hoses."
+          "text": "Walk the arithmetic in order. Step 1 — Derate: 10 × 0.82 = 8.2 BPM per 4\" hose. Step 2 — Count: 48 ÷ 8.2 = 5.85, so 6 × 4\" suction hoses."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-experienced is: 6 × 4\" suction hoses after the 18% derate. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 6 × 4\" suction hoses after the 18% derate. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -523,19 +523,19 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on aux-equip-experienced: Boost pressure falling and dirty rate noisy. A likely cause on aux-equip-experienced is Cavitation from poor suction, air in the tub, or an overspeed agitator. The action on aux-equip-experienced is Restore suction, lower agitator speed if the tub is aerated, and drop rate if needed."
+          "text": "Trouble sign 1: Boost pressure falling and dirty rate noisy. A likely cause is cavitation from poor suction, air in the tub, or an overspeed agitator. The action is restore suction, lower agitator speed if the tub is aerated, and drop rate if needed."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on aux-equip-experienced: Additive GPM on target but tote strap barely moves. A likely cause on aux-equip-experienced is Air lock, closed valve, collapsed suction, or the pump is on the wrong tote. The action on aux-equip-experienced is Stop the additive, confirm lineup and prime, then re-strap."
+          "text": "Trouble sign 2: Additive GPM on target but tote strap barely moves. A likely cause is air lock, closed valve, collapsed suction, or the pump is on the wrong tote. The action is stop the additive, confirm lineup and prime, then re-strap."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on aux-equip-experienced: Densometer PPA low while screws are at RPM. A likely cause on aux-equip-experienced is Bridging, wet sand, worn flights, or lb/rev set too high. The action on aux-equip-experienced is Watch the tub. If sand is not entering, stop the ramp and clear the restriction."
+          "text": "Trouble sign 3: Densometer PPA low while screws are at RPM. A likely cause is bridging, wet sand, worn flights, or lb/rev set too high. The action is watch the tub. If sand is not entering, stop the ramp and clear the restriction."
         },
         {
           "type": "p",
-          "text": "Trouble sign 4 on aux-equip-experienced: Turbine clean-side rate disagrees with tank straps. A likely cause on aux-equip-experienced is Wrong meter size, gel or oil effect, or debris on the rotor. The action on aux-equip-experienced is Confirm the meter in service matches the rate range, then compare to a strap over a timed interval."
+          "text": "Trouble sign 4: Turbine clean-side rate disagrees with tank straps. A likely cause is wrong meter size, gel or oil effect, or debris on the rotor. The action is confirm the meter in service matches the rate range, then compare to a strap over a timed interval."
         },
         {
           "type": "p",
@@ -549,35 +549,35 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on aux-equip-experienced, Crosslinker GPM from GPT. Clean rate is 62 BPM and crosslinker is set at 1.8 GPT. Find the additive pump rate."
+          "text": "Worked example, Crosslinker GPM from GPT. Clean rate is 62 BPM and crosslinker is set at 1.8 GPT. Find the additive pump rate."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-experienced is: GPM = BPM × 0.042 × GPT"
+          "text": "The relationship used is: GPM = BPM × 0.042 × GPT"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-experienced in order. Step 1 — Thousand gallons per minute: 62 × 0.042 = 2.604. Step 2 — Apply GPT: 2.604 × 1.8 = 4.687 GPM."
+          "text": "Walk the arithmetic in order. Step 1 — Thousand gallons per minute: 62 × 0.042 = 2.604. Step 2 — Apply GPT: 2.604 × 1.8 = 4.687 GPM."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-experienced is: 4.69 GPM of crosslinker. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 4.69 GPM of crosslinker. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-experienced, Screw RPM from PPA and pounds per revolution. Clean rate is 50 BPM, concentration is 1.5 PPA, and the calibrated screw delivers 42 lb/rev. Find sand rate and total screw RPM."
+          "text": "Worked example, Screw RPM from PPA and pounds per revolution. Clean rate is 50 BPM, concentration is 1.5 PPA, and the calibrated screw delivers 42 lb/rev. Find sand rate and total screw RPM."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-experienced is: lb/min = BPM × 42 × PPA. RPM = lb/min ÷ lb/rev."
+          "text": "The relationship used is: lb/min = BPM × 42 × PPA. RPM = lb/min ÷ lb/rev."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-experienced in order. Step 1 — Sand rate: 50 × 42 × 1.5 = 3,150 lb/min. Step 2 — RPM: 3,150 ÷ 42 = 75 RPM."
+          "text": "Walk the arithmetic in order. Step 1 — Sand rate: 50 × 42 × 1.5 = 3,150 lb/min. Step 2 — RPM: 3,150 ÷ 42 = 75 RPM."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-experienced is: 3,150 lb/min; 75 RPM total screw speed. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 3,150 lb/min; 75 RPM total screw speed. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -587,22 +587,22 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on aux-equip-experienced, Hydraulic injection injury: A pinhole leak can inject oil under the skin. Do not cover a leak with your hand. Isolate, depressurize, and get medical care for any suspected injection."
+          "text": "Safety check, Hydraulic injection injury: A pinhole leak can inject oil under the skin. Do not cover a leak with your hand. Isolate, depressurize, and get medical care for any suspected injection."
         },
         {
           "type": "p",
-          "text": "Safety check on aux-equip-experienced, Discharge hoses under boost: Cover discharge hoses when the SOP requires it, especially on flammable fluids. Do not stand on or straddle a hose under pressure."
+          "text": "Safety check, Discharge hoses under boost: Cover discharge hoses when the SOP requires it, especially on flammable fluids. Do not stand on or straddle a hose under pressure."
         },
         {
           "type": "p",
-          "text": "Safety check on aux-equip-experienced, Silica controls stay in place: Engineering controls come first: enclosed transfer points, dust collection, and wet methods where they work. Respirators supplement controls; they do not replace them."
+          "text": "Safety check, Silica controls stay in place: Engineering controls come first: enclosed transfer points, dust collection, and wet methods where they work. Respirators supplement controls; they do not replace them."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on aux-equip-experienced, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on aux-equip-experienced, call rate and pressure with the units attached.",
-            "After the step on aux-equip-experienced, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -613,11 +613,11 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on aux-equip-experienced names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on aux-equip-experienced."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Blender Aux Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on aux-equip-experienced: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Blender Aux Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -627,11 +627,11 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on aux-equip-experienced is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on aux-equip-experienced."
+          "text": "A common miss is fixing the symptom. On the Blender Aux Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on aux-equip-experienced is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on aux-equip-experienced."
+          "text": "Another miss is trusting a number copied from the last well. The Blender Aux Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -643,66 +643,66 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Owner hose rates stay in force: 4\" 10/15 BPM, 6\" 22/30, 8\" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Owner hose rates stay in force: 4\" 10/15 BPM, 6\" 22/30, 8\" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Gelled fluids and high-vapor-pressure fluids need more suction capacity than thin water. Add hoses or drop rate rather than pulling a vacuum. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Gelled fluids and high-vapor-pressure fluids need more suction capacity than thin water. Add hoses or drop rate rather than pulling a vacuum. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Liquid additive pumps are often progressive-cavity units. Running one dry destroys the stator. Keep the chemical tank above the pump suction and the suction hose large enough to free-flow. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Liquid additive pumps are often progressive-cavity units. Running one dry destroys the stator. Keep the chemical tank above the pump suction and the suction hose large enough to free-flow. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A Coriolis meter is accurate on many liquid additives, but air in the line makes the rate jump. Size the meter for the GPM you actually pump. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "A Coriolis meter is accurate on many liquid additives, but air in the line makes the rate jump. Size the meter for the GPM you actually pump. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Sand-screw pounds per revolution change with proppant bulk density. Recalibrate when the sand type changes. Belt or box delivery still has to match the blender’s sand demand. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Sand-screw pounds per revolution change with proppant bulk density. Recalibrate when the sand type changes. Belt or box delivery still has to match the blender’s sand demand. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Hydraulic oil that is too hot, dirty, or low will slow screws, centrifugals, and the agitator together. Never feel for a leak with your hand. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Hydraulic oil that is too hot, dirty, or low will slow screws, centrifugals, and the agitator together. Never feel for a leak with your hand. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Turbine meters are calibrated on a reference fluid. Gel, oil, and debris change the reading. A magnetic meter has no rotor but will not read non-conductive fluids such as diesel. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Turbine meters are calibrated on a reference fluid. Gel, oil, and debris change the reading. A magnetic meter has no rotor but will not read non-conductive fluids such as diesel. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller. On aux-equip-experienced, the experienced hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-experienced, and an unchecked figure is not carried into the next step."
+          "text": "Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller. On aux-equip-experienced, the experienced hand applies that Blender Aux Experienced Hand point before the next ticket line is accepted. On the Blender Aux Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On aux-equip-experienced, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Blender Aux handbook?",
       "answer": "Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller."
     },
     {
-      "question": "On aux-equip-experienced, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Blender Aux handbook?",
       "answer": "Owner hose rates stay in force: 4\" 10/15 BPM, 6\" 22/30, 8\" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case."
     },
     {
-      "question": "On aux-equip-experienced, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Blender Aux handbook?",
       "answer": "Gelled fluids and high-vapor-pressure fluids need more suction capacity than thin water. Add hoses or drop rate rather than pulling a vacuum."
     },
     {
-      "question": "On aux-equip-experienced, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Blender Aux handbook?",
       "answer": "Liquid additive pumps are often progressive-cavity units. Running one dry destroys the stator. Keep the chemical tank above the pump suction and the suction hose large enough to free-flow."
     },
     {
-      "question": "On aux-equip-experienced, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Blender Aux handbook?",
       "answer": "A Coriolis meter is accurate on many liquid additives, but air in the line makes the rate jump. Size the meter for the GPM you actually pump."
     },
     {
-      "question": "On aux-equip-experienced, what answer does the example 'Derated 4\" suction count on a long run' produce?",
+      "question": "What answer does the Blender Aux example Derated 4\" suction count on a long run produce?",
       "answer": "6 × 4\" suction hoses after the 18% derate"
     }
   ],
@@ -839,19 +839,19 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-seasoned, Two centrifugals in parallel. Each pump can deliver 420 gal/min at 110 ft of head. They are lined up in parallel into one tank. Estimate combined rate and head."
+          "text": "Worked example, Two centrifugals in parallel. Each pump can deliver 420 gal/min at 110 ft of head. They are lined up in parallel into one tank. Estimate combined rate and head."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-seasoned is: Parallel: rate adds, head stays about the same."
+          "text": "The relationship used is: Parallel: rate adds, head stays about the same."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-seasoned in order. Step 1 — Rate: 420 + 420 = 840 gal/min. Step 2 — Head: Head stays about 110 ft, not 220 ft."
+          "text": "Walk the arithmetic in order. Step 1 — Rate: 420 + 420 = 840 gal/min. Step 2 — Head: Head stays about 110 ft, not 220 ft."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-seasoned is: About 840 gal/min at 110 ft of head. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 840 gal/min at 110 ft of head. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -875,15 +875,15 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Trouble sign 1 on aux-equip-seasoned: One of two parallel pumps takes all the flow. A likely cause on aux-equip-seasoned is Unequal suction, a stuck check, or one pump running at a very different speed. The action on aux-equip-seasoned is Balance suctions and speeds. Do not leave one pump dead-headed against the other."
+          "text": "Trouble sign 1: One of two parallel pumps takes all the flow. A likely cause is unequal suction, a stuck check, or one pump running at a very different speed. The action is balance suctions and speeds. Do not leave one pump dead-headed against the other."
         },
         {
           "type": "p",
-          "text": "Trouble sign 2 on aux-equip-seasoned: Second-stage series pump leaking at the packing or case. A likely cause on aux-equip-seasoned is Added head exceeded the case or seal rating, or the discharge valve was closed against the pair. The action on aux-equip-seasoned is Come down on speed, confirm case rating, and inspect before restarting."
+          "text": "Trouble sign 2: Second-stage series pump leaking at the packing or case. A likely cause is added head exceeded the case or seal rating, or the discharge valve was closed against the pair. The action is come down on speed, confirm case rating, and inspect before restarting."
         },
         {
           "type": "p",
-          "text": "Trouble sign 3 on aux-equip-seasoned: A bang and a cracked centrifugal case after a valve move. A likely cause on aux-equip-seasoned is Water hammer from a fast valve closure. The action on aux-equip-seasoned is Take the pump out of service, inspect the case, and change the valve procedure."
+          "text": "Trouble sign 3: A bang and a cracked centrifugal case after a valve move. A likely cause is water hammer from a fast valve closure. The action is take the pump out of service, inspect the case, and change the valve procedure."
         },
         {
           "type": "p",
@@ -897,35 +897,35 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example on aux-equip-seasoned, The same pumps in series. The same two pumps are lined up in series, with the first feeding the second. Estimate combined rate and head, ignoring manifold friction."
+          "text": "Worked example, The same pumps in series. The same two pumps are lined up in series, with the first feeding the second. Estimate combined rate and head, ignoring manifold friction."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-seasoned is: Series: head adds, rate stays about one pump’s rate."
+          "text": "The relationship used is: Series: head adds, rate stays about one pump’s rate."
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-seasoned in order. Step 1 — Rate: Rate stays about 420 gal/min. Step 2 — Head: 110 + 110 = 220 ft of head, before manifold friction."
+          "text": "Walk the arithmetic in order. Step 1 — Rate: Rate stays about 420 gal/min. Step 2 — Head: 110 + 110 = 220 ft of head, before manifold friction."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-seasoned is: About 420 gal/min at 220 ft of head, less manifold friction. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: About 420 gal/min at 220 ft of head, less manifold friction. If your number disagrees, check the unit on each line before you change the job."
         },
         {
           "type": "p",
-          "text": "Worked example on aux-equip-seasoned, Why slurry boost falls. A centrifugal is making 90 ft of head on 8.40 lb/gal fluid. Slurry density later is 11.2 lb/gal. If the pump still makes 90 ft of head, what discharge pressure does that head represent on each fluid? on aux-equip-seasoned."
+          "text": "Worked example, Why slurry boost falls. A centrifugal is making 90 ft of head on 8.40 lb/gal fluid. Slurry density later is 11.2 lb/gal. If the pump still makes 90 ft of head, what discharge pressure does that head represent on each fluid?."
         },
         {
           "type": "p",
-          "text": "The relationship used on aux-equip-seasoned is: psi ≈ head (ft) × density (lb/gal) × 0.05195"
+          "text": "The relationship used is: psi ≈ head (ft) × density (lb/gal) × 0.05195"
         },
         {
           "type": "p",
-          "text": "Walk the arithmetic on aux-equip-seasoned in order. Step 1 — Water-like fluid: 90 × 8.40 × 0.05195 = 39.27 psi. Step 2 — Slurry: 90 × 11.2 × 0.05195 = 52.36 psi. Step 3 — What this means: The same feet of head is more psi on heavier fluid, but a centrifugal often cannot hold the same feet of head as density and viscosity rise. Watch actual boost, not the clean-fluid curve."
+          "text": "Walk the arithmetic in order. Step 1 — Water-like fluid: 90 × 8.40 × 0.05195 = 39.27 psi. Step 2 — Slurry: 90 × 11.2 × 0.05195 = 52.36 psi. Step 3 — What this means: The same feet of head is more psi on heavier fluid, but a centrifugal often cannot hold the same feet of head as density and viscosity rise. Watch actual boost, not the clean-fluid curve."
         },
         {
           "type": "p",
-          "text": "The result to carry back to the ticket on aux-equip-seasoned is: 90 ft of head is about 39.3 psi on 8.40 lb/gal and 52.4 psi on 11.2 lb/gal. If your number disagrees, check the unit on each line before you change the job."
+          "text": "The result to carry back to the ticket is: 90 ft of head is about 39.3 psi on 8.40 lb/gal and 52.4 psi on 11.2 lb/gal. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -935,18 +935,18 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Safety check on aux-equip-seasoned, Do not slam a discharge valve: A sudden stop can rupture the pump case and send iron and fluid across the deck. Reduce speed and close valves gradually."
+          "text": "Safety check, Do not slam a discharge valve: A sudden stop can rupture the pump case and send iron and fluid across the deck. Reduce speed and close valves gradually."
         },
         {
           "type": "p",
-          "text": "Safety check on aux-equip-seasoned, Welding near blender electronics: Welding can damage sensors and controllers. Follow the company welding permit and tell the supervisor before anyone strikes an arc on or near the blender."
+          "text": "Safety check, Welding near blender electronics: Welding can damage sensors and controllers. Follow the company welding permit and tell the supervisor before anyone strikes an arc on or near the blender."
         },
         {
           "type": "list",
           "items": [
-            "Before the step on aux-equip-seasoned, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step on aux-equip-seasoned, call rate and pressure with the units attached.",
-            "After the step on aux-equip-seasoned, write what actually happened, including any reading that did not match the ticket."
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
           ]
         }
       ]
@@ -957,11 +957,11 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call on aux-equip-seasoned names the reading, the unit, and the step in progress. On this bulletin, a call that only says something looks wrong is not enough for the person who has to act on aux-equip-seasoned."
+          "text": "A radio call names the reading, the unit, and the step in progress. On the Blender Aux Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
         },
         {
           "type": "p",
-          "text": "Handoff on aux-equip-seasoned: the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "On the Blender Aux Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
         }
       ]
     },
@@ -971,11 +971,11 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss on aux-equip-seasoned is fixing the symptom. On this bulletin, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse on aux-equip-seasoned."
+          "text": "A common miss is fixing the symptom. On the Blender Aux Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
         },
         {
           "type": "p",
-          "text": "Another miss on aux-equip-seasoned is trusting a number copied from the last well. The ticket for this bulletin is the limit for this job, and the job procedure wins when the two disagree on aux-equip-seasoned."
+          "text": "Another miss is trusting a number copied from the last well. The Blender Aux Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
         },
         {
           "type": "p",
@@ -987,62 +987,62 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Centrifugal head is feet of fluid, not a fixed psi. The same pump makes less boost on heavy slurry than on water because head is a height of fluid. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Centrifugal head is feet of fluid, not a fixed psi. The same pump makes less boost on heavy slurry than on water because head is a height of fluid. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "In parallel, two similar pumps discharge into a common header. Rate adds; head stays near one pump’s head. Keep suctions from starving one pump, and do not run them at high head and very low rate or one pump can push fluid back through the other. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "In parallel, two similar pumps discharge into a common header. Rate adds; head stays near one pump’s head. Keep suctions from starving one pump, and do not run them at high head and very low rate or one pump can push fluid back through the other. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "In series, the second pump takes the first pump’s discharge. Head adds; rate stays near one pump’s rate. Know the case pressure rating of the second pump so the added head does not burst it. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "In series, the second pump takes the first pump’s discharge. Head adds; rate stays near one pump’s rate. Know the case pressure rating of the second pump so the added head does not burst it. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Water hammer is a pressure spike when a moving column is stopped suddenly. The pump case is often the weak point. A surge bottle can reduce the spike; it does not make a slam-shut valve safe. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Water hammer is a pressure spike when a moving column is stopped suddenly. The pump case is often the weak point. A surge bottle can reduce the spike; it does not make a slam-shut valve safe. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Net positive suction head (NPSH) available must stay above NPSH required. Friction in long suction hose is the term you can change most easily by adding hoses or shortening the run. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Net positive suction head (NPSH) available must stay above NPSH required. Friction in long suction hose is the term you can change most easily by adding hoses or shortening the run. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "A densometer infers sand concentration from slurry density. Air, the wrong base-fluid density, or an unauthorized source adjustment will fake a PPA error. Only licensed, trained people work on the source. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "A densometer infers sand concentration from slurry density. Air, the wrong base-fluid density, or an unauthorized source adjustment will fake a PPA error. Only licensed, trained people work on the source. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Modern blender control still depends on honest meters. If clean rate, dirty rate, screw RPM, and density disagree, believe the disagreement and find the bad instrument. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Modern blender control still depends on honest meters. If clean rate, dirty rate, screw RPM, and density disagree, believe the disagreement and find the bad instrument. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         },
         {
           "type": "p",
-          "text": "Some jobs filter the base fluid before the blender. Dirty water plugs meters and perforations. If the procedure calls for filtration, do not bypass the filters to save time. On aux-equip-seasoned, the seasoned hand applies that point on this bulletin before the next ticket line is accepted. The unit stays on the same line as the number on aux-equip-seasoned, and an unchecked figure is not carried into the next step."
+          "text": "Some jobs filter the base fluid before the blender. Dirty water plugs meters and perforations. If the procedure calls for filtration, do not bypass the filters to save time. On aux-equip-seasoned, the seasoned hand applies that Blender Aux Seasoned Hand point before the next ticket line is accepted. On the Blender Aux Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "On aux-equip-seasoned, what is the working rule in concept 1?",
+      "question": "What should the crew remember from point 1 of this Blender Aux handbook?",
       "answer": "Centrifugal head is feet of fluid, not a fixed psi. The same pump makes less boost on heavy slurry than on water because head is a height of fluid."
     },
     {
-      "question": "On aux-equip-seasoned, what is the working rule in concept 2?",
+      "question": "What should the crew remember from point 2 of this Blender Aux handbook?",
       "answer": "In parallel, two similar pumps discharge into a common header. Rate adds; head stays near one pump’s head. Keep suctions from starving one pump, and do not run them at high head and very low rate or one pump can push fluid back through the other."
     },
     {
-      "question": "On aux-equip-seasoned, what is the working rule in concept 3?",
+      "question": "What should the crew remember from point 3 of this Blender Aux handbook?",
       "answer": "In series, the second pump takes the first pump’s discharge. Head adds; rate stays near one pump’s rate. Know the case pressure rating of the second pump so the added head does not burst it."
     },
     {
-      "question": "On aux-equip-seasoned, what is the working rule in concept 4?",
+      "question": "What should the crew remember from point 4 of this Blender Aux handbook?",
       "answer": "Water hammer is a pressure spike when a moving column is stopped suddenly. The pump case is often the weak point. A surge bottle can reduce the spike; it does not make a slam-shut valve safe."
     },
     {
-      "question": "On aux-equip-seasoned, what is the working rule in concept 5?",
+      "question": "What should the crew remember from point 5 of this Blender Aux handbook?",
       "answer": "Net positive suction head (NPSH) available must stay above NPSH required. Friction in long suction hose is the term you can change most easily by adding hoses or shortening the run."
     },
     {
-      "question": "On aux-equip-seasoned, what answer does the example 'Two centrifugals in parallel' produce?",
+      "question": "What answer does the Blender Aux example Two centrifugals in parallel produce?",
       "answer": "About 840 gal/min at 110 ft of head"
     }
   ],
