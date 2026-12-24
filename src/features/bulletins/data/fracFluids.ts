@@ -14,7 +14,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
   tldr: [
     'Most land jobs today pump slickwater: water plus a friction reducer, often with high sand volumes.',
     'Gelled and crosslinked fluids are thicker and carry sand better. Breakers thin the fluid after the job.',
-    'Read the SDS. Wear the PPE on the label. Biocides, oxidizers, methanol, and diesel each have their own hazards.',
+    'Read the SDS. Wear the PPE on the label. Biocides, oxidizers, methanol, and diesel each have their own hazards.'
   ],
   concepts: [
     'The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria.',
@@ -23,7 +23,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     'Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks.',
     'Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess.',
     'Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals.',
-    'Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see.',
+    'Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see.'
   ],
   examples: [
     {
@@ -33,7 +33,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       formula: 'Gallons = clean barrels × 0.042 × GPT',
       steps: [
         { label: 'Step 1 — Thousand gallons', detail: '2,400 × 0.042 = 100.8.' },
-        { label: 'Step 2 — FR gallons', detail: '100.8 × 0.50 = 50.4 gal.' },
+        { label: 'Step 2 — FR gallons', detail: '100.8 × 0.50 = 50.4 gal.' }
       ],
       answer: '50.4 gal of friction reducer',
     },
@@ -44,7 +44,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       formula: 'Use the SDS and the label. Do not copy PPE from a different chemical.',
       steps: [
         { label: 'Step 1 — Label', detail: 'Read the signal word, pictograms, and hazard statements.' },
-        { label: 'Step 2 — SDS', detail: 'Section 8 of the SDS lists exposure controls and PPE.' },
+        { label: 'Step 2 — SDS', detail: 'Section 8 of the SDS lists exposure controls and PPE.' }
       ],
       answer: 'Use that product’s SDS and GHS label',
     },
@@ -58,7 +58,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         { label: "Step 2 — SDS", detail: "Section 8 lists exposure controls and PPE." }
       ],
       answer: "Use that product SDS and GHS label",
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -75,7 +75,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       see: 'Oxidizer stored next to diesel or acid',
       cause: 'Incompatible chemicals were staged together',
       action: 'Separate them per the SDS and tell the supervisor.',
-    },
+    }
   ],
   safety: [
     {
@@ -92,7 +92,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       tone: 'amber',
       title: 'Methanol and hydrocarbons',
       body: 'Treat methanol, diesel, and gelled oil as fire hazards. Control ignition sources and wear flame-resistant clothing when the JSA requires it.',
-    },
+    }
   ],
   sections: [
     {
@@ -241,11 +241,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Frac Fluids Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A fluid call names water source, friction-reducer rate, and whether the pad is still clean. On the handoff, the next hand hears any water change and the GPT in use."
         }
       ]
     },
@@ -259,101 +255,297 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Frac Fluids Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see."
         },
         {
           "type": "p",
-          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water has to be checked for salt, iron, and bacteria."
         },
         {
           "type": "p",
-          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A friction reducer cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer also adds some sand-carrying ability."
         },
         {
           "type": "p",
-          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up."
         },
         {
           "type": "p",
-          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff. Surfactants help prevent emulsions and water blocks."
         },
         {
           "type": "p",
-          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. Latex exam gloves are not enough."
         },
         {
           "type": "p",
-          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The pad is the first fluid in the fracture, and it carries no proppant. Sand starts after the pad, on the schedule."
         },
         {
           "type": "p",
-          "text": "Methanol and hydrocarbon fluids are fire hazards. Methanol can burn with a flame that is hard to see. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If the water source changes, say so. Salt, iron, and bacteria can change how friction reducer and gel behave even when the GPT stays the same."
         },
         {
           "type": "p",
-          "text": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A slickwater job carries sand mainly by rate. If rate falls, sand can settle in the fracture and in the iron. Call a rate drop."
         },
         {
           "type": "p",
-          "text": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Do not mix leftover chemical totes to finish a stage. Incompatible products can ruin the fluid and create a handling hazard."
         },
         {
           "type": "p",
-          "text": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Sample the fluid the way the procedure says. A viscosity or pH check with no time and no source written down cannot be used later."
         },
         {
           "type": "p",
-          "text": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Produced water can carry H2S or bacteria. Follow the site plan for sampling and for tank hatches. Do not assume recycled water is the same as fresh water."
         },
         {
           "type": "p",
-          "text": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If a design still uses diesel or gelled oil, treat it as a fire hazard and confirm the permit status before pumping. Most current land work is water-based."
         },
         {
           "type": "p",
-          "text": "Oxidizing breakers can intensify a fire. Keep them away from fuels, acids, and other incompatible chemicals. On frac-fluids-green, the green hand applies that Frac Fluids Green Hat point before the next ticket line is accepted. On the Frac Fluids Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Friction reducer that is overdosed can still leave the fluid unable to carry sand if the design needed viscosity. Dose to the procedure, not to a habit from the last pad."
+        },
+        {
+          "type": "p",
+          "text": "Keep chemical totes labeled and contained. A tote with no label is not pumped."
+        },
+        {
+          "type": "p",
+          "text": "Watch blender tub level and discharge density when the fluid system changes from pad to sand. A fluid change and a sand start can look alike on one gauge."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, record water source, friction-reducer GPT, and any fluid problem. The next well on the pad may not have the same water."
+        },
+        {
+          "type": "p",
+          "text": "The friction-reducer example needs 50.4 gallons for the stage. That volume comes from clean fluid and GPT, not from slurry barrels."
+        },
+        {
+          "type": "p",
+          "text": "Water is the usual base. Produced or recycled water has to be checked for salt, iron, and bacteria."
+        },
+        {
+          "type": "p",
+          "text": "A friction reducer cuts pipe friction. A high-viscosity friction reducer also adds some sand-carrying ability."
+        },
+        {
+          "type": "p",
+          "text": "A breaker later cuts gel viscosity so the well can clean up."
+        },
+        {
+          "type": "p",
+          "text": "Biocides can harm people. Use the SDS PPE. Latex exam gloves are not enough."
+        },
+        {
+          "type": "p",
+          "text": "The pad carries no proppant. Sand starts after the pad, on the schedule."
+        },
+        {
+          "type": "p",
+          "text": "If the water source changes, say so. Salt and bacteria can change how the fluid behaves."
+        },
+        {
+          "type": "p",
+          "text": "A slickwater job carries sand mainly by rate. Call a rate drop."
+        },
+        {
+          "type": "p",
+          "text": "Do not mix leftover chemical totes to finish a stage."
+        },
+        {
+          "type": "p",
+          "text": "Most current land work is water-based. Diesel or gelled oil is a fire hazard and a permit question."
+        },
+        {
+          "type": "p",
+          "text": "Keep chemical totes labeled and contained."
+        },
+        {
+          "type": "p",
+          "text": "Record water source, friction-reducer GPT, and any fluid problem after the stage."
+        },
+        {
+          "type": "p",
+          "text": "Check the water source at the start of the pad. Salt, iron, and bacteria change the fluid."
+        },
+        {
+          "type": "p",
+          "text": "The pad is pumped before sand. Do not start proppant early to save time."
+        },
+        {
+          "type": "p",
+          "text": "Friction reducer is dosed to the procedure. More is not automatically better."
+        },
+        {
+          "type": "p",
+          "text": "Biocide PPE comes from the SDS. Exam gloves are not enough."
+        },
+        {
+          "type": "p",
+          "text": "Keep totes labeled. An unlabeled tote is not pumped."
+        },
+        {
+          "type": "p",
+          "text": "Call a water change. The last well’s water is not proof for this well."
+        },
+        {
+          "type": "p",
+          "text": "If rate falls on slickwater, sand can settle. Call the rate drop."
+        },
+        {
+          "type": "p",
+          "text": "Diesel or oil-based fluid is a fire and permit issue. Most land work is water-based."
+        },
+        {
+          "type": "p",
+          "text": "Check water source at the start of the pad."
+        },
+        {
+          "type": "p",
+          "text": "Keep the pad free of sand."
+        },
+        {
+          "type": "p",
+          "text": "Dose friction reducer to the procedure."
+        },
+        {
+          "type": "p",
+          "text": "Use SDS PPE for biocide."
+        },
+        {
+          "type": "p",
+          "text": "Do not pump an unlabeled tote."
+        },
+        {
+          "type": "p",
+          "text": "Call a water-source change."
+        },
+        {
+          "type": "p",
+          "text": "Call a slickwater rate drop because sand can settle."
+        },
+        {
+          "type": "p",
+          "text": "Treat diesel or oil fluid as a fire and permit issue."
+        },
+        {
+          "type": "p",
+          "text": "Watch density when the job changes from pad to sand."
+        },
+        {
+          "type": "p",
+          "text": "At the start of the pad, confirm the water source and the friction-reducer setpoint. A water change is a fluid change."
+        },
+        {
+          "type": "p",
+          "text": "Keep the pad free of sand. If sand shows up early, stop and call before the fracture is loaded with the wrong stage."
+        },
+        {
+          "type": "p",
+          "text": "Dose friction reducer to the procedure. Extra chemical is not a substitute for the designed rate."
+        },
+        {
+          "type": "p",
+          "text": "Wear the SDS PPE for biocide. Exam gloves are not enough."
+        },
+        {
+          "type": "p",
+          "text": "If slickwater rate falls, call it. Sand can settle in the iron and in the fracture when rate drops."
+        },
+        {
+          "type": "p",
+          "text": "At the end of the stage, record water source, GPT, and any fluid problem for the next well on the pad."
+        },
+        {
+          "type": "p",
+          "text": "Before the pad, confirm water source and friction-reducer setpoint with the treater."
+        },
+        {
+          "type": "p",
+          "text": "If sand appears in the pad, stop and call before the fracture is loaded."
+        },
+        {
+          "type": "p",
+          "text": "If rate falls on slickwater, call it so sand does not settle unnoticed."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, record water source and GPT for the next well."
+        },
+        {
+          "type": "p",
+          "text": "Keep unlabeled totes out of the chemical lineup until the contents are identified."
+        },
+        {
+          "type": "p",
+          "text": "Confirm water source and friction-reducer setpoint with the treater before the pad."
+        },
+        {
+          "type": "p",
+          "text": "Stop and call if sand appears in the pad."
+        },
+        {
+          "type": "p",
+          "text": "Call a slickwater rate drop so settling sand is not missed."
+        },
+        {
+          "type": "p",
+          "text": "Record water source and GPT for the next well after the stage."
+        },
+        {
+          "type": "p",
+          "text": "Keep an unlabeled tote out of the lineup until the contents are identified."
+        },
+        {
+          "type": "p",
+          "text": "Before the pad, confirm the water source and the friction-reducer setpoint. If sand shows in the pad, stop and call before the fracture is loaded."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, record the water source and the GPT so the next well is not started on an assumption from this one."
+        },
+        {
+          "type": "p",
+          "text": "An unlabeled chemical tote stays out of the lineup until someone identifies the contents from the label or the SDS."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
-      "answer": "The treating fluid opens the fracture and carries proppant. Water is the usual base. Produced or recycled water is common and has to be checked for salt, iron, and bacteria."
+      "question": "What two jobs does the treating fluid do?",
+      "answer": "It opens the fracture and carries proppant. Water is the usual base. Produced or recycled water has to be checked for salt, iron, and bacteria."
     },
     {
-      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
-      "answer": "A friction reducer (FR) cuts pipe friction so the pumps can move more rate. A high-viscosity friction reducer (HVFR) also adds some sand-carrying ability."
+      "question": "What is the difference between a friction reducer and a high-viscosity friction reducer?",
+      "answer": "A friction reducer cuts pipe friction so the pumps can move more rate. An HVFR also adds some sand-carrying ability."
     },
     {
-      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
-      "answer": "Guar and similar gelling agents thicken water. A crosslinker ties gel strands together and makes a much thicker fluid. A breaker later cuts that viscosity so the well can clean up."
+      "question": "What does a breaker do after a crosslinked gel has carried sand?",
+      "answer": "It cuts viscosity so the well can clean up. Guar thickens water; a crosslinker ties those strands into a much thicker fluid."
     },
     {
-      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
-      "answer": "Clay-control salts or liquid clay stabilizers help keep formation clay from swelling. Fluid-loss additives slow leakoff into the rock. Surfactants help prevent emulsions and water blocks."
+      "question": "Why are biocides used, and why are they also a people hazard?",
+      "answer": "They kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess."
     },
     {
-      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
-      "answer": "Biocides kill bacteria that eat gel. They can also harm people. Use the SDS PPE, not a guess."
+      "question": "Are latex exam gloves enough for biocide handling?",
+      "answer": "No. Wear the gloves, goggles, face shield, and other PPE on the SDS."
     },
     {
-      "question": "What answer does the Frac Fluids example Friction-reducer gallons for a stage produce?",
-      "answer": "50.4 gal of friction reducer"
+      "question": "How many gallons of friction reducer does the green-hand stage example need?",
+      "answer": "50.4 gallons."
     }
   ],
   calculatorLinks: [
     { label: 'GPT ↔ GPM', tab: 'chem', toolId: 'chem__gpt-gpm-converter' },
     { label: 'Rules of Four', tab: 'hydration', toolId: 'hydration__rules-of-four-converter' },
-    { label: 'Open Chem calculators', tab: 'chem' },
+    { label: 'Open Chem calculators', tab: 'chem' }
   ],
   keywords: 'frac fluids green hat slickwater friction reducer gel breaker biocide sds methanol',
 };
@@ -372,7 +564,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
   tldr: [
     'Borate crosslink wants alkaline pH. A low pH gel may never crosslink.',
     'Breaker timing has to match temperature. Too much breaker early drops sand; too little leaves gel in the pack.',
-    'Bucket-test every additive that matters. A meter reading is not a substitute for a timed catch.',
+    'Bucket-test every additive that matters. A meter reading is not a substitute for a timed catch.'
   ],
   concepts: [
     'pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same.',
@@ -381,7 +573,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
     'Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release.',
     'A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products.',
     'Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires.',
-    'Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids.',
+    'Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids.'
   ],
   examples: [
     {
@@ -391,7 +583,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       formula: 'GPM = gallons × 60 ÷ seconds',
       steps: [
         { label: 'Step 1 — Multiply', detail: '1.50 × 60 = 90.' },
-        { label: 'Step 2 — Divide', detail: '90 ÷ 22 = 4.091 GPM.' },
+        { label: 'Step 2 — Divide', detail: '90 ÷ 22 = 4.091 GPM.' }
       ],
       answer: '4.09 GPM',
     },
@@ -402,7 +594,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       formula: 'GPT = GPM ÷ (BPM × 0.042)',
       steps: [
         { label: 'Step 1 — Clean thousand-gal/min', detail: '78 × 0.042 = 3.276.' },
-        { label: 'Step 2 — GPT', detail: '4.091 ÷ 3.276 = 1.249 GPT.' },
+        { label: 'Step 2 — GPT', detail: '4.091 ÷ 3.276 = 1.249 GPT.' }
       ],
       answer: '1.25 GPT',
     },
@@ -413,10 +605,10 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       formula: 'Pounds = tub barrels × 0.042 × lb per thousand gallons',
       steps: [
         { label: 'Step 1 — Thousand gallons', detail: '160 × 0.042 = 6.72.' },
-        { label: 'Step 2 — Pounds', detail: '6.72 × 20 = 134.4 lb.' },
+        { label: 'Step 2 — Pounds', detail: '6.72 × 20 = 134.4 lb.' }
       ],
       answer: '134.4 lb of dry gel',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -433,7 +625,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       see: 'FR bucket test disagrees with the meter',
       cause: 'Wrong K-factor, air, or a bad catch',
       action: 'Repeat the catch, then recalibrate. Do not “fix” a bad meter by changing GPT.',
-    },
+    }
   ],
   safety: [
     {
@@ -445,7 +637,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       tone: 'red',
       title: 'Do not mix oxidizer concentrates with stabilizers or fuels',
       body: 'Keep incompatible concentrates apart. Follow the SDS for storage and spill response.',
-    },
+    }
   ],
   sections: [
     {
@@ -594,11 +786,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Frac Fluids Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A fluid-QC call names pH, viscosity, and chemical rate. On the handoff, the next hand hears the last sample and any water or temperature change."
         }
       ]
     },
@@ -612,109 +800,313 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Frac Fluids Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids."
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it. Do not assume the last well’s water is the same."
         },
         {
           "type": "p",
-          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration."
         },
         {
           "type": "p",
-          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture."
         },
         {
           "type": "p",
-          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the break."
         },
         {
           "type": "p",
-          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products."
         },
         {
           "type": "p",
-          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Caustic, acids, and buffers need the SDS PPE. Add chemicals in the order the mix procedure gives."
         },
         {
           "type": "p",
-          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A bucket test or a viscosity check is how the crew knows the fluid matches the design. A screen setpoint is not proof that the chemical pump delivered the dose."
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If hydration time is short because the tub is turning over fast, the gel can reach the pumps thin. Call viscosity, not just GPT."
         },
         {
           "type": "p",
-          "text": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "High iron or high salt in produced water can change crosslink and friction-reducer performance. A water change in the middle of a pad is a fluid change."
         },
         {
           "type": "p",
-          "text": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Breaker that is too aggressive can drop viscosity before the sand is placed. Breaker that is too weak leaves residue in the pack. Both show up later as a conductivity problem."
         },
         {
           "type": "p",
-          "text": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Do not add a second breaker or a second crosslinker because the first sample looked thin. Find whether the miss is dose, pH, temperature, or water quality."
         },
         {
           "type": "p",
-          "text": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Record pH, viscosity, water source, and chemical lots. Those four items explain most fluid calls on the next stage."
         },
         {
           "type": "p",
-          "text": "Produced water can carry salt, iron, bacteria, and oil. HVFRs are often chosen because they tolerate higher salt than older freshwater FRs. Still run the compatibility checks the design requires. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The bucket-test example produces 4.09 gallons per minute. Compare that catch with the theoretical rate for the clean BPM and GPT."
         },
         {
           "type": "p",
-          "text": "Diesel in a frac fluid is not a casual choice. Underground injection of diesel fuels for hydraulic fracturing needs a UIC permit. Most current land jobs stay on water-based fluids. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Measure pH. It controls hydration, crosslink, clay behavior, and break."
         },
         {
           "type": "p",
-          "text": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same. On frac-fluids-experienced, the experienced hand applies that Frac Fluids Experienced Hand point before the next ticket line is accepted. On the Frac Fluids Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Cold water and high salt slow guar hydration."
+        },
+        {
+          "type": "p",
+          "text": "Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture."
+        },
+        {
+          "type": "p",
+          "text": "Enzyme breakers work in a narrower temperature and pH window than many oxidizing breakers."
+        },
+        {
+          "type": "p",
+          "text": "Do not mix concentrates of incompatible products. Some stabilizers fight oxidizing breakers."
+        },
+        {
+          "type": "p",
+          "text": "Add chemicals in the order the mix procedure gives. Caustic, acids, and buffers need the SDS PPE."
+        },
+        {
+          "type": "p",
+          "text": "A screen setpoint is not proof that the chemical pump delivered the dose."
+        },
+        {
+          "type": "p",
+          "text": "If the tub turns over fast, the gel can reach the pumps thin. Call viscosity, not just GPT."
+        },
+        {
+          "type": "p",
+          "text": "A water change in the middle of a pad is a fluid change."
+        },
+        {
+          "type": "p",
+          "text": "Breaker that is too aggressive can drop viscosity before sand is placed. Breaker that is too weak leaves residue."
+        },
+        {
+          "type": "p",
+          "text": "Do not add a second breaker because the first sample looked thin. Find whether the miss is dose, pH, temperature, or water."
+        },
+        {
+          "type": "p",
+          "text": "Record pH, viscosity, water source, and chemical lots."
+        },
+        {
+          "type": "p",
+          "text": "High iron in produced water can change crosslink and friction-reducer performance even when the GPT is unchanged."
+        },
+        {
+          "type": "p",
+          "text": "Measure pH on the water that is actually being pumped, not on a sample from the last well."
+        },
+        {
+          "type": "p",
+          "text": "Give guar time and the right pH to hydrate. Cold or salty water slows that."
+        },
+        {
+          "type": "p",
+          "text": "A delayed crosslink should stay thin in the pipe and build viscosity in the fracture. A sample that is already fully crosslinked at the blender needs a second look."
+        },
+        {
+          "type": "p",
+          "text": "Match the breaker to temperature and pH. An enzyme and an oxidizer are not interchangeable."
+        },
+        {
+          "type": "p",
+          "text": "Do not mix leftover concentrates. Incompatible stabilizers and breakers ruin the fluid."
+        },
+        {
+          "type": "p",
+          "text": "Add chemicals in the procedure order."
+        },
+        {
+          "type": "p",
+          "text": "Prove chemical rate with a catch when the fluid does not match the design."
+        },
+        {
+          "type": "p",
+          "text": "If viscosity is low, check dose, hydration time, pH, and water before adding a second product."
+        },
+        {
+          "type": "p",
+          "text": "Record the sample time with the viscosity. A number with no time cannot be compared with the next sample."
+        },
+        {
+          "type": "p",
+          "text": "High iron in produced water is a fluid-design issue. Call it before the crosslinker is blamed."
+        },
+        {
+          "type": "p",
+          "text": "Measure pH on the water being pumped now."
+        },
+        {
+          "type": "p",
+          "text": "Give guar time to hydrate in cold or salty water."
+        },
+        {
+          "type": "p",
+          "text": "Check whether delayed crosslink is staying thin in the pipe."
+        },
+        {
+          "type": "p",
+          "text": "Match breaker type to temperature and pH."
+        },
+        {
+          "type": "p",
+          "text": "Do not mix leftover concentrates."
+        },
+        {
+          "type": "p",
+          "text": "Follow the chemical addition order."
+        },
+        {
+          "type": "p",
+          "text": "Prove chemical rate with a catch when the fluid misses the design."
+        },
+        {
+          "type": "p",
+          "text": "Check dose, time, pH, and water before adding a second product."
+        },
+        {
+          "type": "p",
+          "text": "Write the sample time next to the viscosity."
+        },
+        {
+          "type": "p",
+          "text": "Call high iron in produced water before blaming the crosslinker."
+        },
+        {
+          "type": "p",
+          "text": "A thin sample at the blender is not automatically a crosslinker failure."
+        },
+        {
+          "type": "p",
+          "text": "Keep the mix-water tank identified when the source changes mid-pad."
+        },
+        {
+          "type": "p",
+          "text": "Measure pH on the water that is going to the blender now. The last well’s water is not this well’s water."
+        },
+        {
+          "type": "p",
+          "text": "Give guar the hydration time and the pH it needs. Cold or salty water can leave the fluid thin even at the right GPT."
+        },
+        {
+          "type": "p",
+          "text": "Check a delayed crosslink at the blender and, if the procedure says so, after the delay. The fluid should stay pumpable in the pipe and build viscosity later."
+        },
+        {
+          "type": "p",
+          "text": "Match the breaker to temperature and pH. Do not swap an enzyme for an oxidizer because the tote is closer."
+        },
+        {
+          "type": "p",
+          "text": "If viscosity misses the design, check dose, hydration time, pH, and water before a second product is added."
+        },
+        {
+          "type": "p",
+          "text": "Write sample time next to every viscosity. A number with no time cannot be compared with the next sample."
+        },
+        {
+          "type": "p",
+          "text": "If produced water carries high iron, call it before the crosslinker is blamed for a weak fluid."
+        },
+        {
+          "type": "p",
+          "text": "Before the job, measure pH on the mix water that will actually be used."
+        },
+        {
+          "type": "p",
+          "text": "If viscosity is low, check dose, hydration time, pH, and water before adding another product."
+        },
+        {
+          "type": "p",
+          "text": "Write the time of every fluid sample so the next sample can be compared with it."
+        },
+        {
+          "type": "p",
+          "text": "If the water source changes mid-pad, treat it as a new fluid and recheck pH and viscosity."
+        },
+        {
+          "type": "p",
+          "text": "Do not swap breaker types without the procedure. Temperature and pH decide which breaker can work."
+        },
+        {
+          "type": "p",
+          "text": "Measure pH on the mix water that will actually be used, before the job starts."
+        },
+        {
+          "type": "p",
+          "text": "If viscosity is low, check dose, hydration time, pH, and water before another product is added."
+        },
+        {
+          "type": "p",
+          "text": "Write the time of every fluid sample."
+        },
+        {
+          "type": "p",
+          "text": "If the water source changes mid-pad, recheck pH and viscosity as a new fluid."
+        },
+        {
+          "type": "p",
+          "text": "Do not swap breaker types without the procedure."
+        },
+        {
+          "type": "p",
+          "text": "Measure pH on the mix water that will actually be pumped, and recheck pH and viscosity if the water source changes during the pad."
+        },
+        {
+          "type": "p",
+          "text": "If viscosity misses the design, check dose, hydration time, pH, and water before another product is added. Write the sample time next to the result."
+        },
+        {
+          "type": "p",
+          "text": "Before the stage starts, confirm the mix-water pH, the hydration check, and the breaker type on the job sheet. A fluid that was right on the last well is checked again on this one."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
-      "answer": "pH controls hydration, crosslink, clay behavior, and break. Measure it; do not assume the last well’s water is the same."
+      "question": "Why do you measure pH instead of assuming the last well’s water is the same?",
+      "answer": "pH controls hydration, crosslink, clay behavior, and break."
     },
     {
-      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
-      "answer": "Guar hydrates across a wider pH range than some cellulose gels. Cold water and high salt slow hydration."
+      "question": "What slows guar hydration even when the polymer is the right one?",
+      "answer": "Cold water and high salt. Guar hydrates across a wider pH range than some cellulose gels."
     },
     {
-      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
-      "answer": "Crosslink depends on polymer, metal or borate type, pH, temperature, and shear. Delayed crosslinkers keep viscosity down in the pipe and build it in the fracture."
+      "question": "What is a delayed crosslinker trying to do in the pipe versus in the fracture?",
+      "answer": "Keep viscosity down in the pipe and build it in the fracture. Crosslink still depends on polymer, metal or borate type, pH, temperature, and shear."
     },
     {
-      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
-      "answer": "Enzyme breakers work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature. Encapsulated breakers delay the release."
+      "question": "When do enzyme breakers struggle compared with oxidizing breakers?",
+      "answer": "Enzymes work in a narrower temperature and pH window. Oxidizing breakers such as persulfates work hotter and become unstable at high temperature."
     },
     {
-      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
-      "answer": "A stabilizer can protect gel at high temperature. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products."
+      "question": "Can you mix leftover concentrates of a stabilizer and an oxidizing breaker to save a trip?",
+      "answer": "No. Some stabilizers fight oxidizing breakers. Do not mix concentrates of incompatible products. Add chemicals in the order the mix procedure gives."
     },
     {
-      "question": "What answer does the Frac Fluids example Bucket-test GPM produce?",
-      "answer": "4.09 GPM"
+      "question": "What chemical rate does the experienced bucket-test example produce?",
+      "answer": "4.09 GPM."
     }
   ],
   calculatorLinks: [
     { label: 'Bucket test adjustments', tab: 'blender', toolId: 'blender__bucket-test-time-adjustments' },
     { label: 'LGA rate', tab: 'hydration', toolId: 'hydration__liquid-gel-automation-lga-rate' },
-    { label: 'Open Hydration calculators', tab: 'hydration' },
+    { label: 'Open Hydration calculators', tab: 'hydration' }
   ],
   keywords: 'frac fluids experienced ph crosslink breaker bucket test produced water hvfr diesel uic',
 };
@@ -733,7 +1125,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
   tldr: [
     'Pick the fluid from temperature, water quality, sand schedule, and the need for conductivity after the break.',
     'More breaker cleans the pack and can also drop viscosity too soon. Loading is a design tradeoff.',
-    'Residue, unbroken gel, and incompatible produced water damage the well even when the pump chart looks fine.',
+    'Residue, unbroken gel, and incompatible produced water damage the well even when the pump chart looks fine.'
   ],
   concepts: [
     'Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity.',
@@ -744,7 +1136,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
     'Compatibility means the fluid, the crude, the clay, and the produced water can meet without emulsion, sludge, or scale. Test live and spent fluids when the design calls for it.',
     'Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules.',
     'Viscoelastic surfactant fluids thicken without a polymer residue. They still need a compatibility check with the water and the crude. A field viscometer reading is a QC check, not a substitute for the lab design.',
-    'Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor.',
+    'Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor.'
   ],
   examples: [
     {
@@ -755,7 +1147,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       formula: 'Volume (gal) ≈ 3/7 × proppant lb × AVF',
       steps: [
         { label: 'Step 1 — Proppant volume', detail: '80,000 × 0.0453 = 3,624 gal.' },
-        { label: 'Step 2 — Void estimate', detail: '3/7 × 3,624 = 1,553 gal.' },
+        { label: 'Step 2 — Void estimate', detail: '3/7 × 3,624 = 1,553 gal.' }
       ],
       answer: 'About 1,553 gal as a pack-void planning volume',
     },
@@ -767,7 +1159,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       formula: 'BHST = surface temperature + (gradient ÷ 100) × depth',
       steps: [
         { label: 'Step 1 — Temperature rise', detail: '1.2 × 7,200 / 100 = 86.4°F.' },
-        { label: 'Step 2 — BHST', detail: '80 + 86.4 = 166.4°F.' },
+        { label: 'Step 2 — BHST', detail: '80 + 86.4 = 166.4°F.' }
       ],
       answer: '166.4°F estimated BHST',
     },
@@ -778,10 +1170,10 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       formula: 'Gallons = bbl × 0.042 × GPT',
       steps: [
         { label: 'Step 1 — Thousand gallons', detail: '3,200 × 0.042 = 134.4.' },
-        { label: 'Step 2 — Breaker', detail: '134.4 × 0.40 = 53.76 gal.' },
+        { label: 'Step 2 — Breaker', detail: '134.4 × 0.40 = 53.76 gal.' }
       ],
       answer: '53.76 gal of breaker',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -798,7 +1190,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       see: 'Crosslinked fluid dies early on a hot well',
       cause: 'Breaker too aggressive, stabilizer missing, or temperature higher than the design',
       action: 'Compare BHST, breaker type, and stabilizer with the design before the next stage.',
-    },
+    }
   ],
   safety: [
     {
@@ -810,7 +1202,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       tone: 'red',
       title: 'Do not swap fluid systems on the fly',
       body: 'A last-minute change in FR, gel, or water source can drop sand or damage the well. Get the design change from the treater.',
-    },
+    }
   ],
   sections: [
     {
@@ -975,11 +1367,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Fluids Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Frac Fluids Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A fluid-selection call names the system, the pad status, and the pressure response. On the handoff, the next hand hears breaker, water source, and any leakoff or height-growth concern."
         }
       ]
     },
@@ -987,14 +1375,6 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
       "id": "frac-fluids-seasoned-s8",
       "heading": "Common mistakes",
       "blocks": [
-        {
-          "type": "p",
-          "text": "A common miss is fixing the symptom. On the Frac Fluids Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Frac Fluids Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
         {
           "type": "p",
           "text": "Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules."
@@ -1005,77 +1385,185 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor."
         },
         {
           "type": "p",
-          "text": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity."
         },
         {
           "type": "p",
-          "text": "Fluid loss controls fracture size. Too much leakoff shortens the fracture; too much residue from a fluid-loss additive can hurt conductivity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits."
         },
         {
           "type": "p",
-          "text": "Breaker loading versus conductivity: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture without killing the fluid in the pipe. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Fluid loss controls fracture size. Too much leakoff shortens the fracture. Too much residue from a fluid-loss additive can hurt conductivity."
         },
         {
           "type": "p",
-          "text": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The pad is proppant-free fluid that creates width and length before sand arrives. Pad volume has to cover leakoff. Too little pad lets later slurry dehydrate and screen out."
         },
         {
           "type": "p",
-          "text": "Compatibility means the fluid, the crude, the clay, and the produced water can meet without emulsion, sludge, or scale. Test live and spent fluids when the design calls for it. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Breaker loading is a conductivity tradeoff: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture."
         },
         {
           "type": "p",
-          "text": "Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems."
         },
         {
           "type": "p",
-          "text": "Viscoelastic surfactant fluids thicken without a polymer residue. They still need a compatibility check with the water and the crude. A field viscometer reading is a QC check, not a substitute for the lab design. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Net pressure and width depend on fluid viscosity, rate, and leakoff. A thin slickwater fracture is usually narrower than a gel fracture at the same net pressure. Sand still has to fit."
         },
         {
           "type": "p",
-          "text": "Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "On a multi-stage horizontal, fluid choice also has to fit zipper or simul-frac logistics. A gel system that needs long hydration can become the bottleneck even when the rock would accept it."
         },
         {
           "type": "p",
-          "text": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity. On frac-fluids-seasoned, the seasoned hand applies that Frac Fluids Seasoned Hand point before the next ticket line is accepted. On the Frac Fluids Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Height growth can show up as flat or falling net pressure. Fluid viscosity and rate both affect whether the fracture stays in zone. Do not treat every pressure change as a fluid-dose problem."
+        },
+        {
+          "type": "p",
+          "text": "If a design still uses diesel or gelled oil, treat it as a fire hazard and confirm the UIC or permit status before pumping. Most current land work is water-based."
+        },
+        {
+          "type": "p",
+          "text": "Produced-water compatibility is now part of fluid selection. Salt, iron, and bacteria can defeat a friction reducer or a gel that worked on fresh water."
+        },
+        {
+          "type": "p",
+          "text": "After the job, compare designed fluid, actual GPT, breaker, and any screen-out or pressure anomaly. Fluid performance is judged with the pressure chart, not only with a viscosity cup."
+        },
+        {
+          "type": "p",
+          "text": "The pack-void planning volume in the example is about 1,553 gallons. It is a planning check, not a substitute for the job design."
+        },
+        {
+          "type": "p",
+          "text": "Slickwater and HVFR fluids place large sand volumes at high rate. They carry sand by rate more than by viscosity."
+        },
+        {
+          "type": "p",
+          "text": "Gels are used when the design needs more viscosity, more width, or better sand transport at lower rate."
+        },
+        {
+          "type": "p",
+          "text": "Too much leakoff shortens the fracture. Too much fluid-loss residue can hurt conductivity."
+        },
+        {
+          "type": "p",
+          "text": "The pad creates width and length before sand arrives. Too little pad lets later slurry dehydrate and screen out."
+        },
+        {
+          "type": "p",
+          "text": "Use enough breaker to clean the pack, not so much that the fluid dies before the sand is placed."
+        },
+        {
+          "type": "p",
+          "text": "Guar leaves more residue than derivatized guar or cellulose."
+        },
+        {
+          "type": "p",
+          "text": "A thin slickwater fracture is usually narrower than a gel fracture at the same net pressure. Sand still has to fit."
+        },
+        {
+          "type": "p",
+          "text": "Flat or falling net pressure can mean height growth. Do not treat every pressure change as a fluid-dose problem."
+        },
+        {
+          "type": "p",
+          "text": "Confirm permit status before pumping diesel or gelled oil. Most current land work is water-based."
+        },
+        {
+          "type": "p",
+          "text": "Produced-water salt, iron, and bacteria can defeat a fluid that worked on fresh water."
+        },
+        {
+          "type": "p",
+          "text": "Judge fluid performance with the pressure chart, not only with a viscosity cup."
+        },
+        {
+          "type": "p",
+          "text": "Size the pad for leakoff, not only for hole fill. A short pad shows up as an early screen-out when sand arrives."
+        },
+        {
+          "type": "p",
+          "text": "Slickwater width is usually smaller than gel width at the same net pressure. The sand schedule has to fit that width."
+        },
+        {
+          "type": "p",
+          "text": "Breaker and residue decide retained conductivity after the pumps stop. A clean viscosity cup during the job is not the whole fluid result."
+        },
+        {
+          "type": "p",
+          "text": "Produced water has to be compatible with the friction reducer or gel on this well, not on the last pad."
+        },
+        {
+          "type": "p",
+          "text": "If net pressure goes flat, consider height growth and leakoff before changing chemical dose."
+        },
+        {
+          "type": "p",
+          "text": "Size the pad for leakoff, not only for filling the hole."
+        },
+        {
+          "type": "p",
+          "text": "Fit the sand schedule to slickwater width."
+        },
+        {
+          "type": "p",
+          "text": "Judge residue and breaker after the pumps stop, not only with a viscosity cup."
+        },
+        {
+          "type": "p",
+          "text": "Size the pad for leakoff and hole fill. A pad that only fills the pipe can leave the first sand slurry dehydrated."
+        },
+        {
+          "type": "p",
+          "text": "Fit the sand schedule to the width the fluid can make. Slickwater usually makes a narrower fracture than gel at the same net pressure."
+        },
+        {
+          "type": "p",
+          "text": "After the pumps stop, judge breaker and residue with cleanup and conductivity, not only with the viscosity cup from the job."
+        },
+        {
+          "type": "p",
+          "text": "In the review, compare pad volume, leakoff signs, and any early screen-out. A short pad shows up when sand arrives."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Frac Fluids handbook?",
-      "answer": "Slickwater and HVFR fluids dominate many US land shale jobs because they place large sand volumes at high rate. They carry sand by rate more than by viscosity."
+      "question": "Why do slickwater and HVFR fluids dominate many US land shale jobs?",
+      "answer": "They place large sand volumes at high rate. They carry sand by rate more than by viscosity."
     },
     {
-      "question": "What should the crew remember from point 2 of this Frac Fluids handbook?",
-      "answer": "Linear and crosslinked gels are used when the design needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits."
+      "question": "When does a design still need linear or crosslinked gel?",
+      "answer": "When it needs more viscosity, more width, or better sand transport at lower rate. Temperature and pH decide which crosslinker family fits."
     },
     {
-      "question": "What should the crew remember from point 3 of this Frac Fluids handbook?",
-      "answer": "Fluid loss controls fracture size. Too much leakoff shortens the fracture; too much residue from a fluid-loss additive can hurt conductivity."
+      "question": "The pad is sized only to fill the hole. What fracture problem does that miss?",
+      "answer": "Leakoff. The pad is proppant-free fluid that creates width and length before sand arrives. Too little pad lets the later slurry dehydrate and screen out."
     },
     {
-      "question": "What should the crew remember from point 4 of this Frac Fluids handbook?",
-      "answer": "Breaker loading versus conductivity: enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture without killing the fluid in the pipe."
+      "question": "What is the breaker tradeoff against pack conductivity?",
+      "answer": "Enough breaker to clean the pack, not so much that the fluid dies before the sand is placed. Encapsulated breakers help put breaker in the fracture."
     },
     {
-      "question": "What should the crew remember from point 5 of this Frac Fluids handbook?",
-      "answer": "Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems."
+      "question": "A design still uses diesel or gelled oil. What do you confirm before pumping?",
+      "answer": "Fire hazard controls and UIC or permit status. Most current land work is water-based."
     },
     {
-      "question": "What answer does the Frac Fluids example Planning volume to treat a proppant pack produce?",
-      "answer": "About 1,553 gal as a pack-void planning volume"
+      "question": "What pack-void planning volume does the seasoned fluid example produce?",
+      "answer": "About 1,553 gallons."
     }
   ],
   calculatorLinks: [
     { label: 'Rules of Four', tab: 'hydration', toolId: 'hydration__rules-of-four-converter' },
     { label: 'AVF / yield', tab: 'sand', toolId: 'sand__avf-cfr-yield-slurry-density' },
-    { label: 'Open Hydration calculators', tab: 'hydration' },
+    { label: 'Open Hydration calculators', tab: 'hydration' }
   ],
   keywords:
     'frac fluids seasoned slickwater hvfr produced water breaker residue fluid loss temperature compatibility',

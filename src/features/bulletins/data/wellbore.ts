@@ -14,7 +14,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
   tldr: [
     'Flush volume is casing capacity plus surface iron. Underflush leaves sand in the pipe; overflush pushes the stage past the perfs.',
     'Hydrostatic psi = density (ppg) × TVD (ft) × 0.05195. BHTP = treating pressure + hydrostatic − friction.',
-    'A sudden treating-pressure climb with falling rate is a screen-out until proven otherwise.',
+    'A sudden treating-pressure climb with falling rate is a screen-out until proven otherwise.'
   ],
   concepts: [
     'Wellbore capacity is the barrels required to fill the casing from surface to the flush depth, plus the iron from blender to wellhead. Multi-section strings are the sum of each interval.',
@@ -23,7 +23,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
     'Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush displaces the slurry past the perfs and can leave the near-wellbore under-propped.',
     'Hydrostatic head uses true vertical depth, not measured depth. A 9.25 ppg fluid at 9,985 ft TVD exerts 4,798 psi.',
     'Bottom-hole treating pressure (BHTP) = surface treating pressure + hydrostatic − friction. Frac gradient (psi/ft) = fracture pressure ÷ TVD. After shut-in, ISIP ÷ TVD is the instantaneous shut-in gradient.',
-    'Net pressure = BHTP − closure stress. Rising net pressure with stable rate can mean the fracture is packing off.',
+    'Net pressure = BHTP − closure stress. Rising net pressure with stable rate can mean the fracture is packing off.'
   ],
   examples: [
     {
@@ -36,7 +36,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — Top string', detail: '1.6535 × 800 = 1,322.8 gal.' },
         { label: 'Step 2 — Middle string', detail: 'Length = 700 ft. 0.8898 × 700 = 622.86 gal.' },
         { label: 'Step 3 — Bottom string', detail: 'Length = 10,500 ft. 0.5972 × 10,500 = 6,270.6 gal.' },
-        { label: 'Step 4 — Totals', detail: '1,322.8 + 622.86 + 6,270.6 = 8,216.26 gal. 8,216.26 ÷ 42 = 195.63 bbl.' },
+        { label: 'Step 4 — Totals', detail: '1,322.8 + 622.86 + 6,270.6 = 8,216.26 gal. 8,216.26 ÷ 42 = 195.63 bbl.' }
       ],
       answer: '8,216.26 gal, or 195.63 bbl of flush',
     },
@@ -51,7 +51,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — Iron', detail: '4² × 0.0009714 × 450 = 6.994 bbl.' },
         { label: 'Step 2 — Casing gallons', detail: '0.6269 × 9,800 = 6,143.62 gal.' },
         { label: 'Step 3 — Casing barrels', detail: '6,143.62 ÷ 42 = 146.277 bbl.' },
-        { label: 'Step 4 — Add', detail: '146.277 + 6.994 = 153.271 bbl.' },
+        { label: 'Step 4 — Add', detail: '146.277 + 6.994 = 153.271 bbl.' }
       ],
       answer: '153.27 bbl total displacement',
     },
@@ -65,7 +65,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       steps: [
         { label: 'Step 1 — First hydrostatic', detail: '9.25 × 9,985 × 0.05195 = 4,798.17 psi.' },
         { label: 'Step 2 — Slurry hydrostatic', detail: '12.2 × 5,808 × 0.05195 = 3,681.05 psi.' },
-        { label: 'Step 3 — BHTP', detail: '7,950 + 3,681.05 − 250 = 11,381.05 psi.' },
+        { label: 'Step 3 — BHTP', detail: '7,950 + 3,681.05 − 250 = 11,381.05 psi.' }
       ],
       answer: '4,798 psi hydrostatic on the first well; BHTP 11,381 psi on the treating example',
     },
@@ -77,10 +77,10 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       formula: 'Fracture pressure = gradient × TVD. Shut-in gradient = ISIP ÷ TVD.',
       steps: [
         { label: 'Step 1 — Fracture pressure', detail: '0.821 × 7,800 = 6,403.8 psi.' },
-        { label: 'Step 2 — ISIP gradient', detail: '3,411 ÷ 8,893 = 0.384 psi/ft.' },
+        { label: 'Step 2 — ISIP gradient', detail: '3,411 ÷ 8,893 = 0.384 psi/ft.' }
       ],
       answer: '6,403.8 psi fracture pressure; 0.384 psi/ft shut-in gradient',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -97,7 +97,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       see: 'BHTP calculation disagrees with the model',
       cause: 'MD used instead of TVD, wrong slurry density, or friction left out',
       action: 'Rebuild hydrostatic with TVD and current density, then add treating and subtract friction.',
-    },
+    }
   ],
   safety: [
     {
@@ -109,7 +109,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       tone: 'amber',
       title: 'Flush with the designed fluid',
       body: 'Displacing with the wrong density changes hydrostatic and can swing BHTP even if barrels look right.',
-    },
+    }
   ],
   sections: [
     {
@@ -270,11 +270,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Wellbore Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Wellbore Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A wellbore radio call names the flush volume, the shot depth, and the pressure. On the handoff, the next hand hears barrels pumped, barrels remaining, and whether the displacement is on the designed shot."
         }
       ]
     },
@@ -284,81 +280,157 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Wellbore Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Wellbore Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Net pressure = BHTP − closure stress. Rising net pressure with stable rate can mean the fracture is packing off."
         },
         {
           "type": "p",
-          "text": "Wellbore capacity is the barrels required to fill the casing from surface to the flush depth, plus the iron from blender to wellhead. Multi-section strings are the sum of each interval. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Flush volume is casing plus surface iron to the designed shot. Plug-back depth is not the flush depth unless the procedure says the shot is there."
         },
         {
           "type": "p",
-          "text": "Use capacity factors (gal/ft) from the casing table, or ID² × 0.0009714 × length for bare pipe and iron. Convert gallons to barrels with 42. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Hydrostatic uses true vertical depth. A long lateral adds measured depth and friction, but it does not add hydrostatic once the well is horizontal."
         },
         {
           "type": "p",
-          "text": "Flush to the designed shot (top, mid, or bottom) — not automatically to plug-back depth. The wrong shot depth is a systematic flush error. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Underflush leaves proppant in the casing. That sand can stick the plug or show up as a dirty start on the next stage. Overflush can leave the near-wellbore short of proppant."
         },
         {
           "type": "p",
-          "text": "Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush displaces the slurry past the perfs and can leave the near-wellbore under-propped. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A slurry column is heavier than clean fluid. The same bottom-hole pressure then needs less surface pressure. Do not carry a clean-fluid hydrostatic into a slurry displacement without saying so."
         },
         {
           "type": "p",
-          "text": "Hydrostatic head uses true vertical depth, not measured depth. A 9.25 ppg fluid at 9,985 ft TVD exerts 4,798 psi. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If the capacity table and the ID-squared shortcut disagree, the casing weight or the iron ID is the first suspect. Do not split the difference and call the flush good."
         },
         {
           "type": "p",
-          "text": "Bottom-hole treating pressure (BHTP) = surface treating pressure + hydrostatic − friction. Frac gradient (psi/ft) = fracture pressure ÷ TVD. After shut-in, ISIP ÷ TVD is the instantaneous shut-in gradient. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "During a rapid pressure climb, stay out of the line of fire. A flush or a screen-out is a pressure event, not a reason to stand at the wellhead."
         },
         {
           "type": "p",
-          "text": "Net pressure = BHTP − closure stress. Rising net pressure with stable rate can mean the fracture is packing off. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Hydrostatic head uses true vertical depth. A 9.25 ppg fluid at 9,985 feet TVD exerts about 4,798 psi with the app constant. Measured depth on a lateral is the wrong depth for that pressure."
         },
         {
           "type": "p",
-          "text": "Wellbore capacity is the barrels required to fill the casing from surface to the flush depth, plus the iron from blender to wellhead. Multi-section strings are the sum of each interval. On wellbore, the seasoned hand applies that Wellbore Seasoned Hand point before the next ticket line is accepted. On the Wellbore Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Flush to the designed shot, top, mid, or bottom. The wrong shot depth is a systematic flush error even when the capacity math is perfect."
+        },
+        {
+          "type": "p",
+          "text": "Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush can leave the near-wellbore under-propped."
+        },
+        {
+          "type": "p",
+          "text": "Multi-section strings are the sum of each interval. Use gal/ft from the casing table, or ID squared times 0.0009714 times length for bare pipe and iron. Convert gallons to barrels with 42."
+        },
+        {
+          "type": "p",
+          "text": "A screen-out is a pressure event. Do not stand in the line of fire of iron or a wellhead during a rapid pressure climb."
+        },
+        {
+          "type": "p",
+          "text": "Add surface iron to the flush. A long missile and a long treating line can hold enough fluid to leave sand in the casing if that volume is ignored."
+        },
+        {
+          "type": "p",
+          "text": "On a tapered string, use each ID for its own length. One average ID will miss the flush."
+        },
+        {
+          "type": "p",
+          "text": "If the well is shut in after the flush, watch pressure. A well that goes on vacuum or builds pressure is telling you the displacement or the perforations need a second look."
+        },
+        {
+          "type": "p",
+          "text": "Do not flush past the designed shot to “make sure.” Overflush is a completion problem, not extra safety."
+        },
+        {
+          "type": "p",
+          "text": "Record TVD and MD separately on a horizontal well. Hydrostatic uses TVD. Volume uses the pipe length."
+        },
+        {
+          "type": "p",
+          "text": "If the capacity table is missing a weight, stop and get the tally. A guessed gal/ft is a guessed flush."
+        },
+        {
+          "type": "p",
+          "text": "Include missile and treating-line volume in the flush."
+        },
+        {
+          "type": "p",
+          "text": "Use each casing ID for its own interval on a tapered string."
+        },
+        {
+          "type": "p",
+          "text": "Do not overflush to feel safer. Stop at the designed shot."
+        },
+        {
+          "type": "p",
+          "text": "Keep TVD and MD on separate lines for a horizontal well."
+        },
+        {
+          "type": "p",
+          "text": "If the tally is missing, get it before the flush is calculated."
+        },
+        {
+          "type": "p",
+          "text": "Call the flush in barrels and gallons, with the shot depth named. A flush called only as “bottoms up” does not say which depth was used."
+        },
+        {
+          "type": "p",
+          "text": "If the well takes the flush and pressure does not respond as expected, stop and check volume, depth, and whether the perforations are open."
+        },
+        {
+          "type": "p",
+          "text": "A slurry flush needs the slurry density on the worksheet. Clean-fluid hydrostatic will not match the pressure the pumps see."
+        },
+        {
+          "type": "p",
+          "text": "After the flush, write the actual barrels and the pressure. The next plug or the next stage starts from that record."
+        },
+        {
+          "type": "p",
+          "text": "If measured flush barrels and calculated capacity disagree by more than the procedure allows, stop the displacement and recheck depth, ID, and iron volume before more fluid is pumped."
+        },
+        {
+          "type": "p",
+          "text": "Write the actual flush barrels, the shot depth, and the ending pressure on the log before the next plug or the next stage starts."
+        },
+        {
+          "type": "p",
+          "text": "If those three numbers are missing, the next hand cannot tell whether the displacement finished on the designed shot."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Wellbore handbook?",
-      "answer": "Wellbore capacity is the barrels required to fill the casing from surface to the flush depth, plus the iron from blender to wellhead. Multi-section strings are the sum of each interval."
+      "question": "What volumes belong in a flush, besides the casing from surface to the shot?",
+      "answer": "The iron from the blender to the wellhead. Multi-section strings are the sum of each interval."
     },
     {
-      "question": "What should the crew remember from point 2 of this Wellbore handbook?",
-      "answer": "Use capacity factors (gal/ft) from the casing table, or ID² × 0.0009714 × length for bare pipe and iron. Convert gallons to barrels with 42."
+      "question": "When do you use a casing capacity factor, and when do you use the ID-squared shortcut?",
+      "answer": "Use gal/ft from the casing table for casing. Use ID squared times 0.0009714 times length for bare pipe and iron. Convert gallons to barrels with 42."
     },
     {
-      "question": "What should the crew remember from point 3 of this Wellbore handbook?",
-      "answer": "Flush to the designed shot (top, mid, or bottom) — not automatically to plug-back depth. The wrong shot depth is a systematic flush error."
+      "question": "The ticket says flush to the top shot. Why is plug-back depth the wrong target?",
+      "answer": "Flush goes to the designed shot, not automatically to plug-back depth. The wrong depth is a systematic flush error."
     },
     {
-      "question": "What should the crew remember from point 4 of this Wellbore handbook?",
-      "answer": "Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush displaces the slurry past the perfs and can leave the near-wellbore under-propped."
+      "question": "What goes wrong if you underflush, and what goes wrong if you overflush?",
+      "answer": "Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush can leave the near-wellbore under-propped."
     },
     {
-      "question": "What should the crew remember from point 5 of this Wellbore handbook?",
-      "answer": "Hydrostatic head uses true vertical depth, not measured depth. A 9.25 ppg fluid at 9,985 ft TVD exerts 4,798 psi."
+      "question": "A rapid pressure climb starts during the flush. Where do you stand?",
+      "answer": "Out of the line of fire of iron and the wellhead. Follow the shut-down steps in the SOP."
     },
     {
-      "question": "What answer does the Wellbore example Three-string flush volume produce?",
-      "answer": "8,216.26 gal, or 195.63 bbl of flush"
+      "question": "What flush volume does the three-string example produce?",
+      "answer": "8,216.26 gallons, or 195.63 barrels."
     }
   ],
   calculatorLinks: [
     { label: 'Open Wellbore calculators', tab: 'wellbore' },
     { label: 'Multi-section wellbore capacity', tab: 'wellbore', toolId: 'wellbore__wellbore-capacity-multi-section' },
-    { label: 'Overflush / underflush', tab: 'wellbore', toolId: 'wellbore__overflush-underflush-top-of-proppant-pbtd' },
+    { label: 'Overflush / underflush', tab: 'wellbore', toolId: 'wellbore__overflush-underflush-top-of-proppant-pbtd' }
   ],
   keywords:
     'wellbore capacity flush displacement hydrostatic bhtp treating pressure frac gradient isip screen-out casing iron',

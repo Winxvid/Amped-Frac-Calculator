@@ -54,6 +54,11 @@ describe('bulletin catalog and data integrity', () => {
       expect(b.examples.length).toBeGreaterThanOrEqual(3);
       expect(b.selfCheck?.length).toBeGreaterThanOrEqual(5);
       expect(b.selfCheck?.length).toBeLessThanOrEqual(8);
+      for (const item of b.selfCheck ?? []) {
+        expect(item.question).not.toMatch(/point \d|working rule in concept|remember from point/i);
+        expect(item.question.endsWith('?')).toBe(true);
+        expect(item.answer.length).toBeGreaterThan(4);
+      }
       expect(b.sections?.length).toBeGreaterThanOrEqual(6);
       expect(b.tldr).toHaveLength(3);
       expect(b.concepts.length).toBeGreaterThanOrEqual(5);

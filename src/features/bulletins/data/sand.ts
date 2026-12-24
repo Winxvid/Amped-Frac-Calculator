@@ -14,7 +14,7 @@ export const SAND_BULLETIN: FieldBulletin = {
   tldr: [
     'PPA is pounds of sand per gallon of clean fluid. Slurry rate climbs faster than clean rate as PPA rises.',
     'Sand pounds = clean barrels × 42 × PPA. Auger RPM = clean BPM × PPA × 42 ÷ PPR.',
-    'If actual sand and design sand disagree, correct PPR before the next stage — do not wait for a weight-up.',
+    'If actual sand and design sand disagree, correct PPR before the next stage — do not wait for a weight-up.'
   ],
   concepts: [
     'Proppant concentration is pounds of sand added to one gallon of clean fluid (PPA or lb/gal). A 2.0 PPA stage puts 2 lb of sand in every clean gallon, not every slurry gallon.',
@@ -23,7 +23,7 @@ export const SAND_BULLETIN: FieldBulletin = {
     'As PPA climbs, yield climbs, so the dirty-side rate jumps even if the clean-side rate is held. Watch blender tub level and discharge hoses when the ramp steepens.',
     'Slurry density by mass balance is (carrier density + PPA) ÷ yield. A densometer reading that drifts from this number is a concentration or meter problem, not a rounding issue.',
     'Total auger RPM = (clean BPM × PPA × 42) ÷ PPR. Sand rate in lb/min = total auger RPM × PPR. If the screws lag the design PPA, the tub will starve or the dirty meter will fall behind.',
-    'After a stage, new PPR = old PPR × (actual sand ÷ design sand) when the miss is a calibration error rather than a missed cut or a plug.',
+    'After a stage, new PPR = old PPR × (actual sand ÷ design sand) when the miss is a calibration error rather than a missed cut or a plug.'
   ],
   examples: [
     {
@@ -34,7 +34,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       formula: 'Sand (lb) = Clean volume (bbl) × 42 × PPA',
       steps: [
         { label: 'Step 1 — Clean gallons', detail: '2,581 bbl × 42 gal/bbl = 108,402 gal.' },
-        { label: 'Step 2 — Apply concentration', detail: '108,402 gal × 1.25 lb/gal = 135,502.5 lb.' },
+        { label: 'Step 2 — Apply concentration', detail: '108,402 gal × 1.25 lb/gal = 135,502.5 lb.' }
       ],
       answer: '135,502.5 lb of proppant',
     },
@@ -47,7 +47,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       steps: [
         { label: 'Step 1 — AVF', detail: '2.65 × 8.33 = 22.0745. AVF = 1 ÷ 22.0745 = 0.045301 gal/lb.' },
         { label: 'Step 2 — Yield', detail: '4.0 × 0.045301 = 0.181204. Yield = 1.181204 gal slurry / gal clean.' },
-        { label: 'Step 3 — Clean rate', detail: '105 BPM ÷ 1.181204 = 88.89 BPM clean.' },
+        { label: 'Step 3 — Clean rate', detail: '105 BPM ÷ 1.181204 = 88.89 BPM clean.' }
       ],
       answer: '88.89 BPM clean (slurry is 105 BPM at 4.0 PPA)',
     },
@@ -59,7 +59,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       formula: 'Total auger RPM = (Clean BPM × PPA × 42) ÷ PPR',
       steps: [
         { label: 'Step 1 — Sand rate', detail: '55 × 2.0 × 42 = 4,620 lb/min.' },
-        { label: 'Step 2 — Divide by PPR', detail: '4,620 ÷ 46 = 100.43 RPM total.' },
+        { label: 'Step 2 — Divide by PPR', detail: '4,620 ÷ 46 = 100.43 RPM total.' }
       ],
       answer: '100.4 RPM total auger speed',
     },
@@ -74,10 +74,10 @@ export const SAND_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — Average PPA', detail: '(0.25 + 1.50) ÷ 2 = 0.875 PPA.' },
         { label: 'Step 2 — Ramp sand', detail: '900 bbl × 42 × 0.875 = 33,075 lb.' },
         { label: 'Step 3 — PPR ratio', detail: '225,000 ÷ 215,000 = 1.04651.' },
-        { label: 'Step 4 — New PPR', detail: '45 × 1.04651 = 47.09 lb/rev.' },
+        { label: 'Step 4 — New PPR', detail: '45 × 1.04651 = 47.09 lb/rev.' }
       ],
       answer: '33,075 lb on the ramp; set PPR to 47.1 lb/rev if the miss was calibration',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -99,7 +99,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       see: 'Clean rate calculated from slurry does not match the suction meter',
       cause: 'Wrong SG, wrong water density, or the dirty meter is on a different cut than the screws',
       action: 'Recalculate yield with the proppant actually in the tub, then compare both meters at a steady PPA.',
-    },
+    }
   ],
   safety: [
     {
@@ -111,7 +111,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       tone: 'red',
       title: 'Lag hides a screen-out',
       body: 'If screws, densometer, and dirty rate disagree for more than a few seconds at high PPA, treat it as a sand-delivery emergency and call the treater.',
-    },
+    }
   ],
   sections: [
     {
@@ -276,11 +276,7 @@ export const SAND_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Sand Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Sand Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A sand radio call names clean rate, PPA, and densometer reading together. On the handoff, the next hand hears the last good density, the last ramp change, and whether the screws are holding calibration."
         }
       ]
     },
@@ -290,65 +286,97 @@ export const SAND_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Sand Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Sand Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "After a stage, new PPR = old PPR × (actual sand ÷ design sand) when the miss is a calibration error rather than a missed cut or a plug."
         },
         {
           "type": "p",
-          "text": "Proppant concentration is pounds of sand added to one gallon of clean fluid (PPA or lb/gal). A 2.0 PPA stage puts 2 lb of sand in every clean gallon, not every slurry gallon. On sand, the experienced hand applies that Sand Experienced Hand point before the next ticket line is accepted. On the Sand Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "PPA is a clean-fluid number. If the densometer and the augers are being compared with slurry gallons, the concentration will look low even when the sand rate is right."
         },
         {
           "type": "p",
-          "text": "Absolute volume factor (AVF) is the gallons of space one pound of sand occupies: AVF = 1 ÷ (SG × water density). This handbook uses 8.33 lb/gal to match the Sand calculators. Natural sand at SG 2.65 has AVF ≈ 0.0453 gal/lb. On sand, the experienced hand applies that Sand Experienced Hand point before the next ticket line is accepted. On the Sand Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "When the ramp steepens, dirty-side rate climbs faster than clean-side rate. Watch tub level, discharge hose movement, and pump suction together. A tub that suddenly drops is not always a water-supply problem."
         },
         {
           "type": "p",
-          "text": "Slurry yield = (PPA × AVF) + 1. Clean-fluid ratio (CFR) = 1 ÷ yield. Slurry rate = clean rate × yield. Clean rate = slurry rate × CFR. On sand, the experienced hand applies that Sand Experienced Hand point before the next ticket line is accepted. On the Sand Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Auger pounds per revolution change when sand is wet, when mesh changes, or when a screw is worn. Recheck the calibration instead of chasing the miss with a guessed RPM."
         },
         {
           "type": "p",
-          "text": "As PPA climbs, yield climbs, so the dirty-side rate jumps even if the clean-side rate is held. Watch blender tub level and discharge hoses when the ramp steepens. On sand, the experienced hand applies that Sand Experienced Hand point before the next ticket line is accepted. On the Sand Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If design sand and blender sand disagree, find whether the miss is clean volume, PPA, or the screw calibration. Adding rate to hide a sand miss puts the wrong slurry in the hole."
+        },
+        {
+          "type": "p",
+          "text": "High PPA needs the lower end of the discharge-hose window. Sand that settles in a slow hose shows up later as a density swing, not as a neat pile the crew can see."
+        },
+        {
+          "type": "p",
+          "text": "The Sand calculators and this handbook use 8.33 lb/gal for the absolute-volume factor. If a different water density is used on the ticket, say so before the yield is compared."
+        },
+        {
+          "type": "p",
+          "text": "Slurry yield equals PPA times absolute volume factor, plus 1. Clean-fluid ratio is 1 divided by yield. Slurry rate is clean rate times yield. Write which rate the pumps are holding before you compare it with the design."
+        },
+        {
+          "type": "p",
+          "text": "Slurry density by mass balance is carrier density plus PPA, divided by yield. A densometer that drifts from that number is a concentration or meter problem. Do not call it rounding."
+        },
+        {
+          "type": "p",
+          "text": "A constant-PPA stage uses clean barrels times 42 times PPA. If the example stage needs 135,502.5 pounds, a short sand delivery of even a few percent is tons, not a rounding miss."
+        },
+        {
+          "type": "p",
+          "text": "When sand bridges in the tub, extra auger speed packs the restriction. Stop, isolate, and clear it under the JSA. Do not chase a plugged tub with more RPM."
+        },
+        {
+          "type": "p",
+          "text": "Watch the ramp, not only the average PPA. A stage that finishes at the right tonnage can still have placed the sand in the wrong part of the fracture if the ramp was late."
+        },
+        {
+          "type": "p",
+          "text": "Call the sand start, the top of the ramp, and the flush as separate events. A density that lags the ramp by a minute is a blender or screw problem until the calibration says otherwise."
+        },
+        {
+          "type": "p",
+          "text": "Do not compare a slurry-rate design with a clean-rate pump reading. Convert with yield first, then decide whether the pumps or the sand schedule is off."
+        },
+        {
+          "type": "p",
+          "text": "Keep the sand tickets with the stage log. Tons, mesh, and any rejected load belong in the same review as the densometer trace."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Sand handbook?",
-      "answer": "Proppant concentration is pounds of sand added to one gallon of clean fluid (PPA or lb/gal). A 2.0 PPA stage puts 2 lb of sand in every clean gallon, not every slurry gallon."
+      "question": "A stage is called 2.0 PPA. Is that 2 pounds of sand in each gallon of slurry or each gallon of clean fluid?",
+      "answer": "Each gallon of clean fluid. PPA is pounds of proppant per gallon of clean fluid, not per gallon of slurry."
     },
     {
-      "question": "What should the crew remember from point 2 of this Sand handbook?",
-      "answer": "Absolute volume factor (AVF) is the gallons of space one pound of sand occupies: AVF = 1 ÷ (SG × water density). This handbook uses 8.33 lb/gal to match the Sand calculators. Natural sand at SG 2.65 has AVF ≈ 0.0453 gal/lb."
+      "question": "What does absolute volume factor tell you, and which water density does this app use?",
+      "answer": "It is the gallons of space one pound of sand occupies. This handbook uses 8.33 lb/gal so the Sand calculators and the ticket use the same number."
     },
     {
-      "question": "What should the crew remember from point 3 of this Sand handbook?",
-      "answer": "Slurry yield = (PPA × AVF) + 1. Clean-fluid ratio (CFR) = 1 ÷ yield. Slurry rate = clean rate × yield. Clean rate = slurry rate × CFR."
+      "question": "If clean rate is held steady and PPA climbs, what happens to slurry rate, and what should you watch?",
+      "answer": "Yield climbs, so slurry rate climbs even though clean rate did not change. Watch tub level and discharge hoses when the ramp steepens."
     },
     {
-      "question": "What should the crew remember from point 4 of this Sand handbook?",
-      "answer": "As PPA climbs, yield climbs, so the dirty-side rate jumps even if the clean-side rate is held. Watch blender tub level and discharge hoses when the ramp steepens."
+      "question": "A densometer reading drifts away from the mass-balance slurry density. Is that a rounding issue?",
+      "answer": "No. Treat it as a concentration or meter problem. Recheck PPA, yield, and the densometer before you change the design."
     },
     {
-      "question": "What should the crew remember from point 5 of this Sand handbook?",
-      "answer": "Slurry density by mass balance is (carrier density + PPA) ÷ yield. A densometer reading that drifts from this number is a concentration or meter problem, not a rounding issue."
+      "question": "Sand is bridging in the tub. Should you raise auger RPM to push it through?",
+      "answer": "No. Extra auger speed packs the restriction. Stop, isolate, and clear it under the JSA."
     },
     {
-      "question": "What answer does the Sand example Sand needed for a constant-PPA stage produce?",
-      "answer": "135,502.5 lb of proppant"
+      "question": "How many pounds of proppant does the constant-PPA stage example require?",
+      "answer": "135,502.5 lb. That is clean barrels times 42 times the PPA on the ticket."
     }
   ],
   calculatorLinks: [
     { label: 'Open Sand calculators', tab: 'sand' },
     { label: 'AVF / yield / slurry density', tab: 'sand', toolId: 'sand__avf-cfr-yield-slurry-density' },
-    { label: 'PPR recalibration', tab: 'sand', toolId: 'sand__ppr-recalibration-post-stage-adjustment' },
+    { label: 'PPR recalibration', tab: 'sand', toolId: 'sand__ppr-recalibration-post-stage-adjustment' }
   ],
   keywords:
     'sand proppant ppa slurry clean rate yield avf auger rpm ppr ramp densometer bridging lag',

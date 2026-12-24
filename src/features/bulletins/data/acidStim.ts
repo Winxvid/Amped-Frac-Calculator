@@ -20,7 +20,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
   tldr: [
     'Hydrochloric acid (HCl) dissolves carbonate rock and many scales. Hydrofluoric acid (HF) is used on sandstone and can kill even when the burn does not hurt at first.',
     'Always add acid to water. Never add water to acid.',
-    'Flush acid off skin and eyes with water right away. Do not neutralize acid on the body. On acid-stim-green, if HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure.',
+    'Flush acid off skin and eyes with water right away. Do not neutralize acid on the body. On acid-stim-green, if HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure.'
   ],
   concepts: [
     'Acid jobs dissolve rock, scale, or damage so the well can flow. The common mineral acid is hydrochloric acid. Organic acids such as acetic and formic are weaker and are used where corrosion or chrome parts are a concern.',
@@ -28,7 +28,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     'Acid on steel can make hydrogen gas. Tanks that have held acid can hold explosive vapor. No smoking, no sparks, and keep people back when lines are broken.',
     'Acid on sulfide scale can release hydrogen sulfide (H2S). H2S can knock a person down with little warning. Follow the H2S plan and monitors.',
     ACID_PPE,
-    'Read the Safety Data Sheet (SDS) and the GHS label before you handle a chemical. Older jobs may still have a Material Safety Data Sheet (MSDS); use the current SDS.',
+    'Read the Safety Data Sheet (SDS) and the GHS label before you handle a chemical. Older jobs may still have a Material Safety Data Sheet (MSDS); use the current SDS.'
   ],
   examples: [
     {
@@ -39,7 +39,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       formula: 'Add water first, then add concentrated acid to the water.',
       steps: [
         { label: 'Step 1 — Water', detail: 'Put the planned water volume in the tank first.' },
-        { label: 'Step 2 — Acid', detail: 'Add the concentrated acid to the water, with agitation, per the mix procedure.' },
+        { label: 'Step 2 — Acid', detail: 'Add the concentrated acid to the water, with agitation, per the mix procedure.' }
       ],
       answer: 'Water first, then acid. Never pour water into concentrated acid.',
     },
@@ -50,7 +50,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       formula: 'Flush with water, remove contaminated clothing while flushing, get medical help, follow the SDS.',
       steps: [
         { label: 'Step 1 — Flush', detail: 'Get to water immediately and flush with gentle flow. Do not wait to see if it stings.' },
-        { label: 'Step 2 — Clothing and help', detail: 'Remove contaminated clothing while flushing. Do not apply soda or cream. Get medical help and follow the SDS.' },
+        { label: 'Step 2 — Clothing and help', detail: 'Remove contaminated clothing while flushing. Do not apply soda or cream. Get medical help and follow the SDS.' }
       ],
       answer: 'Flush with water, remove contaminated clothing, get medical help, and follow the SDS.',
     },
@@ -64,7 +64,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         { label: "Step 2 — Help and gel", detail: "Call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure." }
       ],
       answer: "Flush, remove clothing, call emergency help, then skin gel only",
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -81,7 +81,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       see: 'Someone says the HF splash “does not hurt”',
       cause: 'HF burns can be delayed',
       action: 'Start flushing with water immediately and remove contaminated clothing. Call for emergency medical help. Then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure.',
-    },
+    }
   ],
   safety: [
     { tone: 'red', title: 'Acid first aid', body: ACID_FIRST_AID },
@@ -94,7 +94,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       tone: 'red',
       title: 'Hydrogen and H2S',
       body: 'No smoking or sparks around acid tanks. Acid on sulfide scale can release H2S. Follow monitors, exclusion zones, and the SDS.',
-    },
+    }
   ],
   sections: [
     {
@@ -243,11 +243,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Acid Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Acid Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "An acid radio call names the fluid, the PPE in use, and any splash or vapor. On the handoff, the next hand hears what acid is on location, where the eyewash is, and whether HF gel is staged."
         }
       ]
     },
@@ -257,76 +253,144 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Acid Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
+          "text": "Acid jobs dissolve rock, scale, or damage so the well can flow. Hydrochloric acid is the common mineral acid. Organic acids are weaker and are used where hydrochloric acid would hurt the rock or the steel."
         },
         {
           "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Acid Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
+          "text": "HF mixtures are for sandstone damage. HF burns may not hurt at first and can be fatal. Calcium gluconate gel must be on location before anyone handles HF."
         },
         {
           "type": "p",
-          "text": "Acid jobs dissolve rock, scale, or damage so the well can flow. The common mineral acid is hydrochloric acid. Organic acids such as acetic and formic are weaker and are used where corrosion or chrome parts are a concern. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If HF contacts skin or eyes, flush with water immediately, remove contaminated clothing, and call for emergency medical help. Then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure."
         },
         {
           "type": "p",
-          "text": "HF mixtures are for sandstone damage. HF burns may not hurt at first and can be fatal. Calcium gluconate gel must be on location before anyone handles HF. Any exposure is a medical emergency. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Acid on steel can make hydrogen gas. Tanks that have held acid can hold explosive vapor. No smoking, no sparks, and keep people back when lines are broken."
         },
         {
           "type": "p",
-          "text": "Acid on steel can make hydrogen gas. Tanks that have held acid can hold explosive vapor. No smoking, no sparks, and keep people back when lines are broken. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Acid on sulfide scale can release hydrogen sulfide. That gas can knock a person down with little warning. Follow the H2S plan and the monitors."
         },
         {
           "type": "p",
-          "text": "Acid on sulfide scale can release hydrogen sulfide (H2S). H2S can knock a person down with little warning. Follow the H2S plan and monitors. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Wear chemical splash goggles plus a face shield, acid-resistant gloves, a suit or apron, and boots. Safety glasses alone are not enough around acid."
         },
         {
           "type": "p",
-          "text": "Wear chemical splash goggles plus a face shield, acid-resistant gloves, a suit or apron, and boots. Follow the SDS and company SOP. Safety glasses alone are not enough around acid. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If acid contacts skin or eyes, start flushing right away with plenty of clean, gentle, low-pressure water. Remove contaminated clothing while flushing. Get medical help. Do not neutralize acid on the body."
         },
         {
           "type": "p",
-          "text": "Read the Safety Data Sheet (SDS) and the GHS label before you handle a chemical. Older jobs may still have a Material Safety Data Sheet (MSDS); use the current SDS. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Always add acid to water. Pouring water into concentrated acid can flash-boil and splash."
         },
         {
           "type": "p",
-          "text": "Acid jobs dissolve rock, scale, or damage so the well can flow. The common mineral acid is hydrochloric acid. Organic acids such as acetic and formic are weaker and are used where corrosion or chrome parts are a concern. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Read the SDS before the job, not after a splash. The SDS names the PPE, the first aid, and the materials that must not be mixed with that acid."
         },
         {
           "type": "p",
-          "text": "HF mixtures are for sandstone damage. HF burns may not hurt at first and can be fatal. Calcium gluconate gel must be on location before anyone handles HF. Any exposure is a medical emergency. On acid-stim-green, the green hand applies that Acid Green Hat point before the next ticket line is accepted. On the Acid Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Keep eyewash and the HF gel where the crew can reach them without crossing the acid line. A kit in a locked truck is not staged."
+        },
+        {
+          "type": "p",
+          "text": "Acid returns can still be live. Treat returns, samples, and spilled fluid as acid until the supervisor says the fluid is spent and the procedure allows otherwise."
+        },
+        {
+          "type": "p",
+          "text": "Do not use a frac hose or a treating line for acid unless the procedure and the iron rating allow that service. Acid and sour service need the marked equipment."
+        },
+        {
+          "type": "p",
+          "text": "The green-hand mixing rule is water first, then acid. Never pour water into concentrated acid."
+        },
+        {
+          "type": "p",
+          "text": "HF burns may not hurt at first and can be fatal. Calcium gluconate gel must be on location before anyone handles HF."
+        },
+        {
+          "type": "p",
+          "text": "If HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure."
+        },
+        {
+          "type": "p",
+          "text": "Acid on steel can make hydrogen gas. No smoking, no sparks, and keep people back when lines are broken."
+        },
+        {
+          "type": "p",
+          "text": "Acid on sulfide scale can release hydrogen sulfide. Follow the H2S plan and monitors."
+        },
+        {
+          "type": "p",
+          "text": "Wear chemical splash goggles plus a face shield, acid-resistant gloves, a suit or apron, and boots. Safety glasses alone are not enough."
+        },
+        {
+          "type": "p",
+          "text": "If acid contacts skin or eyes, flush with plenty of clean, gentle, low-pressure water, remove contaminated clothing, and get medical help. Do not neutralize acid on the body."
+        },
+        {
+          "type": "p",
+          "text": "Read the SDS before the job. Keep eyewash and HF gel where the crew can reach them."
+        },
+        {
+          "type": "p",
+          "text": "Stage eyewash before the acid is mixed. Know the path to it without crossing the acid line."
+        },
+        {
+          "type": "p",
+          "text": "Do not eat, drink, or smoke in the acid area. Vapor and splash are both exposure routes."
+        },
+        {
+          "type": "p",
+          "text": "Acid returns stay contained. A return line is not a place to take an unprotected sample."
+        },
+        {
+          "type": "p",
+          "text": "Stage eyewash before acid is mixed."
+        },
+        {
+          "type": "p",
+          "text": "No eating, drinking, or smoking in the acid area."
+        },
+        {
+          "type": "p",
+          "text": "Before acid is mixed, confirm eyewash, SDS, and the named PPE are at the mix point. If HF is on the job, confirm calcium gluconate gel is there too."
+        },
+        {
+          "type": "p",
+          "text": "If anyone is splashed, start the water flush immediately and call for help. Do not wait to see whether the skin hurts."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Acid handbook?",
-      "answer": "Acid jobs dissolve rock, scale, or damage so the well can flow. The common mineral acid is hydrochloric acid. Organic acids such as acetic and formic are weaker and are used where corrosion or chrome parts are a concern."
+      "question": "What is the common mineral acid on stimulation jobs, and when are organic acids used?",
+      "answer": "Hydrochloric acid is the common mineral acid. Organic acids such as acetic and formic are weaker and are used where HCl would damage the rock or the steel."
     },
     {
-      "question": "What should the crew remember from point 2 of this Acid handbook?",
-      "answer": "HF mixtures are for sandstone damage. HF burns may not hurt at first and can be fatal. Calcium gluconate gel must be on location before anyone handles HF. Any exposure is a medical emergency."
+      "question": "Why must calcium gluconate gel be on location before anyone handles HF?",
+      "answer": "HF burns may not hurt at first and can be fatal. Any exposure is a medical emergency. Flush with water, remove clothing, and call emergency help. Calcium gluconate gel is for skin only, never the eyes, and only after the site HF procedure starts."
     },
     {
-      "question": "What should the crew remember from point 3 of this Acid handbook?",
-      "answer": "Acid on steel can make hydrogen gas. Tanks that have held acid can hold explosive vapor. No smoking, no sparks, and keep people back when lines are broken."
+      "question": "Acid on steel can make which gas, and what ignition controls follow from that?",
+      "answer": "Hydrogen. Tanks that have held acid can hold explosive vapor. No smoking, no sparks, and keep people back when lines are broken."
     },
     {
-      "question": "What should the crew remember from point 4 of this Acid handbook?",
-      "answer": "Acid on sulfide scale can release hydrogen sulfide (H2S). H2S can knock a person down with little warning. Follow the H2S plan and monitors."
+      "question": "Acid hits sulfide scale. Which toxic gas can that release?",
+      "answer": "Hydrogen sulfide. It can knock a person down with little warning. Follow the H2S plan and monitors."
     },
     {
-      "question": "What should the crew remember from point 5 of this Acid handbook?",
-      "answer": "Wear chemical splash goggles plus a face shield, acid-resistant gloves, a suit or apron, and boots. Follow the SDS and company SOP. Safety glasses alone are not enough around acid."
+      "question": "Acid contacts skin or eyes. What is the first action?",
+      "answer": "Start flushing right away with plenty of clean, gentle, low-pressure water. Remove contaminated clothing while flushing and get medical help. Do not neutralize acid on the body."
     },
     {
-      "question": "What answer does the Acid example Water first, then acid produce?",
+      "question": "In the green-hand mixing example, which liquid goes in first?",
       "answer": "Water first, then acid. Never pour water into concentrated acid."
     }
   ],
   calculatorLinks: [
     { label: 'Acid dilution (HCl)', tab: 'chem', toolId: 'chem__acid-dilution-hcl' },
-    { label: 'Open Chem calculators', tab: 'chem' },
+    { label: 'Open Chem calculators', tab: 'chem' }
   ],
   keywords: 'acid green hat hcl hf safety flush sds hydrogen h2s ppe calcium gluconate',
 };
@@ -345,7 +409,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
   tldr: [
     'Matrix acidizing stays below fracture pressure. Fracture acidizing creates or opens a crack and etches the faces.',
     'Spot acid with tubing capacity, then flush so live acid does not sit on the pipe.',
-    'Identify the scale before you pick the acid. Iron sulfide plus HCl can make H2S.',
+    'Identify the scale before you pick the acid. Iron sulfide plus HCl can make H2S.'
   ],
   concepts: [
     'HCl is the workhorse for limestone, dolomite, and acid-soluble scale. Strength is chosen for the job, not by habit. Dilute by mass balance with the Chem calculator, and always add acid to water.',
@@ -353,7 +417,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
     'Matrix treatments pump below fracture pressure to clean near-wellbore damage. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonates.',
     'Sandstone jobs often use an HCl preflush to remove carbonate, then an HF stage, then an overflush. Do not displace HF with potassium chloride or formation brine; sodium and potassium can drop damaging precipitates.',
     'Scale is water-soluble (salt), acid-soluble (carbonate, iron compounds), or acid-insoluble (many sulfates). Test or get a lab ID before you pump.',
-    'Spotting to the end of the tubing is tubing capacity minus the acid volume. A balanced spot uses tubing plus annulus capacity so the acid column stands at the same height inside and outside the tubing, assuming equal fluid weights.',
+    'Spotting to the end of the tubing is tubing capacity minus the acid volume. A balanced spot uses tubing plus annulus capacity so the acid column stands at the same height inside and outside the tubing, assuming equal fluid weights.'
   ],
   examples: [
     {
@@ -366,7 +430,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       steps: [
         { label: 'Step 1 — Raw mass', detail: '600 × 9.67 = 5,802 lb.' },
         { label: 'Step 2 — Water', detail: '5,802 × (32/15 − 1) ÷ 8.34 = 788.44 gal.' },
-        { label: 'Step 3 — Final volume', detail: '600 + 788.44 = 1,388.44 gal of 15% acid.' },
+        { label: 'Step 3 — Final volume', detail: '600 + 788.44 = 1,388.44 gal of 15% acid.' }
       ],
       answer: 'Add 788.4 gal water; final volume 1,388.4 gal of 15% HCl',
     },
@@ -378,7 +442,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       formula: 'Flush = tubing capacity − acid volume. Capacity = gal/ft × length.',
       steps: [
         { label: 'Step 1 — Tubing capacity', detail: '0.2431 × 6,800 = 1,653.08 gal.' },
-        { label: 'Step 2 — Flush', detail: '1,653.08 − 220 = 1,433.08 gal.' },
+        { label: 'Step 2 — Flush', detail: '1,653.08 − 220 = 1,433.08 gal.' }
       ],
       answer: '1,433 gal of flush to spot 220 gal at the end of the tubing',
     },
@@ -391,10 +455,10 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       steps: [
         { label: 'Step 1 — Volume per foot', detail: '0.0218 × 0.25 × (2.875 − 0.25) = 0.014306 ft³/ft.' },
         { label: 'Step 2 — Total scale', detail: '0.014306 × 800 = 11.445 ft³.' },
-        { label: 'Step 3 — Acid', detail: '11.445 × 92 = 1,053 gal of 15% HCl as a planning volume.' },
+        { label: 'Step 3 — Acid', detail: '11.445 × 92 = 1,053 gal of 15% HCl as a planning volume.' }
       ],
       answer: 'About 11.45 ft³ of scale; about 1,053 gal of 15% HCl as a planning volume',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -411,7 +475,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       see: 'Mix sample density does not match the planned percent',
       cause: 'Wrong water or acid volume, or the tank was not mixed',
       action: 'Stop, remeasure, and remix. Do not pump an unverified blend.',
-    },
+    }
   ],
   safety: [
     { tone: 'red', title: 'Acid PPE and first aid', body: `${ACID_PPE} ${ACID_FIRST_AID}` },
@@ -424,7 +488,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       tone: 'amber',
       title: 'Pickle and returns',
       body: 'Tubing pickle and acid returns can carry iron, H2S, and live acid. Keep the SDS, eyewash, and exclusion zone in place until lines are flushed.',
-    },
+    }
   ],
   sections: [
     {
@@ -581,11 +645,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Acid Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Acid Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "An acid-job call names rate, pressure, and which stage is pumping: preflush, acid, or flush. On the handoff, the next hand hears volumes pumped and whether returns are being contained."
         }
       ]
     },
@@ -595,73 +655,133 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Acid Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
+          "text": "Hydrochloric acid is the workhorse for limestone, dolomite, and acid-soluble scale. Strength is chosen for the job. Dilute by mass balance with the Chem calculator, and always add acid to water."
         },
         {
           "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Acid Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
+          "text": "Corrosion inhibitors slow the attack on steel. They do not stop it. Temperature, time, acid type, and steel grade all matter. Mix inhibitor into the water before the concentrated acid."
         },
         {
           "type": "p",
-          "text": "HCl is the workhorse for limestone, dolomite, and acid-soluble scale. Strength is chosen for the job, not by habit. Dilute by mass balance with the Chem calculator, and always add acid to water. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Matrix treatments pump below fracture pressure to clean near-wellbore damage. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonate."
         },
         {
           "type": "p",
-          "text": "Corrosion inhibitors slow the attack on steel; they do not stop it. Temperature, time, acid type, and steel grade all matter. Mix inhibitor into the water before the concentrated acid, then agitate. Driving the transport is not mixing. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Sandstone jobs often use an HCl preflush to remove carbonate, then an HF stage, then an overflush. Do not displace HF with potassium chloride or formation brine."
         },
         {
           "type": "p",
-          "text": "Matrix treatments pump below fracture pressure to clean near-wellbore damage. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonates. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Scale is water-soluble, acid-soluble, or acid-insoluble. Test or get a lab identification before you pump. The wrong acid on the wrong scale wastes the job and can make a worse plug."
         },
         {
           "type": "p",
-          "text": "Sandstone jobs often use an HCl preflush to remove carbonate, then an HF stage, then an overflush. Do not displace HF with potassium chloride or formation brine; sodium and potassium can drop damaging precipitates. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Wear the acid PPE on the SDS. Goggles plus a face shield are required. Safety glasses alone are not enough."
         },
         {
           "type": "p",
-          "text": "Scale is water-soluble (salt), acid-soluble (carbonate, iron compounds), or acid-insoluble (many sulfates). Test or get a lab ID before you pump. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If carbonate cannot be removed ahead of HF, do not pump HF. Leftover carbonate lets damaging precipitates form."
         },
         {
           "type": "p",
-          "text": "Spotting to the end of the tubing is tubing capacity minus the acid volume. A balanced spot uses tubing plus annulus capacity so the acid column stands at the same height inside and outside the tubing, assuming equal fluid weights. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "An acid job still has a pressure limit. Matrix rate stays below fracture pressure unless the design is an acid fracture. Watch the chart, not just the volume."
         },
         {
           "type": "p",
-          "text": "HCl is the workhorse for limestone, dolomite, and acid-soluble scale. Strength is chosen for the job, not by habit. Dilute by mass balance with the Chem calculator, and always add acid to water. On acid-stim-experienced, the experienced hand applies that Acid Experienced Hand point before the next ticket line is accepted. On the Acid Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Returns tell you acid is moving and reacting. They do not tell you how far a wormhole reached. Do not call the job complete from returns alone."
+        },
+        {
+          "type": "p",
+          "text": "Spent acid and produced water can be incompatible. The flush fluid comes from the design, not from whatever water is closest to the blender."
+        },
+        {
+          "type": "p",
+          "text": "Iron that has seen acid is inspected for corrosion and for leftover acid before the next crew handles it. Bleed and flush under the procedure."
+        },
+        {
+          "type": "p",
+          "text": "Record acid strength, inhibitor, volumes, and maximum pressure. The next stage needs those numbers, not a memory of the last well."
+        },
+        {
+          "type": "p",
+          "text": "The dilution example adds 788.4 gallons of water to make 1,388.4 gallons of 15 percent HCl from 32 percent acid. Use the Chem mass balance, not a cup rule."
+        },
+        {
+          "type": "p",
+          "text": "Corrosion inhibitors slow the attack on steel. They do not stop it. Mix inhibitor into the water before the concentrated acid."
+        },
+        {
+          "type": "p",
+          "text": "Matrix treatments pump below fracture pressure. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonate."
+        },
+        {
+          "type": "p",
+          "text": "Do not displace HF with potassium chloride or formation brine. Sodium and potassium can precipitate with spent HF."
+        },
+        {
+          "type": "p",
+          "text": "Test or get a lab identification of scale before you pump. The wrong acid on the wrong scale can make a worse plug."
+        },
+        {
+          "type": "p",
+          "text": "If carbonate cannot be removed ahead of HF, do not pump HF."
+        },
+        {
+          "type": "p",
+          "text": "Returns show that acid is reacting. They do not measure how far the treatment reached."
+        },
+        {
+          "type": "p",
+          "text": "The flush fluid comes from the design. Spent acid and produced water can be incompatible."
+        },
+        {
+          "type": "p",
+          "text": "Confirm inhibitor is in the water before concentrated acid is added. Inhibitor dumped in later does not protect the first contact with steel."
+        },
+        {
+          "type": "p",
+          "text": "Watch pressure against the matrix limit. A matrix job that fractures is a different treatment from the one that was designed."
+        },
+        {
+          "type": "p",
+          "text": "Put inhibitor in the water before concentrated acid is added."
+        },
+        {
+          "type": "p",
+          "text": "Before the acid stage, confirm strength, inhibitor, and the pressure limit for matrix or fracture acidizing. Those three items decide whether the job is the one that was designed."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Acid handbook?",
-      "answer": "HCl is the workhorse for limestone, dolomite, and acid-soluble scale. Strength is chosen for the job, not by habit. Dilute by mass balance with the Chem calculator, and always add acid to water."
+      "question": "How do you dilute HCl to the job strength?",
+      "answer": "By mass balance with the Chem calculator. Always add acid to water. Strength is chosen for the job, not by habit."
     },
     {
-      "question": "What should the crew remember from point 2 of this Acid handbook?",
-      "answer": "Corrosion inhibitors slow the attack on steel; they do not stop it. Temperature, time, acid type, and steel grade all matter. Mix inhibitor into the water before the concentrated acid, then agitate. Driving the transport is not mixing."
+      "question": "Does a corrosion inhibitor stop acid attack on steel?",
+      "answer": "No. It slows the attack. Temperature, time, acid type, and steel grade still matter. Mix inhibitor into the water before the concentrated acid."
     },
     {
-      "question": "What should the crew remember from point 3 of this Acid handbook?",
-      "answer": "Matrix treatments pump below fracture pressure to clean near-wellbore damage. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonates."
+      "question": "What is the difference between a matrix acid job and fracture acidizing?",
+      "answer": "Matrix treatments pump below fracture pressure to clean near-wellbore damage. Fracture acidizing uses rate and pressure to create a conductive etched fracture, usually in carbonate."
     },
     {
-      "question": "What should the crew remember from point 4 of this Acid handbook?",
-      "answer": "Sandstone jobs often use an HCl preflush to remove carbonate, then an HF stage, then an overflush. Do not displace HF with potassium chloride or formation brine; sodium and potassium can drop damaging precipitates."
+      "question": "On a sandstone HF job, why do you not displace HF with potassium chloride or formation brine?",
+      "answer": "Sodium and potassium can precipitate with spent HF. The usual sequence is HCl preflush, then HF, then a compatible overflush."
     },
     {
-      "question": "What should the crew remember from point 5 of this Acid handbook?",
-      "answer": "Scale is water-soluble (salt), acid-soluble (carbonate, iron compounds), or acid-insoluble (many sulfates). Test or get a lab ID before you pump."
+      "question": "What eye and face protection is required around acid?",
+      "answer": "Chemical splash goggles plus a face shield, with acid-resistant gloves, a suit or apron, and boots. Safety glasses alone are not enough."
     },
     {
-      "question": "What answer does the Acid example Dilute 32% HCl to 15% by mass balance produce?",
-      "answer": "Add 788.4 gal water; final volume 1,388.4 gal of 15% HCl"
+      "question": "How much water and what final volume does the 32 percent to 15 percent HCl example need?",
+      "answer": "Add 788.4 gallons of water. Final volume is 1,388.4 gallons of 15 percent HCl."
     }
   ],
   calculatorLinks: [
     { label: 'Acid dilution (HCl)', tab: 'chem', toolId: 'chem__acid-dilution-hcl' },
     { label: 'HCl density converter', tab: 'chem', toolId: 'chem__hcl-density-converter' },
-    { label: 'Wellbore capacity', tab: 'wellbore', toolId: 'wellbore__wellbore-capacity-multi-section' },
+    { label: 'Wellbore capacity', tab: 'wellbore', toolId: 'wellbore__wellbore-capacity-multi-section' }
   ],
   keywords:
     'acid experienced matrix fracture spot flush scale hcl dilution inhibitor sandstone preflush h2s',
@@ -681,7 +801,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
   tldr: [
     'Pick the acid system from mineralogy, temperature, and the damage, not from a product nickname.',
     'HF can drop sodium, potassium, calcium, and aluminum precipitates if the preflush, mix water, or flush is wrong.',
-    'A balanced spot needs equal fluid weights. An overflush pushes live acid and precipitates away from the wellbore.',
+    'A balanced spot needs equal fluid weights. An overflush pushes live acid and precipitates away from the wellbore.'
   ],
   concepts: [
     'Carbonate jobs may use straight HCl, gelled acid, emulsified acid, or foamed acid to slow leakoff and deepen live-acid penetration. Fracture conductivity comes from uneven etching, not from acid leaking into the rock.',
@@ -691,7 +811,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     'Diverters — ball sealers, graded particles, or viscous pills — send acid to the zones that are not taking fluid. Match solubility to the well: a water-soluble ball needs water to clean up; an oil-soluble ball needs oil.',
     'Iron dissolved by acid can precipitate as the acid spends and pH rises. Iron-control agents keep iron in solution. Spent acid left in the tubing still needs a flush.',
     'Paraffin and asphaltene can drop out when cold fluid or acid contacts crude. Emulsion and sludge tests with the actual crude belong in the design, not after the job.',
-    'Acid can be mixed at a plant and shipped, or mixed on the fly. Either way, titrate or otherwise confirm strength before pumping. A job fails when the wrong acid hits the wrong damage, diversion never happens, or returns are not checked.',
+    'Acid can be mixed at a plant and shipped, or mixed on the fly. Either way, titrate or otherwise confirm strength before pumping. A job fails when the wrong acid hits the wrong damage, diversion never happens, or returns are not checked.'
   ],
   examples: [
     {
@@ -704,7 +824,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       steps: [
         { label: 'Step 1 — Combined capacity', detail: '0.1624 + 0.4227 = 0.5851 gal/ft.' },
         { label: 'Step 2 — Acid height', detail: '220 ÷ 0.5851 = 376.0 ft.' },
-        { label: 'Step 3 — Flush', detail: '6,500 − 376.0 = 6,124.0 ft. Then 6,124.0 × 0.1624 = 994.5 gal.' },
+        { label: 'Step 3 — Flush', detail: '6,500 − 376.0 = 6,124.0 ft. Then 6,124.0 × 0.1624 = 994.5 gal.' }
       ],
       answer: '376 ft balanced column; about 995 gal of flush',
     },
@@ -718,7 +838,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
         { label: 'Step 1 — Tubing', detail: '0.2431 × 6,400 = 1,555.84 gal.' },
         { label: 'Step 2 — Casing', detail: '0.6528 × 280 = 182.78 gal.' },
         { label: 'Step 3 — Overflush', detail: '0.75 × 90 × 42 = 2,835 gal.' },
-        { label: 'Step 4 — Total', detail: '1,555.84 + 182.78 + 2,835 = 4,573.62 gal.' },
+        { label: 'Step 4 — Total', detail: '1,555.84 + 182.78 + 2,835 = 4,573.62 gal.' }
       ],
       answer: '4,574 gal to flush and overflush this acid job',
     },
@@ -730,10 +850,10 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       formula: 'Volume = gal/ft × interval thickness',
       steps: [
         { label: 'Step 1 — Multiply', detail: '75 × 40 = 3,000 gal.' },
-        { label: 'Step 2 — Check the design', detail: 'This volume is only the preflush. The HF stage and the overflush are separate volumes on the procedure.' },
+        { label: 'Step 2 — Check the design', detail: 'This volume is only the preflush. The HF stage and the overflush are separate volumes on the procedure.' }
       ],
       answer: '3,000 gal of HCl preflush',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -750,7 +870,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       see: 'Emulsion in returns after acid',
       cause: 'No emulsion test, wrong surfactant, or spent acid mixed with crude',
       action: 'Stop and review the compatibility tests. Do not swap surfactants on the fly without a test.',
-    },
+    }
   ],
   safety: [
     {
@@ -762,7 +882,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       tone: 'amber',
       title: 'Acid on sour scale',
       body: 'HCl on iron sulfide can release H2S in the wellbore or in a tank. Monitor, ventilate, and keep people off open tanks.',
-    },
+    }
   ],
   sections: [
     {
@@ -943,11 +1063,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Acid Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Acid Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A seasoned acid call names the acid system, the stage, and the pressure relative to fracture pressure. On the handoff, the next hand hears diversion, flush compatibility, and any HF control in force."
         }
       ]
     },
@@ -955,14 +1071,6 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       "id": "acid-stim-seasoned-s8",
       "heading": "Common mistakes",
       "blocks": [
-        {
-          "type": "p",
-          "text": "A common miss is fixing the symptom. On the Acid Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Acid Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
         {
           "type": "p",
           "text": "Paraffin and asphaltene can drop out when cold fluid or acid contacts crude. Emulsion and sludge tests with the actual crude belong in the design, not after the job."
@@ -973,49 +1081,109 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Carbonate jobs may use straight HCl, gelled acid, emulsified acid, or foamed acid to slow leakoff and deepen live-acid penetration. Fracture conductivity comes from uneven etching, not from acid leaking into the rock. On acid-stim-seasoned, the seasoned hand applies that Acid Seasoned Hand point before the next ticket line is accepted. On the Acid Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Calcite consumes two hydrochloric-acid units. Dolomite consumes four. A dolomite interval therefore needs more acid for the same rock volume. The gallons still come from the job procedure, not from a remembered gallon-per-foot rule."
         },
         {
           "type": "p",
-          "text": "Sandstone HF jobs fail when carbonate is left in place, when mix water contains sodium or potassium, or when spent acid meets incompatible brine. Ammonium chloride brine is the usual compatible flush; confirm with the design. On acid-stim-seasoned, the seasoned hand applies that Acid Seasoned Hand point before the next ticket line is accepted. On the Acid Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "On a carbonate, matrix acid does not dissolve a neat cylinder. It follows the easiest paths and leaves wormholes. The job succeeds when those channels reach past the damage."
         },
         {
           "type": "p",
-          "text": "High-carbonate sandstones need enough HCl ahead of HF to strip carbonate, or aluminum and fluoride precipitates form. If you cannot remove the carbonate, do not pump HF. On acid-stim-seasoned, the seasoned hand applies that Acid Seasoned Hand point before the next ticket line is accepted. On the Acid Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Acid fracturing is used in carbonates when the design wants an etched fracture rather than wormholes alone. Conductivity comes from uneven etching after the acid spends. Do not treat an acid frac like a proppant frac."
+        },
+        {
+          "type": "p",
+          "text": "Sandstone HF jobs fail when carbonate is left in place, when mix water contains sodium or potassium, or when spent acid meets incompatible brine. Ammonium chloride brine is the usual compatible flush; confirm with the design."
+        },
+        {
+          "type": "p",
+          "text": "High-carbonate sandstones need enough HCl ahead of HF to strip carbonate, or aluminum and fluoride precipitates form. If you cannot remove the carbonate, do not pump HF."
+        },
+        {
+          "type": "p",
+          "text": "HCl-sensitive minerals such as some zeolites and chlorite can leave a silica gel. Organic-acid systems are used when HCl itself damages the rock."
+        },
+        {
+          "type": "p",
+          "text": "Diverters send acid to the zones that are not taking fluid. Match solubility to the well. A water-soluble ball needs water to clean up. An oil-soluble ball needs oil."
+        },
+        {
+          "type": "p",
+          "text": "Positive skin after an acid job can still be damage, too few open perforations, or a poor connection to the fracture. Volume pumped is not proof that skin fell."
+        },
+        {
+          "type": "p",
+          "text": "Reaction rate rises with temperature. A hot carbonate spends acid closer to the well, so leakoff control and staging matter more than a larger headline volume."
+        },
+        {
+          "type": "p",
+          "text": "HF exposure is a medical emergency. Flush with water, remove clothing, call emergency help, then calcium gluconate gel on skin only, never in the eyes."
+        },
+        {
+          "type": "p",
+          "text": "Do not displace HF with KCl or untreated produced water. Follow the design and the SDS."
+        },
+        {
+          "type": "p",
+          "text": "Older vertical-well acid volumes do not transfer to a multi-stage horizontal. Placement, diversion, and the procedure set the stage volume."
+        },
+        {
+          "type": "p",
+          "text": "The balanced-spot example is a 376 foot balanced column and about 995 gallons of flush. Use the wellbore capacity for the pipe that is actually in the hole."
+        },
+        {
+          "type": "p",
+          "text": "Calcite takes two HCl units and dolomite takes four. Volumes still come from the job procedure."
+        },
+        {
+          "type": "p",
+          "text": "Matrix acid in carbonate leaves wormholes. Acid fracturing etches fracture faces. Those are different jobs."
+        },
+        {
+          "type": "p",
+          "text": "If you cannot remove carbonate ahead of HF, do not pump HF."
+        },
+        {
+          "type": "p",
+          "text": "Do not displace HF with KCl or untreated produced water."
+        },
+        {
+          "type": "p",
+          "text": "Positive skin after acid can still be damage, perforations, or a choked fracture. Volume pumped is not proof that skin fell."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Acid handbook?",
-      "answer": "Carbonate jobs may use straight HCl, gelled acid, emulsified acid, or foamed acid to slow leakoff and deepen live-acid penetration. Fracture conductivity comes from uneven etching, not from acid leaking into the rock."
+      "question": "How many HCl units does calcite consume, and how many does dolomite consume?",
+      "answer": "Calcite takes two HCl units. Dolomite takes four. That stoichiometry is why a dolomite job needs more acid for the same rock volume. Volumes still come from the job procedure."
     },
     {
-      "question": "What should the crew remember from point 2 of this Acid handbook?",
-      "answer": "Sandstone HF jobs fail when carbonate is left in place, when mix water contains sodium or potassium, or when spent acid meets incompatible brine. Ammonium chloride brine is the usual compatible flush; confirm with the design."
+      "question": "On a carbonate, does matrix acid dissolve a smooth cylinder around the well?",
+      "answer": "No. It follows the easiest paths and leaves wormholes. The job succeeds when those channels reach past the damage. Pressure and returns do not measure wormhole length."
     },
     {
-      "question": "What should the crew remember from point 3 of this Acid handbook?",
-      "answer": "High-carbonate sandstones need enough HCl ahead of HF to strip carbonate, or aluminum and fluoride precipitates form. If you cannot remove the carbonate, do not pump HF."
+      "question": "Where does conductivity come from on an acid-fractured carbonate?",
+      "answer": "From uneven etching of the fracture faces after the acid spends. Do not treat an acid frac like a proppant frac."
     },
     {
-      "question": "What should the crew remember from point 4 of this Acid handbook?",
-      "answer": "HCl-sensitive minerals such as some zeolites and chlorite can leave a silica gel. Organic-acid systems are used when HCl itself damages the rock."
+      "question": "A sandstone has too much carbonate to strip with the planned HCl preflush. Do you still pump HF?",
+      "answer": "No. If you cannot remove the carbonate, do not pump HF. Leftover carbonate lets aluminum and fluoride precipitates form."
     },
     {
-      "question": "What should the crew remember from point 5 of this Acid handbook?",
-      "answer": "Diverters — ball sealers, graded particles, or viscous pills — send acid to the zones that are not taking fluid. Match solubility to the well: a water-soluble ball needs water to clean up; an oil-soluble ball needs oil."
+      "question": "HF is on location. What flush fluids are unacceptable behind it?",
+      "answer": "Do not displace HF with KCl or untreated produced water. Follow the design and the SDS. HF exposure is a medical emergency."
     },
     {
-      "question": "What answer does the Acid example Balanced acid spot produce?",
-      "answer": "376 ft balanced column; about 995 gal of flush"
+      "question": "What balanced column and flush does the seasoned acid-spot example produce?",
+      "answer": "A 376 ft balanced column and about 995 gallons of flush."
     }
   ],
   calculatorLinks: [
     { label: 'Wellbore capacity', tab: 'wellbore', toolId: 'wellbore__wellbore-capacity-multi-section' },
     { label: 'Acid dilution (HCl)', tab: 'chem', toolId: 'chem__acid-dilution-hcl' },
-    { label: 'Open Chem calculators', tab: 'chem' },
+    { label: 'Open Chem calculators', tab: 'chem' }
   ],
   keywords:
     'acid seasoned hf precipitation diverter balanced spot overflush sandstone carbonate iron control',

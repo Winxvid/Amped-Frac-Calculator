@@ -14,7 +14,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
   tldr: [
     'Usable tote gallons = (strap − unusable bottoms) × tote factor. Never pump the heel dry.',
     'Chemical GPM = clean BPM × 0.042 × GPT. GPT = GPM ÷ (clean BPM × 0.042).',
-    'Dilute HCl by mass balance: water (gal) = raw gal × raw density × (raw% ÷ target% − 1) ÷ 8.34. Always add acid to water.',
+    'Dilute HCl by mass balance: water (gal) = raw gal × raw density × (raw% ÷ target% − 1) ÷ 8.34. Always add acid to water.'
   ],
   concepts: [
     'A tote strap is inches of fluid. Gallons = strap × capacity factor. Common factors in this app: 330-gal tote 7.45 gal/in, 550-gal soft-side 8.72, 750-gal gel tote 12.33.',
@@ -23,7 +23,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
     'Stage chemical needed (gal) = clean barrels × 0.042 × GPT. Variance = actual gallons used − designed gallons. A positive variance means you over-pumped chemical.',
     'A mid-stage tote swap is two strap problems: gallons left in tote 1 down to the swap strap, then gallons still required from tote 2.',
     'HCl density in this app is PPG = 8.33 × (1 + 0.0051 × %HCl). 28% acid is about 9.52 ppg; 15% is about 8.97 ppg.',
-    'Dilution must conserve HCl mass, not just the percent numbers. Water gallons = raw volume × raw density × (raw% / target% − 1) / 8.34. Final dilute volume = raw volume + water. A simple C1V1 = C2V2 shortcut ignores density and under- or over-waters the batch.',
+    'Dilution must conserve HCl mass, not just the percent numbers. Water gallons = raw volume × raw density × (raw% / target% − 1) / 8.34. Final dilute volume = raw volume + water. A simple C1V1 = C2V2 shortcut ignores density and under- or over-waters the batch.'
   ],
   examples: [
     {
@@ -34,7 +34,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       formula: 'GPT = Chemical GPM ÷ (Clean BPM × 0.042)',
       steps: [
         { label: 'Step 1 — Clean gallons per minute', detail: '100 BPM × 0.042 = 4.2 thousand gal/min.' },
-        { label: 'Step 2 — Divide', detail: '8.4 GPM ÷ 4.2 = 2.0 GPT.' },
+        { label: 'Step 2 — Divide', detail: '8.4 GPM ÷ 4.2 = 2.0 GPT.' }
       ],
       answer: '2.0 GPT',
     },
@@ -46,7 +46,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       formula: 'Accessible gal = (Strap − Bottoms) × tote factor',
       steps: [
         { label: 'Step 1 — Usable inches', detail: '29 − 2 = 27 in.' },
-        { label: 'Step 2 — Convert', detail: '27 × 7.45 = 201.15 gal.' },
+        { label: 'Step 2 — Convert', detail: '27 × 7.45 = 201.15 gal.' }
       ],
       answer: '201.15 gal accessible',
     },
@@ -63,7 +63,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
         { label: 'Step 3 — Variance', detail: '37.25 − 33.6 = +3.65 gal (over design).' },
         { label: 'Step 4 — Gel from tote 1', detail: '(10 − 3.5) × 12.33 = 80.145 gal.' },
         { label: 'Step 5 — Gel still needed from tote 2', detail: '200 − 80.145 = 119.855 gal.' },
-        { label: 'Step 6 — Tote 2 ending strap', detail: '119.855 ÷ 12.33 = 9.72 in. Then 58 − 9.72 = 48.28 in.' },
+        { label: 'Step 6 — Tote 2 ending strap', detail: '119.855 ÷ 12.33 = 9.72 in. Then 58 − 9.72 = 48.28 in.' }
       ],
       answer: 'FR variance +3.65 gal; tote 2 should end near 48.3 in',
     },
@@ -79,10 +79,10 @@ export const CHEM_BULLETIN: FieldBulletin = {
         { label: 'Step 2 — Concentration ratio', detail: '28 ÷ 15 − 1 = 1.8666… − 1 = 0.8666…' },
         { label: 'Step 3 — Water mass equivalent', detail: '9,520 × 0.8666… = 8,250.666… lb of water-equivalent dilution demand.' },
         { label: 'Step 4 — Water gallons', detail: '8,250.666… ÷ 8.34 = 989.29 gal of water.' },
-        { label: 'Step 5 — Final volume', detail: '1,000 + 989.29 = 1,989.29 gal of 15% acid.' },
+        { label: 'Step 5 — Final volume', detail: '1,000 + 989.29 = 1,989.29 gal of 15% acid.' }
       ],
       answer: 'Add 989.3 gal water; final volume 1,989.3 gal of 15% HCl',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -99,7 +99,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       see: 'Tote hits bottoms earlier than the design gallons',
       cause: 'Starting strap included unusable heel, wrong tote factor, or a mid-stage leak',
       action: 'Recompute accessible gallons with bottoms, then swap before the pump cavitates.',
-    },
+    }
   ],
   safety: [
     {
@@ -111,7 +111,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       tone: 'amber',
       title: 'Never dry-prime an acid pump',
       body: 'A cavitating acid pump can spray concentrated acid from a loose fitting. Confirm prime and lineup before opening the discharge.',
-    },
+    }
   ],
   sections: [
     {
@@ -272,11 +272,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Chem Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Chem Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A chemical radio call names GPT, clean rate, and tote strap. On the handoff, the next hand hears which tote is on line, the accessible gallons left, and whether the last catch matched the setpoint."
         }
       ]
     },
@@ -286,70 +282,102 @@ export const CHEM_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Chem Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Chem Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Dilution must conserve HCl mass, not just the percent numbers. Water gallons = raw volume × raw density × (raw% / target% − 1) / 8.34. Final dilute volume = raw volume + water. A simple C1V1 = C2V2 shortcut ignores density and under- or over-waters the batch."
         },
         {
           "type": "p",
-          "text": "A tote strap is inches of fluid. Gallons = strap × capacity factor. Common factors in this app: 330-gal tote 7.45 gal/in, 550-gal soft-side 8.72, 750-gal gel tote 12.33. On chem, the experienced hand applies that Chem Experienced Hand point before the next ticket line is accepted. On the Chem Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A tote strap is only as good as the factor for that tote. A 330-gallon factor on a 550-gallon tote will empty the chemical early and leave the stage short."
         },
         {
           "type": "p",
-          "text": "The last inches in a tote are often unusable. Accessible gallons = (strap − bottoms) × factor. Plan swaps before the pump sucks air. On chem, the experienced hand applies that Chem Experienced Hand point before the next ticket line is accepted. On the Chem Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Bottoms are not usable gallons. If the pump starts sucking air, the strap was already below the usable line. Plan the swap from accessible gallons, not from the painted capacity."
         },
         {
           "type": "p",
-          "text": "Gallons per thousand (GPT) is gallons of chemical per 1,000 gallons of clean fluid. Because 1 BPM of clean fluid is 42 gal/min, chemical GPM = BPM × 0.042 × GPT. On chem, the experienced hand applies that Chem Experienced Hand point before the next ticket line is accepted. On the Chem Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "GPT is gallons of chemical per thousand gallons of clean fluid. Using slurry barrels in that formula under-doses the job as soon as sand is in the fluid."
         },
         {
           "type": "p",
-          "text": "Stage chemical needed (gal) = clean barrels × 0.042 × GPT. Variance = actual gallons used − designed gallons. A positive variance means you over-pumped chemical. On chem, the experienced hand applies that Chem Experienced Hand point before the next ticket line is accepted. On the Chem Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A mid-stage tote swap is two measurements: what is left in the first tote down to the swap strap, and what the second tote still has to deliver. One strap after the swap does not close the first tote."
         },
         {
           "type": "p",
-          "text": "A mid-stage tote swap is two strap problems: gallons left in tote 1 down to the swap strap, then gallons still required from tote 2. On chem, the experienced hand applies that Chem Experienced Hand point before the next ticket line is accepted. On the Chem Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Acid dilution is a mass-balance problem. The Chem calculator uses the acid strength and the water, not a remembered cup rule. Always add acid to water."
+        },
+        {
+          "type": "p",
+          "text": "If actual chemical gallons and designed gallons disagree, write the variance with a sign. A positive variance is an overdose. Do not call it even because the stage finished."
+        },
+        {
+          "type": "p",
+          "text": "Chemical gallons per minute equal BPM times 0.042 times GPT. At 100 BPM and 2.0 GPT, the pump should deliver 8.4 gallons per minute if efficiency is 100 percent. A lower catch rate is a calibration miss."
+        },
+        {
+          "type": "p",
+          "text": "Stage chemical gallons equal clean barrels times 0.042 times GPT. Compare that with strap and meter totals. A positive variance means the job over-pumped chemical."
+        },
+        {
+          "type": "p",
+          "text": "Accessible tote gallons are strap minus bottoms, times the factor. Plan the swap before the suction breaks. A pump that sucks air has already lost prime."
+        },
+        {
+          "type": "p",
+          "text": "Always add acid to water. Wear the acid PPE on the JSA, stage eyewash, and keep the dilution tank vented. The Chem calculator does the mass balance; the procedure does the mixing order."
+        },
+        {
+          "type": "p",
+          "text": "A mid-stage tote swap needs the gallons left in the first tote and the gallons still required. One strap after the new tote is hooked up does not close the first tote."
+        },
+        {
+          "type": "p",
+          "text": "Keep acid, friction reducer, and gel totes on separate straps and separate pumps. A shared hose that was not flushed can put the wrong chemical into the next stage."
+        },
+        {
+          "type": "p",
+          "text": "If the chemical pump is in manual, say so on the radio. An automatic GPT setpoint that is not actually in control will not match the bucket test."
+        },
+        {
+          "type": "p",
+          "text": "If the tote factor is missing, stop and get it. A guessed gallons-per-inch number will empty the chemical at the wrong time."
+        },
+        {
+          "type": "p",
+          "text": "Keep strap readings with the stage log. A chemical variance cannot be explained later if the tote tickets left with the truck."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Chem handbook?",
-      "answer": "A tote strap is inches of fluid. Gallons = strap × capacity factor. Common factors in this app: 330-gal tote 7.45 gal/in, 550-gal soft-side 8.72, 750-gal gel tote 12.33."
+      "question": "A tote strap reads in inches. How do you turn that strap into gallons?",
+      "answer": "Multiply the strap by the tote capacity factor. This app uses 7.45 gal/in for a 330-gal tote, 8.72 for a 550-gal soft-side, and 12.33 for a 750-gal gel tote."
     },
     {
-      "question": "What should the crew remember from point 2 of this Chem handbook?",
-      "answer": "The last inches in a tote are often unusable. Accessible gallons = (strap − bottoms) × factor. Plan swaps before the pump sucks air."
+      "question": "Why do you subtract bottoms before you trust the last inches in a tote?",
+      "answer": "Those last inches often cannot be pumped. Accessible gallons are strap minus bottoms, times the factor. Plan the swap before the pump sucks air."
     },
     {
-      "question": "What should the crew remember from point 3 of this Chem handbook?",
-      "answer": "Gallons per thousand (GPT) is gallons of chemical per 1,000 gallons of clean fluid. Because 1 BPM of clean fluid is 42 gal/min, chemical GPM = BPM × 0.042 × GPT."
+      "question": "How does a GPT setpoint become a chemical pump rate in gallons per minute?",
+      "answer": "One barrel per minute is 42 gallons per minute, so chemical GPM equals BPM times 0.042 times GPT."
     },
     {
-      "question": "What should the crew remember from point 4 of this Chem handbook?",
-      "answer": "Stage chemical needed (gal) = clean barrels × 0.042 × GPT. Variance = actual gallons used − designed gallons. A positive variance means you over-pumped chemical."
+      "question": "Actual chemical gallons come in higher than the designed gallons. What does that positive variance mean?",
+      "answer": "The job over-pumped chemical. Stage gallons needed are clean barrels times 0.042 times GPT. Compare that with what the straps and meters actually used."
     },
     {
-      "question": "What should the crew remember from point 5 of this Chem handbook?",
-      "answer": "A mid-stage tote swap is two strap problems: gallons left in tote 1 down to the swap strap, then gallons still required from tote 2."
+      "question": "Which way do you add acid and water, and why?",
+      "answer": "Always add acid to water. Pouring water into concentrated HCl can flash-boil and splash. Wear the acid PPE on the JSA and keep eyewash staged."
     },
     {
-      "question": "What answer does the Chem example GPT from a live FR rate produce?",
-      "answer": "2.0 GPT"
+      "question": "A live friction-reducer rate works out to what GPT in the worked example?",
+      "answer": "2.0 GPT."
     }
   ],
   calculatorLinks: [
     { label: 'Open Chem calculators', tab: 'chem' },
     { label: 'Tank Strap Lookup', tab: 'chem', toolId: 'chem__tank-strap-lookup' },
     { label: 'Acid Dilution (HCL)', tab: 'chem', toolId: 'chem__acid-dilution-hcl' },
-    { label: 'GPT ↔ GPM Converter', tab: 'chem', toolId: 'chem__gpt-gpm-converter' },
+    { label: 'GPT ↔ GPM Converter', tab: 'chem', toolId: 'chem__gpt-gpm-converter' }
   ],
   keywords:
     'chem tote strap bottoms gpt gpm variance swap prime air lock hcl dilution acid water mass balance',

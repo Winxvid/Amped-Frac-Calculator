@@ -313,44 +313,57 @@ export const HOSES_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Hoses Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Hoses Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A hose radio call names suction or discharge, hose size, count, and rate. On the handoff, the next hand hears the rig-up that is actually hooked up and any hose that is soft, jumping, or leaking."
         }
       ]
     },
     {
       "id": "hoses-s8",
       "heading": "Common mistakes",
-      "blocks": []
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Suction wants about 10 to 12 feet per second. Discharge can run faster because the blender is pushing, not pulling. The 4 inch baselines are 10 BPM suction and 15 BPM discharge."
+        },
+        {
+          "type": "p",
+          "text": "A 6 inch hose has 2.25 times the area of a 4 inch hose. An 8 inch hose has 4.0 times the area. Hook the big ports the blender actually has, then fill with 4 inch hose."
+        },
+        {
+          "type": "p",
+          "text": "On a 35 BPM job, one 8 inch hose can cover the rate. Leave a second 8 inch port capped unless the rate needs it."
+        },
+        {
+          "type": "p",
+          "text": "The velocity shortcut is about 17.16 times BPM divided by diameter squared. Check it against the anchors before a hose count is called final."
+        }
+      ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Hoses handbook?",
-      "answer": "Centrifugal blender and frac-pump suction wants a modest fluid velocity. The 4\" baseline of 10 BPM is about 10.7 ft/s. Stay in the ~10–12 ft/s suction band so the pump does not pull a vacuum, cavitate, or collapse a soft hose."
+      "question": "Why does blender suction want a lower fluid velocity than discharge?",
+      "answer": "Suction is pulling. Stay near 10 to 12 ft/s so the pump does not pull a vacuum, cavitate, or collapse a soft hose. The 4 inch suction baseline of 10 BPM is about 10.7 ft/s."
     },
     {
-      "question": "What should the crew remember from point 2 of this Hoses handbook?",
-      "answer": "Discharge can run faster because the blender is pushing, not pulling. The 4\" baseline of 15 BPM is about 16.0 ft/s. The useful discharge window is about 15–18 ft/s: fast enough to keep slurry moving, slow enough to limit friction spikes, coupling blowouts, and liner washout."
+      "question": "What discharge window does this handbook use on 4 inch hose, and what goes wrong outside it?",
+      "answer": "About 15 to 18 ft/s. The 4 inch discharge baseline of 15 BPM is about 16.0 ft/s. Too slow lets slurry settle. Too fast raises friction, coupling blowouts, and liner washout."
     },
     {
-      "question": "What should the crew remember from point 3 of this Hoses handbook?",
-      "answer": "Inside area = π × (ID ÷ 2)², so capacity at a fixed velocity scales with diameter squared. A 6\" hose has (6/4)² = 2.25× the area of a 4\" hose. An 8\" hose has (8/4)² = 4.0× the area, so it carries 4× the BPM at the same ft/s."
+      "question": "How much more area does a 6 inch hose and an 8 inch hose have than a 4 inch hose?",
+      "answer": "Area scales with diameter squared. A 6 inch hose has 2.25 times the area of a 4 inch hose. An 8 inch hose has 4.0 times the area."
     },
     {
-      "question": "What should the crew remember from point 4 of this Hoses handbook?",
-      "answer": "Real blenders rarely have unlimited 6\" or 8\" ports. A common manifold is one 8\" port or one or two 6\" ports, with the rest 4\". Pick the big ports the blender actually has, hook those first, then auto-fill the remaining rate with 4\" hoses. Size suction and discharge independently."
+      "question": "The blender has one 8 inch port and the rest 4 inch. Which hoses do you hook first?",
+      "answer": "Hook the big ports the blender actually has, then fill the remaining rate with 4 inch hoses. Size suction and discharge independently."
     },
     {
-      "question": "What should the crew remember from point 5 of this Hoses handbook?",
-      "answer": "On a low-rate job, do not hook every available big port. If the blender has 2× 8\" ports and the job is only 35 BPM, one 8\" hose covers the rate. Leave the second 8\" port capped unless you actually need it."
+      "question": "A collapsed suction hose shows up. What can that do to the frac pumps?",
+      "answer": "It can send air and a pressure spike downstream. If suction velocity is over the ceiling, add hose or drop rate. Do not starve suction."
     },
     {
-      "question": "What answer does the Hoses example Rig a 100 BPM job on a blender with one 8\" port produce?",
-      "answer": "100 BPM on 1× 8\" ports: suction 1 × 8\" + 6 × 4\"; discharge 1 × 8\" + 3 × 4\""
+      "question": "How do you rig 100 BPM on a blender with one 8 inch port?",
+      "answer": "Suction is 1 by 8 inch plus 6 by 4 inch. Discharge is 1 by 8 inch plus 3 by 4 inch."
     }
   ],
   calculatorLinks: [

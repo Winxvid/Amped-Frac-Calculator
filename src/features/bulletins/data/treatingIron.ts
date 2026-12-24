@@ -14,7 +14,7 @@ export const IRON_GREEN: FieldBulletin = {
   tldr: [
     'Treating iron carries high-pressure fluid from the pumps to the well. Stay out of the line of fire.',
     'Match wing-union size and figure. A 2" 602 or 1002 half can appear to make up with a 1502 and then blow apart.',
-    'Never hammer or work on pressured iron. Bleed off and confirm zero pressure before breaking out.',
+    'Never hammer or work on pressured iron. Bleed off and confirm zero pressure before breaking out.'
   ],
   concepts: [
     'Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose.',
@@ -22,7 +22,7 @@ export const IRON_GREEN: FieldBulletin = {
     'A plug valve opens and closes the line. A check valve lets flow go one way so the well cannot feed back through a failed line.',
     'Swivel joints let the iron change direction and flex. A leaking swivel comes out of service.',
     'The exclusion zone is the area around live iron. Only essential people enter, and only when the SOP allows it.',
-    'Restraints and hobbles keep iron from whipping if a connection fails. If a restraint is missing, say so before the test.',
+    'Restraints and hobbles keep iron from whipping if a connection fails. If a restraint is missing, say so before the test.'
   ],
   examples: [
     {
@@ -33,7 +33,7 @@ export const IRON_GREEN: FieldBulletin = {
       formula: 'Both halves must be the same size and the same figure.',
       steps: [
         { label: 'Step 1 — Read the stamps', detail: '1502 and 602 are different figures.' },
-        { label: 'Step 2 — Decision', detail: 'Do not make them up. Get matching halves.' },
+        { label: 'Step 2 — Decision', detail: 'Do not make them up. Get matching halves.' }
       ],
       answer: 'No. Mismatched figures can hold for a moment and then separate under pressure.',
     },
@@ -44,7 +44,7 @@ export const IRON_GREEN: FieldBulletin = {
       formula: 'Bleed off, confirm zero pressure, then break out.',
       steps: [
         { label: 'Step 1 — Isolate and bleed', detail: 'Close the right valves and open the bleeder. Watch the gauge go to zero.' },
-        { label: 'Step 2 — Confirm', detail: 'If pressure will not bleed, stop and call the supervisor. Do not hammer a live union.' },
+        { label: 'Step 2 — Confirm', detail: 'If pressure will not bleed, stop and call the supervisor. Do not hammer a live union.' }
       ],
       answer: 'Zero pressure, confirmed, before any hammer work',
     },
@@ -58,7 +58,7 @@ export const IRON_GREEN: FieldBulletin = {
         { label: "Step 2 — Confirm", detail: "If pressure will not bleed, stop and call. Do not hammer a live union." }
       ],
       answer: "Zero pressure, confirmed, before any hammer work",
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -75,7 +75,7 @@ export const IRON_GREEN: FieldBulletin = {
       see: 'Someone starts hammering a union while the gauge still shows pressure',
       cause: 'The line was not bled, or a check valve trapped pressure',
       action: 'Stop the work. Bleed and confirm zero before anyone swings a hammer.',
-    },
+    }
   ],
   safety: [
     {
@@ -92,7 +92,7 @@ export const IRON_GREEN: FieldBulletin = {
       tone: 'amber',
       title: 'Stay out of the line of fire',
       body: 'Follow the company exclusion zone. Do not stand over, walk on, or straddle treating iron.',
-    },
+    }
   ],
   sections: [
     {
@@ -202,10 +202,6 @@ export const IRON_GREEN: FieldBulletin = {
         {
           "type": "p",
           "text": "Walk the arithmetic in order. Step 1 — Bleed: Open the bleeder and watch the gauge go to zero. Step 2 — Confirm: If pressure will not bleed, stop and call. Do not hammer a live union."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Zero pressure, confirmed, before any hammer work. If your number disagrees, check the unit on each line before you change the job."
         }
       ]
     },
@@ -241,11 +237,7 @@ export const IRON_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Iron Green Hat handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Iron Green Hat handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "An iron radio call names the leak, the union figure, or the missing restraint. On the handoff, the next hand hears test pressure, hold time, and whether the line is still live."
         }
       ]
     },
@@ -259,96 +251,280 @@ export const IRON_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Iron Green Hat job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
+          "text": "Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose."
         },
         {
           "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Iron Green Hat ticket is the limit for this job, and the job procedure wins when the two disagree."
+          "text": "A wing union is the common connection. Size and pressure figure are stamped on the nut or sub. Both halves must match. Do not hammer on live iron."
         },
         {
           "type": "p",
-          "text": "Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A plug valve opens and closes the line. A check valve lets flow go one way so the well cannot feed back through a failed line."
         },
         {
           "type": "p",
-          "text": "A wing union (hammer union) is the common connection. Size and pressure figure are stamped on the nut or sub. Both halves must match. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Swivel joints let the iron change direction and flex. A leaking swivel comes out of service."
         },
         {
           "type": "p",
-          "text": "A plug valve opens and closes the line. A check valve lets flow go one way so the well cannot feed back through a failed line. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The exclusion zone is the area around live iron. Only essential people enter, and only when the SOP allows it."
         },
         {
           "type": "p",
-          "text": "Swivel joints let the iron change direction and flex. A leaking swivel comes out of service. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Mismatched union figures can appear to make up and then separate under pressure. If the stamps do not match, the connection does not go in the line."
         },
         {
           "type": "p",
-          "text": "The exclusion zone is the area around live iron. Only essential people enter, and only when the SOP allows it. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Restraints and hobbles keep iron from whipping if a connection fails. If a restraint is missing, say so before the test."
         },
         {
           "type": "p",
-          "text": "Restraints and hobbles keep iron from whipping if a connection fails. If a restraint is missing, say so before the test. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Walk the iron before the test. Look for missing pins, loose restraints, open bleeders that should be closed, and closed valves that should be open."
         },
         {
           "type": "p",
-          "text": "Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A bleeder is how trapped pressure is released. Know which bleeder belongs to which section before anyone cracks a union."
         },
         {
           "type": "p",
-          "text": "A wing union (hammer union) is the common connection. Size and pressure figure are stamped on the nut or sub. Both halves must match. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Do not stand in front of a plug valve or a bull plug during the test. The test is when weak iron shows itself."
         },
         {
           "type": "p",
-          "text": "A plug valve opens and closes the line. A check valve lets flow go one way so the well cannot feed back through a failed line. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Hose and iron can look similar at a glance on a dark location. Confirm which line is suction, which is discharge, and which is high-pressure treating iron before the pumps start."
         },
         {
           "type": "p",
-          "text": "Swivel joints let the iron change direction and flex. A leaking swivel comes out of service. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If a union weeps during the test, the line is depressurized under the procedure before anyone touches it. A weep is not tightened on a live line."
         },
         {
           "type": "p",
-          "text": "The exclusion zone is the area around live iron. Only essential people enter, and only when the SOP allows it. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Radio the test pressure and the hold. A test that nobody heard is not a finished test."
         },
         {
           "type": "p",
-          "text": "Restraints and hobbles keep iron from whipping if a connection fails. If a restraint is missing, say so before the test. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "After the stage, iron stays live until the procedure says it is bled. Do not start rigging down on a gauge that still shows pressure."
         },
         {
           "type": "p",
-          "text": "Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose. On iron-green, the green hand applies that Iron Green Hat point before the next ticket line is accepted. On the Iron Green Hat ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Keep spare seals and the right union halves identified. A mixed box of 602 and 1502 parts is how a mismatch gets into the line."
+        },
+        {
+          "type": "p",
+          "text": "The lowest-rated piece sets the ceiling. A strong joint does not raise the rating of a weaker swivel or valve in the same line."
+        },
+        {
+          "type": "p",
+          "text": "Mismatched union figures can hold for a moment and then separate under pressure. If the stamps do not match, the connection does not go in the line."
+        },
+        {
+          "type": "p",
+          "text": "Treating iron is not suction or discharge hose. Walk the high-pressure line as its own system."
+        },
+        {
+          "type": "p",
+          "text": "Both halves of a wing union must match in size and pressure figure. Do not hammer on live iron."
+        },
+        {
+          "type": "p",
+          "text": "A check valve lets flow go one way. A plug valve opens and closes the line."
+        },
+        {
+          "type": "p",
+          "text": "A leaking swivel comes out of service."
+        },
+        {
+          "type": "p",
+          "text": "Only essential people enter the exclusion zone, and only when the SOP allows it."
+        },
+        {
+          "type": "p",
+          "text": "If a restraint is missing, say so before the test."
+        },
+        {
+          "type": "p",
+          "text": "Know which bleeder belongs to which section before anyone cracks a union."
+        },
+        {
+          "type": "p",
+          "text": "Do not stand in front of a plug valve or a bull plug during the test."
+        },
+        {
+          "type": "p",
+          "text": "A weep is not tightened on a live line. Depressurize under the procedure first."
+        },
+        {
+          "type": "p",
+          "text": "The lowest-rated piece sets the ceiling."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, iron stays live until the procedure says it is bled."
+        },
+        {
+          "type": "p",
+          "text": "Read the union stamp before the halves are brought together. Size and figure both have to match."
+        },
+        {
+          "type": "p",
+          "text": "Do not hammer a union that is under pressure."
+        },
+        {
+          "type": "p",
+          "text": "Walk every restraint before the test. A missing hobble is a stop-work item."
+        },
+        {
+          "type": "p",
+          "text": "Know the bleeder for the section you are about to open."
+        },
+        {
+          "type": "p",
+          "text": "Stay out of the exclusion zone during the test unless the SOP puts you there."
+        },
+        {
+          "type": "p",
+          "text": "A leaking swivel is removed from service. It is not wrapped and pumped."
+        },
+        {
+          "type": "p",
+          "text": "The lowest rating in the line is the ceiling, including valves and the tree."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, confirm the line is bled before rig-down starts."
+        },
+        {
+          "type": "p",
+          "text": "Read both union stamps before makeup."
+        },
+        {
+          "type": "p",
+          "text": "Do not hammer a pressurized union."
+        },
+        {
+          "type": "p",
+          "text": "Treat a missing restraint as a stop-work item."
+        },
+        {
+          "type": "p",
+          "text": "Identify the bleeder before a section is opened."
+        },
+        {
+          "type": "p",
+          "text": "Stay out of the test exclusion zone unless the SOP assigns you there."
+        },
+        {
+          "type": "p",
+          "text": "Remove a leaking swivel from service."
+        },
+        {
+          "type": "p",
+          "text": "Use the lowest rating in the line as the ceiling."
+        },
+        {
+          "type": "p",
+          "text": "Confirm the line is bled before rig-down."
+        },
+        {
+          "type": "p",
+          "text": "Keep 602 and 1502 parts in separate, labeled storage."
+        },
+        {
+          "type": "p",
+          "text": "Before makeup, read both union stamps out loud. Size and figure both have to match, and the connection does not go in the line if they do not."
+        },
+        {
+          "type": "p",
+          "text": "Before the test, walk every restraint and every bleeder. A missing hobble or an unknown bleeder is a stop-work item."
+        },
+        {
+          "type": "p",
+          "text": "During the test, stay out of the exclusion zone unless the SOP assigns a named task. The test is when weak iron shows itself."
+        },
+        {
+          "type": "p",
+          "text": "If a union weeps, bleed the line under the procedure before anyone touches it. A live union is not tightened."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, confirm the gauge is bled down before rig-down starts. A line that looks quiet can still be pressured."
+        },
+        {
+          "type": "p",
+          "text": "Keep mismatched union halves out of the working pile. A 602 half in a 1502 box is how a bad connection gets made up."
+        },
+        {
+          "type": "p",
+          "text": "Before the test, confirm every union stamp, every restraint, and every bleeder. The test does not start on an incomplete walk."
+        },
+        {
+          "type": "p",
+          "text": "If a connection weeps, bleed and repair under the procedure. Do not hammer or tighten a live union."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, confirm pressure is bled before anyone starts breaking iron. A quiet line can still be loaded."
+        },
+        {
+          "type": "p",
+          "text": "Keep unmatched union halves out of the makeup pile so a wrong figure cannot be grabbed in a hurry."
+        },
+        {
+          "type": "p",
+          "text": "Confirm union stamps, restraints, and bleeders before the test starts."
+        },
+        {
+          "type": "p",
+          "text": "Bleed and repair a weeping connection under the procedure. Do not tighten a live union."
+        },
+        {
+          "type": "p",
+          "text": "Confirm the line is bled before iron is broken after the stage."
+        },
+        {
+          "type": "p",
+          "text": "Keep unmatched union halves out of the makeup pile."
+        },
+        {
+          "type": "p",
+          "text": "The pressure test does not start until union stamps, restraints, and bleeders have been walked and any miss has been fixed."
+        },
+        {
+          "type": "p",
+          "text": "After the stage, the gauge is confirmed bled before iron is broken, and unmatched union halves stay out of the makeup pile."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Iron handbook?",
-      "answer": "Treating iron includes straight joints, swivels, tees, valves, check valves, and the manifold at the wellhead. It is not the same as suction or discharge hose."
+      "question": "Is treating iron the same equipment as suction or discharge hose?",
+      "answer": "No. Treating iron includes straight joints, swivels, tees, valves, check valves, and the wellhead manifold."
     },
     {
-      "question": "What should the crew remember from point 2 of this Iron handbook?",
-      "answer": "A wing union (hammer union) is the common connection. Size and pressure figure are stamped on the nut or sub. Both halves must match."
+      "question": "Two wing-union halves look close enough to hammer together. What has to match?",
+      "answer": "Size and pressure figure, stamped on the nut or sub. Both halves must match. Do not hammer on live iron."
     },
     {
-      "question": "What should the crew remember from point 3 of this Iron handbook?",
-      "answer": "A plug valve opens and closes the line. A check valve lets flow go one way so the well cannot feed back through a failed line."
+      "question": "What does a check valve do that a plug valve does not?",
+      "answer": "A check valve lets flow go one way so the well cannot feed back through a failed line. A plug valve opens and closes the line."
     },
     {
-      "question": "What should the crew remember from point 4 of this Iron handbook?",
-      "answer": "Swivel joints let the iron change direction and flex. A leaking swivel comes out of service."
+      "question": "A swivel is leaking. Does it stay in the string?",
+      "answer": "No. A leaking swivel comes out of service."
     },
     {
-      "question": "What should the crew remember from point 5 of this Iron handbook?",
-      "answer": "The exclusion zone is the area around live iron. Only essential people enter, and only when the SOP allows it."
+      "question": "Who may enter the exclusion zone around live iron?",
+      "answer": "Only essential people, and only when the SOP allows it."
     },
     {
-      "question": "What answer does the Iron example Matching a wing union produce?",
+      "question": "Can mismatched wing-union figures be used if they seem to make up?",
       "answer": "No. Mismatched figures can hold for a moment and then separate under pressure."
     }
   ],
   calculatorLinks: [
     { label: 'Iron rate limit', tab: 'hp', toolId: 'hp__iron-rate-limit-max-pressure' },
-    { label: 'Open HP calculators', tab: 'hp' },
+    { label: 'Open HP calculators', tab: 'hp' }
   ],
   keywords: 'iron green hat wing union 1502 602 bleed exclusion zone plug valve check valve',
 };
@@ -367,7 +543,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
   tldr: [
     'Pick iron by rate, pressure, and service. The lowest-rated piece in the line sets the limit.',
     'Put a check valve near the wellhead, with a bleeder between the check and the master valve.',
-    'Pressure-test to the company procedure, never above the lowest-rated component.',
+    'Pressure-test to the company procedure, never above the lowest-rated component.'
   ],
   concepts: [
     'A rule of thumb for steel treating iron is max BPM ≈ 2 × ID × ID. That is about 34 ft/s by the app velocity formula and is meant to limit erosion in abrasive slurry. Company and manufacturer limits govern. This rule does not apply to suction or discharge hoses; hose rates stay at the owner standards.',
@@ -376,7 +552,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
     'Plug valves need the right adjustment and lubrication for the model. A valve that has never leaked can still be washed out inside.',
     'Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure.',
     'Remote-operated valves keep people out of the iron during pumping. If a valve must be operated by hand, follow the exclusion zone.',
-    'Test with the company procedure. Do not use a generic “working pressure plus 1,000 psi” body test as a job instruction.',
+    'Test with the company procedure. Do not use a generic “working pressure plus 1,000 psi” body test as a job instruction.'
   ],
   referenceTables: [
     {
@@ -385,9 +561,9 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       rows: [
         ['2.0 in', '8 BPM', 'about 34.3 ft/s'],
         ['3.0 in', '18 BPM', 'about 34.3 ft/s'],
-        ['4.0 in', '32 BPM', 'about 34.3 ft/s'],
+        ['4.0 in', '32 BPM', 'about 34.3 ft/s']
       ],
-    },
+    }
   ],
   examples: [
     {
@@ -398,7 +574,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       formula: 'Max BPM ≈ 2 × ID × ID. Velocity from F.ironVel.',
       steps: [
         { label: 'Step 1 — Rule of thumb', detail: '2 × 2.0 × 2.0 = 8 BPM.' },
-        { label: 'Step 2 — Velocity', detail: 'F.ironVel(8, 2.0) = 34.31 ft/s.' },
+        { label: 'Step 2 — Velocity', detail: 'F.ironVel(8, 2.0) = 34.31 ft/s.' }
       ],
       answer: '8 BPM on 2.0 in iron is about 34.3 ft/s',
     },
@@ -410,7 +586,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       formula: 'BPM per line = 2 × ID × ID. Lines = ceil(rate ÷ BPM per line).',
       steps: [
         { label: 'Step 1 — Per line', detail: '2 × 2.60 × 2.60 = 13.52 BPM.' },
-        { label: 'Step 2 — Count', detail: '28 ÷ 13.52 = 2.07, so 3 lines.' },
+        { label: 'Step 2 — Count', detail: '28 ÷ 13.52 = 2.07, so 3 lines.' }
       ],
       answer: '3 treating lines',
     },
@@ -422,10 +598,10 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       formula: 'Never exceed the lowest-rated component.',
       steps: [
         { label: 'Step 1 — Find the weak piece', detail: 'The 7,500 psi swivel is the lowest rating.' },
-        { label: 'Step 2 — Limit', detail: 'The test cannot exceed 7,500 psi, and the company procedure still governs.' },
+        { label: 'Step 2 — Limit', detail: 'The test cannot exceed 7,500 psi, and the company procedure still governs.' }
       ],
       answer: 'Do not test above 7,500 psi; follow the company test procedure',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -442,7 +618,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       see: 'Plug valve hard to turn or leaking at the stem',
       cause: 'Dry lubricant, worn inserts, or a packing leak',
       action: 'Take it out of service and repair per the valve procedure. Do not force a frozen valve under pressure.',
-    },
+    }
   ],
   safety: [
     {
@@ -454,7 +630,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       tone: 'amber',
       title: 'Hose rates are separate',
       body: 'The 2 × ID × ID rule is for steel treating iron. Suction and discharge hoses stay on 4" 10/15, 6" 22/30, and 8" 40/55 BPM.',
-    },
+    }
   ],
   sections: [
     {
@@ -599,11 +775,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Iron Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Iron Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "An iron-inspection call names the washed swivel, the valve, or the velocity concern. On the handoff, the next hand hears the lowest rating and any iron taken out of service."
         }
       ]
     },
@@ -613,97 +785,265 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Iron Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Iron Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Test with the company procedure. Do not use a generic “working pressure plus 1,000 psi” body test as a job instruction."
         },
         {
           "type": "p",
-          "text": "A rule of thumb for steel treating iron is max BPM ≈ 2 × ID × ID. That is about 34 ft/s by the app velocity formula and is meant to limit erosion in abrasive slurry. Company and manufacturer limits govern. This rule does not apply to suction or discharge hoses; hose rates stay at the owner standards. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A rule of thumb for steel treating iron is maximum BPM about 2 times ID times ID. That is about 34 ft/s by the app velocity formula and is meant to limit erosion in abrasive slurry."
         },
         {
           "type": "p",
-          "text": "Standard iron is for ordinary frac service. Sour gas and severe acid service need the marked special-service iron. Do not mix the two. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Standard iron is for ordinary frac service. Sour gas and severe acid service need the marked special-service iron. Do not mix the two."
         },
         {
           "type": "p",
-          "text": "Long-sweep swivels erode less than sharp cast turns. Grease swivels with a hand gun; a power greaser can blow the seal. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Long-sweep swivels erode less than sharp cast turns. Grease swivels with a hand gun. A power greaser can blow the seal."
         },
         {
           "type": "p",
-          "text": "Plug valves need the right adjustment and lubrication for the model. A valve that has never leaked can still be washed out inside. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Plug valves need the right adjustment and lubrication for the model. A valve that has never leaked can still be washed out inside."
         },
         {
           "type": "p",
-          "text": "Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure."
         },
         {
           "type": "p",
-          "text": "Remote-operated valves keep people out of the iron during pumping. If a valve must be operated by hand, follow the exclusion zone. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The line is only as strong as its weakest union, swivel, valve, or hose. Never test or pump above that rating."
         },
         {
           "type": "p",
-          "text": "Test with the company procedure. Do not use a generic “working pressure plus 1,000 psi” body test as a job instruction. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Erosion shows up first at turns, restrictions, and partially open valves. Inspect those points after high-sand stages, not only the straight joints."
         },
         {
           "type": "p",
-          "text": "A rule of thumb for steel treating iron is max BPM ≈ 2 × ID × ID. That is about 34 ft/s by the app velocity formula and is meant to limit erosion in abrasive slurry. Company and manufacturer limits govern. This rule does not apply to suction or discharge hoses; hose rates stay at the owner standards. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A larger outside diameter is not proof of a larger inside diameter. Wall thickness and rating change the bore. Confirm ID before you assign a rate."
         },
         {
           "type": "p",
-          "text": "Standard iron is for ordinary frac service. Sour gas and severe acid service need the marked special-service iron. Do not mix the two. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Restraints have to match the iron and the pressure. A strap that is fine for hose is not a treating-iron restraint."
         },
         {
           "type": "p",
-          "text": "Long-sweep swivels erode less than sharp cast turns. Grease swivels with a hand gun; a power greaser can blow the seal. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "During zipper work, one well can be live while the other is being rigged. The exclusion zone covers every live line, not only the well that is pumping."
         },
         {
           "type": "p",
-          "text": "Plug valves need the right adjustment and lubrication for the model. A valve that has never leaked can still be washed out inside. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "If velocity is above the rule of thumb, erosion and pressure drop both rise. Add a line or drop rate. Do not ignore a washed swivel because the stage is almost done."
         },
         {
           "type": "p",
-          "text": "Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure. On iron-experienced, the experienced hand applies that Iron Experienced Hand point before the next ticket line is accepted. On the Iron Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Record which iron was washed, which swivel leaked, and which valve was hard to operate. The next rig-up starts from that list."
+        },
+        {
+          "type": "p",
+          "text": "Eight BPM on 2.0 inch iron is about 34.3 feet per second, which is the rule-of-thumb velocity in this handbook."
+        },
+        {
+          "type": "p",
+          "text": "Maximum BPM is about 2 times ID times ID. That limit is meant to limit erosion in abrasive slurry. Company and manufacturer limits still win."
+        },
+        {
+          "type": "p",
+          "text": "Sour gas and severe acid service need the marked special-service iron. Do not mix standard and special-service iron."
+        },
+        {
+          "type": "p",
+          "text": "Grease swivels with a hand gun. A power greaser can blow the seal."
+        },
+        {
+          "type": "p",
+          "text": "A valve that has never leaked can still be washed out inside."
+        },
+        {
+          "type": "p",
+          "text": "Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure."
+        },
+        {
+          "type": "p",
+          "text": "Never test or pump above the lowest-rated component."
+        },
+        {
+          "type": "p",
+          "text": "Erosion shows up first at turns, restrictions, and partially open valves."
+        },
+        {
+          "type": "p",
+          "text": "Confirm inside diameter before assigning a rate to a larger-looking line."
+        },
+        {
+          "type": "p",
+          "text": "On a zipper pad, the exclusion zone covers every live line."
+        },
+        {
+          "type": "p",
+          "text": "If velocity is above the rule of thumb, add a line or drop rate."
+        },
+        {
+          "type": "p",
+          "text": "Record washed iron, leaking swivels, and hard valves before the next rig-up."
+        },
+        {
+          "type": "p",
+          "text": "Check velocity against the iron rule of thumb before a high-rate stage. About 34 feet per second is the handbook anchor."
+        },
+        {
+          "type": "p",
+          "text": "Use special-service iron when the job is sour or severe acid. Standard iron is not a substitute."
+        },
+        {
+          "type": "p",
+          "text": "Inspect turns and swivels after abrasive stages. Straight joints are not the only wear points."
+        },
+        {
+          "type": "p",
+          "text": "Confirm ID, not just OD, before a line is given a rate."
+        },
+        {
+          "type": "p",
+          "text": "Grease swivels by hand. A power greaser can blow the seal."
+        },
+        {
+          "type": "p",
+          "text": "Put the check valve close to the wellhead and keep the bleeder usable."
+        },
+        {
+          "type": "p",
+          "text": "Do not test above the lowest-rated component."
+        },
+        {
+          "type": "p",
+          "text": "On zipper work, treat the idle well’s iron as live if it is still pressured."
+        },
+        {
+          "type": "p",
+          "text": "Check iron velocity before a high-rate stage."
+        },
+        {
+          "type": "p",
+          "text": "Use marked iron for sour or severe acid service."
+        },
+        {
+          "type": "p",
+          "text": "Inspect turns and swivels after abrasive stages."
+        },
+        {
+          "type": "p",
+          "text": "Confirm inside diameter before assigning rate."
+        },
+        {
+          "type": "p",
+          "text": "Grease swivels with a hand gun."
+        },
+        {
+          "type": "p",
+          "text": "Keep the wellhead bleeder usable."
+        },
+        {
+          "type": "p",
+          "text": "Do not test above the lowest rating."
+        },
+        {
+          "type": "p",
+          "text": "Treat a pressured idle well as live on a zipper pad."
+        },
+        {
+          "type": "p",
+          "text": "Add a line or drop rate if velocity is over the rule of thumb."
+        },
+        {
+          "type": "p",
+          "text": "Before a high-rate stage, check that each iron line is inside the velocity rule of thumb. About 34 feet per second is the handbook anchor, and company limits can be lower."
+        },
+        {
+          "type": "p",
+          "text": "If the job is sour or severe acid, confirm the iron is marked for that service. Standard iron is not a substitute."
+        },
+        {
+          "type": "p",
+          "text": "After an abrasive stage, inspect turns, swivels, and partially open valves. Those points wash before the straight joints do."
+        },
+        {
+          "type": "p",
+          "text": "Confirm inside diameter before a larger-looking line is given a higher rate. Outside diameter is not the bore."
+        },
+        {
+          "type": "p",
+          "text": "On a zipper pad, treat a pressured idle well as live. The exclusion zone covers that iron too."
+        },
+        {
+          "type": "p",
+          "text": "If velocity is over the rule, add a line or drop rate. Do not finish the stage on washed iron because the end is close."
+        },
+        {
+          "type": "p",
+          "text": "Before high rate, check velocity on each line against the rule of thumb and the company limit, whichever is lower."
+        },
+        {
+          "type": "p",
+          "text": "After abrasive sand, inspect swivels and turns before the next stage uses the same iron."
+        },
+        {
+          "type": "p",
+          "text": "If a line is washed or a swivel leaks, take it out of service and write it on the rig-up sheet."
+        },
+        {
+          "type": "p",
+          "text": "On zipper work, confirm the idle well is isolated or treated as live before anyone walks that iron."
+        },
+        {
+          "type": "p",
+          "text": "Check each line against the velocity rule and the company limit before high rate."
+        },
+        {
+          "type": "p",
+          "text": "Inspect swivels and turns after abrasive sand, before the next stage uses the same iron."
+        },
+        {
+          "type": "p",
+          "text": "Take washed or leaking iron out of service and write it on the rig-up sheet."
+        },
+        {
+          "type": "p",
+          "text": "On zipper work, treat a pressured idle well as live before anyone walks that iron."
+        },
+        {
+          "type": "p",
+          "text": "If a line is over the velocity rule or a swivel is washed, add a line, drop rate, or take the iron out of service before the next stage."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Iron handbook?",
-      "answer": "A rule of thumb for steel treating iron is max BPM ≈ 2 × ID × ID. That is about 34 ft/s by the app velocity formula and is meant to limit erosion in abrasive slurry. Company and manufacturer limits govern. This rule does not apply to suction or discharge hoses; hose rates stay at the owner standards."
+      "question": "What rate rule of thumb does this handbook use for steel treating iron, and what velocity is that about?",
+      "answer": "Max BPM is about 2 times ID times ID. That is about 34 ft/s by the app velocity formula, meant to limit erosion in abrasive slurry."
     },
     {
-      "question": "What should the crew remember from point 2 of this Iron handbook?",
-      "answer": "Standard iron is for ordinary frac service. Sour gas and severe acid service need the marked special-service iron. Do not mix the two."
+      "question": "Can standard iron be mixed with sour or severe-acid iron on the same job?",
+      "answer": "No. Sour gas and severe acid service need the marked special-service iron."
     },
     {
-      "question": "What should the crew remember from point 3 of this Iron handbook?",
-      "answer": "Long-sweep swivels erode less than sharp cast turns. Grease swivels with a hand gun; a power greaser can blow the seal."
+      "question": "Why grease a swivel with a hand gun instead of a power greaser?",
+      "answer": "A power greaser can blow the seal. Long-sweep swivels also erode less than sharp cast turns."
     },
     {
-      "question": "What should the crew remember from point 4 of this Iron handbook?",
-      "answer": "Plug valves need the right adjustment and lubrication for the model. A valve that has never leaked can still be washed out inside."
+      "question": "Where should check valves sit, and what is the bleeder between the check and the master valve for?",
+      "answer": "As close to the wellhead as practical. The bleeder lets you relieve trapped pressure."
     },
     {
-      "question": "What should the crew remember from point 5 of this Iron handbook?",
-      "answer": "Check valves belong as close to the wellhead as practical. A bleeder between the check and the master valve lets you relieve trapped pressure."
+      "question": "The wellhead tree is rated lower than the iron. What pressure ceiling governs the test?",
+      "answer": "The lowest-rated component. The line is only as strong as its weakest union, swivel, valve, hose, or tree limit."
     },
     {
-      "question": "What answer does the Iron example Velocity at the 2\" iron rule of thumb produce?",
-      "answer": "8 BPM on 2.0 in iron is about 34.3 ft/s"
+      "question": "What velocity does 8 BPM on 2.0 inch iron produce in the rule-of-thumb example?",
+      "answer": "About 34.3 ft/s."
     }
   ],
   calculatorLinks: [
     { label: 'Iron rate limit', tab: 'hp', toolId: 'hp__iron-rate-limit-max-pressure' },
     { label: 'Fluid velocity', tab: 'math', toolId: 'math__fluid-velocity-in-a-pipe' },
-    { label: 'Open HP calculators', tab: 'hp' },
+    { label: 'Open HP calculators', tab: 'hp' }
   ],
   keywords: 'iron experienced velocity 2 id check valve plug valve pressure test lowest rated',
 };
@@ -722,7 +1062,7 @@ export const IRON_SEASONED: FieldBulletin = {
   tldr: [
     'Layout the manifold so rate stays inside the iron limit and people stay outside the exclusion zone.',
     'Sour and severe-acid service need marked special iron. Standard iron does not belong on those jobs.',
-    'Ball sealers divert only if rate, density, and perforation size let the balls seat and later release.',
+    'Ball sealers divert only if rate, density, and perforation size let the balls seat and later release.'
   ],
   concepts: [
     'Erosion rises quickly once abrasive velocity passes the iron rule of thumb. Large-bore or extra lines keep velocity down on high-rate pads. Zipper and simul-frac layouts add more live iron and more exclusion-zone control.',
@@ -731,7 +1071,7 @@ export const IRON_SEASONED: FieldBulletin = {
     'Ball sealers ride the fluid to the perforations that are taking fluid, seat, and send later fluid elsewhere. If rate is too low, heavy balls fall and light balls float.',
     'A ball injector puts sealers into the line against pressure. Flapper-style checks pass balls more easily than some dart checks. Confirm the check valve will pass the ball size.',
     'After the job, balls may float to surface or fall to the rathole. Catch floating balls before they hit the choke. Do not swab through balls that can stick the tools.',
-    'Remote valves, restraints, and a walked-down manifold matter more as pads add wells and simultaneous operations.',
+    'Remote valves, restraints, and a walked-down manifold matter more as pads add wells and simultaneous operations.'
   ],
   examples: [
     {
@@ -741,7 +1081,7 @@ export const IRON_SEASONED: FieldBulletin = {
       formula: 'Max BPM ≈ 2 × ID × ID. Velocity from F.ironVel.',
       steps: [
         { label: 'Step 1 — Rule of thumb', detail: '2 × 3.0 × 3.0 = 18 BPM.' },
-        { label: 'Step 2 — Velocity', detail: 'F.ironVel(18, 3.0) = 34.31 ft/s.' },
+        { label: 'Step 2 — Velocity', detail: 'F.ironVel(18, 3.0) = 34.31 ft/s.' }
       ],
       answer: '18 BPM on 3.0 in iron is about 34.3 ft/s',
     },
@@ -753,7 +1093,7 @@ export const IRON_SEASONED: FieldBulletin = {
       formula: 'Lines per well = ceil(well rate ÷ 18). Total lines = twice that count.',
       steps: [
         { label: 'Step 1 — Per well', detail: '40 ÷ 18 = 2.22, so 3 lines per well.' },
-        { label: 'Step 2 — Pad', detail: '3 + 3 = 6 lines, unless a larger ID line is used and still stays inside its own limit.' },
+        { label: 'Step 2 — Pad', detail: '3 + 3 = 6 lines, unless a larger ID line is used and still stays inside its own limit.' }
       ],
       answer: '3 lines per well, 6 lines on the pad, at this ID and rate',
     },
@@ -765,10 +1105,10 @@ export const IRON_SEASONED: FieldBulletin = {
       formula: 'Ball density (lb/gal) = SG × 8.33. Compare with fluid density.',
       steps: [
         { label: 'Step 1 — Ball density', detail: '1.20 × 8.33 = 10.00 lb/gal.' },
-        { label: 'Step 2 — Compare', detail: '10.00 > 8.60, so the balls sink when flow stops.' },
+        { label: 'Step 2 — Compare', detail: '10.00 > 8.60, so the balls sink when flow stops.' }
       ],
       answer: 'Balls are heavier than the fluid and will fall when pumping stops',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -785,7 +1125,7 @@ export const IRON_SEASONED: FieldBulletin = {
       see: 'Standard iron on a sour well',
       cause: 'The manifold was left from a sweet job',
       action: 'Stop and swap to marked sour-service iron before pumping.',
-    },
+    }
   ],
   safety: [
     {
@@ -797,7 +1137,7 @@ export const IRON_SEASONED: FieldBulletin = {
       tone: 'amber',
       title: 'Balls in the flowback',
       body: 'Catch floating ball sealers before the choke. A ball in a choke or a swab cup is a stuck-tool and pressure problem.',
-    },
+    }
   ],
   sections: [
     {
@@ -825,10 +1165,6 @@ export const IRON_SEASONED: FieldBulletin = {
         {
           "type": "p",
           "text": "Worked example, Velocity on 3\" iron at the rule-of-thumb rate. A 3.0 in ID line is planned at 18 BPM. Confirm the rule of thumb and the velocity."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Max BPM ≈ 2 × ID × ID. Velocity from F.ironVel."
         },
         {
           "type": "p",
@@ -942,11 +1278,7 @@ export const IRON_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Iron Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Iron Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A manifold call names which well is live, which valves isolate it, and the rate on each line. On the handoff, the next hand hears zipper or simul-frac status and any iron inspection due."
         }
       ]
     },
@@ -956,93 +1288,249 @@ export const IRON_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Iron Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Iron Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Remote valves, restraints, and a walked-down manifold matter more as pads add wells and simultaneous operations."
         },
         {
           "type": "p",
-          "text": "Erosion rises quickly once abrasive velocity passes the iron rule of thumb. Large-bore or extra lines keep velocity down on high-rate pads. Zipper and simul-frac layouts add more live iron and more exclusion-zone control. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Erosion rises quickly once abrasive velocity passes the iron rule of thumb. Large-bore or extra lines keep velocity down on high-rate pads. Zipper and simul-frac layouts add more live iron."
         },
         {
           "type": "p",
-          "text": "A single large line can replace several smaller lines only if its ID, rating, and restraints match the rate and pressure. Do not assume a larger OD is a larger ID. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A single large line can replace several smaller lines only if its ID, rating, and restraints match the rate and pressure. Do not assume a larger OD is a larger ID."
         },
         {
           "type": "p",
-          "text": "Sour service iron is marked for H2S. Severe acid service, especially hot or poorly inhibited acid, needs acid-rated iron. Standard iron on those jobs is a corrosion and leak risk. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Sour service iron is marked for H2S. Severe acid service needs acid-rated iron. Standard iron on those jobs is a corrosion and leak risk."
         },
         {
           "type": "p",
-          "text": "Ball sealers ride the fluid to the perforations that are taking fluid, seat, and send later fluid elsewhere. If rate is too low, heavy balls fall and light balls float. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Ball sealers ride the fluid to the perforations that are taking fluid, seat, and send later fluid elsewhere. If rate is too low, heavy balls fall and light balls float."
         },
         {
           "type": "p",
-          "text": "A ball injector puts sealers into the line against pressure. Flapper-style checks pass balls more easily than some dart checks. Confirm the check valve will pass the ball size. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A ball injector puts sealers into the line against pressure. Flapper-style checks pass balls more easily than some dart checks. Confirm the check valve will pass the ball size."
         },
         {
           "type": "p",
-          "text": "After the job, balls may float to surface or fall to the rathole. Catch floating balls before they hit the choke. Do not swab through balls that can stick the tools. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Simul-frac means two wells are pumped at the same time. Zipper alternates stages. The iron, the exclusion zones, and the radio calls are different for those two layouts."
         },
         {
           "type": "p",
-          "text": "Remote valves, restraints, and a walked-down manifold matter more as pads add wells and simultaneous operations. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Eighty barrels a minute split across two wells at the same time is simul-frac, not zipper. Each well’s iron still has to carry its share of the rate without exceeding velocity and rating."
         },
         {
           "type": "p",
-          "text": "Erosion rises quickly once abrasive velocity passes the iron rule of thumb. Large-bore or extra lines keep velocity down on high-rate pads. Zipper and simul-frac layouts add more live iron and more exclusion-zone control. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Limited-entry perforating and ball diversion both try to spread fluid. They do not replace iron that is washed out or a check valve that will not pass the ball."
         },
         {
           "type": "p",
-          "text": "A single large line can replace several smaller lines only if its ID, rating, and restraints match the rate and pressure. Do not assume a larger OD is a larger ID. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "On a multi-well pad, a leak or a failed restraint on one well’s iron can stop both wells. The manifold layout has to show which valves isolate which well."
         },
         {
           "type": "p",
-          "text": "Sour service iron is marked for H2S. Severe acid service, especially hot or poorly inhibited acid, needs acid-rated iron. Standard iron on those jobs is a corrosion and leak risk. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Simultaneous operations need radio discipline. A valve change on a live well is called before it is made."
         },
         {
           "type": "p",
-          "text": "Ball sealers ride the fluid to the perforations that are taking fluid, seat, and send later fluid elsewhere. If rate is too low, heavy balls fall and light balls float. On iron-seasoned, the seasoned hand applies that Iron Seasoned Hand point before the next ticket line is accepted. On the Iron Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "After a high-rate, high-sand stage, inspect turns and swivels before the next well is pumped through the same iron. Wash that was acceptable at the end of one stage can fail the next test."
+        },
+        {
+          "type": "p",
+          "text": "The pressure ceiling is still the lowest-rated component, including casing and tree limits. A manifold upgrade does not raise a tree rating."
+        },
+        {
+          "type": "p",
+          "text": "Eighteen BPM on 3.0 inch iron is about 34.3 feet per second. The same velocity rule applies as the bore grows, and the rate limit rises with ID squared."
+        },
+        {
+          "type": "p",
+          "text": "Zipper and simul-frac layouts add more live iron. Large-bore or extra lines keep velocity down on high-rate pads."
+        },
+        {
+          "type": "p",
+          "text": "Do not assume a larger outside diameter is a larger inside diameter."
+        },
+        {
+          "type": "p",
+          "text": "Sour service iron is marked for H2S. Severe acid service needs acid-rated iron."
+        },
+        {
+          "type": "p",
+          "text": "If ball-sealer rate is too low, heavy balls fall and light balls float."
+        },
+        {
+          "type": "p",
+          "text": "Confirm the check valve will pass the ball size. Flapper-style checks pass balls more easily than some dart checks."
+        },
+        {
+          "type": "p",
+          "text": "Eighty barrels a minute split across two wells at the same time is simul-frac. Zipper alternates stages."
+        },
+        {
+          "type": "p",
+          "text": "Each well’s iron still has to carry its share of the rate without exceeding velocity and rating."
+        },
+        {
+          "type": "p",
+          "text": "A leak or a failed restraint on one well’s iron can stop both wells on a multi-well pad."
+        },
+        {
+          "type": "p",
+          "text": "A valve change on a live well is called on the radio before it is made."
+        },
+        {
+          "type": "p",
+          "text": "Inspect turns and swivels after a high-sand stage before the same iron is used again."
+        },
+        {
+          "type": "p",
+          "text": "A manifold upgrade does not raise a tree rating. The lowest-rated component still sets the ceiling."
+        },
+        {
+          "type": "p",
+          "text": "Lay out simul-frac iron so each well can be isolated. A shared line with no isolation plan is a shutdown problem."
+        },
+        {
+          "type": "p",
+          "text": "Split rate across lines so no line exceeds the velocity rule or the rating."
+        },
+        {
+          "type": "p",
+          "text": "Confirm ball size against every check valve in the path before sealers are pumped."
+        },
+        {
+          "type": "p",
+          "text": "Low rate can drop heavy balls and float light balls. Diversion needs the design rate."
+        },
+        {
+          "type": "p",
+          "text": "Inspect shared iron between wells. Wash from the first well is already in the line for the second."
+        },
+        {
+          "type": "p",
+          "text": "Radio every live-valve change. Simultaneous operations fail when two crews move iron without a call."
+        },
+        {
+          "type": "p",
+          "text": "A larger OD line still needs its ID, rating, and restraints checked."
+        },
+        {
+          "type": "p",
+          "text": "The tree and casing limits still cap the manifold, even after an iron upgrade."
+        },
+        {
+          "type": "p",
+          "text": "Give each simul-frac well an isolation plan."
+        },
+        {
+          "type": "p",
+          "text": "Split rate so no line exceeds velocity or rating."
+        },
+        {
+          "type": "p",
+          "text": "Check every check valve for ball passage before sealers are pumped."
+        },
+        {
+          "type": "p",
+          "text": "Hold the design rate so balls can seat."
+        },
+        {
+          "type": "p",
+          "text": "Inspect shared iron between wells."
+        },
+        {
+          "type": "p",
+          "text": "Call every live-valve change on the radio."
+        },
+        {
+          "type": "p",
+          "text": "Check ID, rating, and restraints on a larger line."
+        },
+        {
+          "type": "p",
+          "text": "Before simul-frac, write how each well is isolated. A shared line with no isolation plan turns one leak into a two-well shutdown."
+        },
+        {
+          "type": "p",
+          "text": "Split the rate so no line exceeds its velocity rule or its pressure rating. The pad rate is not the rate on every joint."
+        },
+        {
+          "type": "p",
+          "text": "Before ball sealers are pumped, confirm every check valve in the path will pass that ball size."
+        },
+        {
+          "type": "p",
+          "text": "Hold the design rate while balls are pumped. Low rate lets heavy balls fall and light balls float."
+        },
+        {
+          "type": "p",
+          "text": "Between wells, inspect shared iron. Wash from the first well is already in the line when the second well starts."
+        },
+        {
+          "type": "p",
+          "text": "Call every live-valve change on the radio. Simultaneous operations fail when two crews move iron without a call."
+        },
+        {
+          "type": "p",
+          "text": "Before simul-frac, confirm each well can be isolated and that the split rate keeps every line inside velocity and rating."
+        },
+        {
+          "type": "p",
+          "text": "After the first well, inspect shared iron before the second well is pumped through it."
+        },
+        {
+          "type": "p",
+          "text": "Write ball size and check-valve passage on the diversion plan before sealers are loaded."
+        },
+        {
+          "type": "p",
+          "text": "Confirm each simul-frac well can be isolated and that the split rate keeps every line inside velocity and rating."
+        },
+        {
+          "type": "p",
+          "text": "Inspect shared iron after the first well, before the second well is pumped through it."
+        },
+        {
+          "type": "p",
+          "text": "Write ball size and check-valve passage on the diversion plan before sealers are loaded."
+        },
+        {
+          "type": "p",
+          "text": "Simul-frac does not start until each well can be isolated and the split rate keeps every line inside its velocity and pressure limits."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Iron handbook?",
-      "answer": "Erosion rises quickly once abrasive velocity passes the iron rule of thumb. Large-bore or extra lines keep velocity down on high-rate pads. Zipper and simul-frac layouts add more live iron and more exclusion-zone control."
+      "question": "Zipper and simul-frac pads add more lines. What happens to erosion once abrasive velocity passes the iron rule of thumb?",
+      "answer": "Erosion rises quickly. Large-bore or extra lines keep velocity down on high-rate pads."
     },
     {
-      "question": "What should the crew remember from point 2 of this Iron handbook?",
-      "answer": "A single large line can replace several smaller lines only if its ID, rating, and restraints match the rate and pressure. Do not assume a larger OD is a larger ID."
+      "question": "A larger outside diameter is on the rack. Can you assume it has a larger inside diameter?",
+      "answer": "No. A single large line can replace smaller lines only if its ID, rating, and restraints match the rate and pressure."
     },
     {
-      "question": "What should the crew remember from point 3 of this Iron handbook?",
-      "answer": "Sour service iron is marked for H2S. Severe acid service, especially hot or poorly inhibited acid, needs acid-rated iron. Standard iron on those jobs is a corrosion and leak risk."
+      "question": "When do ball sealers fail to divert?",
+      "answer": "If rate is too low, heavy balls fall and light balls float. The balls have to reach the perforations that are taking fluid."
     },
     {
-      "question": "What should the crew remember from point 4 of this Iron handbook?",
-      "answer": "Ball sealers ride the fluid to the perforations that are taking fluid, seat, and send later fluid elsewhere. If rate is too low, heavy balls fall and light balls float."
+      "question": "What should you confirm before pumping balls through a check valve?",
+      "answer": "That the check will pass the ball size. Flapper-style checks pass balls more easily than some dart checks."
     },
     {
-      "question": "What should the crew remember from point 5 of this Iron handbook?",
-      "answer": "A ball injector puts sealers into the line against pressure. Flapper-style checks pass balls more easily than some dart checks. Confirm the check valve will pass the ball size."
+      "question": "On a simul-frac pad, what has to cover every live line?",
+      "answer": "Exclusion zones, restraints, and radio discipline. One well can be pumping while the other is being rigged."
     },
     {
-      "question": "What answer does the Iron example Velocity on 3\" iron at the rule-of-thumb rate produce?",
-      "answer": "18 BPM on 3.0 in iron is about 34.3 ft/s"
+      "question": "What velocity does 18 BPM on 3.0 inch iron produce?",
+      "answer": "About 34.3 ft/s."
     }
   ],
   calculatorLinks: [
     { label: 'Iron rate limit', tab: 'hp', toolId: 'hp__iron-rate-limit-max-pressure' },
     { label: 'Fluid velocity', tab: 'math', toolId: 'math__fluid-velocity-in-a-pipe' },
-    { label: 'Open HP calculators', tab: 'hp' },
+    { label: 'Open HP calculators', tab: 'hp' }
   ],
   keywords:
     'iron seasoned zipper simul-frac sour acid ball sealer diversion manifold erosion large bore',

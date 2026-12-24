@@ -48,7 +48,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Chem',
     title: 'Chemical Dosing, Tank/Tote Strapping & Acid Safety',
     subtitle: 'Strap-to-gallons, GPT ↔ GPM, variance, tote swaps, and HCl mass-balance dilution',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -84,7 +84,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender',
     title: 'Blender Ops, Timed Bucket Tests & Suction Management',
     subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -192,7 +192,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Field Calc',
     title: 'Field Calculations for Experienced Hands',
     subtitle: 'Pipe time, slurry density, hydraulic horsepower, and rate from available HHP',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#1e40af',
     accentSoft: '#dbeafe',
     tldr: [
@@ -210,7 +210,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Field Calc',
     title: 'Job-Design Calculations for Seasoned Hands',
     subtitle: 'BHTP, friction, slurry hydrostatic, and ISIP after a density change',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#1e40af',
     accentSoft: '#dbeafe',
     tldr: [
@@ -228,7 +228,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender Aux',
     title: 'Blender and Auxiliary Equipment for New Hands',
     subtitle: 'What the blender, hoses, screws, and meters do, and when to stop and call',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -264,7 +264,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender Aux',
     title: 'Blender Hydraulics and Manifold Behavior',
     subtitle: 'Parallel and series centrifugals, water hammer, slurry head, and meter diagnosis',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -300,7 +300,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Running High-Pressure Pumps',
     subtitle: 'Rod load, fluid-end limits, gears, suction, and deck inspection',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -318,7 +318,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Pump Horsepower, Gears, and Plunger Tradeoffs',
     subtitle: 'HHP versus rate and pressure, plunger size, and fleet power choices',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -336,7 +336,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Acid and Chemical Stimulation for New Hands',
     subtitle: 'What the acids do, how to stay out of them, and when to stop',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -354,7 +354,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Running Acid Jobs',
     subtitle: 'Matrix versus fracture acid, spotting math, scale types, and mix QC',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -462,7 +462,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Iron',
     title: 'Rigging and Inspecting Treating Iron',
     subtitle: 'Rate and pressure selection, check valves, plug valves, and the test sequence',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#0f4c5c',
     accentSoft: '#cffafe',
     tldr: [
@@ -534,7 +534,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Frac Fluids',
     title: 'Fluid System Selection',
     subtitle: 'Temperature, pH, breaker loading, fluid loss, compatibility, and residue',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#3730a3',
     accentSoft: '#e0e7ff',
     tldr: [
@@ -552,7 +552,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'N2 / CO2',
     title: 'Nitrogen, CO2, and Foam for New Hands',
     subtitle: 'What the gases are, cryogenic burns, and why you never trap the liquid',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#155e75',
     accentSoft: '#cffafe',
     tldr: [
@@ -570,7 +570,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'N2 / CO2',
     title: 'Pumping Nitrogen, CO2, and Foam',
     subtitle: 'Foam quality, gas rates, cooldown, and flowback rules',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#155e75',
     accentSoft: '#cffafe',
     tldr: [
@@ -606,7 +606,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Running the Job for New Hands',
     subtitle: 'What happens from rig-up to rig-down, and when to stop and call',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -624,7 +624,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Executing the Frac Job',
     subtitle: 'Pre-job checks, prime and flush, pressure test, pumping, flush, and post-job review',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -642,7 +642,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Job Control, Shutdowns, and Review',
     subtitle: 'Kickout and pop-off logic, screen-out response, zipper timing, and the post-job chart',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -680,7 +680,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Completions',
     title: 'Perforating, Completions, and Sand Control',
     subtitle: 'Limited entry, plug-and-perf, perforation erosion, casing limits, and gravel or frac packs',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#3f3f46',
     accentSoft: '#f4f4f5',
     tldr: [

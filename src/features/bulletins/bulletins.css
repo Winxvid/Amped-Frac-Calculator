@@ -219,18 +219,21 @@
   padding: 16px;
   margin-bottom: 12px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--bulletin-accent-soft, var(--card));
+}
+.bulletin-hero .bulletin-banner-kicker,
+.bulletin-hero h2 {
+  color: var(--bulletin-accent, var(--title-color));
 }
 .bulletin-hero h2 {
   margin: 8px 0 6px;
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: clamp(20px, 5vw, 26px);
   line-height: 1.2;
-  color: var(--title-color);
 }
 .bulletin-hero p {
   margin: 0;
-  color: var(--text2);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -240,6 +243,7 @@
   border-radius: 16px;
   padding: 14px;
   margin-bottom: 12px;
+  scroll-margin-top: 76px;
 }
 .bulletin-tldr h3,
 .bulletin-block h3 {
@@ -247,7 +251,7 @@
   font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--label-color);
+  color: var(--text);
 }
 .bulletin-tldr ul,
 .bulletin-concepts {
@@ -267,6 +271,7 @@
   border-radius: 16px;
   margin-bottom: 10px;
   overflow: hidden;
+  scroll-margin-top: 76px;
 }
 .bulletin-fold > summary {
   list-style: none;
@@ -411,8 +416,11 @@
 }
 .bulletin-contents-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
 }
 .bulletin-contents-btn,
 .bulletin-top-btn {
@@ -426,6 +434,10 @@
   font-weight: 700;
   font-size: 13px;
   cursor: pointer;
+}
+.bulletin-contents-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .bulletin-self-check {
   border: 1px solid var(--border);
@@ -484,13 +496,22 @@
   white-space: nowrap;
 }
 .bulletin-table-block .tbl th {
-  color: var(--text2);
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0.03em;
 }
 html[data-theme='dark'] .bulletin-callout {
   color: var(--text);
 }
+html[data-theme='dark'] .bulletin-hero {
+  background: color-mix(in srgb, var(--bulletin-accent) 22%, var(--card));
+}
+html[data-theme='dark'] .bulletin-hero .bulletin-banner-kicker,
+html[data-theme='dark'] .bulletin-hero h2 {
+  color: color-mix(in srgb, var(--bulletin-accent) 42%, #ffffff);
+}
 html[data-theme='dark'] .bulletin-hero p {
-  color: #1c1c1e;
+  color: var(--text);
 }
 
 .bulletin-level-row {

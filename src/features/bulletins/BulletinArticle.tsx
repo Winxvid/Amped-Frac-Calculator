@@ -122,14 +122,48 @@ export function BulletinArticle({
 
       <header
         className="bulletin-hero"
-        style={{ borderColor: bulletin.accent, background: bulletin.accentSoft }}
+        style={{
+          borderColor: bulletin.accent,
+          ['--bulletin-accent' as string]: bulletin.accent,
+          ['--bulletin-accent-soft' as string]: bulletin.accentSoft,
+        }}
       >
-        <span className="bulletin-banner-kicker" style={{ color: bulletin.accent }}>
-          {bulletin.sectionLabel} Bulletin
-        </span>
-        <h2 style={{ color: bulletin.accent }}>{bulletin.title}</h2>
-        <p style={{ color: '#1C1C1E' }}>{bulletin.subtitle}</p>
+        <span className="bulletin-banner-kicker">{bulletin.sectionLabel} Bulletin</span>
+        <h2>{bulletin.title}</h2>
+        <p>{bulletin.subtitle}</p>
       </header>
+
+      <section className="bulletin-tldr" id="bulletin-tldr">
+        <h3>Quick Summary (TL;DR)</h3>
+        <ul>
+          {bulletin.tldr.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
+
+      <details className="bulletin-fold" open id="bulletin-safety">
+        <summary>Safety &amp; Common Mistakes</summary>
+        <div className="bulletin-fold-body">
+          {bulletin.safety.map((note) => (
+            <div key={note.title} className={`bulletin-callout ${note.tone}`}>
+              <strong>{note.title}</strong>
+              {note.body}
+            </div>
+          ))}
+        </div>
+      </details>
+
+      <nav className="bulletin-contents" aria-label="Bulletin contents">
+        <div className="bulletin-contents-title">Contents</div>
+        <div className="bulletin-contents-row">
+          {contents.map((item) => (
+            <button key={item.id} type="button" className="bulletin-contents-btn" onClick={() => jump(item.id)}>
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       {orderedSiblings.length > 0 ? (
         <div className="bulletin-cross-level">
@@ -157,38 +191,6 @@ export function BulletinArticle({
           </div>
         </div>
       ) : null}
-
-      <nav className="bulletin-contents" aria-label="Bulletin contents">
-        <div className="bulletin-contents-title">Contents</div>
-        <div className="bulletin-contents-row">
-          {contents.map((item) => (
-            <button key={item.id} type="button" className="bulletin-contents-btn" onClick={() => jump(item.id)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </nav>
-
-      <section className="bulletin-tldr" id="bulletin-tldr">
-        <h3>Quick Summary (TL;DR)</h3>
-        <ul>
-          {bulletin.tldr.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </section>
-
-      <details className="bulletin-fold" open id="bulletin-safety">
-        <summary>Safety &amp; Common Mistakes</summary>
-        <div className="bulletin-fold-body">
-          {bulletin.safety.map((note) => (
-            <div key={note.title} className={`bulletin-callout ${note.tone}`}>
-              <strong>{note.title}</strong>
-              {note.body}
-            </div>
-          ))}
-        </div>
-      </details>
 
       {bulletin.sections?.map((section) => (
         <details key={section.id} className="bulletin-fold" open id={section.id}>

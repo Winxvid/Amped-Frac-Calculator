@@ -14,7 +14,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
   tldr: [
     'Net pressure is bottom-hole pressure minus closure stress. Rising net pressure at a steady rate generally means contained height and fracture extension. A steep rise can mean packing or screen-out. Flat or falling net pressure can mean height growth.',
     'ISIP is the surface pressure right after the pumps stop. Correct it for hydrostatic head before you compare stages.',
-    'A step-down test separates perforation friction from near-wellbore friction. A DFIT or mini-frac is a diagnostic pump, not the main stage.',
+    'A step-down test separates perforation friction from near-wellbore friction. A DFIT or mini-frac is a diagnostic pump, not the main stage.'
   ],
   concepts: [
     'The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture.',
@@ -24,7 +24,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
     'Near-wellbore friction is extra pressure lost getting from the casing into the fracture: perforation friction plus tortuosity. A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly. The treater uses that split.',
     'A mini-frac or DFIT pumps a small volume, then shuts in and watches the falloff. Instantaneous shut-in pressure is picked after friction dies, not at the last pumping spike. Closure in tight rock can take hours. Do not call closure from the first bend in the chart.',
     'Screen-out: treating pressure climbs fast and rate falls because sand has bridged in the fracture or at the perforations. Stop sand and follow the shutdown. Do not chase rate.',
-    'Height growth shows up when net pressure stops climbing and the fracture breaks into a lower-stress layer. On a multi-well pad, a frac hit is a pressure jump on an offset well. Tell the treater. Do not ignore an offset gauge.',
+    'Height growth shows up when net pressure stops climbing and the fracture breaks into a lower-stress layer. On a multi-well pad, a frac hit is a pressure jump on an offset well. Tell the treater. Do not ignore an offset gauge.'
   ],
   examples: [
     {
@@ -35,7 +35,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       formula: 'Hydrostatic = density × TVD × 0.05195. Net pressure = ISIP + hydrostatic − closure.',
       steps: [
         { label: 'Step 1 — Hydrostatic', detail: '8.50 × 7,900 × 0.05195 = 3,488.4425 psi.' },
-        { label: 'Step 2 — Net pressure', detail: '2,180 + 3,488.4425 − 4,650 = 1,018.4425 psi.' },
+        { label: 'Step 2 — Net pressure', detail: '2,180 + 3,488.4425 − 4,650 = 1,018.4425 psi.' }
       ],
       answer: 'About 3,488 psi hydrostatic; about 1,018 psi net pressure',
     },
@@ -46,7 +46,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       formula: 'Frac gradient = ISIP ÷ TVD + 0.433',
       steps: [
         { label: 'Step 1 — Divide', detail: '2,180 ÷ 7,900 = 0.2759 psi/ft.' },
-        { label: 'Step 2 — Add the water gradient', detail: '0.2759 + 0.433 = 0.7089 psi/ft.' },
+        { label: 'Step 2 — Add the water gradient', detail: '0.2759 + 0.433 = 0.7089 psi/ft.' }
       ],
       answer: 'About 0.709 psi/ft',
     },
@@ -59,10 +59,10 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       steps: [
         { label: 'Step 1 — At 80 BPM', detail: '0.075 × 80² = 0.075 × 6,400 = 480 psi.' },
         { label: 'Step 2 — At 40 BPM', detail: '0.075 × 40² = 0.075 × 1,600 = 120 psi.' },
-        { label: 'Step 3 — Compare', detail: 'Halving the rate cuts this perforation term to one-fourth, from 480 psi to 120 psi.' },
+        { label: 'Step 3 — Compare', detail: 'Halving the rate cuts this perforation term to one-fourth, from 480 psi to 120 psi.' }
       ],
       answer: '480 psi at 80 BPM; 120 psi at 40 BPM',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -79,7 +79,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       see: 'Offset wellhead pressure rises during the stage',
       cause: 'Frac hit or pressure communication on the pad',
       action: 'Report it. Follow the pad procedure for rate, diverter, or shutdown.',
-    },
+    }
   ],
   safety: [
     {
@@ -91,7 +91,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       tone: 'amber',
       title: 'Do not pick closure from the first pressure drop',
       body: 'Near-wellbore friction and a slow falloff can fake a closure pick. The DFIT interpretation belongs to the person assigned to read it.',
-    },
+    }
   ],
   sections: [
     {
@@ -272,11 +272,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Frac Diagnostics Seasoned Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Frac Diagnostics Seasoned Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A diagnostics call names ISIP, net-pressure trend, and any offset-well jump. On the handoff, the next hand hears closure assumption, density, and whether the chart looks like extension, height growth, or packing."
         }
       ]
     },
@@ -284,14 +280,6 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
       "id": "frac-diagnostics-seasoned-s8",
       "heading": "Common mistakes",
       "blocks": [
-        {
-          "type": "p",
-          "text": "A common miss is fixing the symptom. On the Frac Diagnostics Seasoned Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Frac Diagnostics Seasoned Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
         {
           "type": "p",
           "text": "Screen-out: treating pressure climbs fast and rate falls because sand has bridged in the fracture or at the perforations. Stop sand and follow the shutdown. Do not chase rate."
@@ -302,41 +290,69 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture. On frac-diagnostics-seasoned, the seasoned hand applies that Frac Diagnostics Seasoned Hand point before the next ticket line is accepted. On the Frac Diagnostics Seasoned Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A T-shaped fracture can form if net pressure plus the minimum stress exceeds the overburden and a vertical fracture turns into a horizontal branch. That branch is narrow. Leakoff rises, slurry can dehydrate, and a screen-out becomes more likely."
+        },
+        {
+          "type": "p",
+          "text": "Pad leakoff is why the first sand must not arrive before the fracture has width. If the pad is short, the slurry dehydrates near the well and the chart turns up hard."
+        },
+        {
+          "type": "p",
+          "text": "A choked fracture is a restriction near the well, often a poor connection between the perforations and the fracture. Surface pressure can look high while the fracture is not taking the design rate."
+        },
+        {
+          "type": "p",
+          "text": "Face damage is residue or crushed rock on the fracture face that adds a pressure drop after the job. A long fracture can still produce poorly if the face is plugged."
+        },
+        {
+          "type": "p",
+          "text": "Older vertical-well net-pressure plots still teach the physics. Multi-stage horizontals add cluster efficiency, frac hits, and zipper or simul-frac timing on top of that physics."
+        },
+        {
+          "type": "p",
+          "text": "The net-pressure example uses 8.50 lb/gal fluid at 7,900 feet, ISIP 2,180 psi, and closure 4,650 psi. Hydrostatic is about 3,488 psi and net pressure is about 1,018 psi."
+        },
+        {
+          "type": "p",
+          "text": "Breakdown is the peak when the rock first splits. Closure is read later from a shut-in falloff. They are not the same number."
+        },
+        {
+          "type": "p",
+          "text": "A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Frac Diagnostics handbook?",
-      "answer": "The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture."
+      "question": "Which stress does a hydraulic fracture open against, and what fracture direction does that usually make on land wells?",
+      "answer": "The smallest of the three stresses. The fracture grows in the plane perpendicular to that stress, which on most land wells is a vertical fracture."
     },
     {
-      "question": "What should the crew remember from point 2 of this Frac Diagnostics handbook?",
-      "answer": "Closure stress is the pressure where the fracture faces come back together. It is not the same as breakdown pressure. Breakdown is the peak when the rock first splits. Closure is read later, from a shut-in falloff."
+      "question": "Is breakdown pressure the same as closure stress?",
+      "answer": "No. Breakdown is the peak when the rock first splits. Closure is the later pressure where the faces come back together, read from a shut-in falloff."
     },
     {
-      "question": "What should the crew remember from point 3 of this Frac Diagnostics handbook?",
-      "answer": "Fracture gradient on this app is ISIP ÷ TVD + 0.433 psi/ft. That shortcut assumes about 8.33 lb/gal fluid. If the well is full of a different density, use the density that is actually in the hole."
+      "question": "Net pressure is climbing slowly at a steady rate. What does that usually mean, and what does a flat or falling net pressure suggest?",
+      "answer": "A slow climb usually means contained height and fracture extension. Flat or falling net pressure can mean height growth. A steep climb can mean packing or screen-out."
     },
     {
-      "question": "What should the crew remember from point 4 of this Frac Diagnostics handbook?",
-      "answer": "Net pressure = ISIP + hydrostatic − closure, using the same 0.05195 constant as the Wellbore calculators. Net pressure makes width. If net pressure climbs steadily while rate is steady, height is usually contained and the fracture is extending. A steep climb can mean packing or screen-out. Flat or falling net pressure can mean height growth."
+      "question": "Surface pressure is high, but the fracture is not taking the design rate. What near-well problem can do that?",
+      "answer": "A choked fracture, often a poor connection between the perforations and the fracture. A step-down test helps separate that loss from pipe friction. Face damage can also leave a long fracture producing poorly."
     },
     {
-      "question": "What should the crew remember from point 5 of this Frac Diagnostics handbook?",
-      "answer": "Near-wellbore friction is extra pressure lost getting from the casing into the fracture: perforation friction plus tortuosity. A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly. The treater uses that split."
+      "question": "An offset well takes a pressure jump during the stage. What do you do?",
+      "answer": "Tell the treater. An offset well that takes a hit can become live. Follow the pad SOP and stay out of the iron if pressure climbs on the treating well."
     },
     {
-      "question": "What answer does the Frac Diagnostics example Net pressure from ISIP, density, and closure produce?",
-      "answer": "About 3,488 psi hydrostatic; about 1,018 psi net pressure"
+      "question": "What hydrostatic and net pressure does the ISIP example produce?",
+      "answer": "About 3,488 psi hydrostatic and about 1,018 psi net pressure."
     }
   ],
   calculatorLinks: [
     { label: 'Frac gradient', tab: 'wellbore', toolId: 'wellbore__frac-gradient-related' },
     { label: 'Bottom hole pressure', tab: 'wellbore', toolId: 'wellbore__bottom-hole-pressure-bhp' },
-    { label: 'Friction breakdown', tab: 'wellbore', toolId: 'wellbore__friction-loss-breakdown-pipe-friction-solver' },
+    { label: 'Friction breakdown', tab: 'wellbore', toolId: 'wellbore__friction-loss-breakdown-pipe-friction-solver' }
   ],
   keywords:
     'frac diagnostics seasoned net pressure closure isip dfit mini-frac step-down screenout frac hit height growth',

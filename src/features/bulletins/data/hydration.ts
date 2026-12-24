@@ -14,7 +14,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
   tldr: [
     'Rules of Four: PPT = LGA GPT × 4, and lb system ≈ viscosity (cP) + 4.',
     'LGA GPM = clean BPM × 0.042 × LGA setpoint. Guar auger RPM = (BPM × 0.042 × PPT) ÷ PPR.',
-    'Residence time (min) = working tub volume ÷ clean rate. A short tub at high rate never fully hydrates.',
+    'Residence time (min) = working tub volume ÷ clean rate. A short tub at high rate never fully hydrates.'
   ],
   concepts: [
     'Liquid gel additive (LGA) carries about 4 lb of guar per gallon. That is the Rules of Four: a 6.0 GPT LGA setpoint is a 24 PPT (24 lb/1,000 gal) system.',
@@ -22,7 +22,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
     'Dry gel pounds to pre-gel a tub = tub barrels × 0.042 × PPT. LGA gallons for the same job = dry pounds ÷ 4.',
     'Hydration time in minutes = working tub volume ÷ clean rate. Working volume = tub capacity × level %. At 65 BPM a 170 bbl tub turns over in about 2.6 minutes.',
     'To raise tub viscosity, gel needed (lb) ≈ tub bbl × 0.042 × (target cP − current cP), using the same +4 / −4 rule of thumb.',
-    'A 750-gal gel tote straps at 12.33 gal/in. Mid-stage swaps use the same two-tote arithmetic as chemical totes.',
+    'A 750-gal gel tote straps at 12.33 gal/in. Mid-stage swaps use the same two-tote arithmetic as chemical totes.'
   ],
   examples: [
     {
@@ -34,7 +34,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       steps: [
         { label: 'Step 1 — PPT from LGA', detail: '6.0 GPT × 4 = 24 PPT.' },
         { label: 'Step 2 — Lb system from viscosity', detail: '18 cP + 4 = 22 lb system.' },
-        { label: 'Step 3 — LGA for a 16 lb system', detail: '16 ÷ 4 = 4.0 GPT LGA.' },
+        { label: 'Step 3 — LGA for a 16 lb system', detail: '16 ÷ 4 = 4.0 GPT LGA.' }
       ],
       answer: '6.0 GPT LGA = 24 PPT; 18 cP ≈ 22 lb; 16 lb = 4.0 GPT LGA',
     },
@@ -47,7 +47,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       steps: [
         { label: 'Step 1 — Thousand gallons in the tub', detail: '180 × 0.042 = 7.56.' },
         { label: 'Step 2 — Dry gel', detail: '7.56 × 24 = 181.44 lb.' },
-        { label: 'Step 3 — LGA equivalent', detail: '181.44 ÷ 4 = 45.36 gal LGA.' },
+        { label: 'Step 3 — LGA equivalent', detail: '181.44 ÷ 4 = 45.36 gal LGA.' }
       ],
       answer: '181.44 lb dry gel, or 45.36 gal LGA',
     },
@@ -59,7 +59,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       formula: 'Time (min) = Tub bbl ÷ Clean BPM. LGA GPM = BPM × 0.042 × GPT.',
       steps: [
         { label: 'Step 1 — Residence time', detail: '170 ÷ 65 = 2.615 min.' },
-        { label: 'Step 2 — LGA rate', detail: '65 × 0.042 × 6.0 = 16.38 GPM.' },
+        { label: 'Step 2 — LGA rate', detail: '65 × 0.042 × 6.0 = 16.38 GPM.' }
       ],
       answer: '2.62 min residence time; 16.38 GPM LGA',
     },
@@ -74,10 +74,10 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — Dry gel rate', detail: '35 × 0.042 × 24 = 35.28 lb/min.' },
         { label: 'Step 2 — Auger RPM', detail: '35.28 ÷ 3.0 = 11.76 RPM.' },
         { label: 'Step 3 — Viscosity gap', detail: '20 − 12 = 8 cP.' },
-        { label: 'Step 4 — Gel to add', detail: '150 × 0.042 × 8 = 50.4 lb.' },
+        { label: 'Step 4 — Gel to add', detail: '150 × 0.042 × 8 = 50.4 lb.' }
       ],
       answer: '11.76 RPM guar auger; add about 50.4 lb gel to the tub',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -94,7 +94,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       see: 'Gel tote strap drops faster than LGA GPM predicts',
       cause: 'Wrong tote factor, leak, or the pump is pulling two totes at once',
       action: 'Re-strap, isolate one tote, and compare gallons used to GPM × minutes.',
-    },
+    }
   ],
   safety: [
     {
@@ -106,7 +106,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       tone: 'red',
       title: 'Do not run a dry tub at rate',
       body: 'A low tub at high clean rate collapses residence time and can send unhydrated gel to the pumps. Hold rate or stop and rebuild level per the SOP.',
-    },
+    }
   ],
   sections: [
     {
@@ -267,11 +267,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the Hydration Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the Hydration Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A hydration radio call names GPT or PPT, tub level, and viscosity. On the handoff, the next hand hears the last viscosity, the water temperature if it changed, and whether the tub is turning over as planned."
         }
       ]
     },
@@ -281,69 +277,117 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the Hydration Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
+          "text": "Liquid gel at 4 pounds of guar per gallon is the Rules of Four used on this app. A 5.0 GPT setpoint is a 20 pound system. If the tote is a different concentration, the rule does not apply until the factor is confirmed."
         },
         {
           "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The Hydration Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
+          "text": "The viscosity-plus-four check is a field screen. Cold water, high salt, and short hydration time can leave the tub thin even when the pound system looks right."
         },
         {
           "type": "p",
-          "text": "Liquid gel additive (LGA) carries about 4 lb of guar per gallon. That is the Rules of Four: a 6.0 GPT LGA setpoint is a 24 PPT (24 lb/1,000 gal) system. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Working tub volume is capacity times level, not the painted barrel mark. A tub run at half level turns over twice as fast and gives the gel less time to hydrate."
         },
         {
           "type": "p",
-          "text": "A common viscosity rule of thumb is lb system ≈ target viscosity + 4. An 18 cP target is about a 22 lb system. Treat this as a field check, not a lab rheology report. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "To raise viscosity, add gel against the current reading, not against zero. The plus-four rule estimates the extra pounds. Confirm with a viscosity check after the tub turns over."
         },
         {
           "type": "p",
-          "text": "Dry gel pounds to pre-gel a tub = tub barrels × 0.042 × PPT. LGA gallons for the same job = dry pounds ÷ 4. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Dry gel and liquid gel are not interchangeable gallons. Convert dry pounds to LGA gallons by dividing by 4 only when the liquid additive really carries 4 pounds per gallon."
         },
         {
           "type": "p",
-          "text": "Hydration time in minutes = working tub volume ÷ clean rate. Working volume = tub capacity × level %. At 65 BPM a 170 bbl tub turns over in about 2.6 minutes. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Guar dust on a wet deck becomes a slip. Keep lids closed, and do not wash a dry spill into a walkway."
         },
         {
           "type": "p",
-          "text": "To raise tub viscosity, gel needed (lb) ≈ tub bbl × 0.042 × (target cP − current cP), using the same +4 / −4 rule of thumb. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Dry gel pounds to pre-gel a tub equal tub barrels times 0.042 times PPT. LGA gallons for the same job equal those dry pounds divided by 4, when the liquid additive carries 4 pounds per gallon."
         },
         {
           "type": "p",
-          "text": "A 750-gal gel tote straps at 12.33 gal/in. Mid-stage swaps use the same two-tote arithmetic as chemical totes. On hydration, the experienced hand applies that Hydration Experienced Hand point before the next ticket line is accepted. On the Hydration Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Hydration time in minutes equals working tub volume divided by clean rate. At 65 BPM, a 170 barrel tub turns over in about 2.6 minutes if the tub is full. A half-full tub turns over faster and hydrates less."
+        },
+        {
+          "type": "p",
+          "text": "To raise tub viscosity, gel needed is about tub barrels times 0.042 times the viscosity gap, using the plus-four field check. Confirm with a viscosity reading after the tub turns over."
+        },
+        {
+          "type": "p",
+          "text": "A 6.0 GPT liquid-gel setpoint is a 24 pound system. An 18 cP target is about a 22 pound system. A 16 pound system is 4.0 GPT. Keep those three conversions on the same worksheet."
+        },
+        {
+          "type": "p",
+          "text": "Guar dust is a slip and inhalation hazard. Keep hopper lids closed and clean spills before they get wet."
+        },
+        {
+          "type": "p",
+          "text": "Give the gel time to hydrate before the viscosity is judged. A sample pulled as soon as LGA hits the tub will read thin even when the pound system is right."
+        },
+        {
+          "type": "p",
+          "text": "If the tub is bypassed, the fluid going to the pumps may not be the fluid that was hydrated. Confirm the path before a thin sample is blamed on the gel loading."
+        },
+        {
+          "type": "p",
+          "text": "Cold morning water and afternoon water are not the same hydration job. Recheck viscosity when the water temperature changes, even if the GPT did not."
+        },
+        {
+          "type": "p",
+          "text": "A gel system that never reaches the target viscosity should stop the stage plan, not get a guessed extra tote. Call the supervisor with the viscosity, the loading, and the hydration time."
+        },
+        {
+          "type": "p",
+          "text": "Sample viscosity after the tub has turned over, not as soon as the gel hits the water."
+        },
+        {
+          "type": "p",
+          "text": "If hydration is slow, check water temperature and salt before adding more polymer."
+        },
+        {
+          "type": "p",
+          "text": "Keep the gel path open. A bypassed tub sends thin fluid to the pumps."
+        },
+        {
+          "type": "p",
+          "text": "Pull the viscosity sample from the flowing tub, not from a dead corner. A corner sample can read thick while the pumps are seeing thin fluid."
+        },
+        {
+          "type": "p",
+          "text": "If the gel loading and the viscosity disagree after a full turnover, stop and check water, temperature, and the additive concentration before the sand stages start."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this Hydration handbook?",
-      "answer": "Liquid gel additive (LGA) carries about 4 lb of guar per gallon. That is the Rules of Four: a 6.0 GPT LGA setpoint is a 24 PPT (24 lb/1,000 gal) system."
+      "question": "A liquid gel setpoint is 6.0 GPT. What polymer loading does the Rules of Four give you?",
+      "answer": "24 lb per 1,000 gallons. Liquid gel additive carries about 4 lb of guar per gallon, so GPT times 4 is the pound system."
     },
     {
-      "question": "What should the crew remember from point 2 of this Hydration handbook?",
-      "answer": "A common viscosity rule of thumb is lb system ≈ target viscosity + 4. An 18 cP target is about a 22 lb system. Treat this as a field check, not a lab rheology report."
+      "question": "The viscosity target is 18 cP. What pound system is the field check, and what is that check not?",
+      "answer": "About a 22 lb system, using target viscosity plus 4. It is a field check, not a lab rheology report."
     },
     {
-      "question": "What should the crew remember from point 3 of this Hydration handbook?",
-      "answer": "Dry gel pounds to pre-gel a tub = tub barrels × 0.042 × PPT. LGA gallons for the same job = dry pounds ÷ 4."
+      "question": "How do you convert dry gel pounds for a tub into LGA gallons?",
+      "answer": "Dry pounds equal tub barrels times 0.042 times PPT. LGA gallons are those dry pounds divided by 4."
     },
     {
-      "question": "What should the crew remember from point 4 of this Hydration handbook?",
-      "answer": "Hydration time in minutes = working tub volume ÷ clean rate. Working volume = tub capacity × level %. At 65 BPM a 170 bbl tub turns over in about 2.6 minutes."
+      "question": "At 65 BPM, about how long does a 170 bbl tub take to turn over, and what volume do you use?",
+      "answer": "About 2.6 minutes. Use working volume, which is tub capacity times the level percent, divided by clean rate."
     },
     {
-      "question": "What should the crew remember from point 5 of this Hydration handbook?",
-      "answer": "To raise tub viscosity, gel needed (lb) ≈ tub bbl × 0.042 × (target cP − current cP), using the same +4 / −4 rule of thumb."
+      "question": "What hazard do you control around dry gel on the hopper?",
+      "answer": "Guar dust is a slip and inhalation hazard. Keep hopper lids closed and clean spills before they get wet."
     },
     {
-      "question": "What answer does the Hydration example Rules of Four: LGA, PPT, and viscosity produce?",
-      "answer": "6.0 GPT LGA = 24 PPT; 18 cP ≈ 22 lb; 16 lb = 4.0 GPT LGA"
+      "question": "What three numbers does the Rules of Four example lock together?",
+      "answer": "6.0 GPT LGA is 24 PPT. An 18 cP target is about a 22 lb system. A 16 lb system is 4.0 GPT LGA."
     }
   ],
   calculatorLinks: [
     { label: 'Open Hydration calculators', tab: 'hydration' },
     { label: 'Rules of Four Converter', tab: 'hydration', toolId: 'hydration__rules-of-four-converter' },
-    { label: 'LGA Rate', tab: 'hydration', toolId: 'hydration__liquid-gel-automation-lga-rate' },
+    { label: 'LGA Rate', tab: 'hydration', toolId: 'hydration__liquid-gel-automation-lga-rate' }
   ],
   keywords:
     'hydration lga ppt rules of four viscosity tub residence guar auger rpm tote swap gel',

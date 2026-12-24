@@ -14,7 +14,7 @@ export const LIME_BULLETIN: FieldBulletin = {
   tldr: [
     'Net multiplier = raw meter scale × fine calibration factor. Change one knob at a time.',
     'New K-factor = old K × (micromotion GPM ÷ mag-pickup GPM). Trust the reference meter.',
-    '4–20 mA span is 16 mA. PSI = (mA − 4) ÷ 16 × transducer rating.',
+    '4–20 mA span is 16 mA. PSI = (mA − 4) ÷ 16 × transducer rating.'
   ],
   concepts: [
     'LIME is the liquid-additive metering skid. Every chemical rate the blender thinks it is pumping comes from a meter, a K-factor, and a correction vector.',
@@ -23,7 +23,7 @@ export const LIME_BULLETIN: FieldBulletin = {
     'To recalibrate from a reference micromotion against a mag pickup: new K = old K × (micromotion rate ÷ mag rate). If the mag reads low, K goes up so the displayed rate comes down into agreement — follow the meter’s K definition on location.',
     'A 4–20 mA loop is linear: 4 mA is the device minimum and 20 mA is the maximum. Scaled value = ((max − min) ÷ 16) × (mA − 4) + min.',
     'Pressure transducers use the same span. mA = (PSI ÷ rating) × 16 + 4. A 15,000 psi transducer at 12,000 psi should read 16.8 mA.',
-    'Pinion speed (RPM) = pulse frequency (pulses/sec) × 60 ÷ gear teeth. That RPM feeds the transmission and pump-rate cards in the HP section.',
+    'Pinion speed (RPM) = pulse frequency (pulses/sec) × 60 ÷ gear teeth. That RPM feeds the transmission and pump-rate cards in the HP section.'
   ],
   examples: [
     {
@@ -34,7 +34,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       formula: 'New K = Old K × (Micromotion GPM ÷ Mag GPM)',
       steps: [
         { label: 'Step 1 — Rate ratio', detail: '2.00 ÷ 1.90 = 1.05263.' },
-        { label: 'Step 2 — Scale the old K', detail: '0.058 × 1.05263 = 0.06105.' },
+        { label: 'Step 2 — Scale the old K', detail: '0.058 × 1.05263 = 0.06105.' }
       ],
       answer: 'New K-factor 0.0611',
     },
@@ -46,7 +46,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       formula: 'New K = Old K × (Micromotion ÷ Mag)',
       steps: [
         { label: 'Step 1 — Rate ratio', detail: '1.10 ÷ 1.20 = 0.91667.' },
-        { label: 'Step 2 — Scale', detail: '0.164 × 0.91667 = 0.1503.' },
+        { label: 'Step 2 — Scale', detail: '0.164 × 0.91667 = 0.1503.' }
       ],
       answer: 'New K-factor 0.150',
     },
@@ -60,7 +60,7 @@ export const LIME_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — Fraction of span', detail: '12,000 ÷ 15,000 = 0.80.' },
         { label: 'Step 2 — mA', detail: '0.80 × 16 = 12.8. Then 12.8 + 4 = 16.8 mA.' },
         { label: 'Step 3 — Reverse on the 20k transducer', detail: '14.0 − 4 = 10.0 mA of span. 10.0 ÷ 16 = 0.625.' },
-        { label: 'Step 4 — PSI', detail: '0.625 × 20,000 = 12,500 psi.' },
+        { label: 'Step 4 — PSI', detail: '0.625 × 20,000 = 12,500 psi.' }
       ],
       answer: '16.8 mA at 12,000 psi on a 15k transducer; 12,500 psi at 14.0 mA on a 20k transducer',
     },
@@ -75,10 +75,10 @@ export const LIME_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — PSI per mA', detail: '15,000 ÷ 16 = 937.5 psi/mA.' },
         { label: 'Step 2 — Span above 4 mA', detail: '12.0 − 4.0 = 8.0 mA.' },
         { label: 'Step 3 — Scaled pressure', detail: '937.5 × 8.0 = 7,500 psi.' },
-        { label: 'Step 4 — Pinion RPM', detail: '665 × 60 = 39,900 pulses/min. 39,900 ÷ 40 = 997.5 RPM.' },
+        { label: 'Step 4 — Pinion RPM', detail: '665 × 60 = 39,900 pulses/min. 39,900 ÷ 40 = 997.5 RPM.' }
       ],
       answer: '7,500 psi on the analog channel; 997.5 RPM pinion speed',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -95,7 +95,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       see: 'Pinion RPM jumps or reads double',
       cause: 'Wrong tooth count, noisy pickup gap, or a damaged gear tooth',
       action: 'Confirm teeth, set the pickup gap, and compare RPM to engine RPM ÷ gear ratio.',
-    },
+    }
   ],
   safety: [
     {
@@ -107,7 +107,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       tone: 'red',
       title: 'Treat a dead pressure loop as a well-control problem',
       body: 'If treating pressure and the transducer disagree, stop and verify with a backup gauge before continuing to pump.',
-    },
+    }
   ],
   sections: [
     {
@@ -268,11 +268,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A radio call names the reading, the unit, and the step in progress. On the LIME Experienced Hand handbook, a call that only says something looks wrong is not enough for the person who has to act."
-        },
-        {
-          "type": "p",
-          "text": "On the LIME Experienced Hand handoff, the next hand should hear the last good reading, the last change, and whether the procedure is holding or waiting. Do not leave this bulletin on a chart mark that nobody explained."
+          "text": "A metering radio call names the chemical, the displayed rate, and the K-factor in use. On the handoff, the next hand hears the last timed catch and whether any K-factor or fine adjust was changed."
         }
       ]
     },
@@ -282,77 +278,141 @@ export const LIME_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "A common miss is fixing the symptom. On the LIME Experienced Hand job, adding rate to a problem that is really lineup, density, or a restriction makes the next minute worse."
-        },
-        {
-          "type": "p",
-          "text": "Another miss is trusting a number copied from the last well. The LIME Experienced Hand ticket is the limit for this job, and the job procedure wins when the two disagree."
-        },
-        {
-          "type": "p",
           "text": "Pinion speed (RPM) = pulse frequency (pulses/sec) × 60 ÷ gear teeth. That RPM feeds the transmission and pump-rate cards in the HP section."
         },
         {
           "type": "p",
-          "text": "LIME is the liquid-additive metering skid. Every chemical rate the blender thinks it is pumping comes from a meter, a K-factor, and a correction vector. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Every chemical rate on the blender starts with a meter and a K-factor. If the faceplate units are pulses per gallon and the screen is set for pulses per barrel, the displayed GPT is wrong by a fixed multiplier."
         },
         {
           "type": "p",
-          "text": "A correction vector is the product of the raw scale and the fine adjust. If either is left at yesterday’s number, every GPT on the ticket is wrong by that same multiplier. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "The correction vector is raw scale times fine adjust. Leaving yesterday’s fine adjust on a new chemical makes every tote look like a concentration problem."
         },
         {
           "type": "p",
-          "text": "K-factor is pulses per engineering unit. In this app, throughput GPM = (Hz ÷ K) × 60 when K is pulses per gallon. Always confirm the K-factor units on the meter faceplate. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "When a micromotion and a mag pickup disagree, the new K-factor moves so the displayed rate matches the reference. If the mag reads low, K goes up."
         },
         {
           "type": "p",
-          "text": "To recalibrate from a reference micromotion against a mag pickup: new K = old K × (micromotion rate ÷ mag rate). If the mag reads low, K goes up so the displayed rate comes down into agreement — follow the meter’s K definition on location. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "A 4 to 20 milliamp loop is linear between the device minimum and maximum. Four milliamps is the bottom of the scale, not zero flow unless the device was ranged that way."
         },
         {
           "type": "p",
-          "text": "A 4–20 mA loop is linear: 4 mA is the device minimum and 20 mA is the maximum. Scaled value = ((max − min) ÷ 16) × (mA − 4) + min. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "After any K-factor change, prove the rate with a timed catch. A screen that looks smoother is not proof that the dose is right."
         },
         {
           "type": "p",
-          "text": "Pressure transducers use the same span. mA = (PSI ÷ rating) × 16 + 4. A 15,000 psi transducer at 12,000 psi should read 16.8 mA. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Never calibrate on a guessed rate from the last well. The stage in front of you is the only rate that counts."
         },
         {
           "type": "p",
-          "text": "Pinion speed (RPM) = pulse frequency (pulses/sec) × 60 ÷ gear teeth. That RPM feeds the transmission and pump-rate cards in the HP section. On lime, the experienced hand applies that LIME Experienced Hand point before the next ticket line is accepted. On the LIME Experienced Hand ticket, the unit stays on the same line as the number, and an unchecked figure is not carried into the next step."
+          "text": "Throughput GPM equals hertz divided by K, times 60, when K is pulses per gallon. Confirm the K-factor units on the meter faceplate before that form is used."
+        },
+        {
+          "type": "p",
+          "text": "New K equals old K times micromotion rate divided by mag rate. If the mag reads low, K goes up so the displayed rate comes down into line with the reference."
+        },
+        {
+          "type": "p",
+          "text": "A 4 to 20 mA loop is linear. Scaled value equals the span divided by 16, times milliamps minus 4, plus the minimum. Four milliamps is the device minimum, not automatically zero."
+        },
+        {
+          "type": "p",
+          "text": "A correction vector is raw scale times fine adjust. If either is left at yesterday’s number, every GPT on the ticket is wrong by that same multiplier."
+        },
+        {
+          "type": "p",
+          "text": "Never calibrate on a guessed rate. Recheck with a timed catch after any K-factor change."
+        },
+        {
+          "type": "p",
+          "text": "Prove the meter at more than one rate if the stage will ramp. A K-factor that looks right at a low catch can drift at the design GPM."
+        },
+        {
+          "type": "p",
+          "text": "Keep air out of the meter run. A meter that sees slugs of air will hunt, and the blender will chase a rate that is not real."
+        },
+        {
+          "type": "p",
+          "text": "Label the K-factor with the chemical and the date. A factor from a different additive is not a starting point for today’s tote."
+        },
+        {
+          "type": "p",
+          "text": "If the raw scale and the fine adjust are both changed, write both numbers. The next hand cannot rebuild the correction vector from the displayed GPT alone."
+        },
+        {
+          "type": "p",
+          "text": "A 4–20 mA device that is stuck at 4 mA or 20 mA is failed or pegged. Do not treat a pegged loop as a real process reading."
+        },
+        {
+          "type": "p",
+          "text": "After a meter swap, do a timed catch before the stage. A new meter with the old K-factor is a new calibration problem."
+        },
+        {
+          "type": "p",
+          "text": "Catch the chemical at more than one rate if the stage will ramp."
+        },
+        {
+          "type": "p",
+          "text": "A pegged 4–20 mA signal is a failed reading, not a process value."
+        },
+        {
+          "type": "p",
+          "text": "After a meter change, prove the new K-factor with a timed catch."
+        },
+        {
+          "type": "p",
+          "text": "Write the chemical name and the date next to every K-factor."
+        },
+        {
+          "type": "p",
+          "text": "Write the reference meter, the mag reading, and the new K-factor on the same line. A changed factor with no reference cannot be audited on the next stage."
+        },
+        {
+          "type": "p",
+          "text": "If the displayed rate hunts, look for air, a loose pickup, or a wrong K-factor before the fine adjust is moved again."
+        },
+        {
+          "type": "p",
+          "text": "Keep the faceplate units and the blender units the same. Pulses per gallon and pulses per barrel will not produce the same displayed rate."
+        },
+        {
+          "type": "p",
+          "text": "If the timed catch and the blender screen still disagree after the K-factor check, leave the chemical pump in a known manual rate and call the supervisor before the stage continues."
         }
       ]
     }
   ],
   selfCheck: [
     {
-      "question": "What should the crew remember from point 1 of this LIME handbook?",
-      "answer": "LIME is the liquid-additive metering skid. Every chemical rate the blender thinks it is pumping comes from a meter, a K-factor, and a correction vector."
+      "question": "What three things decide the chemical rate the blender thinks it is pumping?",
+      "answer": "The meter, the K-factor, and the correction vector. If any one of those is wrong, every GPT on the ticket is wrong."
     },
     {
-      "question": "What should the crew remember from point 2 of this LIME handbook?",
-      "answer": "A correction vector is the product of the raw scale and the fine adjust. If either is left at yesterday’s number, every GPT on the ticket is wrong by that same multiplier."
+      "question": "Yesterday’s fine adjust is still on the pump. What happens to today’s chemical rate?",
+      "answer": "The correction vector is raw scale times fine adjust. A leftover multiplier shifts every GPT by that same amount."
     },
     {
-      "question": "What should the crew remember from point 3 of this LIME handbook?",
-      "answer": "K-factor is pulses per engineering unit. In this app, throughput GPM = (Hz ÷ K) × 60 when K is pulses per gallon. Always confirm the K-factor units on the meter faceplate."
+      "question": "K-factor is pulses per gallon. How do you get throughput in GPM from frequency?",
+      "answer": "GPM equals hertz divided by K, times 60. Confirm the K-factor units on the meter faceplate before you use that form."
     },
     {
-      "question": "What should the crew remember from point 4 of this LIME handbook?",
-      "answer": "To recalibrate from a reference micromotion against a mag pickup: new K = old K × (micromotion rate ÷ mag rate). If the mag reads low, K goes up so the displayed rate comes down into agreement — follow the meter’s K definition on location."
+      "question": "A mag pickup reads low against a reference micromotion. Which way does the new K-factor move?",
+      "answer": "K goes up. New K equals old K times micromotion rate divided by mag rate, so the displayed rate comes back in line."
     },
     {
-      "question": "What should the crew remember from point 5 of this LIME handbook?",
-      "answer": "A 4–20 mA loop is linear: 4 mA is the device minimum and 20 mA is the maximum. Scaled value = ((max − min) ÷ 16) × (mA − 4) + min."
+      "question": "Why do you recheck with a timed catch after any K-factor change?",
+      "answer": "A bad K-factor silently overdoses or underdoses every gallon of the stage. Never calibrate on a guessed rate."
     },
     {
-      "question": "What answer does the LIME example K-factor recalibration from micromotion vs mag pickup produce?",
-      "answer": "New K-factor 0.0611"
+      "question": "What new K-factor does the micromotion versus mag example produce?",
+      "answer": "0.0611."
     }
   ],
   calculatorLinks: [
     { label: 'Open LIME calculators', tab: 'lime' },
     { label: 'K-Factor Recalibration', tab: 'lime', toolId: 'lime__k-factor-recalibration-tool' },
-    { label: 'Pressure Transducer Converter', tab: 'lime', toolId: 'lime__pressure-transducer-4-20ma-psi-dual-converter' },
+    { label: 'Pressure Transducer Converter', tab: 'lime', toolId: 'lime__pressure-transducer-4-20ma-psi-dual-converter' }
   ],
   keywords:
     'lime k-factor micromotion mag pickup 4-20 ma analog transducer psi pinion pulse calibration',
