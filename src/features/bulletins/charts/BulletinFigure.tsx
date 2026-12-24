@@ -174,6 +174,12 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Tubing capacity versus length for spotting acid.',
     assumptions: 'Capacity in barrels = ID² × 0.0009714 × length in feet. The constant matches the wellbore calculator. Measured depth is used only when it is the length being filled.',
   },
+  'slurry-yield-ppa': {
+    title: 'Slurry yield rises as sand concentration rises',
+    caption: 'The marked point is 2.5 lb/gal on sand with specific gravity 2.65, yield 1.113.',
+    description: 'Slurry yield versus proppant concentration.',
+    assumptions: 'AVF = 1 ÷ (SG × 8.33). Yield = 1 + PPA × AVF. Sand specific gravity is 2.65. Yield is gallons of slurry per gallon of clean fluid.',
+  },
   'bucket-fill-time': {
     title: 'A higher clean rate fills the same catch faster',
     caption: 'The marked point is 5.00 gal at 40 BPM and 1.00 GPT, 178.6 seconds.',
@@ -1337,6 +1343,40 @@ function AcidSpotChart() {
   );
 }
 
+function SlurryYieldChart() {
+  const ppaMax = 6;
+  const yieldMax = 1.4;
+  const avf = 1 / (2.65 * 8.33);
+  const example = 1 + 2.5 * avf;
+  const series = axisTicks(0, ppaMax, 0.5).map((ppa) => ({
+    x: plotX(ppa, 0, ppaMax),
+    y: plotY(1 + ppa * avf, 1, yieldMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['slurry-yield-ppa'].description}
+      xTicks={axisTicks(0, ppaMax, 1)}
+      yTicks={[1, 1.1, 1.2, 1.3, 1.4]}
+      xMax={ppaMax}
+      yMin={1}
+      yMax={yieldMax}
+      xTitle="Sand concentration, lb/gal clean"
+      yTitle="Slurry yield"
+      yFormat={(value) => value.toFixed(1)}
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(1 + ppaMax * avf, 1, yieldMax)} text="SG 2.65" />
+      <circle cx={plotX(2.5, 0, ppaMax)} cy={plotY(example, 1, yieldMax)} r="4" className="fig-point" />
+      <PointLabel
+        px={plotX(2.5, 0, ppaMax)}
+        py={plotY(example, 1, yieldMax)}
+        text={`2.5 lb/gal, ${example.toFixed(3)}`}
+        side="left"
+      />
+    </ChartFrame>
+  );
+}
+
 export function figureReaderText(id: BulletinFigureId, number = 1): string {
   const copy = COPY[id];
   const parts =
@@ -1374,5 +1414,6 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'bucket-fill-time') return <FigureShell id={id} number={number}><BucketFillChart /></FigureShell>;
   if (id === 'acid-dilution-water') return <FigureShell id={id} number={number}><AcidDilutionChart /></FigureShell>;
   if (id === 'acid-spot-volume') return <FigureShell id={id} number={number}><AcidSpotChart /></FigureShell>;
+  if (id === 'slurry-yield-ppa') return <FigureShell id={id} number={number}><SlurryYieldChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

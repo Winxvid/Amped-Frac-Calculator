@@ -188,6 +188,20 @@ describe('worked-example math checks', () => {
     expect(acidExp?.examples.find((ex) => ex.id === 'acid-e-gpm')?.answer).toMatch(/147/);
     const acidSeasoned = FIELD_BULLETINS.find((b) => b.id === 'acid-stim-seasoned');
     expect(acidSeasoned?.examples.find((ex) => ex.id === 'acid-s-hydro')?.answer).toMatch(/3,767/);
+    const avf = 1 / (2.65 * 8.33);
+    expect(1840 * 42 * 1.75).toBe(135240);
+    expect(1 + 2.5 * avf).toBeCloseTo(1.11325, 4);
+    expect(40 * (1 + 2.5 * avf)).toBeCloseTo(44.53, 1);
+    expect((48 * 42 * 1.8) / 40).toBeCloseTo(90.72, 2);
+    expect(40 * (114000 / 120000)).toBe(38);
+    expect(1 + 6 * avf).toBeCloseTo(1.2718, 3);
+    expect((8.4 + 2.5) / (1 + 2.5 * avf)).toBeCloseTo(9.791, 2);
+    const propGreen = FIELD_BULLETINS.find((b) => b.id === 'proppants-green');
+    expect(propGreen?.examples.find((ex) => ex.id === 'prop-g-pounds')?.answer).toMatch(/135,240/);
+    const propExp = FIELD_BULLETINS.find((b) => b.id === 'proppants-experienced');
+    expect(propExp?.examples.find((ex) => ex.id === 'prop-e-rpm')?.answer).toMatch(/90\.7/);
+    const propSeasoned = FIELD_BULLETINS.find((b) => b.id === 'proppants-seasoned');
+    expect(propSeasoned?.examples.find((ex) => ex.id === 'prop-s-density')?.answer).toMatch(/9\.79/);
   });
 
   it('matches seasoned diagnostic net pressure and frac gradient examples', () => {
@@ -243,6 +257,9 @@ describe('worked-example math checks', () => {
       'acid-stim-green',
       'acid-stim-experienced',
       'acid-stim-seasoned',
+      'proppants-green',
+      'proppants-experienced',
+      'proppants-seasoned',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;

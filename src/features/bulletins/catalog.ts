@@ -390,7 +390,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppants for New Hands',
     subtitle: 'What proppant does, the main types, and silica dust',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
@@ -408,7 +408,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppant QC and Delivery',
     subtitle: 'Sampling, mesh checks, slurry yield, and sand-system inspection',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
@@ -426,7 +426,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppant Conductivity and Pack Damage',
     subtitle: 'Stress, embedment, crush, fines, gel residue, and mesh selection',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [

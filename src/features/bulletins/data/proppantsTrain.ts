@@ -1,5 +1,11 @@
 import type { FieldBulletin } from '../types';
 
+const BROWN = '#92400e';
+const BROWN_SOFT = '#fef3c7';
+
+const SILICA =
+  'Respirable crystalline silica can ride in sand dust. The OSHA 8-hour limit is 50 µg/m³, and the action level is 25 µg/m³. Keep upwind of movers, belts, and the hopper. Wear the respirator named on the JSA when the exposure plan calls for it.';
+
 export const PROPPANTS_GREEN: FieldBulletin = {
   id: 'proppants-green',
   section: 'proppants',
@@ -8,517 +14,357 @@ export const PROPPANTS_GREEN: FieldBulletin = {
   sectionLabel: 'Proppants',
   title: 'Proppants for New Hands',
   subtitle: 'What proppant does, the main types, and silica dust',
-  readMinutes: 5,
-  accent: '#92400e',
-  accentSoft: '#fef3c7',
+  readMinutes: 12,
+  accent: BROWN,
+  accentSoft: BROWN_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Explain what proppant does after the pumps stop.',
+    'Name sand, resin-coated sand, and ceramic, and read a mesh size from the ticket.',
+    'Stay clear of sand equipment and silica dust, and call when a belt, screw, or dust control fails.',
+  ],
   tldr: [
     'Proppant holds the fracture open after the pumps stop so oil and gas can flow to the well.',
     'Common types are sand, resin-coated sand, and manufactured ceramic. Mesh size is on the ticket.',
-    'Sand dust can carry respirable crystalline silica. Stay upwind and follow the silica plan.'
+    'Sand dust can carry respirable crystalline silica. Stay upwind and follow the silica plan.',
   ],
   concepts: [
-    'Without proppant, many fractures close and lose flow capacity. The proppant pack is the highway from the rock to the wellbore.',
-    'Sand is the most common proppant on US land jobs. Regional sand and finer mesh sizes such as 40/70 and 100 mesh are widely used, especially with slickwater. Northern white sand is still used where the design calls for it.',
-    'Resin-coated sand has a coating that can help the grains stick or resist crush. Ceramic proppant is manufactured and is used where stress is high.',
-    'Mesh numbers describe grain size. 20/40 is coarser than 40/70. Finer sand is easier to carry in thin fluid and can enter narrower cracks.',
-    'Sand arrives by truck and is moved with sand screws, belts, or boxes into the blender. Stay clear of belts, augers, and dump points.',
-    'OSHA’s respirable crystalline silica limit is 50 µg/m³ as an 8-hour average, with an action level of 25 µg/m³. Dust from sand movers, belts, and blender hoppers is the usual source.'
-  ],
-  examples: [
-    {
-      id: 'prop-g-pounds',
-      title: 'Sand pounds for a constant cut',
-      scenario: 'A stage is 1,800 bbl of clean fluid at 1.5 lb of sand per gallon of clean fluid. How many pounds of sand?',
-      formula: 'Pounds = clean barrels × 42 × PPA',
-      steps: [
-        { label: 'Step 1 — Clean gallons', detail: '1,800 × 42 = 75,600 gal.' },
-        { label: 'Step 2 — Pounds', detail: '75,600 × 1.5 = 113,400 lb.' }
-      ],
-      answer: '113,400 lb of proppant',
-    },
-    {
-      id: 'prop-g-mesh',
-      title: 'Which sand is finer?',
-      scenario: 'The ticket lists a proppant-free pad, then 100 mesh, then 40/70. Which sand is finer, and which one goes first?',
-      formula: 'A higher mesh number means a smaller opening and finer sand.',
-      steps: [
-        { label: 'Step 1 — Compare', detail: '100 mesh is finer than 40/70. 40/70 is finer than 20/40.' },
-        { label: 'Step 2 — Why it matters', detail: 'Finer sand is easier to carry in thin fluid. Confirm the mesh on the ticket before the sand goes to the blender.' }
-      ],
-      answer: '100 mesh is finer, and it goes ahead of 40/70. The pad itself carries no proppant.',
-    },
-    {
-      id: "prop-g-pounds2",
-      title: "Sand pounds at 2.0 PPA",
-      scenario: "A stage is 900 bbl of clean fluid at 2.0 PPA. How many pounds of sand?",
-      formula: "Pounds = clean barrels times 42 times PPA.",
-      steps: [
-        { label: "Step 1 — Gallons", detail: "900 times 42 = 37,800 gal." },
-        { label: "Step 2 — Pounds", detail: "37,800 times 2.0 = 75,600 lb." }
-      ],
-      answer: "75,600 lb of proppant",
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Visible dust at the sand belt or blender hopper',
-      cause: 'Open transfer points, wind, or a missing dust control',
-      action: 'Stay upwind, keep people out of the dust, and tell the supervisor.',
-    },
-    {
-      see: 'Wrong sand on the ticket versus the box',
-      cause: 'A delivery mix-up or a leftover load',
-      action: 'Stop and confirm mesh and type before the sand goes to the blender.',
-    },
-    {
-      see: 'Wet or frozen sand bridging in the hopper',
-      cause: 'Moisture, ice, or a rat-hole in the sand',
-      action: 'Do not climb into a sand bin. Report the bridge and follow the SOP.',
-    }
+    'Proppant keeps the fracture from closing.',
+    'The pad carries no designed proppant.',
+    'Mesh size describes how coarse or fine the grains are.',
+    'Sand handling equipment is rotating machinery.',
+    'Silica dust is a health hazard, not ordinary dirt.',
   ],
   safety: [
     {
       tone: 'red',
       title: 'Silica dust',
-      body: 'Respirable crystalline silica causes silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan. Wear the required respirator. Do not dry-sweep sand dust.',
+      body: SILICA,
     },
     {
       tone: 'amber',
-      title: 'Sand equipment',
-      body: 'Stay clear of belts, screws, and dump hatches. Never enter a sand mover or bin.',
-    }
+      title: 'Stay clear of sand equipment',
+      body: 'Belts, screws, boxes, and dump points can catch clothing or a hand. Do not clear a jam on moving equipment. Stop it under the procedure first.',
+    },
   ],
   sections: [
     {
-      "id": "proppants-green-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'prop-green-why',
+      heading: 'Why the well needs proppant',
+      blocks: [
         {
-          "type": "p",
-          "text": "Without proppant, many fractures close and lose flow capacity. The proppant pack is the highway from the rock to the wellbore."
-        }
-      ]
+          type: 'p',
+          text: 'A fracture is a crack opened by pump pressure. When the pumps stop, the rock tries to close. Proppant is the solid placed in that crack so it stays open. Oil and gas then flow through the pack to the well. If the crack closes, that flow path is lost even if the pumps placed the fluid correctly.',
+        },
+        {
+          type: 'p',
+          text: 'The pad is the fluid pumped before proppant. The pad carries no designed proppant. Its job is to open and extend the fracture so later slurry has a path. Do not treat the pad as a sand stage that started early. Sand starts when the ticket says sand starts.',
+        },
+        {
+          type: 'p',
+          text: 'When both fine mesh sizes are used, 100 mesh goes ahead of 40/70. The finer sand is pumped first. The coarser sand follows. The ticket sets the order and the volumes. A new hand does not change that order.',
+        },
+      ],
     },
     {
-      "id": "proppants-green-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'prop-green-types',
+      heading: 'Sand, resin-coated sand, and ceramic',
+      blocks: [
         {
-          "type": "p",
-          "text": "Sand is the most common proppant on US land jobs. Regional sand and finer mesh sizes such as 40/70 and 100 mesh are widely used, especially with slickwater. Northern white sand is still used where the design calls for it."
+          type: 'p',
+          text: 'Most land jobs use sand. Regional sand and finer mesh sizes are common with slickwater. A coarser sand may be used where the design wants a more conductive pack and the fluid can carry it. The ticket names the sand. Do not swap a pile because it looks similar.',
         },
         {
-          "type": "p",
-          "text": "Resin-coated sand has a coating that can help the grains stick or resist crush. Ceramic proppant is manufactured and is used where stress is high."
+          type: 'p',
+          text: 'Resin-coated sand has a coating on the grains. The coating can help grains bond or resist crush, depending on the product. Ceramic proppant is manufactured. It is used where closure stress is high enough that ordinary sand would crush. Ceramic is heavier and handles differently in the sand equipment.',
         },
         {
-          "type": "p",
-          "text": "Worked example, Sand pounds for a constant cut. A stage is 1,800 bbl of clean fluid at 1.5 lb of sand per gallon of clean fluid. How many pounds of sand?"
+          type: 'p',
+          text: 'Mesh numbers describe size. A 20/40 sand is coarser than a 40/70 sand. The first number and the second number are sieve sizes. Finer sand is easier to carry in thin fluid and can enter narrower openings. Coarser sand needs more carrying capacity from the fluid.',
         },
-        {
-          "type": "p",
-          "text": "The relationship used is: Pounds = clean barrels × 42 × PPA"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Clean gallons: 1,800 × 42 = 75,600 gal. Step 2 — Pounds: 75,600 × 1.5 = 113,400 lb."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 113,400 lb of proppant. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-green-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'prop-green-yield',
+      heading: 'Sand in the fluid changes the slurry',
+      blocks: [
         {
-          "type": "p",
-          "text": "Mesh numbers describe grain size. 20/40 is coarser than 40/70. Finer sand is easier to carry in thin fluid and can enter narrower cracks."
+          type: 'p',
+          text: 'Proppant concentration is pounds of sand per gallon of clean fluid. Adding sand makes more gallons of slurry than the clean fluid alone, because the sand takes up space. Slurry yield is the gallons of slurry made from one gallon of clean fluid.',
         },
+        { type: 'figure', figure: 'slurry-yield-ppa' },
         {
-          "type": "p",
-          "text": "Sand arrives by truck and is moved with sand screws, belts, or boxes into the blender. Stay clear of belts, augers, and dump points."
-        }
-      ]
+          type: 'p',
+          text: 'The chart uses sand with specific gravity 2.65. At 2.5 pounds per gallon the yield is 1.113. That means each clean gallon becomes 1.113 gallons of slurry. The dirty-side rate is higher than the clean-side rate once sand is in the fluid. Watch the tub and the discharge hoses when sand starts.',
+        },
+      ],
     },
     {
-      "id": "proppants-green-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'prop-green-handling',
+      heading: 'How sand gets to the blender',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Visible dust at the sand belt or blender hopper. A likely cause is open transfer points, wind, or a missing dust control. The action is stay upwind, keep people out of the dust, and tell the supervisor."
+          type: 'p',
+          text: 'Sand arrives by truck and is moved with screws, belts, or boxes into the blender. Stay clear of the dump point and the moving equipment. Dust is worst at transfer points and when the wind blows across an open belt or hopper.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Wrong sand on the ticket versus the box. A likely cause is a delivery mix-up or a leftover load. The action is stop and confirm mesh and type before the sand goes to the blender."
+          type: 'p',
+          text: 'Dust from those transfer points is a silica exposure. Stay upwind, follow the exposure plan, and do not treat the dust as ordinary dirt.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Wet or frozen sand bridging in the hopper. A likely cause is moisture, ice, or a rat-hole in the sand. The action is do not climb into a sand bin. Report the bridge and follow the SOP."
+          type: 'p',
+          text: 'Wet sand clumps and bridges. Report wet loads, clumps, and a hopper that is not feeding. Do not climb a sand box or reach into a screw to break a bridge. The equipment is stopped and isolated under the procedure before anyone clears a jam.',
         },
-        {
-          "type": "p",
-          "text": "OSHA’s respirable crystalline silica limit is 50 µg/m³ as an 8-hour average, with an action level of 25 µg/m³. Dust from sand movers, belts, and blender hoppers is the usual source."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-green-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'prop-green-ticket',
+      heading: 'Read the ticket before the stage',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Which sand is finer?. The ticket lists a proppant-free pad, then 100 mesh, then 40/70. Which sand is finer, and which one goes first?"
+          type: 'p',
+          text: 'The ticket names the proppant type, the mesh, the concentration schedule, and the total pounds. Check that the sand on location matches the ticket before the stage. A wrong mesh can still look like sand in the hopper.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: A higher mesh number means a smaller opening and finer sand."
+          type: 'list',
+          items: [
+            'Type: sand, resin-coated sand, or ceramic.',
+            'Mesh: the size range on the ticket.',
+            'Concentration: pounds per gallon of clean fluid.',
+            'Order: pad first, then the sand stages in the ticket order.',
+          ],
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Compare: 100 mesh is finer than 40/70. 40/70 is finer than 20/40. Step 2 — Why it matters: Finer sand is easier to carry in thin fluid. Confirm the mesh on the ticket before the sand goes to the blender."
+          type: 'p',
+          text: 'If the sand on location does not match the ticket, stop and call the supervisor. Do not pump a substitute because the trucks are already spotted.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 100 mesh is finer, and it goes ahead of 40/70. The pad itself carries no proppant.. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Sand pounds at 2.0 PPA. A stage is 900 bbl of clean fluid at 2.0 PPA. How many pounds of sand?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Pounds = clean barrels times 42 times PPA."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Gallons: 900 times 42 = 37,800 gal. Step 2 — Pounds: 37,800 times 2.0 = 75,600 lb."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 75,600 lb of proppant. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-green-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'prop-green-quality',
+      heading: 'What a good grain looks like',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Silica dust: Respirable crystalline silica causes silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan. Wear the required respirator. Do not dry-sweep sand dust."
+          type: 'p',
+          text: 'Proppant grains should be round and nearly spherical. Angular grains pack tighter and leave less open space for flow. A new hand does not run the lab test, but you can see broken, dirty, or mixed sand in a sample the chemical hand shows you. Report sand that looks wet, muddy, or mixed with trash.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Sand equipment: Stay clear of belts, screws, and dump hatches. Never enter a sand mover or bin."
+          type: 'p',
+          text: 'Bulk density tells how heavy a pile is for its volume. Specific gravity tells how heavy the grain itself is. Ceramic is usually heavier than sand. A truck ticket that names ceramic and a pile that looks and handles like ordinary sand is a mismatch. Call it before the sand enters the blender.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Fines and silt in the sand make dust and can plug the pack later. Dust at the transfer point is both a silica exposure and a sign the sand may be dirty. Stay upwind and report heavy dust even if the belt is still running.',
+        },
+        {
+          type: 'p',
+          text: 'Do not taste, smell, or rub sand to identify it. Read the ticket and the load paperwork. If the paperwork is missing, the load is not ready to pump.',
+        },
+      ],
     },
     {
-      "id": "proppants-green-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'prop-green-stage',
+      heading: 'What changes when sand starts',
+      blocks: [
         {
-          "type": "p",
-          "text": "A proppant call names mesh, sand rate, and dust controls. On the handoff, the next hand hears which silo is feeding and whether the pad is still clean."
-        }
-      ]
+          type: 'p',
+          text: 'When sand starts, the tub gets heavier and the dirty-side rate rises above the clean-side rate. That is normal if the concentration is on the ticket. A sudden jump, a tub that overflows, or a hose that starts jumping is not normal. Call the blender operator.',
+        },
+        {
+          type: 'p',
+          text: 'Sand in the discharge hoses can settle if rate falls too low. Do not shut a dirty hose valve on your own to “save” a hose. Valve moves on the dirty side belong to the person assigned to the blender and the pumps.',
+        },
+        {
+          type: 'p',
+          text: 'At the end of the sand, the flush pushes the last slurry down the well. Stay clear of the iron during the flush. The flush is still a pressure job. Sand left in surface lines is cleaned out under the procedure after the well is shut in.',
+        },
+        {
+          type: 'p',
+          text: 'If treating pressure climbs fast while sand is in the well, get clear and call the supervisor. A screen-out is a shutdown. Do not walk to the wellhead to watch the pressure gauge.',
+        },
+      ],
     },
     {
-      "id": "proppants-green-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'prop-green-storage',
+      heading: 'Keep sand dry, covered, and identified',
+      blocks: [
         {
-          "type": "p",
-          "text": "Without proppant, many fractures close and lose flow capacity. The sand pack is the path from the rock back to the wellbore."
+          type: 'p',
+          text: 'Sand that sits open in rain gets wet and clumps. Wet sand bridges in hoppers and changes how much sand a screw delivers. Keep loads covered as the procedure requires. Report a wet load before it is dumped into a box that still holds dry sand.',
         },
         {
-          "type": "p",
-          "text": "Sand is the most common proppant on US land jobs. Finer mesh sizes such as 40/70 and 100 mesh are widely used with slickwater. Ceramic is used where stress is high."
+          type: 'p',
+          text: 'Each box or pile should be identified by mesh and type. A box with no mark is not ready to feed the blender. Do not assume the last load is still the sand in the box after a new truck dumps.',
         },
         {
-          "type": "p",
-          "text": "The pad is proppant-free. Sand does not go in the pad. When both meshes are used, 100 mesh goes ahead of 40/70."
+          type: 'p',
+          text: 'Spilled sand on a walkway is a slip hazard and a dust source. Do not wash sand into a drain unless the procedure allows it. Shovel or contain the spill as directed, and stay upwind while you do it.',
         },
         {
-          "type": "p",
-          "text": "Mesh numbers describe grain size. 20/40 is coarser than 40/70. Finer sand is easier to carry in thin fluid and can enter narrower cracks."
+          type: 'p',
+          text: 'At the end of the stage, leftover sand stays in the assigned box or is returned as the procedure says. Do not mix leftover 100 mesh into a 40/70 box to empty a truck. Mixed mesh is a different proppant from either ticket line.',
         },
         {
-          "type": "p",
-          "text": "Sand arrives by truck and moves with screws, belts, or boxes into the blender. Stay clear of belts, augers, and dump points."
+          type: 'p',
+          text: 'Tell the next hand which boxes were used, which loads were wet, and whether any dust control failed. A clean-looking belt can still hide a wet slug that will bridge on the next stage.',
+        },
+      ],
+    },
+    {
+      id: 'prop-green-people',
+      heading: 'People, trucks, and the sand area',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Sand trucks back into tight spots. Stay out of the backing path and wait for the spotter. Do not walk between a truck and a sand box. The driver may not see you.',
         },
         {
-          "type": "p",
-          "text": "Respirable crystalline silica causes silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan. Wear the respirator the plan requires."
+          type: 'p',
+          text: 'Only assigned people enter the sand area during a dump. Everyone else stays outside the dust and the truck path. If you are not sure whether you are assigned, stay out and ask the supervisor.',
         },
         {
-          "type": "p",
-          "text": "A sand ticket names mesh, tons, and sometimes coating. If the truck ticket and the design disagree, stop and call. Do not dump the wrong mesh into the first silo."
+          type: 'p',
+          text: 'A sand box hatch is a fall hazard. Do not stand on a hatch or lean into a box to check the level. Use the sight method the procedure names, from the place the procedure allows.',
         },
         {
-          "type": "p",
-          "text": "Wet sand bridges and changes screw output. Report moisture and clumps. Do not hide a wet load by raising auger speed without a calibration check."
+          type: 'p',
+          text: 'If a truck hose or a belt throws sand toward people, stop the transfer and call. Do not wave the truck on because the stage is waiting. A sand injury stops the job longer than a short delay.',
         },
         {
-          "type": "p",
-          "text": "Dust is highest at transfer points. Keep water sprays, enclosures, and housekeeping working while sand is moving."
+          type: 'p',
+          text: 'After the dump, confirm the box hatch is closed and the truck path is clear before the next truck moves. An open hatch and a moving truck are how people get hurt on an otherwise quiet pad.',
         },
         {
-          "type": "p",
-          "text": "Do not stand under a sand can or a belt discharge. A plug that lets go drops a load, and the dust cloud is part of the same hazard."
+          type: 'p',
+          text: 'Report a missing guard, a torn dust skirt, or a light that does not work before night sand handling starts. Night dust is harder to see, and a missing guard is still a missing guard.',
+        },
+      ],
+    },
+    {
+      id: 'prop-green-radio',
+      heading: 'What to say on the radio',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A useful radio call names the place, the sand, and the problem. Say which box, which mesh, and what you see. “Sand looks wrong” does not tell the supervisor whether the mesh, the moisture, or the dust is the issue.',
         },
         {
-          "type": "p",
-          "text": "If the blender loses sand rate, call it before the density falls off the design. A late sand call leaves a clean slug in the fracture."
+          type: 'p',
+          text: 'If sand starts when the ticket still calls for pad, say that plainly. Do not wait to see whether the densometer agrees. Early sand is a placement problem and a safety problem around the blender.',
         },
         {
-          "type": "p",
-          "text": "After the stage, record tons delivered, mesh, and any rejected load. The design sand and the actual sand have to be compared while the tickets are still on location."
+          type: 'p',
+          text: 'If you leave the sand area, tell the person who owns that area. A missing hand during a dump is a safety gap. Do not assume someone saw you walk away.',
         },
         {
-          "type": "p",
-          "text": "The constant-cut example needs 113,400 pounds of proppant. That is clean barrels times 42 times the PPA on the ticket."
+          type: 'p',
+          text: 'Keep radio traffic short during a dump or a sand start. The blender operator needs to hear a leak or a dust call the first time. Repeat the call if it was not acknowledged. After the call, stay where you can still see the problem until someone acknowledges it. Do not leave the area to find a supervisor in person while the dust or the leak is still active.',
+        },
+      ],
+    },
+    {
+      id: 'prop-green-stop',
+      heading: 'When a new hand stops and calls',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Sand dust is blowing across the blender or the sand equipment.',
+            'A belt, screw, or box is jammed, and someone wants to clear it while it can still move.',
+            'The delivered sand is a different mesh or type from the ticket.',
+            'Wet sand is bridging and the hopper is not feeding.',
+            'Sand starts during the pad, before the ticket calls for sand.',
+          ],
         },
         {
-          "type": "p",
-          "text": "Without proppant, many fractures close and lose flow capacity. The proppant pack is the path from the rock to the wellbore."
+          type: 'p',
+          text: 'Stopping means call the supervisor and stay clear. Do not open a dust skirt, climb equipment, or change a sand setpoint unless you are assigned that task. Company procedure controls who may enter the sand area.',
         },
-        {
-          "type": "p",
-          "text": "The pad is proppant-free. When both are used, 100 mesh goes ahead of 40/70."
-        },
-        {
-          "type": "p",
-          "text": "20/40 is coarser than 40/70. Finer sand is easier to carry in thin fluid and can enter narrower cracks."
-        },
-        {
-          "type": "p",
-          "text": "Stay clear of belts, augers, and dump points. Sand arrives by truck and is moved into the blender."
-        },
-        {
-          "type": "p",
-          "text": "Respirable crystalline silica causes silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan."
-        },
-        {
-          "type": "p",
-          "text": "If the truck ticket and the design mesh disagree, stop and call. Do not dump the wrong mesh into the first silo."
-        },
-        {
-          "type": "p",
-          "text": "Wet sand bridges and changes screw output. Report moisture. Do not hide a wet load by raising auger speed without a calibration check."
-        },
-        {
-          "type": "p",
-          "text": "Dust is highest at transfer points. Keep sprays, enclosures, and housekeeping working while sand is moving."
-        },
-        {
-          "type": "p",
-          "text": "If the blender loses sand rate, call it before the density falls off the design."
-        },
-        {
-          "type": "p",
-          "text": "Check the mesh on the ticket against the design before the truck is unloaded."
-        },
-        {
-          "type": "p",
-          "text": "The pad stays clean. If sand shows up in the pad, stop and call."
-        },
-        {
-          "type": "p",
-          "text": "When 100 mesh and 40/70 are both on the schedule, 100 mesh goes first."
-        },
-        {
-          "type": "p",
-          "text": "Stay out from under belts and dump points. Dust and falling sand are both hazards."
-        },
-        {
-          "type": "p",
-          "text": "Wet sand is reported. It changes how the screws feed."
-        },
-        {
-          "type": "p",
-          "text": "If dust controls are down, sand transfer stops until the exposure plan is back in place."
-        },
-        {
-          "type": "p",
-          "text": "Do not mix leftover sand from a different mesh into the silo that is feeding the stage."
-        },
-        {
-          "type": "p",
-          "text": "Call a sand-rate loss as soon as density falls. A late call leaves clean fluid in the fracture."
-        },
-        {
-          "type": "p",
-          "text": "Keep walkways clear of spilled sand. Wet sand is a slip."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, match tons delivered to the tickets before the trucks leave."
-        },
-        {
-          "type": "p",
-          "text": "Match truck mesh to the design before unloading."
-        },
-        {
-          "type": "p",
-          "text": "Stop if sand shows up in the pad."
-        },
-        {
-          "type": "p",
-          "text": "Pump 100 mesh ahead of 40/70 when both are scheduled."
-        },
-        {
-          "type": "p",
-          "text": "Stay out from under belts and dump points."
-        },
-        {
-          "type": "p",
-          "text": "Report wet sand before the screws are recalibrated by guess."
-        },
-        {
-          "type": "p",
-          "text": "Stop sand transfer if dust controls are down."
-        },
-        {
-          "type": "p",
-          "text": "Do not mix a different mesh into the feeding silo."
-        },
-        {
-          "type": "p",
-          "text": "Call density loss as soon as sand rate falls."
-        },
-        {
-          "type": "p",
-          "text": "Clear spilled sand from walkways."
-        },
-        {
-          "type": "p",
-          "text": "Match delivered tons to tickets before trucks leave."
-        },
-        {
-          "type": "p",
-          "text": "Keep the silica plan in force for the whole transfer, not only the first truck."
-        },
-        {
-          "type": "p",
-          "text": "A wrong mesh in the first silo contaminates the start of the sand schedule."
-        },
-        {
-          "type": "p",
-          "text": "Before the first truck is unloaded, read the mesh on the ticket and compare it with the design. A wrong mesh at the start of the job contaminates the silo."
-        },
-        {
-          "type": "p",
-          "text": "During the pad, watch for sand in the fluid. The pad is supposed to be clean. Sand in the pad is a stop-and-call event."
-        },
-        {
-          "type": "p",
-          "text": "When the schedule changes from 100 mesh to 40/70, confirm the screws and the silo actually changed. A leftover heel of fine sand is not the next mesh."
-        },
-        {
-          "type": "p",
-          "text": "While sand is moving, keep dust controls running and keep people clear of dump points. The exposure does not wait for a convenient break."
-        },
-        {
-          "type": "p",
-          "text": "If density falls, call sand rate, clean rate, and screw speed together. One of those three usually explains the miss."
-        },
-        {
-          "type": "p",
-          "text": "At the end of the stage, match tons, mesh, and rejected loads to the tickets before the trucks leave the location."
-        },
-        {
-          "type": "p",
-          "text": "Wet sand gets reported before anyone raises auger speed. Moisture changes feed rate, and a guessed RPM hides the miss until the densometer moves."
-        },
-        {
-          "type": "p",
-          "text": "Before unloading, match mesh, ticket, and silo. A wrong first load is hard to remove once sand is in the system."
-        },
-        {
-          "type": "p",
-          "text": "During the pad, if any sand shows in the clean fluid, stop and call. The pad is the clean stage that opens the fracture."
-        },
-        {
-          "type": "p",
-          "text": "When mesh changes, confirm the silo and the screws changed with it. The schedule is not followed if the old mesh is still feeding."
-        },
-        {
-          "type": "p",
-          "text": "If dust controls stop, stop the sand transfer. Silica exposure is not paused because the stage is behind."
-        },
-        {
-          "type": "p",
-          "text": "At the end of the job, keep the sand tickets with the log until tons and mesh have been reviewed."
-        },
-        {
-          "type": "p",
-          "text": "Match mesh, ticket, and silo before the first truck is unloaded. A wrong first load is hard to remove once it is in the system."
-        },
-        {
-          "type": "p",
-          "text": "If sand shows in the pad, stop and call. The pad is the clean fluid that opens the fracture."
-        },
-        {
-          "type": "p",
-          "text": "If dust controls stop, stop the sand transfer until the exposure plan is back in place."
-        },
-        {
-          "type": "p",
-          "text": "Keep sand tickets with the log until tons and mesh have been reviewed."
-        },
-        {
-          "type": "p",
-          "text": "If the mesh on the truck ticket does not match the design, do not unload that truck into the feeding silo. Call the supervisor and keep the ticket with the stage log."
-        },
-        {
-          "type": "p",
-          "text": "A clean pad, the scheduled mesh order, and working dust controls are checked again at the sand start, not only at the morning meeting."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'prop-g-pounds',
+      title: 'Sand pounds for a clean volume',
+      scenario: 'The stage uses 1,840 barrels of clean fluid at 1.75 pounds of sand per clean gallon. How many pounds of sand?',
+      formula: 'Sand pounds = clean barrels × 42 × pounds per gallon',
+      steps: [
+        { label: 'Clean gallons', detail: '1,840 × 42 = 77,280 gal.' },
+        { label: 'Sand', detail: '77,280 × 1.75 = 135,240 lb.' },
+      ],
+      answer: '135,240 pounds of sand',
+    },
+    {
+      id: 'prop-g-yield',
+      title: 'Slurry yield at 2.5 pounds per gallon',
+      scenario: 'Sand specific gravity is 2.65. Concentration is 2.5 pounds per clean gallon. Find the absolute volume factor and the slurry yield. Use 8.33 lb/gal.',
+      formula: 'Find the sand volume factor, then add one to concentration times that factor.',
+      steps: [
+        { label: 'Absolute volume factor', detail: '1 ÷ (2.65 × 8.33) = 0.0453 gal/lb.' },
+        { label: 'Yield', detail: '1 + 2.5 × 0.0453 = 1.113.' },
+      ],
+      answer: 'Yield 1.113 gallons of slurry per clean gallon',
+    },
+    {
+      id: 'prop-g-order',
+      title: 'Order of the pad and the sand',
+      scenario: 'The ticket starts with a pad, then 100 mesh, then 40/70. Which fluid carries no designed proppant, and which sand goes first?',
+      formula: 'Pad first, with no designed sand. If both fine meshes are on the ticket, pump 100 mesh before 40/70.',
+      steps: [
+        { label: 'Pad', detail: 'The pad carries no designed proppant.' },
+        { label: 'Sand order', detail: '100 mesh is pumped before 40/70.' },
+      ],
+      answer: 'The pad has no designed proppant; 100 mesh goes before 40/70',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Dust cloud at the belt or hopper',
+      cause: 'Open transfer point, wind, or missing dust control',
+      action: 'Stay upwind, keep others out, and report it.',
+    },
+    {
+      see: 'Hopper not feeding',
+      cause: 'Wet sand, a bridge, or a stopped screw',
+      action: 'Report it. Do not reach into the hopper or the screw.',
+    },
+    {
+      see: 'Delivered sand is the wrong mesh or type',
+      cause: 'Wrong mesh or wrong type delivered',
+      action: 'Stop and call the supervisor before the stage.',
+    },
   ],
   selfCheck: [
     {
-      "question": "What happens to many fractures if no proppant is placed?",
-      "answer": "They close and lose flow capacity. The proppant pack is the path from the rock to the wellbore."
+      question: 'What does proppant do after the pumps stop?',
+      answer: 'It keeps the crack from closing, so the well still has a flow path.',
     },
     {
-      "question": "The pad is pumping. Is that when 100 mesh or 40/70 goes in the hole?",
-      "answer": "No. The pad is proppant-free. When both meshes are used, 100 mesh goes ahead of 40/70."
+      question: 'Does the pad carry designed proppant?',
+      answer: 'No. The pad carries no designed proppant.',
     },
     {
-      "question": "Which is coarser, 20/40 or 40/70, and why does finer sand show up on slickwater jobs?",
-      "answer": "20/40 is coarser. Finer sand is easier to carry in thin fluid and can enter narrower cracks."
+      question: 'When both are used, which sand goes first?',
+      answer: 'The finer 100 mesh is pumped before the 40/70.',
     },
     {
-      "question": "Where do you stand while sand is moving on belts, augers, or dump points?",
-      "answer": "Clear of that equipment. Sand arrives by truck and is moved with sand screws, belts, or boxes into the blender."
+      question: 'What is slurry yield at 2.5 pounds per gallon for 2.65 specific gravity sand?',
+      answer: '1.113.',
     },
     {
-      "question": "What disease does respirable crystalline silica cause, and what controls come first?",
-      "answer": "Silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan, then the respirator the plan requires."
+      question: 'What should you do in a sand dust cloud?',
+      answer: 'Stay upwind, follow the silica plan, and report it.',
     },
     {
-      "question": "How many pounds of proppant does the constant-cut example need?",
-      "answer": "113,400 lb."
-    }
+      question: 'How many pounds of sand are in 1,840 clean barrels at 1.75 pounds per gallon?',
+      answer: '135,240 pounds.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Sand needed', tab: 'sand', toolId: 'sand__sand-needed-clean-volume' },
-    { label: 'Open Sand calculators', tab: 'sand' }
+    { label: 'Sand volume', tab: 'sand' },
+    { label: 'Clean / slurry conversion', tab: 'blender', toolId: 'blender__clean-slurry-rate-conversion-cfr-yield' },
+    { label: 'Open Sand calculators', tab: 'sand' },
   ],
   keywords: 'proppant green hat sand mesh ceramic resin silica dust 100 mesh regional',
 };
@@ -531,530 +377,340 @@ export const PROPPANTS_EXPERIENCED: FieldBulletin = {
   sectionLabel: 'Proppants',
   title: 'Proppant QC and Delivery',
   subtitle: 'Sampling, mesh checks, slurry yield, and sand-system inspection',
-  readMinutes: 6,
-  accent: '#92400e',
-  accentSoft: '#fef3c7',
+  readMinutes: 12,
+  accent: BROWN,
+  accentSoft: BROWN_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Sample proppant from a flowing stream and check it against the current test standard.',
+    'Convert clean rate, concentration, and pounds per revolution into screw speed.',
+    'Correct a delivery miss before the next stage.',
+  ],
   tldr: [
     'Current proppant tests follow API Standard 19C, which replaced the older API RP 56 / 58 / 60 practices.',
     'Sample from a flowing stream, not from the top of a pile.',
-    'If design sand and actual sand disagree, fix the delivery calibration before the next stage.'
+    'If design sand and actual sand disagree, fix the delivery calibration before the next stage.',
   ],
   concepts: [
-    'API Standard 19C (aligned with ISO 13503-2) is the current measurement standard for frac and gravel-pack proppants. It covers sieve analysis, shape, acid solubility, turbidity, density, crush, and loss on ignition for resin-coated products.',
-    'A useful field check is still mesh, dust, moisture, and whether the load matches the ticket. Lab crush and conductivity numbers belong to the design, not to a guess on location.',
-    'Absolute volume factor uses specific gravity. The Sand calculators use AVF = 1 ÷ (SG × 8.33). Slurry yield = 1 + PPA × AVF.',
-    'Sand screws, belts, and boxes all have to deliver the pounds the blender is calling for. Recalibrate pounds per revolution when sand type or moisture changes.',
-    'Finer sand and higher stage volumes mean more dust and more transfer time. Silica controls have to keep up with the sand rate.',
-    'Do not mix leftover sand of unknown mesh into a designed stage.'
-  ],
-  examples: [
-    {
-      id: 'prop-e-yield',
-      title: 'Slurry yield at 2.0 PPA',
-      scenario: 'Natural sand SG is 2.65. Concentration is 2.0 PPA. Find AVF and yield with 8.33 lb/gal water.',
-      formula: 'AVF = 1 ÷ (SG × 8.33). Yield = PPA × AVF + 1.',
-      steps: [
-        { label: 'Step 1 — AVF', detail: '2.65 × 8.33 = 22.0745. AVF = 0.045301 gal/lb.' },
-        { label: 'Step 2 — Yield', detail: '2.0 × 0.045301 + 1 = 1.090602.' }
-      ],
-      answer: 'AVF 0.0453 gal/lb; yield 1.091 gal slurry per gal clean',
-    },
-    {
-      id: 'prop-e-rate',
-      title: 'Clean rate from slurry at 2.0 PPA',
-      scenario: 'Slurry rate is 80 BPM on the same 2.0 PPA sand. Find clean rate.',
-      formula: 'Clean rate = slurry rate ÷ yield',
-      steps: [
-        { label: 'Step 1 — Yield', detail: 'Yield = 1.090602 from the previous example.' },
-        { label: 'Step 2 — Clean rate', detail: '80 ÷ 1.090602 = 73.35 BPM.' }
-      ],
-      answer: '73.35 BPM clean at 80 BPM slurry and 2.0 PPA',
-    },
-    {
-      id: 'prop-e-ppr',
-      title: 'Screw RPM for a 1.25 PPA cut',
-      scenario: 'Clean rate is 70 BPM, PPA is 1.25, and the screw is calibrated at 38 lb/rev.',
-      formula: 'RPM = (BPM × 42 × PPA) ÷ lb/rev',
-      steps: [
-        { label: 'Step 1 — lb/min', detail: '70 × 42 × 1.25 = 3,675 lb/min.' },
-        { label: 'Step 2 — RPM', detail: '3,675 ÷ 38 = 96.71 RPM.' }
-      ],
-      answer: '96.7 RPM total screw speed',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Sieve sample looks dusty or off-mesh',
-      cause: 'Poor sample, crushed sand, or the wrong load',
-      action: 'Resample from a flowing stream and hold the load until QC clears it.',
-    },
-    {
-      see: 'Densometer PPA lags the screw command',
-      cause: 'Calibration drift, bridging, or wet sand',
-      action: 'Check the tub and the lb/rev. Do not just raise RPM into a bridge.',
-    },
-    {
-      see: 'Stage sand long versus design',
-      cause: 'PPR error, a late cut, or sand left in the wellbore',
-      action: 'Reconcile pounds, then correct calibration only if the screws over-delivered.',
-    }
+    'API STD 19C is the current proppant measurement standard.',
+    'A pile sample is not a flowing-stream sample.',
+    'Yield converts clean volume to slurry volume.',
+    'Screw speed follows sand rate and pounds per revolution.',
+    'A calibration miss is corrected before the next stage.',
   ],
   safety: [
     {
       tone: 'red',
-      title: 'Silica exposure plan',
-      body: 'Engineering controls are required to keep exposures at or below the PEL where feasible. Respirators supplement those controls. Follow the written silica plan.',
+      title: 'Silica during sampling',
+      body: SILICA,
     },
     {
       tone: 'amber',
-      title: 'Sample from a flowing stream',
-      body: 'A scoop from the top of a pile is not a representative sample. Use the sampling method in the QC procedure.',
-    }
+      title: 'Sample only from the designated point',
+      body: 'Take the sample where the procedure says. Do not climb a moving belt or open a pressurized sand line to catch a handful.',
+    },
   ],
   sections: [
     {
-      "id": "proppants-experienced-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'prop-exp-standard',
+      heading: 'Test the proppant to the current standard',
+      blocks: [
         {
-          "type": "p",
-          "text": "API Standard 19C (aligned with ISO 13503-2) is the current measurement standard for frac and gravel-pack proppants. It covers sieve analysis, shape, acid solubility, turbidity, density, crush, and loss on ignition for resin-coated products."
+          type: 'p',
+          text: 'Older courses used API RP 56, RP 58, and RP 60 for sand and ceramic checks. Current measurement practice follows API Standard 19C. Sieve size, crush, acid solubility, and turbidity are still the questions. The standard that answers them is 19C. Do not write an old recommended-practice number on a new ticket as if it were current.',
         },
         {
-          "type": "p",
-          "text": "Sand only helps if it stays in a pack the well can flow through. A schedule that jumps to a high concentration before the fracture has width is a common way to screen out."
-        }
-      ]
+          type: 'p',
+          text: 'A sieve check confirms the mesh range. Too many coarse grains can bridge perforations. Too many fines cut pack conductivity. The ticket and the lab report set the accept limits. A field sieve is a check, not a replacement for the required lab tests.',
+        },
+        {
+          type: 'p',
+          text: 'Acid solubility and crush tests belong to the lab and the supplier documents. If the delivery paperwork is missing, do not assume the sand passed. Hold the load and call the supervisor.',
+        },
+      ],
     },
     {
-      "id": "proppants-experienced-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'prop-exp-sample',
+      heading: 'Sample the stream, not the top of the pile',
+      blocks: [
         {
-          "type": "p",
-          "text": "A useful field check is still mesh, dust, moisture, and whether the load matches the ticket. Lab crush and conductivity numbers belong to the design, not to a guess on location."
+          type: 'p',
+          text: 'Sand segregates. Coarse grains and fine grains do not stay mixed in a pile. A scoop from the top of a pile can miss the fines or the coarse fraction. Sample from a flowing stream, across the stream, as the procedure describes.',
         },
         {
-          "type": "p",
-          "text": "Absolute volume factor uses specific gravity. The Sand calculators use AVF = 1 ÷ (SG × 8.33). Slurry yield = 1 + PPA × AVF."
+          type: 'p',
+          text: 'Label the sample with the load, the time, and the mesh on the ticket. An unlabeled bag cannot settle a dispute later. Keep the sample dry and closed. Wet sand in a sample bag changes the sieve result.',
         },
         {
-          "type": "p",
-          "text": "Worked example, Slurry yield at 2.0 PPA. Natural sand SG is 2.65. Concentration is 2.0 PPA. Find AVF and yield with 8.33 lb/gal water."
+          type: 'p',
+          text: 'If the field check disagrees with the ticket, stop and call. Do not blend a bad load into a good one to hide the miss. The supervisor decides whether the load is used, blended under a written plan, or rejected.',
         },
-        {
-          "type": "p",
-          "text": "The relationship used is: AVF = 1 ÷ (SG × 8.33). Yield = PPA × AVF + 1."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — AVF: 2.65 × 8.33 = 22.0745. AVF = 0.045301 gal/lb. Step 2 — Yield: 2.0 × 0.045301 + 1 = 1.090602."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: AVF 0.0453 gal/lb; yield 1.091 gal slurry per gal clean. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-experienced-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'prop-exp-yield',
+      heading: 'Yield turns clean rate into slurry rate',
+      blocks: [
         {
-          "type": "p",
-          "text": "Sand screws, belts, and boxes all have to deliver the pounds the blender is calling for. Recalibrate pounds per revolution when sand type or moisture changes."
+          type: 'p',
+          text: 'Absolute volume factor is the gallons of space one pound of sand occupies. For sand, AVF = 1 ÷ (specific gravity × 8.33). Yield = 1 + PPA × AVF. Slurry rate = clean rate × yield. The densometer reads slurry. The screws are set from the clean side.',
+        },
+        { type: 'figure', figure: 'slurry-yield-ppa' },
+        {
+          type: 'p',
+          text: 'At 2.5 pounds per gallon and specific gravity 2.65, yield is 1.113. A clean rate of 40 BPM becomes about 44.5 BPM of slurry. Hose count and dirty-meter checks use the slurry rate. A clean-rate hose count copied onto the dirty side will be short once sand is in the fluid.',
         },
         {
-          "type": "p",
-          "text": "Finer sand and higher stage volumes mean more dust and more transfer time. Silica controls have to keep up with the sand rate."
-        }
-      ]
+          type: 'formula',
+          expression: 'Slurry BPM = clean BPM × (1 + PPA × AVF)',
+          variables: [
+            { symbol: 'PPA', meaning: 'Pounds of sand per clean gallon' },
+            { symbol: 'AVF', meaning: 'Gallons of space occupied by one pound of sand' },
+          ],
+        },
+      ],
     },
     {
-      "id": "proppants-experienced-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'prop-exp-screws',
+      heading: 'Screw speed follows pounds per revolution',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Sieve sample looks dusty or off-mesh. A likely cause is poor sample, crushed sand, or the wrong load. The action is resample from a flowing stream and hold the load until QC clears it."
+          type: 'p',
+          text: 'Sand rate in pounds per minute is clean barrels per minute times 42 times PPA. Total screw RPM is that sand rate divided by the calibrated pounds per revolution. Two screws share the demand. The total is what has to match the design.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Densometer PPA lags the screw command. A likely cause is calibration drift, bridging, or wet sand. The action is check the tub and the lb/rev. Do not just raise RPM into a bridge."
+          type: 'formula',
+          expression: 'Total RPM = (clean BPM × 42 × PPA) ÷ lb/rev',
+          variables: [
+            { symbol: 'lb/rev', meaning: 'Calibrated pounds delivered by one screw revolution' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Stage sand long versus design. A likely cause is pPR error, a late cut, or sand left in the wellbore. The action is reconcile pounds, then correct calibration only if the screws over-delivered."
+          type: 'p',
+          text: 'Pounds per revolution change with the proppant and with the screw. Recalibrate when the sand type or mesh changes. Wet sand changes delivery even if the RPM stays the same. If the densometer is light while the screws are at the calculated speed, check moisture and calibration before raising RPM.',
         },
-        {
-          "type": "p",
-          "text": "Do not mix leftover sand of unknown mesh into a designed stage."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-experienced-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'prop-exp-miss',
+      heading: 'Correct a sand miss before the next stage',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Clean rate from slurry at 2.0 PPA. Slurry rate is 80 BPM on the same 2.0 PPA sand. Find clean rate."
+          type: 'p',
+          text: 'After a stage, compare design sand with actual sand. If the miss is a calibration error, new pounds per revolution equal old pounds per revolution times actual sand divided by design sand. Make that correction before the next stage. Do not wait for a weight-up at the end of the day.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Clean rate = slurry rate ÷ yield"
+          type: 'p',
+          text: 'A miss can also be a missed cut, a plugged screw, or a meter error. Name the cause before changing the calibration. Raising pounds per revolution because a screw was plugged will overfeed the next stage after the plug is cleared.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Yield: Yield = 1.090602 from the previous example. Step 2 — Clean rate: 80 ÷ 1.090602 = 73.35 BPM."
+          type: 'p',
+          text: 'Record design pounds, actual pounds, the calibration before the stage, and the calibration after the correction. The next stage starts from that record.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 73.35 BPM clean at 80 BPM slurry and 2.0 PPA. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Screw RPM for a 1.25 PPA cut. Clean rate is 70 BPM, PPA is 1.25, and the screw is calibrated at 38 lb/rev."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: RPM = (BPM × 42 × PPA) ÷ lb/rev"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — lb/min: 70 × 42 × 1.25 = 3,675 lb/min. Step 2 — RPM: 3,675 ÷ 38 = 96.71 RPM."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 96.7 RPM total screw speed. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-experienced-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'prop-exp-properties',
+      heading: 'Properties that change delivery and the pack',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Silica exposure plan: Engineering controls are required to keep exposures at or below the PEL where feasible. Respirators supplement those controls. Follow the written silica plan."
+          type: 'p',
+          text: 'Roundness and sphericity describe grain shape. Rounder grains pack with more open space. Angular grains and broken grains pack tighter and make more fines under stress. A delivery with a high broken fraction is not the same proppant the design assumed.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Sample from a flowing stream: A scoop from the top of a pile is not a representative sample. Use the sampling method in the QC procedure."
+          type: 'p',
+          text: 'Bulk density matters for box volume and truck weights. Specific gravity matters for absolute volume and for how the grain settles in fluid. A ceramic with a higher specific gravity occupies less volume per pound than sand, so the same pounds per gallon make a different yield. Recalculate yield when the proppant type changes. Do not reuse the sand yield on a ceramic stage.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Crush resistance is a lab result at a stated stress. A field hand does not invent a crush number from how the sand looks. If the closure stress on the design is above the sand’s rating, the seasoned design has to change the proppant. The experienced hand checks that the proppant on location is the one the design named.',
+        },
+        {
+          type: 'p',
+          text: 'Clustering and resin cure depend on temperature and time. A resin-coated load that sat hot may already be partly cured. Follow the supplier limits on the delivery paperwork. Do not pump a resin load that the paperwork says is outside those limits.',
+        },
+      ],
     },
     {
-      "id": "proppants-experienced-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'prop-exp-lab',
+      heading: 'Read the delivery paperwork before the sand is used',
+      blocks: [
         {
-          "type": "p",
-          "text": "A proppant-QC call names mesh, moisture, and pounds per revolution. On the handoff, the next hand hears any rejected load and the last calibration."
-        }
-      ]
+          type: 'p',
+          text: 'The delivery paperwork should name the mesh, the type, and the tests that were run. Check that paperwork against the ticket before the load is dumped. A load with no paperwork is held until the supervisor accepts it.',
+        },
+        {
+          type: 'p',
+          text: 'Sieve results show the percent retained on each sieve. A result outside the ticket range is a hold, not a field adjustment. Do not blend two loads to pull a sieve result back into range unless the supervisor writes that plan.',
+        },
+        {
+          type: 'p',
+          text: 'Turbidity and fines limits exist because dirty sand makes dust and plugs the pack. A load that looks dusty on the belt may fail those limits. Sample it and hold it if the field check is poor.',
+        },
+        {
+          type: 'p',
+          text: 'Keep the sample and the paperwork with the stage record. If a later problem points at the sand, the sample is the evidence. A discarded sample cannot settle that question.',
+        },
+        {
+          type: 'p',
+          text: 'If two trucks of the same mesh arrive, do not assume they are the same quality. Check each load. One bad truck can contaminate a box that already held good sand.',
+        },
+      ],
     },
     {
-      "id": "proppants-experienced-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'prop-exp-rate',
+      heading: 'Watch sand rate against the clean rate',
+      blocks: [
         {
-          "type": "p",
-          "text": "API Standard 19C is the current measurement standard for frac and gravel-pack proppants. It covers sieve analysis, shape, acid solubility, turbidity, density, and crush."
+          type: 'p',
+          text: 'Sand rate has to follow clean rate. If clean rate drops and screw speed stays the same, concentration rises. If clean rate rises and screw speed stays the same, concentration falls. The blender controls should track rate. Confirm that they are tracking before the sand ramp starts.',
         },
         {
-          "type": "p",
-          "text": "On location, still check mesh, dust, moisture, and whether the load matches the ticket. Lab crush and conductivity numbers belong to the design."
+          type: 'p',
+          text: 'A concentration step should show up on the densometer after the lag from the screws to the meter. If the densometer does not move when the screws speed up, the sand is not arriving. Check the hopper and the screws before raising RPM again.',
         },
         {
-          "type": "p",
-          "text": "Absolute volume factor uses specific gravity. The Sand calculators use AVF equal to 1 divided by specific gravity times 8.33. Slurry yield is 1 plus PPA times AVF."
+          type: 'p',
+          text: 'At the end of the sand, screws stop and the flush starts. Confirm the densometer falls as the flush reaches the meter. Sand still showing after the planned flush can mean the flush volume was short or the meter is lagging. Call it and record it.',
         },
         {
-          "type": "p",
-          "text": "Sand screws, belts, and boxes have to deliver the pounds the blender is calling for. Recalibrate pounds per revolution when sand type or moisture changes."
+          type: 'p',
+          text: 'Do not chase a noisy densometer by changing screw calibration in the middle of a stage unless the procedure allows that correction. A noisy reading can be air, a sand slug, or a meter fault. Name the cause first.',
         },
         {
-          "type": "p",
-          "text": "Finer sand and higher stage volumes mean more dust and more transfer time. Silica controls have to keep up with the sand rate."
+          type: 'p',
+          text: 'Record the clean rate, the screw RPM, and the densometer reading at each concentration step. Those three numbers show whether the delivery matched the ticket. A chart with only treating pressure cannot show a sand miss.',
         },
         {
-          "type": "p",
-          "text": "Engineering controls are required to keep exposures at or below the PEL where feasible. Respirators supplement those controls. They do not replace them."
+          type: 'p',
+          text: 'If the sand equipment cannot reach the rate the ticket requires, stop and call before the stage starts. A blender that cannot deliver the design concentration will not catch up later by running the screws past their calibration. Check both screws, the hopper level, and the belt feed before you declare the equipment short. A single bridged screw can look like a calibration error until the bridge is cleared under the procedure. Write the shortfall on the stage sheet so the next stage does not start on the same assumption. Tell the supervisor the highest concentration the equipment can actually hold. Do not start the ramp until that limit is accepted.',
+        },
+      ],
+    },
+    {
+      id: 'prop-exp-handoff',
+      heading: 'Hand the sand system to the next stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Before the next stage, confirm the calibration, the mesh in each box, and any wet sand left from the last stage. A calibration corrected after a light stage has to be the calibration the blender uses next, not the old number still written on the board.',
         },
         {
-          "type": "p",
-          "text": "A sieve check that shows the wrong mesh is a load rejection, not a blender adjustment. The fracture design assumed a grain size."
+          type: 'p',
+          text: 'Tell the next hand the design pounds, the actual pounds, and whether the miss was calibration, a bridge, or a stopped belt. Those causes need different corrections. A single “sand was light” note is not enough.',
         },
         {
-          "type": "p",
-          "text": "Acid solubility matters when the sand will see acid later, or when the rock and the sand are both being treated. A high-solubility sand can lose strength."
+          type: 'p',
+          text: 'Check that dust skirts and guards are back in place after any inspection. A skirt left open for a sample becomes a dust source on the next stage.',
         },
         {
-          "type": "p",
-          "text": "Turbidity and dust are not the same complaint. Dust is an exposure and a handling problem. High fines also hurt pack conductivity."
+          type: 'p',
+          text: 'If a load was held, mark the box and tell the supervisor. A held load that gets dumped by the next crew undoes the hold. Write the hold on the stage sheet, including the truck and the reason, so the next crew does not have to rediscover it. Confirm the held box is isolated before the next stage starts, and confirm the replacement sand matches the ticket mesh and type. If the replacement sand needs a new pounds-per-revolution calibration, finish that calibration before the screws are asked to hit the design concentration.',
+        },
+      ],
+    },
+    {
+      id: 'prop-exp-inspect',
+      heading: 'Inspect the sand system before the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Walk the belts, screws, boxes, and dust skirts before sand starts. Look for torn skirts, seized rollers, and sand piled where it can fall on a walkway. Confirm the blender hopper can take the rate the ticket requires.',
         },
         {
-          "type": "p",
-          "text": "If two sand types are on location, keep them in separate equipment paths. A 100 mesh heel left in a 40/70 screw shows up as a density and placement miss."
+          type: 'p',
+          text: 'Check that the sand type in the equipment matches the ticket. A leftover load of a different mesh in a box will contaminate the stage. Empty or isolate that box under the procedure before the new sand is loaded.',
         },
         {
-          "type": "p",
-          "text": "Record the calibration pounds per revolution at the start of the stage and after any sand change. A mid-stage moisture change can move delivered sand without a blender alarm."
+          type: 'p',
+          text: 'During the stage, watch delivery against the densometer and the screw speed. A sudden density drop with screws still turning can be a bridge, a wet slug, or an empty box. Call it. Do not hide it by raising RPM without knowing the cause.',
         },
-        {
-          "type": "p",
-          "text": "High sand rates wear iron and raise dust. Match hose, iron inspection, and silica controls to the tons actually being moved."
-        },
-        {
-          "type": "p",
-          "text": "At 2.0 PPA the example absolute volume factor is 0.0453 gallons per pound and the yield is 1.091 gallons of slurry per gallon of clean fluid."
-        },
-        {
-          "type": "p",
-          "text": "API Standard 19C is the current measurement standard for frac and gravel-pack proppants."
-        },
-        {
-          "type": "p",
-          "text": "On location, check mesh, dust, moisture, and whether the load matches the ticket. Lab crush numbers belong to the design."
-        },
-        {
-          "type": "p",
-          "text": "Recalibrate pounds per revolution when sand type or moisture changes."
-        },
-        {
-          "type": "p",
-          "text": "Engineering controls come first. Respirators supplement those controls."
-        },
-        {
-          "type": "p",
-          "text": "A sieve check that shows the wrong mesh is a load rejection, not a blender adjustment."
-        },
-        {
-          "type": "p",
-          "text": "Keep 100 mesh and 40/70 in separate equipment paths. A leftover heel of the wrong mesh shows up as a placement miss."
-        },
-        {
-          "type": "p",
-          "text": "High sand rates wear iron and raise dust. Match inspections and silica controls to the tons being moved."
-        },
-        {
-          "type": "p",
-          "text": "Acid solubility matters when the sand will see acid later. A high-solubility sand can lose strength."
-        },
-        {
-          "type": "p",
-          "text": "Record the screw calibration at the start of the stage and after any sand change."
-        },
-        {
-          "type": "p",
-          "text": "Fines hurt pack conductivity and also raise dust. A dirty load is both a quality problem and an exposure problem."
-        },
-        {
-          "type": "p",
-          "text": "If delivered tons and design tons disagree, find whether the miss is clean volume, PPA, or screw calibration before the next stage."
-        },
-        {
-          "type": "p",
-          "text": "Reject a load that fails mesh, moisture, or ticket match. Do not blend a bad load into a good silo to save time."
-        },
-        {
-          "type": "p",
-          "text": "Recalibrate screws when the sand changes from dry to wet or from one mesh to another."
-        },
-        {
-          "type": "p",
-          "text": "API Standard 19C is the lab measurement standard. The location check is still mesh, dust, moisture, and ticket match."
-        },
-        {
-          "type": "p",
-          "text": "Keep silica controls matched to the transfer rate. A higher sand rate is a higher dust rate."
-        },
-        {
-          "type": "p",
-          "text": "Fines and dust are recorded. A dirty load hurts the pack and the crew."
-        },
-        {
-          "type": "p",
-          "text": "If two meshes are on location, mark the screws and the silos. A crossed feed is a design miss."
-        },
-        {
-          "type": "p",
-          "text": "Acid solubility and crush numbers come from the design package, not from a guess at the sand pile."
-        },
-        {
-          "type": "p",
-          "text": "Record delivered tons by mesh. A stage that used the right total tons of the wrong mesh is not on design."
-        },
-        {
-          "type": "p",
-          "text": "Inspect iron after high-sand stages. Erosion follows the sand, not only the pressure."
-        },
-        {
-          "type": "p",
-          "text": "If the densometer and the screw totals disagree, stop and find which measurement is wrong."
-        },
-        {
-          "type": "p",
-          "text": "Reject a load that fails mesh, moisture, or ticket match."
-        },
-        {
-          "type": "p",
-          "text": "Recalibrate when sand goes from dry to wet or from one mesh to another."
-        },
-        {
-          "type": "p",
-          "text": "Use API Standard 19C for lab measurements and the location check for mesh, dust, moisture, and ticket match."
-        },
-        {
-          "type": "p",
-          "text": "Raise silica controls when the sand transfer rate rises."
-        },
-        {
-          "type": "p",
-          "text": "Record fines and dust. A dirty load hurts the pack and the crew."
-        },
-        {
-          "type": "p",
-          "text": "Mark silos and screws when two meshes are on location."
-        },
-        {
-          "type": "p",
-          "text": "Take crush and solubility numbers from the design package."
-        },
-        {
-          "type": "p",
-          "text": "Record delivered tons by mesh, not only the total tons."
-        },
-        {
-          "type": "p",
-          "text": "Inspect iron after high-sand stages."
-        },
-        {
-          "type": "p",
-          "text": "If densometer and screw totals disagree, find which measurement is wrong."
-        },
-        {
-          "type": "p",
-          "text": "Do not blend a rejected load into a good silo."
-        },
-        {
-          "type": "p",
-          "text": "A mid-stage moisture change needs a new pounds-per-revolution check."
-        },
-        {
-          "type": "p",
-          "text": "Reject the load if mesh, moisture, or the ticket does not match. Do not blend a bad load into a good silo to keep the stage moving."
-        },
-        {
-          "type": "p",
-          "text": "When sand changes from dry to wet, or from one mesh to another, recalibrate pounds per revolution before the blender is asked to hold PPA."
-        },
-        {
-          "type": "p",
-          "text": "Use the location checks during the job and leave crush and conductivity to the design package. A bottle of sand on the hood is not a lab test."
-        },
-        {
-          "type": "p",
-          "text": "If two meshes are on location, mark every silo and every screw. A crossed feed puts the wrong grain size in the fracture."
-        },
-        {
-          "type": "p",
-          "text": "Record tons by mesh. A stage can hit the total tonnage and still miss the design if the mesh order was wrong."
-        },
-        {
-          "type": "p",
-          "text": "After a high-sand stage, inspect turns and iron for wash. Sand volume and erosion travel together."
-        },
-        {
-          "type": "p",
-          "text": "If the densometer and the screw totals disagree, stop and find the bad measurement before the next ramp step."
-        },
-        {
-          "type": "p",
-          "text": "Before the stage, confirm the screw calibration matches the sand that is actually in the silo, including moisture."
-        },
-        {
-          "type": "p",
-          "text": "If a load is rejected, keep it out of the feeding silo and write the reason on the ticket."
-        },
-        {
-          "type": "p",
-          "text": "During the ramp, compare densometer, screw totals, and design PPA. A miss in one of those three is found before the next step."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, record tons by mesh and any iron wash. The next stage starts from that inspection."
-        },
-        {
-          "type": "p",
-          "text": "If two meshes were on location, confirm the leftover sand is still labeled. Unlabeled leftover sand is not used on the next well."
-        },
-        {
-          "type": "p",
-          "text": "Confirm screw calibration matches the sand in the silo, including moisture, before the stage starts."
-        },
-        {
-          "type": "p",
-          "text": "Keep a rejected load out of the feeding silo and write the reason on the ticket."
-        },
-        {
-          "type": "p",
-          "text": "Compare densometer, screw totals, and design PPA during the ramp, and stop if those three disagree."
-        },
-        {
-          "type": "p",
-          "text": "Record tons by mesh and any iron wash before the next stage uses the same equipment."
-        },
-        {
-          "type": "p",
-          "text": "If moisture or mesh changes during the stage, stop and recalibrate pounds per revolution before the blender is asked to hold the next PPA step."
-        },
-        {
-          "type": "p",
-          "text": "Write rejected loads, tons by mesh, and any iron wash on the stage log before the equipment is released to the next well."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'prop-e-slurry',
+      title: 'Slurry rate from clean rate and yield',
+      scenario: 'Clean rate is 40 BPM. Sand is 2.5 PPA with specific gravity 2.65. Find yield and slurry rate. Use 8.33 lb/gal.',
+      formula: 'Multiply clean rate by slurry yield after the yield is calculated.',
+      steps: [
+        { label: 'AVF', detail: '1 ÷ (2.65 × 8.33) = 0.0453 gal/lb.' },
+        { label: 'Yield', detail: '1 + 2.5 × 0.0453 = 1.113.' },
+        { label: 'Slurry rate', detail: '40 × 1.113 = 44.5 BPM.' },
+      ],
+      answer: 'Yield 1.113; slurry rate 44.5 BPM',
+    },
+    {
+      id: 'prop-e-rpm',
+      title: 'Screw RPM for a 1.8 pound cut',
+      scenario: 'Clean rate is 48 BPM, concentration is 1.8 PPA, and the calibrated screws deliver 40 lb/rev in total. Find sand rate and total RPM.',
+      formula: 'lb/min = BPM × 42 × PPA. RPM = lb/min ÷ lb/rev.',
+      steps: [
+        { label: 'Sand rate', detail: '48 × 42 × 1.8 = 3,628.8 lb/min.' },
+        { label: 'RPM', detail: '3,628.8 ÷ 40 = 90.7 RPM.' },
+      ],
+      answer: '3,629 lb/min; 90.7 RPM total screw speed',
+    },
+    {
+      id: 'prop-e-cal',
+      title: 'Correct pounds per revolution after a light stage',
+      scenario: 'Design sand was 120,000 lb. Actual sand was 114,000 lb. Old calibration was 40 lb/rev. The miss is a calibration error. Find the new pounds per revolution.',
+      formula: 'New lb/rev = old lb/rev × actual sand ÷ design sand',
+      steps: [
+        { label: 'Ratio', detail: '114,000 ÷ 120,000 = 0.95.' },
+        { label: 'New calibration', detail: '40 × 0.95 = 38 lb/rev.' },
+      ],
+      answer: '38 pounds per revolution',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Field sieve disagrees with the ticket',
+      cause: 'Wrong mesh, segregated sample, or a bad load',
+      action: 'Resample from the flowing stream. Hold the load if the miss is real.',
+    },
+    {
+      see: 'Densometer light while screws are at RPM',
+      cause: 'Wrong pounds per revolution, wet sand, or a meter error',
+      action: 'Check calibration and moisture before changing RPM.',
+    },
+    {
+      see: 'Actual sand below design sand',
+      cause: 'Calibration error, missed cut, or a delivery stop',
+      action: 'Name the cause. Correct calibration before the next stage if the miss is calibration.',
+    },
   ],
   selfCheck: [
     {
-      "question": "Which measurement standard does this handbook use for frac and gravel-pack proppants?",
-      "answer": "API Standard 19C. It covers sieve analysis, shape, acid solubility, turbidity, density, and crush."
+      question: 'Which standard covers current proppant measurement?',
+      answer: 'API Standard 19C.',
     },
     {
-      "question": "What can you still check on location even when lab crush numbers belong to the design?",
-      "answer": "Mesh, dust, moisture, and whether the load matches the ticket."
+      question: 'Where should a proppant sample be taken?',
+      answer: 'Across a moving stream of sand, as the sampling procedure describes.',
     },
     {
-      "question": "Sand type or moisture changes. What delivery number do you recalibrate?",
-      "answer": "Pounds per revolution on the screws, belts, or boxes. They have to deliver the pounds the blender is calling for."
+      question: 'What slurry rate does 40 BPM clean make at yield 1.113?',
+      answer: '44.5 BPM.',
     },
     {
-      "question": "Finer sand and higher stage volumes raise which exposure, and what has to keep up?",
-      "answer": "Dust and transfer time. Silica controls have to keep up with the sand rate."
+      question: 'What total RPM delivers 1.8 PPA at 48 BPM and 40 lb/rev?',
+      answer: '90.7 RPM.',
     },
     {
-      "question": "Respirators are available. Do they replace engineering controls?",
-      "answer": "No. Engineering controls are required to keep exposures at or below the PEL where feasible. Respirators supplement those controls."
+      question: 'A light stage delivered 114,000 lb against 120,000 lb design, from a 40 lb/rev calibration. What calibration comes next?',
+      answer: '38 pounds per revolution.',
     },
     {
-      "question": "What AVF and slurry yield does the 2.0 PPA example produce?",
-      "answer": "AVF 0.0453 gal/lb, and yield 1.091 gallons of slurry per gallon of clean fluid."
-    }
+      question: 'When should a calibration miss be corrected?',
+      answer: 'Before the next stage.',
+    },
   ],
   calculatorLinks: [
-    { label: 'AVF / yield', tab: 'sand', toolId: 'sand__avf-cfr-yield-slurry-density' },
-    { label: 'PPR recalibration', tab: 'sand', toolId: 'sand__ppr-recalibration-post-stage-adjustment' },
-    { label: 'Open Sand calculators', tab: 'sand' }
+    { label: 'Clean / slurry conversion', tab: 'blender', toolId: 'blender__clean-slurry-rate-conversion-cfr-yield' },
+    { label: 'Screw concentration', tab: 'blender', toolId: 'blender__screw-concentration-total-auger-rpm' },
+    { label: 'Open Sand calculators', tab: 'sand' },
   ],
   keywords: 'proppant experienced api 19c sieve qc ppr belt box sand yield slurry silica',
 };
@@ -1067,452 +723,328 @@ export const PROPPANTS_SEASONED: FieldBulletin = {
   sectionLabel: 'Proppants',
   title: 'Proppant Conductivity and Pack Damage',
   subtitle: 'Stress, embedment, crush, fines, gel residue, and mesh selection',
-  readMinutes: 7,
-  accent: '#92400e',
-  accentSoft: '#fef3c7',
+  readMinutes: 12,
+  accent: BROWN,
+  accentSoft: BROWN_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Explain fracture flow capacity as pack permeability times propped width.',
+    'Name the pack damage that can destroy conductivity even when the sand is strong enough.',
+    'Choose mesh and type from stress, fluid, and the need for conductivity after closure.',
+  ],
   tldr: [
     'Fracture flow capacity is pack permeability times propped width. Stress, crush, and embedment all cut that product.',
     'Fines, unbroken gel, and filter cake can destroy conductivity even when the sand itself is strong enough.',
-    'Mesh and type are design choices: finer sand carries farther in thin fluid; coarser or stronger proppant holds conductivity at higher stress.'
+    'Fine sand travels farther in thin fluid. Coarser or stronger proppant holds more conductivity when closure stress is high.',
   ],
   concepts: [
-    'Conductivity (md-ft) is the pack’s ability to flow fluid. Lab tests at closure stress are the comparison tool. A sand that looks clean in a bottle can still crush or embed downhole.',
-    'If the rock is soft and the grain is strong, grains embed and the fracture loses width. If the rock is hard and stress is high, grains crush and fines fill the pack.',
-    'A partial monolayer can lose almost all conductivity if grains embed. A multilayer pack loses the outer layer to embedment and keeps a thinner effective width.',
-    'Formation fines and crushed proppant plug pore throats. Unbroken gel and polymer residue can cut retained conductivity sharply. Breaker performance is part of proppant performance.',
-    '100 mesh and regional sands are common in slickwater designs because they travel farther and cost less to deliver. They usually show lower lab conductivity than coarser northern white at the same stress. The design has to accept that tradeoff.',
-    'High proppant volumes and concentrations on modern pads raise both conductivity opportunity and silica and logistics risk. Delivery method (screws, belts, boxes) has to match the rate.',
-    'Resin coating can reduce flowback and change pack strength. It is not a substitute for matching stress and conductivity.'
-  ],
-  examples: [
-    {
-      id: 'prop-s-width',
-      title: 'Flow capacity from permeability and width',
-      scenario:
-        'A lab reports 80 darcies pack permeability. Propped width is 0.20 in. Find conductivity in md-ft. Convert width to feet first.',
-      formula: 'Conductivity (md-ft) = permeability (md) × width (ft). 1 darcy = 1,000 md.',
-      steps: [
-        { label: 'Step 1 — Permeability', detail: '80 darcies = 80,000 md.' },
-        { label: 'Step 2 — Width', detail: '0.20 in ÷ 12 = 0.01667 ft.' },
-        { label: 'Step 3 — Conductivity', detail: '80,000 × 0.01667 = 1,333 md-ft.' }
-      ],
-      answer: 'About 1,333 md-ft',
-    },
-    {
-      id: 'prop-s-embed',
-      title: 'Width left after embedment',
-      scenario:
-        'A multilayer pack is 0.24 in wide. Closure embeds 0.03 in into each face. What effective width remains?',
-      formula: 'Effective width = original width − embedment on both faces',
-      steps: [
-        { label: 'Step 1 — Total embedment', detail: '0.03 × 2 = 0.06 in.' },
-        { label: 'Step 2 — Remaining width', detail: '0.24 − 0.06 = 0.18 in.' }
-      ],
-      answer: '0.18 in effective width after embedment',
-    },
-    {
-      id: 'prop-s-residue',
-      title: 'Conductivity left after gel damage',
-      scenario:
-        'Undamaged conductivity is 1,200 md-ft. Gel residue leaves 35% of that conductivity. What remains?',
-      formula: 'Retained = undamaged × retained fraction',
-      steps: [
-        { label: 'Step 1 — Multiply', detail: '1,200 × 0.35 = 420 md-ft.' },
-        { label: 'Step 2 — What it means', detail: 'The pack lost 780 md-ft even though the sand itself did not change. Breaker and cleanup are part of conductivity.' }
-      ],
-      answer: '420 md-ft retained if only 35% survives gel damage',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Good sand QC but poor well cleanup',
-      cause: 'Gel residue, unbroken gel, or fines in the pack',
-      action: 'Review breaker loading, shut-in, and flowback. Conductivity is not only a crush problem.',
-    },
-    {
-      see: 'Rapid production decline after a high-stress well',
-      cause: 'Crush, embedment, or fines plugging',
-      action: 'Compare the design stress to the proppant’s tested conductivity, not just to a mesh name.',
-    },
-    {
-      see: 'Screen-out when switching to coarser sand',
-      cause: 'Width, rate, or fluid cannot carry the larger grains',
-      action: 'Check rate, viscosity, and perforation size before forcing a coarser cut.',
-    }
+    'Flow capacity is permeability times width.',
+    'Closure stress crushes weak proppant and embeds grains in soft rock.',
+    'Fines and residue plug the pack.',
+    'Mesh selection trades transport against conductivity.',
+    'The pad and the sand order still control where the proppant lands.',
   ],
   safety: [
     {
       tone: 'amber',
-      title: 'High sand rates raise dust and line wear',
-      body: 'More tons per stage means more transfer dust and more erosion in iron. Keep silica controls and iron inspections matched to the sand volume.',
+      title: 'A conductivity argument is not a reason to enter the sand area',
+      body: 'Design questions are settled from the ticket, the lab data, and the chart. Silica dust and rotating equipment still control who may approach the sand system.',
     },
     {
       tone: 'red',
-      title: 'Do not enter sand equipment',
-      body: ' Bridging and engulfment kill. Use the SOP for clearing a bin or screw. Never climb in.',
-    }
+      title: 'Screen-out is a shutdown',
+      body: 'If the fracture packs off, stop sand and shut down. Never flush against a screen-out.',
+    },
   ],
   sections: [
     {
-      "id": "proppants-seasoned-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'prop-seasoned-capacity',
+      heading: 'Flow capacity is permeability times width',
+      blocks: [
         {
-          "type": "p",
-          "text": "Conductivity (md-ft) is the pack’s ability to flow fluid. Lab tests at closure stress are the comparison tool. A sand that looks clean in a bottle can still crush or embed downhole."
+          type: 'p',
+          text: 'Fracture flow capacity is the pack permeability multiplied by the propped width. A wide pack of damaged sand can flow less than a narrower pack of clean, strong proppant. Width alone does not prove the fracture will produce. Permeability alone does not either.',
         },
         {
-          "type": "p",
-          "text": "The useful result is a conductive path, not merely a crack. Conductivity is pack permeability times propped width. A wide pack of crushed or residue-filled sand can conduct less than a narrower pack of clean, strong proppant."
-        }
-      ]
+          type: 'p',
+          text: 'Closure stress squeezes the pack. Higher stress lowers permeability because grains rearrange, crush, or embed. The stress that matters is the closure stress on the proppant after the fracture closes, not the surface treating pressure during the job.',
+        },
+        {
+          type: 'p',
+          text: 'Lab conductivity tests are run at stated stresses. A conductivity number without the stress, the concentration, and the fluid residue is not a design input. Compare tests at the stress the well will see.',
+        },
+      ],
     },
     {
-      "id": "proppants-seasoned-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'prop-seasoned-damage',
+      heading: 'Crush, embedment, fines, and residue',
+      blocks: [
         {
-          "type": "p",
-          "text": "If the rock is soft and the grain is strong, grains embed and the fracture loses width. If the rock is hard and stress is high, grains crush and fines fill the pack."
+          type: 'p',
+          text: 'Crush creates fines. Those fines move into the pore throats of the pack and cut permeability. A proppant that meets a crush limit at one stress can fail at a higher stress. Match the proppant strength to the closure stress, not to the lowest price on the pad.',
         },
         {
-          "type": "p",
-          "text": "A partial monolayer can lose almost all conductivity if grains embed. A multilayer pack loses the outer layer to embedment and keeps a thinner effective width."
+          type: 'p',
+          text: 'Embedment happens when grains press into soft rock. The propped width that remains open is less than the width the slurry placed. Soft formations and high stress make embedment worse. A stronger grain does not stop embedment if the rock itself yields.',
         },
         {
-          "type": "p",
-          "text": "Worked example, Flow capacity from permeability and width. A lab reports 80 darcies pack permeability. Propped width is 0.20 in. Find conductivity in md-ft. Convert width to feet first."
+          type: 'p',
+          text: 'Unbroken gel, unbroken friction reducer residue, and filter cake can plug a pack that never crushed. Breaker timing and fluid cleanup are part of conductivity. A clean sand ticket does not guarantee a clean pack if the fluid does not break.',
         },
-        {
-          "type": "p",
-          "text": "The relationship used is: Conductivity (md-ft) = permeability (md) × width (ft). 1 darcy = 1,000 md."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Permeability: 80 darcies = 80,000 md. Step 2 — Width: 0.20 in ÷ 12 = 0.01667 ft. Step 3 — Conductivity: 80,000 × 0.01667 = 1,333 md-ft."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 1,333 md-ft. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "In a low-permeability reservoir, extra fracture length usually matters more than chasing the highest conductivity. In a higher-permeability reservoir, a short fracture with poor conductivity wastes the job. The design picks that balance. The crew places the sand the design named, at the concentration the design named."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-seasoned-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'prop-seasoned-mesh',
+      heading: 'Mesh and type are design choices',
+      blocks: [
         {
-          "type": "p",
-          "text": "Formation fines and crushed proppant plug pore throats. Unbroken gel and polymer residue can cut retained conductivity sharply. Breaker performance is part of proppant performance."
+          type: 'p',
+          text: 'Finer sand carries farther in thin fluid and can enter narrower fractures. Coarser sand gives higher pack permeability when it stays in place and does not crush. The design picks the mesh from fluid viscosity, rate, fracture width, and the conductivity needed after closure.',
         },
         {
-          "type": "p",
-          "text": "100 mesh and regional sands are common in slickwater designs because they travel farther and cost less to deliver. They usually show lower lab conductivity than coarser northern white at the same stress. The design has to accept that tradeoff."
+          type: 'p',
+          text: 'The pad carries no designed proppant. It opens the fracture so the later sand stages can travel. When both fine meshes are used, 100 mesh goes ahead of 40/70. That order puts the finer sand farther out and leaves the coarser sand nearer the well if the design calls for that sequence.',
         },
         {
-          "type": "p",
-          "text": "A proppant schedule usually starts low and ramps up. Early sand sees the narrow tip. Later sand fills the wider fracture near the well. Jumping to a high concentration before the fracture has width is a common screen-out path."
-        }
-      ]
+          type: 'p',
+          text: 'Ceramic or resin-coated sand is chosen when stress, crush, or flowback requires it. Ceramic is not automatically better in a low-stress well where sand already holds conductivity. Resin does not repair a pack that was placed with the wrong mesh or a dirty fluid.',
+        },
+      ],
     },
     {
-      "id": "proppants-seasoned-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'prop-seasoned-yield',
+      heading: 'Concentration changes slurry rate and pack width',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Good sand QC but poor well cleanup. A likely cause is gel residue, unbroken gel, or fines in the pack. The action is review breaker loading, shut-in, and flowback. Conductivity is not only a crush problem."
+          type: 'p',
+          text: 'Higher concentration places more sand per gallon and raises slurry yield. The dirty-side equipment has to carry that slurry rate. The fracture has to accept it. A concentration the fluid cannot carry will settle, bridge, or screen out.',
+        },
+        { type: 'figure', figure: 'slurry-yield-ppa' },
+        {
+          type: 'p',
+          text: 'At 2.5 pounds per gallon, yield is 1.113 for 2.65 specific gravity sand. At 6 pounds per gallon the same sand has a yield of 1.272. The slurry rate and the slurry density both rise. Check hose capacity, blender boost, and the fluid’s carrying ability before the ramp reaches that concentration.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Rapid production decline after a high-stress well. A likely cause is crush, embedment, or fines plugging. The action is compare the design stress to the proppant’s tested conductivity, not just to a mesh name."
+          type: 'p',
+          text: 'A screen-out is a packed fracture, not a reason to keep pumping. Cut the sand and shut the well in. The sand already in the fracture is not recovered by forcing more slurry into a packed well.',
         },
-        {
-          "type": "p",
-          "text": "Trouble sign 3: Screen-out when switching to coarser sand. A likely cause is width, rate, or fluid cannot carry the larger grains. The action is check rate, viscosity, and perforation size before forcing a coarser cut."
-        },
-        {
-          "type": "p",
-          "text": "High proppant volumes and concentrations on modern pads raise both conductivity opportunity and silica and logistics risk. Delivery method (screws, belts, boxes) has to match the rate."
-        },
-        {
-          "type": "p",
-          "text": "Propped width is less than the hydraulic width at the end of pumping, because leakoff continues and the fracture closes onto the pack. Sand left in the casing is not propped width. The flush has to put the last slurry where the design wants it."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-seasoned-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'prop-seasoned-place',
+      heading: 'Where the proppant lands',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Width left after embedment. A multilayer pack is 0.24 in wide. Closure embeds 0.03 in into each face. What effective width remains?"
+          type: 'p',
+          text: 'Proppant settles if the fluid cannot carry it. Low rate, thin fluid, and wide fractures all increase settling. Settled sand can leave the top of the fracture unpropped. High rate and enough viscosity keep more of the sand suspended until the fracture closes.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Effective width = original width − embedment on both faces"
+          type: 'p',
+          text: 'In a horizontal well, clusters do not all take the same slurry. Limited-entry friction and diversion try to spread the sand. A cluster that screens out early stops taking sand while other clusters continue. The post-job review looks at rate, pressure, and sand by stage, not only at the total pounds.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Total embedment: 0.03 × 2 = 0.06 in. Step 2 — Remaining width: 0.24 − 0.06 = 0.18 in."
+          type: 'p',
+          text: 'Flush volume places the last sand. Underflush can leave sand in the wellbore. Overflush can push the last sand away from the perforations. The flush is part of proppant placement, not a separate chore after the sand is gone from the blender.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 0.18 in effective width after embedment. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Conductivity left after gel damage. Undamaged conductivity is 1,200 md-ft. Gel residue leaves 35% of that conductivity. What remains?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Retained = undamaged × retained fraction"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Multiply: 1,200 × 0.35 = 420 md-ft. Step 2 — What it means: The pack lost 780 md-ft even though the sand itself did not change. Breaker and cleanup are part of conductivity."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 420 md-ft retained if only 35% survives gel damage. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Example with new numbers: a design calls for 180,000 lb of 40/70 after a proppant-free pad and a 100-mesh lead stage. If the blender only delivers 150,000 lb before the flush, the missing 30,000 lb is not recovered by pumping the flush faster. Report the short placement."
-        }
-      ]
+      ],
     },
     {
-      "id": "proppants-seasoned-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'prop-seasoned-stress',
+      heading: 'Match the proppant to closure stress',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, High sand rates raise dust and line wear: More tons per stage means more transfer dust and more erosion in iron. Keep silica controls and iron inspections matched to the sand volume."
+          type: 'p',
+          text: 'Closure stress is the stress trying to close the fracture after the pumps stop. It rises with depth and with the stress in the rock. A sand that holds conductivity at a low lab stress can crush at the closure stress of a deep well. Read the design stress, then read the proppant data at that stress.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Do not enter sand equipment:  Bridging and engulfment kill. Use the SOP for clearing a bin or screw. Never climb in."
+          type: 'p',
+          text: 'Concentration also changes the result. A thin pack crushes and embeds more readily than a wider pack, because each grain carries more load. Raising concentration is not free. The fluid has to carry it, and the fracture has to accept the slurry rate.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Cyclic stress from shut-in and production can generate more fines than a single lab crush test. A pack that looked acceptable on the first day can lose conductivity after repeated stress cycles. That is one reason flowback rate and choke practice matter after the job.',
+        },
+        {
+          type: 'p',
+          text: 'Do not raise the sand schedule in the field to chase a conductivity number that the fluid cannot place. A screen-out places less sand, not more. The design concentration has to be placeable at the planned rate and fluid.',
+        },
+      ],
     },
     {
-      "id": "proppants-seasoned-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'prop-seasoned-fluid',
+      heading: 'The fluid decides whether the proppant arrives',
+      blocks: [
         {
-          "type": "p",
-          "text": "A seasoned proppant call names mesh order, rate, and any pressure response when sand hits the formation. On the handoff, the next hand hears tons placed and any screen-out or rate drop."
-        }
-      ]
+          type: 'p',
+          text: 'Slickwater carries sand mainly by rate and turbulence. Settling is faster than in a gel. Finer mesh and moderate concentration are common because the fluid cannot hold coarse sand as long. A slickwater design that copies a gel sand schedule can screen out or leave sand in the wellbore.',
+        },
+        {
+          type: 'p',
+          text: 'A crosslinked gel carries sand by viscosity. The sand stays suspended longer, and higher concentrations are easier to place. The cost is residue. If the gel does not break, the pack conductivity falls even when the sand itself is clean and strong.',
+        },
+        {
+          type: 'p',
+          text: 'Breaker loading has to match temperature and pump time. Too little breaker leaves residue. Too much breaker can drop viscosity before the sand is placed, and the sand settles early. The seasoned review looks at both the sand ticket and the breaker schedule.',
+        },
+        {
+          type: 'p',
+          text: 'Produced water can change friction and gel stability. A fluid that carried sand on fresh water may not carry the same sand on the produced water actually on location. Check the fluid on location before defending the sand schedule.',
+        },
+        {
+          type: 'p',
+          text: 'If the fluid changes mid-job, the sand schedule may have to change with it. Do not keep the same concentration ramp on a fluid that has lost its carrying capacity.',
+        },
+      ],
     },
     {
-      "id": "proppants-seasoned-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'prop-seasoned-flowback',
+      heading: 'Flowback can move or damage the pack',
+      blocks: [
         {
-          "type": "p",
-          "text": "Resin coating can reduce flowback and change pack strength. It is not a substitute for matching stress and conductivity."
+          type: 'p',
+          text: 'High flowback rate can produce proppant. Produced sand erodes surface equipment and can leave the fracture less propped near the wellbore. The flowback rate and choke are part of keeping the pack in place. A resin-coated proppant is sometimes chosen to reduce flowback, but only if the resin cures under the well conditions.',
         },
         {
-          "type": "p",
-          "text": "Conductivity is the pack’s ability to flow fluid, often compared in millidarcy-feet at closure stress. A sand that looks clean in a bottle can still crush or embed downhole."
+          type: 'p',
+          text: 'Shut-in time after the job lets the fracture close on the proppant. Flowing back too soon, while the fracture is still wide and the fluid is thin, can move sand before the pack is stable. The procedure sets the shut-in. Do not shorten it to start flowback early without the supervisor.',
         },
         {
-          "type": "p",
-          "text": "If the rock is soft and the grain is strong, grains embed and the fracture loses width. If the rock is hard and stress is high, grains crush and fines fill the pack."
+          type: 'p',
+          text: 'Fines produced with the flowback can come from crushed proppant or from the formation. A sample of produced solids helps separate those causes. Do not assume every grain in the flowback is crushed design sand.',
         },
         {
-          "type": "p",
-          "text": "A partial monolayer can lose almost all conductivity if grains embed. A multilayer pack loses the outer layer to embedment and keeps a thinner effective width."
+          type: 'p',
+          text: 'If offset wells see a pressure jump during the stage, the fracture may have hit another well. Sand placement in the treated well can change when that happens. Follow the pad procedure. Do not keep raising sand concentration to force the stage to finish.',
         },
         {
-          "type": "p",
-          "text": "Formation fines and crushed proppant plug pore throats. Unbroken gel and polymer residue can cut retained conductivity. Breaker performance is part of proppant performance."
+          type: 'p',
+          text: 'Write the flowback observations with the sand record. A pack that produced sand, or a stage that hit an offset well, changes how the next stage is designed. Those notes are part of the proppant review, not a separate production topic. Include the choke, the flowback rate, and whether sand reached the surface equipment. A conductivity conclusion without the flowback record is incomplete. If sand was produced, note the mesh and whether the grains look crushed or whole. Keep that sample with the stage record. A missing flowback note is a gap in the proppant review. Do not close the review until that gap is filled or marked as unavailable. The next stage design should cite that note.',
+        },
+      ],
+    },
+    {
+      id: 'prop-seasoned-limits',
+      heading: 'Limits that still cap a sand stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Surface pressure is still capped by the lowest-rated component. A sand stage does not raise that limit. If slurry density and friction push treating pressure toward the limit, the rate or the concentration has to stay inside the design. Do not cross the pressure limit to finish the sand.',
         },
         {
-          "type": "p",
-          "text": "100 mesh and regional sands are common in slickwater designs because they travel farther and cost less to deliver. They usually show lower lab conductivity than coarser northern white sand."
+          type: 'p',
+          text: 'Blender boost and dirty-side hose capacity are sand-stage limits too. High yield raises slurry rate. A hose count made at clean rate can be short at the top of the sand ramp. Check the dirty side at the highest planned slurry rate, not only at the pad rate.',
         },
         {
-          "type": "p",
-          "text": "Propped width is less than the hydraulic width during pumping. Leakoff and closure leave the pack thinner than the open fracture. Do not treat a wide hydraulic fracture as a wide propped fracture."
+          type: 'p',
+          text: 'Silica exposure limits still apply at high sand rates. More sand moved per minute usually means more dust at the transfer points. The exposure plan has to cover the peak sand rate, not only the average.',
         },
         {
-          "type": "p",
-          "text": "A proppant schedule still ramps. The pad creates width. Early fine sand can enter narrower parts of the fracture. Later coarser sand builds conductivity near the well if the design calls for it."
+          type: 'p',
+          text: 'If any of those limits is reached, the stage stops or the rate comes down. Finishing the pounds after a limit is crossed is not a successful sand stage. Record which limit was reached, the rate and concentration at that moment, and the sand already placed. The next design review starts from that record, not from the planned pounds alone. A stage that stopped at a limit is a successful shutdown if the crew stayed inside the limit. Do not restart the sand until the limit that stopped the stage has been reviewed and the supervisor has released the restart.',
+        },
+      ],
+    },
+    {
+      id: 'prop-seasoned-review',
+      heading: 'Review conductivity after the job',
+      blocks: [
+        {
+          type: 'p',
+          text: 'If production disappoints after a full sand volume, look at cluster efficiency, embedment, crush, fines, and fluid residue before blaming the mesh alone. A well that never took the designed sand cannot be judged as if the pack were full.',
         },
         {
-          "type": "p",
-          "text": "On a multi-stage horizontal, mesh order and rate matter more than a vertical-well schedule copied from an older design. Slickwater carries sand by rate. A rate drop can drop sand out."
+          type: 'p',
+          text: 'Compare the sand actually placed with the design, stage by stage. A stage that screened out early left a different pack than the design. The next stage design should use that fact.',
         },
         {
-          "type": "p",
-          "text": "Face damage and unbroken gel can make a well look like a short fracture even when the pack is long. Cleanup and retained conductivity belong in the same review as tons placed."
+          type: 'p',
+          text: 'Company procedure controls proppant substitution, screen-out response, and who may change the sand schedule. Lab data and the design control conductivity claims. This bulletin gives the relationships. It does not replace those documents.',
         },
-        {
-          "type": "p",
-          "text": "High sand rates raise transfer dust and erosion in iron. Keep silica controls and iron inspections matched to the sand volume."
-        },
-        {
-          "type": "p",
-          "text": "Closure stress on the pack is not the same as treating pressure. Lab conductivity at a low stress does not describe a deep, high-stress well."
-        },
-        {
-          "type": "p",
-          "text": "If offset wells and production both disappoint after a full sand volume, look at cluster efficiency, choked perforations, and pack damage before blaming the mesh alone."
-        },
-        {
-          "type": "p",
-          "text": "The flow-capacity example is about 1,333 millidarcy-feet. Conductivity is permeability times width, compared at closure stress."
-        },
-        {
-          "type": "p",
-          "text": "Soft rock embeds strong grains. Hard rock at high stress crushes grains and fills the pack with fines."
-        },
-        {
-          "type": "p",
-          "text": "A partial monolayer can lose almost all conductivity if grains embed. A multilayer pack can lose the outer layer and keep a thinner width."
-        },
-        {
-          "type": "p",
-          "text": "Unbroken gel and polymer residue cut retained conductivity. Breaker performance is part of proppant performance."
-        },
-        {
-          "type": "p",
-          "text": "Propped width is less than hydraulic width after leakoff and closure."
-        },
-        {
-          "type": "p",
-          "text": "Slickwater carries sand by rate. A rate drop can drop sand out of the fracture and out of the iron."
-        },
-        {
-          "type": "p",
-          "text": "100 mesh and regional sands travel farther in slickwater and usually show lower lab conductivity than coarser sand."
-        },
-        {
-          "type": "p",
-          "text": "Face damage can make a well look like a short fracture even when the pack is long."
-        },
-        {
-          "type": "p",
-          "text": "Closure stress on the pack is not treating pressure. A low-stress lab test does not describe a deep well."
-        },
-        {
-          "type": "p",
-          "text": "If production disappoints after a full sand volume, look at cluster efficiency, choked perforations, and pack damage before blaming mesh alone."
-        },
-        {
-          "type": "p",
-          "text": "Judge the pack at closure stress, not at the treating pressure on the chart. Conductivity falls as stress rises."
-        },
-        {
-          "type": "p",
-          "text": "Embedment and crush are different failures. Soft rock embeds. High stress on hard rock crushes."
-        },
-        {
-          "type": "p",
-          "text": "A monolayer design has little spare width. Embedment can take most of the conductivity."
-        },
-        {
-          "type": "p",
-          "text": "Gel residue is a proppant problem after the job, even if the sand itself was clean."
-        },
-        {
-          "type": "p",
-          "text": "Propped width is the width that remains after closure. Design sand volume against that width, not against the hydraulic width during pumping."
-        },
-        {
-          "type": "p",
-          "text": "On slickwater, rate holds the sand up. A rate cut during the sand stages can drop a bank."
-        },
-        {
-          "type": "p",
-          "text": "Compare conductivity at closure stress, not at treating pressure."
-        },
-        {
-          "type": "p",
-          "text": "Name the failure: embedment in soft rock, crush in hard high-stress rock."
-        },
-        {
-          "type": "p",
-          "text": "A monolayer has little spare width if grains embed."
-        },
-        {
-          "type": "p",
-          "text": "Gel residue can ruin a clean sand pack after the job."
-        },
-        {
-          "type": "p",
-          "text": "Hold rate on slickwater so sand stays suspended."
-        },
-        {
-          "type": "p",
-          "text": "In the stage review, compare tons placed, mesh order, and the pressure response when sand reached the formation. Conductivity after closure is a different question from tons on the ticket."
-        },
-        {
-          "type": "p",
-          "text": "If the well produces poorly after a full sand volume, look at embedment, crush, residue, and cluster efficiency before the mesh is blamed alone."
-        },
-        {
-          "type": "p",
-          "text": "On slickwater, write any rate cut during the sand stages. A rate cut can leave a sand bank that the later flush does not fully recover."
-        },
-        {
-          "type": "p",
-          "text": "Propped width after closure is the width that matters for flow. A wide fracture during pumping can still close on a thin pack."
-        },
-        {
-          "type": "p",
-          "text": "In the review, separate tons placed from how the pack will flow after closure. Residue, crush, and embedment can cut conductivity even when the ticket tons were met."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'prop-s-yield-high',
+      title: 'Yield at 6 pounds per gallon',
+      scenario: 'Sand specific gravity is 2.65. Concentration is 6.0 pounds per clean gallon. Find the slurry yield. Use 8.33 lb/gal.',
+      formula: 'Yield = 1 + PPA ÷ (SG × 8.33)',
+      steps: [
+        { label: 'AVF', detail: '1 ÷ (2.65 × 8.33) = 0.0453 gal/lb.' },
+        { label: 'Yield', detail: '1 + 6.0 × 0.0453 = 1.272.' },
+      ],
+      answer: 'Yield 1.272',
+    },
+    {
+      id: 'prop-s-density',
+      title: 'Slurry density at 2.5 pounds per gallon',
+      scenario: 'Clean fluid density is 8.40 lb/gal. Sand is 2.5 PPA with absolute volume factor 0.0453 gal/lb. Find slurry density.',
+      formula: 'Slurry density = (clean density + PPA) ÷ yield',
+      steps: [
+        { label: 'Yield', detail: '1 + 2.5 × 0.0453 = 1.11325.' },
+        { label: 'Density', detail: '(8.40 + 2.5) ÷ 1.11325 = 9.791 lb/gal.' },
+      ],
+      answer: '9.79 lb/gal slurry density',
+    },
+    {
+      id: 'prop-s-capacity',
+      title: 'Flow capacity from permeability and width',
+      scenario: 'Pack permeability is 120 darcies and propped width is 0.15 inch. Find fracture flow capacity in darcy-inches. This is a teaching product, not a lab report.',
+      formula: 'Flow capacity = permeability × propped width',
+      steps: [
+        { label: 'Multiply', detail: '120 × 0.15 = 18 darcy-inches.' },
+        { label: 'Read the product', detail: 'The result is flow capacity, not permeability alone.' },
+      ],
+      answer: '18 darcy-inches',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Production low after a full sand volume',
+      cause: 'Crush, embedment, fines, residue, or poor cluster coverage',
+      action: 'Review stress, fluid cleanup, and sand placement before changing mesh alone.',
+    },
+    {
+      see: 'Pressure climbs and rate falls during a high sand cut',
+      cause: 'Possible screen-out',
+      action: 'Stop the sand and shut the well in. Do not keep pumping into the packed fracture.',
+    },
+    {
+      see: 'Slurry rate higher than the dirty-side hose capacity',
+      cause: 'Yield was ignored when hoses were counted',
+      action: 'Recount dirty-side hoses from slurry rate before the concentration rises.',
+    },
   ],
   selfCheck: [
     {
-      "question": "What does conductivity in md-ft describe?",
-      "answer": "The pack’s ability to flow fluid. Lab tests at closure stress are the comparison tool. Clean-looking sand can still crush or embed downhole."
+      question: 'What two factors make fracture flow capacity?',
+      answer: 'Pack permeability and propped width.',
     },
     {
-      "question": "Soft rock with a strong grain, versus hard rock at high stress: which failure is embedment, and which is crush?",
-      "answer": "Soft rock embeds the grains and the fracture loses width. Hard rock at high stress crushes the grains and fines fill the pack."
+      question: 'Which pack problems can cut flow even if the grains do not crush?',
+      answer: 'Fines, unbroken gel, and filter cake can plug the pack.',
     },
     {
-      "question": "Why is a partial monolayer more fragile than a multilayer pack?",
-      "answer": "If those few grains embed, almost all conductivity can disappear. A multilayer pack can lose the outer layer and still keep a thinner effective width."
+      question: 'What yield does 6.0 PPA sand make at specific gravity 2.65?',
+      answer: '1.272.',
     },
     {
-      "question": "The hydraulic fracture was wide. Why is propped width smaller after leakoff and closure?",
-      "answer": "Fluid leaks off and the faces close on the pack. Propped width is the width that remains, not the hydraulic width during pumping."
+      question: 'What is the screen-out response?',
+      answer: 'Shut the well in after the sand is stopped. Flushing against the pack is not the response.',
     },
     {
-      "question": "High sand rates raise which two field risks besides placement?",
-      "answer": "Transfer dust and erosion in iron. Keep silica controls and iron inspections matched to the sand volume."
+      question: 'Does the pad carry designed proppant?',
+      answer: 'No. The pad carries no designed proppant.',
     },
     {
-      "question": "What flow capacity does the permeability-and-width example produce?",
-      "answer": "About 1,333 md-ft."
-    }
+      question: 'What slurry density does 8.40 lb/gal fluid make at 2.5 PPA and yield 1.113?',
+      answer: 'About 9.79 lb/gal.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Proppant left in wellbore', tab: 'wellbore', toolId: 'wellbore__proppant-left-in-wellbore' },
-    { label: 'AVF / yield', tab: 'sand', toolId: 'sand__avf-cfr-yield-slurry-density' },
-    { label: 'Open Sand calculators', tab: 'sand' }
+    { label: 'Clean / slurry conversion', tab: 'blender', toolId: 'blender__clean-slurry-rate-conversion-cfr-yield' },
+    { label: 'Open Sand calculators', tab: 'sand' },
+    { label: 'Open Blender calculators', tab: 'blender' },
   ],
-  keywords:
-    'proppant seasoned conductivity stress embedment crush fines gel residue 100 mesh regional sand',
+  keywords: 'proppant seasoned conductivity stress embedment crush fines gel residue 100 mesh regional sand',
 };
