@@ -53,7 +53,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Clean fluid leaves the frac tanks and enters the blender. The blender adds sand and chemicals, then sends slurry toward the high-pressure pumps. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through a check valve, joins the other pumps at the missile, and goes to the wellhead.',
+          text: 'Clean fluid leaves the frac tanks and enters the blender. Those frac tanks are square-cornered 500 barrel trailers, not round tanks. The blender adds sand and chemicals, then sends slurry toward the high-pressure pumps. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through a check valve, joins the other pumps at the missile, and goes to the wellhead.',
         },
         { type: 'figure', figure: 'fluid-path' },
         {

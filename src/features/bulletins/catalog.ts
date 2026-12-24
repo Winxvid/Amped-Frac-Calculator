@@ -174,7 +174,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Field Calc',
     title: 'Field Calculations for New Hands',
     subtitle: 'Barrels, tank gallons, hydrostatic pressure, and chemical gallons per minute',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#4c3d6b',
     accentSoft: '#ece8f3',
     tldr: [

@@ -56,7 +56,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A blender, sometimes called a proportioner, is the truck or trailer that builds the treating fluid. Clean fluid arrives from the frac tanks. Chemical and sand are added on the unit. Slurry leaves on the dirty side and goes to the high-pressure pumps. If the blender cannot keep up, those pumps starve, even when the well is ready to take fluid.',
+          text: 'A blender, sometimes called a proportioner, is the truck or trailer that builds the treating fluid. Clean fluid arrives from the frac tanks, which are square-cornered 500 barrel trailers. Chemical comes from round tanks. Sand is added on the unit. Slurry leaves on the dirty side and goes to the high-pressure pumps. If the blender cannot keep up, those pumps starve, even when the well is ready to take fluid.',
         },
         { type: 'figure', figure: 'blender-flow' },
         {

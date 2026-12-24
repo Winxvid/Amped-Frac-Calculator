@@ -1,0 +1,601 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 800" role="img" aria-labelledby="pc-title pc-desc">
+<title id="pc-title">Pump section, suction and discharge strokes</title>
+<desc id="pc-desc">Longitudinal section of one cylinder of a valve-over-valve frac pump, shown on the suction stroke and the discharge stroke, with parts numbered 1 to 14.</desc>
+<style>
+  .pc-bg { fill: var(--card, #ffffff); }
+  .pc-out { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .pc-det { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+  .pc-thin { fill: none; stroke: var(--fig-muted, #5c5c62); stroke-width: 0.7; }
+  .pc-ctr { fill: none; stroke: var(--fig-muted, #5c5c62); stroke-width: 0.6; stroke-dasharray: 12 3 2 3; }
+  .pc-metal { fill: var(--surface2, #ebebF0); }
+  .pc-part { fill: color-mix(in srgb, var(--fig-muted, #5c5c62) 22%, var(--card, #ffffff)); }
+  .pc-void { fill: var(--card, #ffffff); }
+  .pc-h { fill: url(#pc-hatch); }
+  .pc-hs { fill: url(#pc-hatch2); }
+  .pc-fl { fill: color-mix(in srgb, var(--fig-purple, #4c3d6b) 16%, var(--card, #ffffff)); }
+  .pc-fh { fill: color-mix(in srgb, var(--fig-purple, #4c3d6b) 34%, var(--card, #ffffff)); }
+  .pc-flw { fill: none; stroke: var(--fig-purple, #4c3d6b); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pc-head { fill: var(--fig-purple, #4c3d6b); }
+  .pc-pur { fill: var(--fig-purple, #4c3d6b); }
+  .pc-lead { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 0.8; }
+  .pc-dot { fill: var(--fig-ink, #1c1c1e); }
+  .pc-bub { fill: var(--fig-purple, #4c3d6b); }
+  .pc-num { fill: var(--card, #ffffff); font: 700 12.5px Inter, "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+  .pc-lab { fill: var(--fig-ink, #1c1c1e); font: 600 12.5px Inter, "Helvetica Neue", Arial, sans-serif; }
+  .pc-ttl { fill: var(--fig-ink, #1c1c1e); font: 700 14px Inter, "Helvetica Neue", Arial, sans-serif; }
+  .pc-warn { fill: none; stroke: var(--fig-warn, #8f1d1d); stroke-width: 2; }
+  .pc-warnf { fill: var(--fig-warn, #8f1d1d); }
+  .pc-red { fill: var(--fig-warn, #8f1d1d); font: 700 12.5px Inter, "Helvetica Neue", Arial, sans-serif; }
+</style>
+<defs>
+  <pattern id="pc-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="var(--fig-ink, #1c1c1e)" stroke-width="0.55" opacity="0.75"/>
+  </pattern>
+  <pattern id="pc-hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <line x1="0" y1="0" x2="0" y2="4" stroke="var(--fig-ink, #1c1c1e)" stroke-width="0.5" opacity="0.7"/>
+  </pattern>
+</defs>
+<rect width="436" height="800" class="pc-bg"/>
+<text x="218" y="18" class="pc-ttl" text-anchor="middle">Suction stroke: plunger retracted</text>
+<g transform="translate(0 -30)">
+<g transform="translate(0 0)">
+<rect x="146" y="178" width="106" height="8" class="pc-part"/>
+<rect x="146" y="178" width="106" height="8" class="pc-det"/>
+<rect x="148" y="174.5" width="7" height="15" class="pc-part"/>
+<rect x="148" y="174.5" width="7" height="15" class="pc-det"/>
+<rect x="244" y="174.5" width="7" height="15" class="pc-part"/>
+<rect x="244" y="174.5" width="7" height="15" class="pc-det"/>
+<rect x="146" y="314" width="106" height="8" class="pc-part"/>
+<rect x="146" y="314" width="106" height="8" class="pc-det"/>
+<rect x="148" y="310.5" width="7" height="15" class="pc-part"/>
+<rect x="148" y="310.5" width="7" height="15" class="pc-det"/>
+<rect x="244" y="310.5" width="7" height="15" class="pc-part"/>
+<rect x="244" y="310.5" width="7" height="15" class="pc-det"/>
+<rect x="252" y="168" width="8" height="164" class="pc-metal"/>
+<rect x="252" y="168" width="8" height="164" class="pc-h"/>
+<rect x="252" y="168" width="8" height="164" class="pc-out"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-metal"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-h"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-out"/>
+<rect x="11" y="342" width="6" height="5" rx="2" class="pc-void"/>
+<rect x="11" y="342" width="6" height="5" rx="2" class="pc-det"/>
+<rect x="139" y="342" width="6" height="5" rx="2" class="pc-void"/>
+<rect x="139" y="342" width="6" height="5" rx="2" class="pc-det"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-metal"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-h"/>
+<path d="M16 332 L16 186 Q16 168 34 168 L138 168 L138 332 Z" class="pc-void"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-out"/>
+<path d="M16 332 L16 186 Q16 168 34 168 L138 168 L138 332 Z" class="pc-det"/>
+<rect x="45" y="156" width="6" height="4" class="pc-part"/>
+<rect x="45" y="156" width="6" height="4" class="pc-det"/>
+<rect x="75" y="156" width="6" height="4" class="pc-part"/>
+<rect x="75" y="156" width="6" height="4" class="pc-det"/>
+<rect x="105" y="156" width="6" height="4" class="pc-part"/>
+<rect x="105" y="156" width="6" height="4" class="pc-det"/>
+<rect x="138" y="222" width="8.5" height="56" class="pc-void"/>
+<line x1="138" y1="222" x2="146" y2="222" class="pc-det"/>
+<line x1="138" y1="278" x2="146" y2="278" class="pc-det"/>
+<rect x="56" y="208" width="82" height="8" class="pc-part"/>
+<rect x="56" y="208" width="82" height="8" class="pc-det"/>
+<rect x="64" y="168" width="6" height="40" class="pc-part"/>
+<rect x="64" y="168" width="6" height="40" class="pc-det"/>
+<circle cx="67" cy="188" r="1.8" class="pc-det"/>
+<rect x="124" y="168" width="6" height="40" class="pc-part"/>
+<rect x="124" y="168" width="6" height="40" class="pc-det"/>
+<circle cx="127" cy="188" r="1.8" class="pc-det"/>
+<rect x="56" y="284" width="82" height="8" class="pc-part"/>
+<rect x="56" y="284" width="82" height="8" class="pc-det"/>
+<rect x="64" y="292" width="6" height="40" class="pc-part"/>
+<rect x="64" y="292" width="6" height="40" class="pc-det"/>
+<circle cx="67" cy="312" r="1.8" class="pc-det"/>
+<rect x="124" y="292" width="6" height="40" class="pc-part"/>
+<rect x="124" y="292" width="6" height="40" class="pc-det"/>
+<circle cx="127" cy="312" r="1.8" class="pc-det"/>
+<rect x="52" y="208" width="4" height="84" class="pc-part"/>
+<rect x="52" y="208" width="4" height="84" class="pc-det"/>
+<circle cx="38" cy="250" r="34" class="pc-thin" stroke-dasharray="10 3 2 3"/>
+<g transform="rotate(180 38 250)">
+<path d="M38 223 L58 236 A14 14 0 0 1 58 264 L38 277 A27 27 0 0 1 38 223 Z" class="pc-part"/>
+<path d="M38 223 L58 236 A14 14 0 0 1 58 264 L38 277 A27 27 0 0 1 38 223 Z" class="pc-out"/>
+</g>
+<circle cx="38" cy="250" r="21" class="pc-metal" stroke="none"/>
+<circle cx="38" cy="250" r="21" class="pc-out"/>
+<circle cx="38" cy="250" r="18.5" class="pc-det"/>
+<circle cx="38" cy="250" r="15" class="pc-part" stroke="none"/>
+<circle cx="38" cy="250" r="15" class="pc-det"/>
+<circle cx="38" cy="250" r="15" class="pc-hs"/>
+<line x1="17" y1="250" x2="59" y2="250" class="pc-thin"/>
+<line x1="18" y1="250" x2="58" y2="250" class="pc-ctr"/>
+<line x1="38" y1="230" x2="38" y2="270" class="pc-ctr"/>
+<path d="M18 262 L80 259 A9 9 0 0 0 80 241 L18 238 A12 12 0 0 0 18 262 Z" class="pc-part"/>
+<path d="M18 262 L80 259 A9 9 0 0 0 80 241 L18 238 A12 12 0 0 0 18 262 Z" class="pc-out"/>
+<line x1="18" y1="250" x2="80" y2="250" class="pc-ctr"/>
+<circle cx="18" cy="250" r="6.5" class="pc-metal" stroke="none"/>
+<circle cx="18" cy="250" r="6.5" class="pc-det"/>
+<circle cx="18" cy="250" r="6.5" class="pc-hs"/>
+<rect x="64" y="217" width="32" height="66" rx="3" class="pc-part"/>
+<rect x="64" y="217" width="32" height="66" rx="3" class="pc-out"/>
+<rect x="68" y="224" width="24" height="52" rx="2" class="pc-det"/>
+<circle cx="80" cy="250" r="8" class="pc-metal" stroke="none"/>
+<circle cx="80" cy="250" r="8" class="pc-det"/>
+<circle cx="80" cy="250" r="8" class="pc-hs"/>
+<circle cx="80" cy="250" r="2" class="pc-dot"/>
+<rect x="96" y="240" width="60" height="20" class="pc-part"/>
+<rect x="96" y="240" width="60" height="20" class="pc-out"/>
+<rect x="156" y="226" width="10" height="48" rx="1.5" class="pc-part"/>
+<rect x="156" y="226" width="10" height="48" rx="1.5" class="pc-out"/>
+<line x1="161" y1="226" x2="161" y2="274" class="pc-thin"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-metal"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-h"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-out"/>
+<rect x="256" y="235" width="118" height="30" class="pc-fl"/>
+<path d="M317 158 L371 158 L371 200 L366 206 L366 330 L371 336 L371 372 L317 372 L317 336 L322 330 L322 206 L317 200 Z" class="pc-fl"/>
+<path d="M317 158 L371 158 L371 200 L366 206 L366 330 L371 336 L371 372 L317 372 L317 336 L322 330 L322 206 L317 200 Z" class="pc-det"/>
+<rect x="371" y="166" width="21" height="20" class="pc-fl"/>
+<line x1="371" y1="166" x2="392" y2="166" class="pc-det"/>
+<line x1="371" y1="186" x2="392" y2="186" class="pc-det"/>
+<line x1="256" y1="235" x2="322" y2="235" class="pc-det"/>
+<line x1="366" y1="235" x2="374" y2="235" class="pc-det"/>
+<line x1="256" y1="265" x2="322" y2="265" class="pc-det"/>
+<line x1="366" y1="265" x2="374" y2="265" class="pc-det"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-metal"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-h"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-out"/>
+<rect x="231" y="226" width="29" height="8.5" class="pc-void"/>
+<rect x="231" y="265.5" width="29" height="8.5" class="pc-void"/>
+<rect x="236" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="236" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="240" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="240" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="244" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="244" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="248" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="248" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="252" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="252" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-hs"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="236" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="236" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="240" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="240" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="244" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="244" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="248" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="248" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="252" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="252" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-hs"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="222" y="226" width="10" height="48" class="pc-part"/>
+<rect x="222" y="226" width="10" height="48" class="pc-det"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-metal"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-hs"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-out"/>
+<line x1="213" y1="222" x2="221" y2="222" class="pc-thin"/>
+<line x1="213" y1="278" x2="221" y2="278" class="pc-thin"/>
+<rect x="166" y="236.5" width="128" height="27" rx="1" class="pc-part"/>
+<rect x="166" y="236.5" width="128" height="27" rx="1" class="pc-out"/>
+<line x1="172" y1="240.5" x2="289" y2="240.5" class="pc-thin"/>
+<line x1="291" y1="237" x2="291" y2="263" class="pc-thin"/>
+<rect x="374" y="227" width="23" height="46" class="pc-metal"/>
+<rect x="374" y="227" width="23" height="46" class="pc-h"/>
+<rect x="374" y="227" width="23" height="46" class="pc-out"/>
+<rect x="375.5" y="229" width="3" height="42" class="pc-pur"/>
+<rect x="392" y="157" width="10" height="38" class="pc-metal"/>
+<rect x="392" y="157" width="10" height="38" class="pc-h"/>
+<rect x="392" y="157" width="10" height="38" class="pc-out"/>
+<rect x="392" y="166" width="10" height="20" class="pc-fl"/>
+<line x1="392" y1="166" x2="402" y2="166" class="pc-det"/>
+<line x1="392" y1="186" x2="402" y2="186" class="pc-det"/>
+<rect x="314" y="371" width="60" height="10" class="pc-metal"/>
+<rect x="314" y="371" width="60" height="10" class="pc-h"/>
+<line x1="314" y1="371" x2="314" y2="381" class="pc-out"/>
+<line x1="374" y1="371" x2="374" y2="381" class="pc-out"/>
+<rect x="278" y="378" width="134" height="28" rx="14" class="pc-metal"/>
+<rect x="282" y="382" width="126" height="20" rx="10" class="pc-fl"/>
+<rect x="278" y="378" width="134" height="28" rx="14" class="pc-out"/>
+<rect x="322" y="372" width="44" height="11" class="pc-fl"/>
+<line x1="322" y1="372" x2="322" y2="382" class="pc-det"/>
+<line x1="366" y1="372" x2="366" y2="382" class="pc-det"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-metal"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-hs"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-out"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-metal"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-hs"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-out"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-metal"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-hs"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-out"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-metal"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-hs"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-out"/>
+<line x1="334" y1="158" x2="354" y2="158" class="pc-det"/>
+<line x1="334" y1="190" x2="354" y2="190" class="pc-det"/>
+<line x1="334" y1="158" x2="334" y2="162" class="pc-det"/>
+<line x1="354" y1="186" x2="354" y2="190" class="pc-det"/>
+<line x1="335.6" y1="163.4" x2="352.4" y2="168.6" class="pc-thin"/>
+<line x1="335.6" y1="171.4" x2="352.4" y2="176.6" class="pc-thin"/>
+<line x1="335.6" y1="179.4" x2="352.4" y2="184.6" class="pc-thin"/>
+<ellipse cx="334" cy="162" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="162" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="162" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="162" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="170" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="170" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="170" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="170" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="178" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="178" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="178" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="178" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="186" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="186" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="186" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="186" rx="2.6" ry="2.4" class="pc-det"/>
+<rect x="340.5" y="190" width="7" height="5" rx="1" class="pc-part"/>
+<rect x="340.5" y="190" width="7" height="5" rx="1" class="pc-det"/>
+<polygon points="328,195 360,195 360,199 356.5,206 331.5,206 328,199" class="pc-part"/>
+<polygon points="328,195 360,195 360,199 356.5,206 331.5,206 328,199" class="pc-out"/>
+<line x1="330.3" y1="202.8" x2="357.7" y2="202.8" class="pc-thin"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-metal"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-h"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-out"/>
+<rect x="310" y="154.5" width="68" height="2.7" class="pc-pur"/>
+<rect x="338" y="158" width="12" height="8" class="pc-metal"/>
+<rect x="338" y="158" width="12" height="8" class="pc-det"/>
+<rect x="318" y="267" width="52" height="4.5" rx="1" class="pc-part"/>
+<rect x="318" y="267" width="52" height="4.5" rx="1" class="pc-out"/>
+<rect x="338" y="271.5" width="12" height="5" class="pc-part"/>
+<rect x="338" y="271.5" width="12" height="5" class="pc-det"/>
+<line x1="334" y1="276.5" x2="354" y2="276.5" class="pc-det"/>
+<line x1="334" y1="290" x2="354" y2="290" class="pc-det"/>
+<line x1="334" y1="276.5" x2="334" y2="278.2" class="pc-det"/>
+<line x1="354" y1="288.3" x2="354" y2="290" class="pc-det"/>
+<line x1="335.6" y1="279" x2="352.4" y2="280.8" class="pc-thin"/>
+<line x1="335.6" y1="282.4" x2="352.4" y2="284.1" class="pc-thin"/>
+<line x1="335.6" y1="285.7" x2="352.4" y2="287.5" class="pc-thin"/>
+<ellipse cx="334" cy="278.2" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="278.2" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="354" cy="278.2" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="278.2" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="334" cy="281.6" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="281.6" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="354" cy="281.6" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="281.6" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="334" cy="284.9" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="284.9" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="354" cy="284.9" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="284.9" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="334" cy="288.3" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="288.3" rx="2.6" ry="1.4" class="pc-det"/>
+<ellipse cx="354" cy="288.3" rx="2.6" ry="1.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="288.3" rx="2.6" ry="1.4" class="pc-det"/>
+<rect x="340.5" y="290" width="7" height="5" rx="1" class="pc-part"/>
+<rect x="340.5" y="290" width="7" height="5" rx="1" class="pc-det"/>
+<rect x="340.5" y="306" width="7" height="22" rx="1" class="pc-part"/>
+<rect x="340.5" y="306" width="7" height="22" rx="1" class="pc-det"/>
+<polygon points="328,295 360,295 360,299 356.5,306 331.5,306 328,299" class="pc-part"/>
+<polygon points="328,295 360,295 360,299 356.5,306 331.5,306 328,299" class="pc-out"/>
+<line x1="330.3" y1="302.8" x2="357.7" y2="302.8" class="pc-thin"/>
+<path d="M306 392 L344 392 L344 318" class="pc-flw"/>
+<polygon points="344,315 347.1,321.8 340.9,321.8" class="pc-head"/>
+<path d="M326 308 C324.5 302 324.5 292 324.5 286" class="pc-flw"/>
+<polygon points="324.5,282 327.6,288.8 321.4,288.8" class="pc-head"/>
+<path d="M324.5 276 L324.5 250 L284 250" class="pc-flw"/>
+<polygon points="280,250 286.8,246.9 286.8,253.1" class="pc-head"/>
+<line x1="200" y1="250" x2="408" y2="250" class="pc-ctr"/>
+<line x1="344" y1="104" x2="344" y2="412" class="pc-ctr"/>
+</g>
+<path d="M38 122.5 L38 263" class="pc-lead"/>
+<circle cx="38" cy="263" r="1.8" class="pc-dot"/>
+<path d="M72 121 L50 250" class="pc-lead"/>
+<circle cx="50" cy="250" r="1.8" class="pc-dot"/>
+<path d="M116 86.5 L90 222" class="pc-lead"/>
+<circle cx="90" cy="222" r="1.8" class="pc-dot"/>
+<path d="M140 122.5 L140 240" class="pc-lead"/>
+<circle cx="140" cy="240" r="1.8" class="pc-dot"/>
+<path d="M190 429.5 L190 322" class="pc-lead"/>
+<circle cx="190" cy="322" r="1.8" class="pc-dot"/>
+<path d="M262 429.5 L262 263" class="pc-lead"/>
+<circle cx="262" cy="263" r="1.8" class="pc-dot"/>
+<path d="M204 459.5 L204 330 L240 271" class="pc-lead"/>
+<circle cx="240" cy="271" r="1.8" class="pc-dot"/>
+<path d="M232 459.5 L232 380 L272 344" class="pc-lead"/>
+<circle cx="272" cy="344" r="1.8" class="pc-dot"/>
+<path d="M300 429.5 L300 330 L306 252" class="pc-lead"/>
+<circle cx="306" cy="252" r="1.8" class="pc-dot"/>
+<path d="M352 429.5 L352 330 L345 309" class="pc-lead"/>
+<circle cx="345" cy="309" r="1.8" class="pc-dot"/>
+<path d="M318 86.5 L318 150 L334 196" class="pc-lead"/>
+<circle cx="334" cy="196" r="1.8" class="pc-dot"/>
+<path d="M394 431 L388 406" class="pc-lead"/>
+<circle cx="388" cy="406" r="1.8" class="pc-dot"/>
+<path d="M412 122.5 L412 150 L400 168" class="pc-lead"/>
+<circle cx="400" cy="168" r="1.8" class="pc-dot"/>
+<path d="M366 86.5 L366 112" class="pc-lead"/>
+<circle cx="366" cy="112" r="1.8" class="pc-dot"/>
+<circle cx="38" cy="112" r="10.5" class="pc-bub"/>
+<text x="38" y="116.4" class="pc-num">1</text>
+<circle cx="80" cy="112" r="10.5" class="pc-bub"/>
+<text x="80" y="116.4" class="pc-num">2</text>
+<circle cx="116" cy="76" r="10.5" class="pc-bub"/>
+<text x="116" y="80.4" class="pc-num">3</text>
+<circle cx="140" cy="112" r="10.5" class="pc-bub"/>
+<text x="140" y="116.4" class="pc-num">4</text>
+<circle cx="190" cy="440" r="10.5" class="pc-bub"/>
+<text x="190" y="444.4" class="pc-num">5</text>
+<circle cx="262" cy="440" r="10.5" class="pc-bub"/>
+<text x="262" y="444.4" class="pc-num">6</text>
+<circle cx="204" cy="470" r="10.5" class="pc-bub"/>
+<text x="204" y="474.4" class="pc-num">7</text>
+<circle cx="232" cy="470" r="10.5" class="pc-bub"/>
+<text x="232" y="474.4" class="pc-num">8</text>
+<circle cx="300" cy="440" r="10.5" class="pc-bub"/>
+<text x="300" y="444.4" class="pc-num">9</text>
+<circle cx="352" cy="440" r="10.5" class="pc-bub"/>
+<text x="352" y="444.4" class="pc-num">10</text>
+<circle cx="318" cy="76" r="10.5" class="pc-bub"/>
+<text x="318" y="80.4" class="pc-num">11</text>
+<circle cx="400" cy="440" r="10.5" class="pc-bub"/>
+<text x="400" y="444.4" class="pc-num">12</text>
+<circle cx="412" cy="112" r="10.5" class="pc-bub"/>
+<text x="412" y="116.4" class="pc-num">13</text>
+<circle cx="366" cy="76" r="10.5" class="pc-bub"/>
+<text x="366" y="80.4" class="pc-num">14</text>
+</g>
+<text x="218" y="482" class="pc-ttl" text-anchor="middle">Discharge stroke: plunger advanced</text>
+<g transform="translate(0 384)">
+<rect x="146" y="178" width="106" height="8" class="pc-part"/>
+<rect x="146" y="178" width="106" height="8" class="pc-det"/>
+<rect x="148" y="174.5" width="7" height="15" class="pc-part"/>
+<rect x="148" y="174.5" width="7" height="15" class="pc-det"/>
+<rect x="244" y="174.5" width="7" height="15" class="pc-part"/>
+<rect x="244" y="174.5" width="7" height="15" class="pc-det"/>
+<rect x="146" y="314" width="106" height="8" class="pc-part"/>
+<rect x="146" y="314" width="106" height="8" class="pc-det"/>
+<rect x="148" y="310.5" width="7" height="15" class="pc-part"/>
+<rect x="148" y="310.5" width="7" height="15" class="pc-det"/>
+<rect x="244" y="310.5" width="7" height="15" class="pc-part"/>
+<rect x="244" y="310.5" width="7" height="15" class="pc-det"/>
+<rect x="252" y="168" width="8" height="164" class="pc-metal"/>
+<rect x="252" y="168" width="8" height="164" class="pc-h"/>
+<rect x="252" y="168" width="8" height="164" class="pc-out"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-metal"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-h"/>
+<rect x="4" y="340" width="150" height="9" rx="1.5" class="pc-out"/>
+<rect x="11" y="342" width="6" height="5" rx="2" class="pc-void"/>
+<rect x="11" y="342" width="6" height="5" rx="2" class="pc-det"/>
+<rect x="139" y="342" width="6" height="5" rx="2" class="pc-void"/>
+<rect x="139" y="342" width="6" height="5" rx="2" class="pc-det"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-metal"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-h"/>
+<path d="M16 332 L16 186 Q16 168 34 168 L138 168 L138 332 Z" class="pc-void"/>
+<path d="M8 340 L8 186 Q8 160 34 160 L140 160 Q146 160 146 166 L146 340 Z" class="pc-out"/>
+<path d="M16 332 L16 186 Q16 168 34 168 L138 168 L138 332 Z" class="pc-det"/>
+<rect x="45" y="156" width="6" height="4" class="pc-part"/>
+<rect x="45" y="156" width="6" height="4" class="pc-det"/>
+<rect x="75" y="156" width="6" height="4" class="pc-part"/>
+<rect x="75" y="156" width="6" height="4" class="pc-det"/>
+<rect x="105" y="156" width="6" height="4" class="pc-part"/>
+<rect x="105" y="156" width="6" height="4" class="pc-det"/>
+<rect x="138" y="222" width="8.5" height="56" class="pc-void"/>
+<line x1="138" y1="222" x2="146" y2="222" class="pc-det"/>
+<line x1="138" y1="278" x2="146" y2="278" class="pc-det"/>
+<rect x="56" y="208" width="82" height="8" class="pc-part"/>
+<rect x="56" y="208" width="82" height="8" class="pc-det"/>
+<rect x="64" y="168" width="6" height="40" class="pc-part"/>
+<rect x="64" y="168" width="6" height="40" class="pc-det"/>
+<circle cx="67" cy="188" r="1.8" class="pc-det"/>
+<rect x="124" y="168" width="6" height="40" class="pc-part"/>
+<rect x="124" y="168" width="6" height="40" class="pc-det"/>
+<circle cx="127" cy="188" r="1.8" class="pc-det"/>
+<rect x="56" y="284" width="82" height="8" class="pc-part"/>
+<rect x="56" y="284" width="82" height="8" class="pc-det"/>
+<rect x="64" y="292" width="6" height="40" class="pc-part"/>
+<rect x="64" y="292" width="6" height="40" class="pc-det"/>
+<circle cx="67" cy="312" r="1.8" class="pc-det"/>
+<rect x="124" y="292" width="6" height="40" class="pc-part"/>
+<rect x="124" y="292" width="6" height="40" class="pc-det"/>
+<circle cx="127" cy="312" r="1.8" class="pc-det"/>
+<rect x="52" y="208" width="4" height="84" class="pc-part"/>
+<rect x="52" y="208" width="4" height="84" class="pc-det"/>
+<circle cx="38" cy="250" r="34" class="pc-thin" stroke-dasharray="10 3 2 3"/>
+<g transform="rotate(0 38 250)">
+<path d="M38 223 L58 236 A14 14 0 0 1 58 264 L38 277 A27 27 0 0 1 38 223 Z" class="pc-part"/>
+<path d="M38 223 L58 236 A14 14 0 0 1 58 264 L38 277 A27 27 0 0 1 38 223 Z" class="pc-out"/>
+</g>
+<circle cx="38" cy="250" r="21" class="pc-metal" stroke="none"/>
+<circle cx="38" cy="250" r="21" class="pc-out"/>
+<circle cx="38" cy="250" r="18.5" class="pc-det"/>
+<circle cx="38" cy="250" r="15" class="pc-part" stroke="none"/>
+<circle cx="38" cy="250" r="15" class="pc-det"/>
+<circle cx="38" cy="250" r="15" class="pc-hs"/>
+<line x1="17" y1="250" x2="59" y2="250" class="pc-thin"/>
+<line x1="18" y1="250" x2="58" y2="250" class="pc-ctr"/>
+<line x1="38" y1="230" x2="38" y2="270" class="pc-ctr"/>
+<path d="M58 262 L120 259 A9 9 0 0 0 120 241 L58 238 A12 12 0 0 0 58 262 Z" class="pc-part"/>
+<path d="M58 262 L120 259 A9 9 0 0 0 120 241 L58 238 A12 12 0 0 0 58 262 Z" class="pc-out"/>
+<line x1="58" y1="250" x2="120" y2="250" class="pc-ctr"/>
+<circle cx="58" cy="250" r="6.5" class="pc-metal" stroke="none"/>
+<circle cx="58" cy="250" r="6.5" class="pc-det"/>
+<circle cx="58" cy="250" r="6.5" class="pc-hs"/>
+<rect x="104" y="217" width="32" height="66" rx="3" class="pc-part"/>
+<rect x="104" y="217" width="32" height="66" rx="3" class="pc-out"/>
+<rect x="108" y="224" width="24" height="52" rx="2" class="pc-det"/>
+<circle cx="120" cy="250" r="8" class="pc-metal" stroke="none"/>
+<circle cx="120" cy="250" r="8" class="pc-det"/>
+<circle cx="120" cy="250" r="8" class="pc-hs"/>
+<circle cx="120" cy="250" r="2" class="pc-dot"/>
+<rect x="136" y="240" width="60" height="20" class="pc-part"/>
+<rect x="136" y="240" width="60" height="20" class="pc-out"/>
+<rect x="196" y="226" width="10" height="48" rx="1.5" class="pc-part"/>
+<rect x="196" y="226" width="10" height="48" rx="1.5" class="pc-out"/>
+<line x1="201" y1="226" x2="201" y2="274" class="pc-thin"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-metal"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-h"/>
+<path d="M260 150 L270 140 L382 140 L392 150 L392 362 L382 372 L270 372 L260 362 Z" class="pc-out"/>
+<rect x="256" y="235" width="118" height="30" class="pc-fl"/>
+<path d="M317 158 L371 158 L371 200 L366 206 L366 330 L371 336 L371 372 L317 372 L317 336 L322 330 L322 206 L317 200 Z" class="pc-fl"/>
+<path d="M317 158 L371 158 L371 200 L366 206 L366 330 L371 336 L371 372 L317 372 L317 336 L322 330 L322 206 L317 200 Z" class="pc-det"/>
+<rect x="371" y="166" width="21" height="20" class="pc-fl"/>
+<line x1="371" y1="166" x2="392" y2="166" class="pc-det"/>
+<line x1="371" y1="186" x2="392" y2="186" class="pc-det"/>
+<line x1="256" y1="235" x2="322" y2="235" class="pc-det"/>
+<line x1="366" y1="235" x2="374" y2="235" class="pc-det"/>
+<line x1="256" y1="265" x2="322" y2="265" class="pc-det"/>
+<line x1="366" y1="265" x2="374" y2="265" class="pc-det"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-metal"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-h"/>
+<rect x="226" y="214" width="34" height="72" rx="2" class="pc-out"/>
+<rect x="231" y="226" width="29" height="8.5" class="pc-void"/>
+<rect x="231" y="265.5" width="29" height="8.5" class="pc-void"/>
+<rect x="236" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="236" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="240" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="240" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="244" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="244" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="248" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="248" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="252" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="252" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-part"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-hs"/>
+<rect x="256" y="226" width="4" height="8.5" class="pc-det"/>
+<rect x="236" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="236" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="240" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="240" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="244" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="244" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="248" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="248" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="252" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="252" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-part"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-hs"/>
+<rect x="256" y="265.5" width="4" height="8.5" class="pc-det"/>
+<rect x="222" y="226" width="10" height="48" class="pc-part"/>
+<rect x="222" y="226" width="10" height="48" class="pc-det"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-metal"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-hs"/>
+<rect x="210" y="218" width="14" height="64" rx="2" class="pc-out"/>
+<line x1="213" y1="222" x2="221" y2="222" class="pc-thin"/>
+<line x1="213" y1="278" x2="221" y2="278" class="pc-thin"/>
+<rect x="206" y="236.5" width="128" height="27" rx="1" class="pc-part"/>
+<rect x="206" y="236.5" width="128" height="27" rx="1" class="pc-out"/>
+<line x1="212" y1="240.5" x2="329" y2="240.5" class="pc-thin"/>
+<line x1="331" y1="237" x2="331" y2="263" class="pc-thin"/>
+<rect x="374" y="227" width="23" height="46" class="pc-metal"/>
+<rect x="374" y="227" width="23" height="46" class="pc-h"/>
+<rect x="374" y="227" width="23" height="46" class="pc-out"/>
+<rect x="375.5" y="229" width="3" height="42" class="pc-pur"/>
+<rect x="392" y="157" width="10" height="38" class="pc-metal"/>
+<rect x="392" y="157" width="10" height="38" class="pc-h"/>
+<rect x="392" y="157" width="10" height="38" class="pc-out"/>
+<rect x="392" y="166" width="10" height="20" class="pc-fl"/>
+<line x1="392" y1="166" x2="402" y2="166" class="pc-det"/>
+<line x1="392" y1="186" x2="402" y2="186" class="pc-det"/>
+<rect x="314" y="371" width="60" height="10" class="pc-metal"/>
+<rect x="314" y="371" width="60" height="10" class="pc-h"/>
+<line x1="314" y1="371" x2="314" y2="381" class="pc-out"/>
+<line x1="374" y1="371" x2="374" y2="381" class="pc-out"/>
+<rect x="278" y="378" width="134" height="28" rx="14" class="pc-metal"/>
+<rect x="282" y="382" width="126" height="20" rx="10" class="pc-fl"/>
+<rect x="278" y="378" width="134" height="28" rx="14" class="pc-out"/>
+<rect x="322" y="372" width="44" height="11" class="pc-fl"/>
+<line x1="322" y1="372" x2="322" y2="382" class="pc-det"/>
+<line x1="366" y1="372" x2="366" y2="382" class="pc-det"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-metal"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-hs"/>
+<polygon points="335,206 319,206 321.5,224 335,224" class="pc-out"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-metal"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-hs"/>
+<polygon points="353,206 369,206 366.5,224 353,224" class="pc-out"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-metal"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-hs"/>
+<polygon points="335,312 319,312 321.5,330 335,330" class="pc-out"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-metal"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-hs"/>
+<polygon points="353,312 369,312 366.5,330 353,330" class="pc-out"/>
+<line x1="334" y1="158" x2="354" y2="158" class="pc-det"/>
+<line x1="334" y1="184" x2="354" y2="184" class="pc-det"/>
+<line x1="334" y1="158" x2="334" y2="161.2" class="pc-det"/>
+<line x1="354" y1="180.8" x2="354" y2="184" class="pc-det"/>
+<line x1="335.6" y1="162.7" x2="352.4" y2="166.3" class="pc-thin"/>
+<line x1="335.6" y1="169.2" x2="352.4" y2="172.8" class="pc-thin"/>
+<line x1="335.6" y1="175.7" x2="352.4" y2="179.3" class="pc-thin"/>
+<ellipse cx="334" cy="161.2" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="161.2" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="161.2" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="161.2" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="167.8" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="167.8" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="167.8" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="167.8" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="174.2" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="174.2" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="174.2" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="174.2" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="334" cy="180.8" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="180.8" rx="2.6" ry="2.4" class="pc-det"/>
+<ellipse cx="354" cy="180.8" rx="2.6" ry="2.4" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="180.8" rx="2.6" ry="2.4" class="pc-det"/>
+<rect x="340.5" y="184" width="7" height="5" rx="1" class="pc-part"/>
+<rect x="340.5" y="184" width="7" height="5" rx="1" class="pc-det"/>
+<polygon points="328,189 360,189 360,193 356.5,200 331.5,200 328,193" class="pc-part"/>
+<polygon points="328,189 360,189 360,193 356.5,200 331.5,200 328,193" class="pc-out"/>
+<line x1="330.3" y1="196.8" x2="357.7" y2="196.8" class="pc-thin"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-metal"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-h"/>
+<rect x="308" y="112" width="72" height="46" rx="2" class="pc-out"/>
+<rect x="310" y="154.5" width="68" height="2.7" class="pc-pur"/>
+<rect x="338" y="158" width="12" height="8" class="pc-metal"/>
+<rect x="338" y="158" width="12" height="8" class="pc-det"/>
+<rect x="318" y="267" width="52" height="4.5" rx="1" class="pc-part"/>
+<rect x="318" y="267" width="52" height="4.5" rx="1" class="pc-out"/>
+<rect x="338" y="271.5" width="12" height="5" class="pc-part"/>
+<rect x="338" y="271.5" width="12" height="5" class="pc-det"/>
+<line x1="334" y1="276.5" x2="354" y2="276.5" class="pc-det"/>
+<line x1="334" y1="296" x2="354" y2="296" class="pc-det"/>
+<line x1="334" y1="276.5" x2="334" y2="278.9" class="pc-det"/>
+<line x1="354" y1="293.6" x2="354" y2="296" class="pc-det"/>
+<line x1="335.6" y1="280.1" x2="352.4" y2="282.6" class="pc-thin"/>
+<line x1="335.6" y1="285" x2="352.4" y2="287.5" class="pc-thin"/>
+<line x1="335.6" y1="289.9" x2="352.4" y2="292.4" class="pc-thin"/>
+<ellipse cx="334" cy="278.9" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="278.9" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="354" cy="278.9" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="278.9" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="334" cy="283.8" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="283.8" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="354" cy="283.8" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="283.8" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="334" cy="288.7" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="288.7" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="354" cy="288.7" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="288.7" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="334" cy="293.6" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="334" cy="293.6" rx="2.6" ry="2" class="pc-det"/>
+<ellipse cx="354" cy="293.6" rx="2.6" ry="2" class="pc-part" stroke="none"/>
+<ellipse cx="354" cy="293.6" rx="2.6" ry="2" class="pc-det"/>
+<rect x="340.5" y="296" width="7" height="5" rx="1" class="pc-part"/>
+<rect x="340.5" y="296" width="7" height="5" rx="1" class="pc-det"/>
+<rect x="340.5" y="312" width="7" height="22" rx="1" class="pc-part"/>
+<rect x="340.5" y="312" width="7" height="22" rx="1" class="pc-det"/>
+<polygon points="328,301 360,301 360,305 356.5,312 331.5,312 328,305" class="pc-part"/>
+<polygon points="328,301 360,301 360,305 356.5,312 331.5,312 328,305" class="pc-out"/>
+<line x1="330.3" y1="308.8" x2="357.7" y2="308.8" class="pc-thin"/>
+<path d="M344 232 L344 212" class="pc-flw"/>
+<polygon points="344,209 347.1,215.8 340.9,215.8" class="pc-head"/>
+<path d="M363 204 L363 188" class="pc-flw"/>
+<polygon points="363,184 366.1,190.8 359.9,190.8" class="pc-head"/>
+<path d="M363 176 L388 176" class="pc-flw"/>
+<polygon points="392,176 385.2,179.1 385.2,172.9" class="pc-head"/>
+<line x1="200" y1="250" x2="408" y2="250" class="pc-ctr"/>
+<line x1="344" y1="104" x2="344" y2="412" class="pc-ctr"/>
+</g>
+</svg>

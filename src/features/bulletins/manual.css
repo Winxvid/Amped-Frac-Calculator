@@ -163,21 +163,17 @@ html[data-theme='dark'] .manual-figure {
   width: 100%;
   height: auto;
 }
-.fig-strokes {
-  display: grid;
-  gap: 14px;
+.fig-owner-drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 @media (max-width: 640px) {
-  .manual-figure-plot:has(.fig-strokes),
-  .manual-figure-plot:has(.fig-failure-map) {
-    overflow-x: auto;
-  }
-  .fig-strokes svg,
-  .fig-failure-map,
+  .fig-owner-drawing svg,
   .fig-failure-map svg {
-    width: 540px;
-    max-width: none;
-    min-width: 540px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 .manual-figure .fig-label,
@@ -415,6 +411,24 @@ html[data-theme='dark'] .manual-figure {
 .manual-figure-table {
   overflow-x: auto;
 }
+.manual-figure-table .manual-parts {
+  width: 100%;
+}
+.manual-figure-table .manual-parts th:first-child,
+.manual-figure-table .manual-parts td:first-child {
+  width: 2rem;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .bulletin-manual .manual-parts th:first-child,
+  .bulletin-manual .manual-parts td:first-child {
+    width: 2rem;
+  }
+  .bulletin-manual .manual-parts th:nth-child(2),
+  .bulletin-manual .manual-parts td:nth-child(2) {
+    width: 7.4rem;
+  }
+}
 .bulletin-manual .manual-parts caption {
   caption-side: top;
   text-align: left;
@@ -458,7 +472,13 @@ html[data-theme='dark'] .manual-figure {
     width: 100%;
   }
   .bulletin-manual .manual-parts {
-    min-width: 34rem;
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .bulletin-manual .manual-parts th:nth-child(2),
+  .bulletin-manual .manual-parts td:nth-child(2) {
+    width: 6.2rem;
   }
   .bulletin-manual .tbl thead {
     position: absolute;

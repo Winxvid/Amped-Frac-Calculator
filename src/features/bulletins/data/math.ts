@@ -42,7 +42,7 @@ export const MATH_BULLETIN: FieldBulletin = {
       id: 'math-tank-gal',
       title: 'Rectangular tank capacity',
       scenario:
-        'A frac tank measures 10 ft wide, 22 ft long, and 12 ft high. Find the gallon capacity if the tank is filled to the roof line.',
+        'A square-cornered frac-tank trailer measures 10 ft wide, 22 ft long, and 12 ft high. Find the gallon capacity if the tank is filled to the roof line.',
       formula: 'Gallons = Length (ft) × Width (ft) × Height (ft) × 7.48',
       steps: [
         { label: 'Step 1 — Cubic feet', detail: '10 ft × 22 ft = 220 ft². Then 220 ft² × 12 ft = 2,640 ft³.' },
@@ -204,7 +204,7 @@ export const MATH_BULLETIN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Worked example, Rectangular tank capacity. A frac tank measures 10 ft wide, 22 ft long, and 12 ft high. Find the gallon capacity if the tank is filled to the roof line."
+          "text": "Worked example, Rectangular tank capacity. A square-cornered frac-tank trailer measures 10 ft wide, 22 ft long, and 12 ft high. Find the gallon capacity if the tank is filled to the roof line."
         },
         {
           "type": "p",

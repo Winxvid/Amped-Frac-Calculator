@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import type { BulletinFigureId } from '../types';
 import { F } from '../../../lib/formulas';
 import { hoseVelocityFtS } from '../../hp/hoseCount';
+import pumpCutawaySvg from './pump-cutaway.svg?raw';
+import pumpFailureMapSvg from './pump-failure-map.svg?raw';
 import {
   bulletinRodLoadLbf,
   FIGURE_EFFICIENCY,
@@ -351,149 +353,12 @@ function PointLabel({
   );
 }
 
-function Callout({ n, x, y, tx, ty }: { n: number | string; x: number; y: number; tx: number; ty: number }) {
-  return (
-    <g>
-      <line x1={x} y1={y} x2={tx} y2={ty} className="fig-leader" />
-      <circle cx={tx} cy={ty} r="2.2" className="fig-leader-dot" />
-      <circle cx={x} cy={y} r="8" className="fig-callout" />
-      <text x={x} y={y + 3.5} textAnchor="middle" className="fig-callout-num">
-        {n}
-      </text>
-    </g>
-  );
-}
-
-function Spring({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
-  const top = Math.min(y1, y2);
-  const height = Math.abs(y2 - y1);
-  const steps = 5;
-  let d = `M${x} ${top}`;
-  for (let i = 0; i < steps; i++) {
-    const y = top + ((i + 0.5) * height) / steps;
-    d += ` L${x + (i % 2 === 0 ? 5 : -5)} ${y}`;
-  }
-  d += ` L${x} ${top + height}`;
-  return <path d={d} className="fig-spring" />;
-}
-
-function PumpSection({
-  discharge,
-  callouts,
-  markers,
-  markerId,
-}: {
-  discharge: boolean;
-  callouts: boolean;
-  markers?: boolean;
-  markerId: string;
-}) {
-  const crankX = discharge ? 86 : 58;
-  const crossX = discharge ? 136 : 104;
-  const plungerLeft = discharge ? 228 : 176;
-  const plungerRight = plungerLeft + 112;
-  const suctionLift = discharge ? 0 : 16;
-  const dischargeLift = discharge ? 16 : 0;
-  const suctionValveY = 216 - suctionLift;
-  const dischargeValveY = 106 - dischargeLift;
-  return (
-    <svg viewBox="0 0 560 372" role="img" aria-label={discharge ? 'Discharge stroke section' : 'Suction stroke section'}>
-      <text x="280" y="18" textAnchor="middle" className="fig-label">
-        {discharge ? 'Discharge stroke: plunger advanced into the bore' : 'Suction stroke: plunger retracted'}
-      </text>
-      <rect x="16" y="118" width="156" height="112" className="fig-housing" />
-      <circle cx={crankX} cy="174" r="28" className="fig-part" />
-      <circle cx={crankX} cy="174" r="6" className="fig-solid" />
-      <circle cx={crankX + 22} cy="174" r="5" className="fig-solid" />
-      <line x1={crankX + 22} y1="174" x2={crossX} y2="174" className="fig-rod" />
-      <rect x={crossX} y="154" width="34" height="40" className="fig-part" />
-      <line x1="172" y1="136" x2="248" y2="136" className="fig-stay" />
-      <line x1="172" y1="212" x2="248" y2="212" className="fig-stay" />
-      <rect x={crossX + 34} y="166" width={plungerLeft - (crossX + 34)} height="16" className="fig-rod-fill" />
-      <rect x="248" y="78" width="196" height="196" className="fig-housing" />
-      <rect x="236" y="156" width="28" height="36" className="fig-gland" />
-      <rect x="248" y="160" width="18" height="28" className="fig-packing" />
-      <rect x="266" y="158" width="150" height="32" className="fig-bore" />
-      <rect x={plungerLeft} y="162" width={plungerRight - plungerLeft} height="24" className="fig-plunger" />
-      <rect x="318" y="42" width="52" height="16" className="fig-part" />
-      <Spring x={344} y1={58} y2={dischargeValveY} />
-      <rect x="324" y={dischargeValveY} width="40" height="12" rx="1" className={discharge ? 'fig-valve-open' : 'fig-valve-shut'} />
-      <polygon points="322,118 366,118 356,132 332,132" className="fig-seat" />
-      <path d="M344 132 V158" className="fig-bore-line" />
-      <rect x="318" y="292" width="52" height="16" className="fig-part" />
-      <Spring x={344} y1={suctionValveY + 12} y2={292} />
-      <rect x="324" y={suctionValveY} width="40" height="12" rx="1" className={discharge ? 'fig-valve-shut' : 'fig-valve-open'} />
-      <polygon points="322,228 366,228 356,242 332,242" className="fig-seat" />
-      <path d="M344 190 V228" className="fig-bore-line" />
-      <rect x="300" y="312" width="96" height="22" className="fig-manifold" />
-      <path d="M344 242 V312" className="fig-bore-line" />
-      <rect x="444" y="86" width="18" height="56" className="fig-bore" />
-      <path d="M366 100 H444" className="fig-bore-line" />
-      {discharge ? (
-        <path d="M318 174 H344 V112 H430" className="fig-flow" markerEnd={`url(#${markerId})`} />
-      ) : (
-        <path d="M348 323 V250 H344 V174 H300" className="fig-flow" markerEnd={`url(#${markerId})`} />
-      )}
-      <defs>
-        <marker id={markerId} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-          <path d="M0 0 L7 3.5 L0 7 Z" className="fig-flow-head" />
-        </marker>
-      </defs>
-      {callouts ? (
-        <>
-          <Callout n={1} x={36} y={96} tx={crankX} ty={174} />
-          <Callout n={2} x={92} y={96} tx={(crankX + 22 + crossX) / 2} ty={174} />
-          <Callout n={3} x={128} y={96} tx={crossX + 16} ty={174} />
-          <Callout n={4} x={176} y={96} tx={168} ty={174} />
-          <Callout n={5} x={168} y={268} tx={200} ty={212} />
-          <Callout n={6} x={236} y={268} tx={214} ty={174} />
-          <Callout n={7} x={214} y={132} tx={252} ty={174} />
-          <Callout n={8} x={430} y={64} tx={430} ty={200} />
-          <Callout n={9} x={408} y={250} tx={392} ty={174} />
-          <Callout n={10} x={292} y={268} tx={344} ty={206} />
-          <Callout n={11} x={292} y={64} tx={344} ty={112} />
-          <Callout n={12} x={286} y={348} tx={348} ty={323} />
-          <Callout n={13} x={500} y={64} tx={453} ty={100} />
-          <Callout n={14} x={392} y={36} tx={344} ty={50} />
-        </>
-      ) : null}
-      {markers ? (
-        <>
-          <Callout n="A" x={214} y={132} tx={257} ty={174} />
-          <Callout n="B" x={250} y={268} tx={214} ty={174} />
-          <Callout n="C" x={318} y={268} tx={344} ty={234} />
-          <Callout n="D" x={292} y={64} tx={344} ty={124} />
-          <Callout n="E" x={448} y={250} tx={392} ty={174} />
-          <Callout n="F" x={400} y={36} tx={344} ty={50} />
-          <Callout n="G" x={188} y={268} tx={210} ty={212} />
-        </>
-      ) : null}
-      <text x="94" y="248" textAnchor="middle" className="fig-small">Power end</text>
-      <text x="400" y="286" textAnchor="middle" className="fig-small">Fluid end</text>
-      <text x="280" y="362" textAnchor="middle" className="fig-small">
-        {discharge
-          ? 'Suction valve seated. Discharge valve lifted. Flow leaves through the open discharge valve.'
-          : 'Suction valve lifted. Discharge valve seated. Flow enters through the open suction valve.'}
-      </text>
-    </svg>
-  );
-}
-
-function StrokeDrawing({ discharge }: { discharge: boolean }) {
-  return <PumpSection discharge={discharge} callouts={!discharge} markerId={discharge ? 'flow-discharge' : 'flow-suction'} />;
+function OwnerDrawing({ markup, label }: { markup: string; label: string }) {
+  return <div className="fig-owner-drawing" role="img" aria-label={label} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
 function Cutaway() {
-  return (
-    <div className="fig-strokes">
-      <div>
-        <StrokeDrawing discharge={false} />
-      </div>
-      <div>
-        <StrokeDrawing discharge={true} />
-      </div>
-    </div>
-  );
+  return <OwnerDrawing markup={pumpCutawaySvg} label={COPY['pump-cutaway'].description} />;
 }
 
 function PartsTable() {
@@ -845,29 +710,33 @@ function RateSpeedChart() {
   );
 }
 
+const FAILURE_MARKS = [
+  ['A', 'Packing: hot, leaking, or dry'],
+  ['B', 'Plunger: scored or tapered'],
+  ['C', 'Suction seat: washed'],
+  ['D', 'Discharge seat: washed or stuck'],
+  ['E', 'Bore intersection: crack or wash'],
+  ['F', 'Cover seal: weep'],
+  ['G', 'Stay rod: loose or broken'],
+] as const;
+
 function FailureMap() {
-  const marks = [
-    ['A', 'Packing: hot, leaking, or dry'],
-    ['B', 'Plunger: scored or tapered'],
-    ['C', 'Suction seat: washed'],
-    ['D', 'Discharge seat: washed or stuck'],
-    ['E', 'Bore intersection: crack or wash'],
-    ['F', 'Cover seal: weep'],
-    ['G', 'Stay rod: loose or broken'],
-  ] as const;
   return (
-    <div>
-      <div className="fig-failure-map">
-        <PumpSection discharge={false} callouts={false} markers markerId="flow-failure" />
-      </div>
-      <ul className="manual-figure-legend">
-        {marks.map(([letter, text]) => (
-          <li key={letter}>
-            <strong>{letter}.</strong> {text}
-          </li>
-        ))}
-      </ul>
+    <div className="fig-failure-map">
+      <OwnerDrawing markup={pumpFailureMapSvg} label={COPY['failure-map'].description} />
     </div>
+  );
+}
+
+function FailureLegend() {
+  return (
+    <ul className="manual-figure-legend">
+      {FAILURE_MARKS.map(([letter, text]) => (
+        <li key={letter}>
+          <strong>{letter}.</strong> {text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -1466,20 +1335,50 @@ function IronVelocityChart() {
           />
         ))}
       </g>
+      <line
+        x1={plotX((velMax / F.ironVel(1, 2)), 0, bpmMax)}
+        y1={PLOT_TOP}
+        x2={LABEL_X}
+        y2={PLOT_TOP + 2}
+        className="fig-leader"
+      />
+      <line
+        x1={plotX((velMax / F.ironVel(1, 2.56)), 0, bpmMax)}
+        y1={PLOT_TOP}
+        x2={LABEL_X}
+        y2={PLOT_TOP + 16}
+        className="fig-leader"
+      />
+      <line
+        x1={plotX(bpmMax, 0, bpmMax)}
+        y1={plotY(F.ironVel(bpmMax, 3), 0, velMax)}
+        x2={LABEL_X}
+        y2={PLOT_TOP + 30}
+        className="fig-leader"
+      />
       <CurveEnd y={PLOT_TOP + 2} text="2.0 in" />
       <CurveEnd y={PLOT_TOP + 16} text="2.56 in" />
-      <CurveEnd y={plotY(F.ironVel(bpmMax, 3), 0, velMax)} text="3.0 in" />
+      <CurveEnd y={PLOT_TOP + 30} text="3.0 in" />
       <CurveEnd y={plotY(F.ironVel(bpmMax, 4), 0, velMax)} text="4.0 in" />
       <text x={plotX(1.2, 0, bpmMax)} y={plotY(62, 0, velMax)} className="fig-small">
         Above 35 ft/s
       </text>
       <circle cx={plotX(8, 0, bpmMax)} cy={plotY(example, 0, velMax)} r="4" className="fig-point" />
-      <PointLabel
-        px={plotX(8, 0, bpmMax)}
-        py={plotY(example, 0, velMax)}
-        text={`8 BPM, ${example.toFixed(1)} ft/s`}
-        below
+      <line
+        x1={plotX(8, 0, bpmMax) - 2}
+        y1={plotY(example, 0, velMax) - 5}
+        x2={plotX(8, 0, bpmMax) - 8}
+        y2={plotY(example, 0, velMax) - 16}
+        className="fig-leader"
       />
+      <text
+        x={plotX(8, 0, bpmMax) - 10}
+        y={plotY(example, 0, velMax) - 18}
+        textAnchor="end"
+        className="fig-small"
+      >
+        {`${example.toFixed(1)} ft/s`}
+      </text>
     </ChartFrame>
   );
 }
@@ -1583,7 +1482,13 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'hhp-rate-limit') return <FigureShell id={id} number={number}><HhpChart /></FigureShell>;
   if (id === 'flow-ripple') return <FigureShell id={id} number={number}><RippleChart /></FigureShell>;
   if (id === 'rate-vs-speed') return <FigureShell id={id} number={number}><RateSpeedChart /></FigureShell>;
-  if (id === 'failure-map') return <FigureShell id={id} number={number}><FailureMap /></FigureShell>;
+  if (id === 'failure-map') {
+    return (
+      <FigureShell id={id} number={number} extra={<FailureLegend />}>
+        <FailureMap />
+      </FigureShell>
+    );
+  }
   if (id === 'rate-falling-tree') return <FigureShell id={id} number={number}><RateFallingTree /></FigureShell>;
   if (id === 'hydrostatic-depth') return <FigureShell id={id} number={number}><HydroChart /></FigureShell>;
   if (id === 'capacity-length') return <FigureShell id={id} number={number}><CapacityChart /></FigureShell>;

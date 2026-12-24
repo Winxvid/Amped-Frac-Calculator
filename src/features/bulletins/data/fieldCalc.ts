@@ -29,7 +29,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
     'A barrel is 42 gallons.',
     'Hydrostatic pressure depends on density and true vertical depth.',
     'Chemical gallons per minute follow the clean rate and the setpoint.',
-    'A vertical tank can be strapped. A horizontal tank needs its own gauge table.',
+    'A frac tank is a square-cornered trailer. A round tank is a chemical or acid tank.',
     'Capacity, fill-up, and annular volume answer different questions.',
   ],
   safety: [
@@ -164,11 +164,15 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
     },
     {
       id: 'field-calc-green-tanks',
-      heading: 'Round tanks, straps, and a rate from the fluid drop',
+      heading: 'Frac tanks, round tanks, straps, and a rate from the fluid drop',
       blocks: [
         {
           type: 'p',
-          text: 'A vertical round tank is a cylinder. The floor area is 0.7854 times diameter times diameter, with the diameter in feet. Multiply that area by the fluid height in feet to get cubic feet, then convert to gallons or barrels the same way as a box tank. A horizontal tank does not have the same barrels for every inch of depth, so use its gauge table or strap chart. Do not use a single barrels-per-inch factor on a horizontal tank.',
+          text: 'A frac tank is a square-cornered 500 barrel trailer. It has a box shape, vertical ribs, wheels at the rear, a front skid, a top hatch, and a valve manifold low at the rear. Strap it as a box, or use that trailer’s own strap chart. Do not treat a frac tank as a round tank.',
+        },
+        {
+          type: 'p',
+          text: 'Chemical tanks and acid tanks are the round ones. A vertical round tank is a cylinder. The floor area is 0.7854 times diameter times diameter, with the diameter in feet. Multiply that area by the fluid height in feet to get cubic feet, then convert to gallons or barrels. A horizontal tank does not have the same barrels for every inch of depth, so use its gauge table or strap chart. Do not use a single barrels-per-inch factor on a horizontal tank.',
         },
         {
           type: 'p',
@@ -180,7 +184,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Worked strap: a vertical tank holds 4.80 barrels per inch, and the level drops 6 inches in 3.0 minutes. Volume pumped is 6 × 4.80 = 28.8 barrels. Rate is 28.8 ÷ 3.0 = 9.6 barrels per minute. If the meter reads 12 barrels per minute, the strap and the meter disagree. Call the supervisor before anyone changes the rate from the strap alone.',
+          text: 'Worked strap: a frac-tank trailer chart shows 4.80 barrels per inch, and the level drops 6 inches in 3.0 minutes. Volume pumped is 6 × 4.80 = 28.8 barrels. Rate is 28.8 ÷ 3.0 = 9.6 barrels per minute. If the meter reads 12 barrels per minute, the strap and the meter disagree. Call the supervisor before anyone changes the rate from the strap alone.',
         },
       ],
     },
@@ -325,8 +329,8 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
     },
     {
       id: 'fc-g-strap',
-      title: 'Rate from a vertical tank drop',
-      scenario: 'A vertical tank holds 4.80 bbl per inch. The fluid falls 6 inches in 3.0 minutes, and no other line is moving fluid. Find barrels pumped and rate.',
+      title: 'Rate from a frac-tank strap drop',
+      scenario: 'A square-cornered frac-tank trailer holds 4.80 bbl per inch on its strap chart. The fluid falls 6 inches in 3.0 minutes, and no other line is moving fluid. Find barrels pumped and rate.',
       formula: 'Barrels = inches × barrels per inch. Rate = barrels ÷ minutes.',
       steps: [
         { label: 'Barrels', detail: '6 × 4.80 = 28.8 bbl.' },
@@ -593,7 +597,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A strap check is useful when the meter and the blender rate disagree. Use a vertical tank with a known barrels-per-inch factor. Record the start height, the stop height, and the minutes. Rate is barrels dropped divided by minutes. Repeat the check if the first interval was short or if another line was moving fluid.',
+          text: 'A strap check is useful when the meter and the blender rate disagree. Use the frac-tank trailer chart, with its known barrels-per-inch factor. Record the start height, the stop height, and the minutes. Rate is barrels dropped divided by minutes. Repeat the check if the first interval was short or if another line was moving fluid.',
         },
         {
           type: 'p',
