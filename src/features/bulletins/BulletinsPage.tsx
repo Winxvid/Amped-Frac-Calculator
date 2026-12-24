@@ -84,26 +84,10 @@ export function BulletinsPage() {
   };
 
   const hits = useMemo(() => {
-    if (articles) {
-      const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
-      return articles.filter((b) => {
-        if (section !== 'all' && b.section !== section) return false;
-        if (level !== 'all' && b.level !== level) return false;
-        if (tokens.length === 0) return true;
-        const hay = [
-          b.title,
-          b.subtitle,
-          b.keywords,
-          b.tldr.join(' '),
-          b.concepts.join(' '),
-          b.examples.map((ex) => `${ex.title} ${ex.scenario} ${ex.answer}`).join(' '),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return tokens.every((tok) => hay.includes(tok));
-      });
-    }
-    return searchCatalog(query, section, level);
+    return searchCatalog(query, section, level).map((item) => {
+      const full = articles?.find((article) => article.id === item.id);
+      return full ?? item;
+    });
   }, [articles, query, section, level]);
 
   return (

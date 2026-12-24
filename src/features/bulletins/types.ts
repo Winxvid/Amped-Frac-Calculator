@@ -173,6 +173,23 @@ export type BulletinTable = {
   rows: string[][];
 };
 
+export type BulletinBlock =
+  | { type: 'p'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'table'; table: BulletinTable }
+  | { type: 'callout'; tone: 'amber' | 'red'; title: string; body: string };
+
+export type BulletinBodySection = {
+  id: string;
+  heading: string;
+  blocks: BulletinBlock[];
+};
+
+export type SelfCheckItem = {
+  question: string;
+  answer: string;
+};
+
 export type FieldBulletin = {
   id: BulletinId;
   /** Section chip / calculator grouping. Independent of `id`. */
@@ -199,6 +216,10 @@ export type FieldBulletin = {
   safety: SafetyNote[];
   calculatorLinks: BulletinLink[];
   keywords: string;
+  /** Ordered teaching sections rendered under the TL;DR and safety cards. */
+  sections?: BulletinBodySection[];
+  /** Five to eight questions. Answers stay collapsed until tapped. */
+  selfCheck?: SelfCheckItem[];
   /**
    * Closest related bulletins when this topic has no other experience level.
    * Cross-level links use these instead of inventing a missing level.

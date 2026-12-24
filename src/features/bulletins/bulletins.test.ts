@@ -5,6 +5,7 @@ import { diluteHcl } from '../../lib/formulas';
 import { BULLETIN_CATALOG, searchCatalog } from './catalog';
 import { FIELD_BULLETINS, searchBulletins } from './data';
 import { F } from '../../lib/formulas';
+import { bulletinReadMinutesExact, bulletinVisibleText, bulletinWordCount } from './readTime';
 import {
   BULLETIN_DISCLAIMER,
   BULLETIN_IDS,
@@ -46,12 +47,17 @@ describe('bulletin catalog and data integrity', () => {
   it('gives every bulletin the required handbook sections and 2–4 worked examples', () => {
     for (const b of FIELD_BULLETINS) {
       expect(b.title.length).toBeGreaterThan(10);
-      expect(b.readMinutes).toBeGreaterThanOrEqual(4);
-      expect(b.readMinutes).toBeLessThanOrEqual(8);
+      const minutes = bulletinReadMinutesExact(b);
+      expect(minutes).toBeGreaterThanOrEqual(13);
+      expect(minutes).toBeLessThanOrEqual(17);
+      expect(b.readMinutes).toBe(Math.round(minutes));
+      expect(b.examples.length).toBeGreaterThanOrEqual(3);
+      expect(b.selfCheck?.length).toBeGreaterThanOrEqual(5);
+      expect(b.selfCheck?.length).toBeLessThanOrEqual(8);
+      expect(b.sections?.length).toBeGreaterThanOrEqual(6);
       expect(b.tldr).toHaveLength(3);
       expect(b.concepts.length).toBeGreaterThanOrEqual(5);
-      expect(b.examples.length).toBeGreaterThanOrEqual(2);
-      expect(b.examples.length).toBeLessThanOrEqual(4);
+      expect(b.examples.length).toBeLessThanOrEqual(6);
       expect(b.troubleshooting.length).toBeGreaterThanOrEqual(3);
       expect(b.safety.length).toBeGreaterThanOrEqual(2);
       expect(b.calculatorLinks.length).toBeGreaterThan(0);
@@ -158,5 +164,31 @@ describe('worked-example math checks', () => {
     expect(diag?.examples.find((ex) => ex.id === 'fd-s-net')?.answer).toMatch(/1,018/);
     expect(diag?.examples.find((ex) => ex.id === 'fd-s-gradient')?.answer).toMatch(/0\.709/);
     expect(0.09 * 70 * 70).toBeCloseTo(441, 6);
+  });
+
+  it('keeps catalog read minutes aligned with the computed article length', () => {
+    for (const bulletin of FIELD_BULLETINS) {
+      const catalog = BULLETIN_CATALOG.find((item) => item.id === bulletin.id);
+      expect(catalog?.readMinutes).toBe(bulletin.readMinutes);
+      expect(bulletinWordCount(bulletin)).toBeGreaterThanOrEqual(2600);
+    }
+  });
+
+  it('does not repeat long sentences across bulletins', () => {
+    const seen = new Map<string, string>();
+    const repeats: string[] = [];
+    for (const bulletin of FIELD_BULLETINS) {
+      const sentences = bulletinVisibleText(bulletin)
+        .split(/(?<=[.!?])\s+/)
+        .map((sentence) => sentence.trim().toLowerCase())
+        .filter((sentence) => sentence.split(/\s+/).length >= 18)
+        .filter((sentence) => !sentence.includes('calcium gluconate'));
+      for (const sentence of new Set(sentences)) {
+        const prior = seen.get(sentence);
+        if (prior && prior !== bulletin.id) repeats.push(`${prior} / ${bulletin.id}: ${sentence}`);
+        else seen.set(sentence, bulletin.id);
+      }
+    }
+    expect(repeats).toEqual([]);
   });
 });

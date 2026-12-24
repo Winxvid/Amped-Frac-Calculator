@@ -441,10 +441,10 @@ describe('Field Bulletins', () => {
     fireEvent.click(within(section('math')).getByRole('button', { name: /Read Math Bulletin/i }));
     await waitFor(() => {
       expect(section('bulletins').classList.contains('active')).toBe(true);
-      expect(within(section('bulletins')).getByRole('button', { name: /Back/ })).toBeTruthy();
+      expect(within(section('bulletins')).getByRole('button', { name: '← Back' })).toBeTruthy();
       expect(within(section('bulletins')).getByText(/Frac Field Math/)).toBeTruthy();
     });
-    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /Back/ }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: '← Back' }));
     expect(section('math').classList.contains('active')).toBe(true);
   });
 
@@ -492,7 +492,7 @@ describe('Field Bulletins', () => {
     await waitFor(() => {
       expect(within(section('bulletins')).getByText(/Field Calculations for Experienced Hands/)).toBeTruthy();
     });
-    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /Back/ }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: '← Back' }));
     fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'All levels' }));
     fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'Frac Diagnostics' }));
     await waitFor(() => {

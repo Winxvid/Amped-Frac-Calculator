@@ -1,3 +1,4 @@
+import { bulletinReadMinutes } from '../readTime';
 import type { BulletinFilterLevel, BulletinId, BulletinSectionId, FieldBulletin } from '../types';
 import { ACID_STIM_EXPERIENCED, ACID_STIM_GREEN, ACID_STIM_SEASONED } from './acidStim';
 import { AUX_EQUIP_EXPERIENCED, AUX_EQUIP_GREEN, AUX_EQUIP_SEASONED } from './auxEquip';
@@ -59,7 +60,7 @@ export const FIELD_BULLETINS: FieldBulletin[] = [
   RUNNING_JOB_SEASONED,
   FRAC_DIAGNOSTICS_SEASONED,
   COMPLETIONS_SEASONED,
-];
+].map((bulletin) => ({ ...bulletin, readMinutes: bulletinReadMinutes(bulletin) }));
 
 export const BULLETIN_BY_ID: Record<BulletinId, FieldBulletin> = Object.fromEntries(
   FIELD_BULLETINS.map((b) => [b.id, b]),
