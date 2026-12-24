@@ -195,6 +195,9 @@ export const BULLETIN_FIGURE_IDS = [
   'acid-dilution-water',
   'acid-spot-volume',
   'slurry-yield-ppa',
+  'iron-union-match',
+  'iron-velocity-rate',
+  'iron-lines-split',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

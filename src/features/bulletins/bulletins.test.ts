@@ -202,6 +202,16 @@ describe('worked-example math checks', () => {
     expect(propExp?.examples.find((ex) => ex.id === 'prop-e-rpm')?.answer).toMatch(/90\.7/);
     const propSeasoned = FIELD_BULLETINS.find((b) => b.id === 'proppants-seasoned');
     expect(propSeasoned?.examples.find((ex) => ex.id === 'prop-s-density')?.answer).toMatch(/9\.79/);
+    expect(F.ironVel(8, 2)).toBeCloseTo(34.314, 2);
+    expect(2 * 2.87 * 2.87).toBeCloseTo(16.4738, 3);
+    expect(40 / (2 * 2.87 * 2.87)).toBeCloseTo(2.428, 2);
+    expect(F.ironVel(15, 2.56)).toBeCloseTo(39.27, 1);
+    expect(F.ironVel(24, 3)).toBeCloseTo(45.75, 1);
+    const ironExp = FIELD_BULLETINS.find((b) => b.id === 'iron-experienced');
+    expect(ironExp?.examples.find((ex) => ex.id === 'iron-e-lines')?.answer).toMatch(/Three lines/);
+    expect(ironExp?.examples.find((ex) => ex.id === 'iron-e-valve-bore')?.answer).toMatch(/3\.06/);
+    const ironSeasoned = FIELD_BULLETINS.find((b) => b.id === 'iron-seasoned');
+    expect(ironSeasoned?.examples.find((ex) => ex.id === 'iron-s-uneven')?.answer).toMatch(/Line A/);
   });
 
   it('matches seasoned diagnostic net pressure and frac gradient examples', () => {
@@ -260,6 +270,9 @@ describe('worked-example math checks', () => {
       'proppants-green',
       'proppants-experienced',
       'proppants-seasoned',
+      'iron-green',
+      'iron-experienced',
+      'iron-seasoned',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;

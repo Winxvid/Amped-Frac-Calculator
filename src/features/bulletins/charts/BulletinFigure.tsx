@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BulletinFigureId } from '../types';
+import { F } from '../../../lib/formulas';
 import { hoseVelocityFtS } from '../../hp/hoseCount';
 import {
   bulletinRodLoadLbf,
@@ -185,6 +186,24 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     caption: 'The marked point is 5.00 gal at 40 BPM and 1.00 GPT, 178.6 seconds.',
     description: 'Bucket fill time versus clean rate for a 5 gallon catch at 1.00 GPT.',
     assumptions: 'Seconds = 60 × gallons ÷ (BPM × 0.042 × GPT). Efficiency on the card is 100. A real catch that finishes early means the pump is delivering more than the setpoint.',
+  },
+  'iron-union-match': {
+    title: 'A wing union is safe only when size and figure both match',
+    caption: 'Read the stamp on the nut and on the sub. A half that starts onto the wrong figure is still the wrong half.',
+    description: 'Matched 2 inch Figure 1502 halves beside a mismatched Figure 602 half.',
+    assumptions: 'Teaching sketch, not a shop drawing. Figure 1502 is 15,000 psi cold working pressure in standard service. Figure 602 is 6,000 psi. Older 2 inch 602 and 1002 halves can still start onto a 1502 nut.',
+  },
+  'iron-velocity-rate': {
+    title: 'The same rate runs faster in a smaller treating line',
+    caption: 'The marked point is 8 BPM in 2.0 inch iron, 34.3 ft/s. The shaded band is above 35 ft/s.',
+    description: 'Fluid velocity versus rate for 2.0, 2.56, 3.0, and 4.0 inch treating iron.',
+    assumptions: 'Velocity uses the iron-velocity calculator: barrels per minute times 5.6146, divided by 60, divided by the flow area. The 35 ft/s band is the course erosion limit for abrasive slurry in steel iron. Hose limits are a different rule.',
+  },
+  'iron-lines-split': {
+    title: 'More rate needs more lines once each line is at its limit',
+    caption: 'The marked point is 40 BPM on 3.0 inch iron, three lines, so each line stays at or under 18 BPM.',
+    description: 'Lines required versus job rate when each 3.0 inch line is limited to 18 BPM.',
+    assumptions: 'Line limit is 2 × ID × ID, the calculator rule of thumb, about 34.3 ft/s. Lines = the job rate divided by 18, rounded up. An uneven split can overload one line even when the line count looks right.',
   },
 };
 
@@ -1343,6 +1362,168 @@ function AcidSpotChart() {
   );
 }
 
+function IronUnionMatch() {
+  return (
+    <svg viewBox="0 0 500 244" role="img" aria-label={COPY['iron-union-match'].description} className="fig-chart">
+      <text x="118" y="22" textAnchor="middle" className="fig-label">
+        Matched 2 in 1502
+      </text>
+      <rect x="28" y="78" width="54" height="36" rx="3" className="fig-equip" />
+      <text x="55" y="100" textAnchor="middle" className="fig-small">
+        Male
+      </text>
+      <rect x="82" y="70" width="28" height="52" rx="2" className="fig-housing" />
+      <text x="96" y="100" textAnchor="middle" className="fig-small">
+        Nut
+      </text>
+      <rect x="110" y="78" width="70" height="36" rx="3" className="fig-equip" />
+      <text x="145" y="100" textAnchor="middle" className="fig-small">
+        Female
+      </text>
+      <text x="55" y="132" textAnchor="middle" className="fig-small">
+        2 in 1502
+      </text>
+      <text x="145" y="132" textAnchor="middle" className="fig-small">
+        2 in 1502
+      </text>
+      <text x="118" y="158" textAnchor="middle" className="fig-small">
+        15,000 psi
+      </text>
+      <text x="360" y="22" textAnchor="middle" className="fig-label">
+        Mismatched halves
+      </text>
+      <rect x="268" y="78" width="54" height="36" rx="3" className="fig-equip" />
+      <text x="295" y="100" textAnchor="middle" className="fig-small">
+        Male
+      </text>
+      <rect x="322" y="70" width="28" height="52" rx="2" className="fig-housing" />
+      <text x="336" y="100" textAnchor="middle" className="fig-small">
+        Nut
+      </text>
+      <rect x="350" y="78" width="70" height="36" rx="3" className="fig-equip" />
+      <text x="385" y="100" textAnchor="middle" className="fig-small">
+        Female
+      </text>
+      <text x="295" y="132" textAnchor="middle" className="fig-small">
+        2 in 602
+      </text>
+      <text x="385" y="132" textAnchor="middle" className="fig-small">
+        2 in 1502
+      </text>
+      <text x="348" y="158" textAnchor="middle" className="fig-small">
+        Do not make up
+      </text>
+      <text x="250" y="196" textAnchor="middle" className="fig-small">
+        Size and figure are stamped on the nut or the sub. Both halves must match.
+      </text>
+      <text x="250" y="216" textAnchor="middle" className="fig-small">
+        A 602 half is 6,000 psi. A 1502 half is 15,000 psi. The lower stamp governs.
+      </text>
+    </svg>
+  );
+}
+
+function IronVelocityChart() {
+  const bpmMax = 36;
+  const velMax = 70;
+  const ids = [2, 2.56, 3, 4] as const;
+  const styles = ['fig-line-a', 'fig-line-b', 'fig-line-c', 'fig-line-a'];
+  const example = F.ironVel(8, 2);
+  const series = (id: number) =>
+    axisTicks(0, bpmMax, 2).map((bpm) => ({
+      x: plotX(bpm, 0, bpmMax),
+      y: plotY(Math.min(F.ironVel(bpm, id), velMax), 0, velMax),
+    }));
+  return (
+    <ChartFrame
+      label={COPY['iron-velocity-rate'].description}
+      xTicks={axisTicks(0, bpmMax, 6)}
+      yTicks={axisTicks(0, velMax, 10)}
+      xMax={bpmMax}
+      yMax={velMax}
+      xTitle="Rate in one line, BPM"
+      yTitle="Velocity, ft/s"
+    >
+      <rect
+        x={plotX(0, 0, bpmMax)}
+        y={plotY(velMax, 0, velMax)}
+        width={PLOT_WIDTH}
+        height={plotY(35, 0, velMax) - plotY(velMax, 0, velMax)}
+        className="fig-over"
+      />
+      <defs>
+        <clipPath id="iron-velocity-clip">
+          <rect x={PLOT_LEFT} y={PLOT_TOP} width={PLOT_WIDTH} height={PLOT_HEIGHT} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#iron-velocity-clip)">
+        {ids.map((id, index) => (
+          <path
+            key={id}
+            d={linePath(series(id))}
+            className={styles[index]}
+            strokeDasharray={id === 4 ? '2 3' : undefined}
+          />
+        ))}
+      </g>
+      <CurveEnd y={PLOT_TOP + 2} text="2.0 in" />
+      <CurveEnd y={PLOT_TOP + 16} text="2.56 in" />
+      <CurveEnd y={plotY(F.ironVel(bpmMax, 3), 0, velMax)} text="3.0 in" />
+      <CurveEnd y={plotY(F.ironVel(bpmMax, 4), 0, velMax)} text="4.0 in" />
+      <text x={plotX(1.2, 0, bpmMax)} y={plotY(62, 0, velMax)} className="fig-small">
+        Above 35 ft/s
+      </text>
+      <circle cx={plotX(8, 0, bpmMax)} cy={plotY(example, 0, velMax)} r="4" className="fig-point" />
+      <PointLabel
+        px={plotX(8, 0, bpmMax)}
+        py={plotY(example, 0, velMax)}
+        text={`8 BPM, ${example.toFixed(1)} ft/s`}
+        below
+      />
+    </ChartFrame>
+  );
+}
+
+function IronLinesChart() {
+  const bpmMax = 72;
+  const lineMax = 5;
+  const limit = 18;
+  const linesAt = (bpm: number) => Math.max(1, Math.ceil(bpm / limit));
+  const steps: Array<{ x: number; y: number }> = [];
+  for (let bpm = 0; bpm <= bpmMax; bpm += 1) {
+    const lines = linesAt(Math.max(bpm, 0.01));
+    const y = plotY(lines, 0, lineMax);
+    const x = plotX(bpm, 0, bpmMax);
+    if (steps.length === 0) steps.push({ x, y });
+    else {
+      steps.push({ x, y: steps[steps.length - 1].y });
+      steps.push({ x, y });
+    }
+  }
+  const exampleLines = linesAt(40);
+  return (
+    <ChartFrame
+      label={COPY['iron-lines-split'].description}
+      xTicks={axisTicks(0, bpmMax, 12)}
+      yTicks={axisTicks(0, lineMax, 1)}
+      xMax={bpmMax}
+      yMax={lineMax}
+      xTitle="Job rate, BPM"
+      yTitle="3.0 in lines"
+    >
+      <path d={linePath(steps)} className="fig-line-a" />
+      <CurveEnd y={plotY(linesAt(bpmMax), 0, lineMax)} text="18 BPM each" />
+      <circle cx={plotX(40, 0, bpmMax)} cy={plotY(exampleLines, 0, lineMax)} r="4" className="fig-point" />
+      <PointLabel
+        px={plotX(40, 0, bpmMax)}
+        py={plotY(exampleLines, 0, lineMax)}
+        text="40 BPM, 3 lines"
+        side="left"
+      />
+    </ChartFrame>
+  );
+}
+
 function SlurryYieldChart() {
   const ppaMax = 6;
   const yieldMax = 1.4;
@@ -1415,5 +1596,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'acid-dilution-water') return <FigureShell id={id} number={number}><AcidDilutionChart /></FigureShell>;
   if (id === 'acid-spot-volume') return <FigureShell id={id} number={number}><AcidSpotChart /></FigureShell>;
   if (id === 'slurry-yield-ppa') return <FigureShell id={id} number={number}><SlurryYieldChart /></FigureShell>;
+  if (id === 'iron-union-match') return <FigureShell id={id} number={number}><IronUnionMatch /></FigureShell>;
+  if (id === 'iron-velocity-rate') return <FigureShell id={id} number={number}><IronVelocityChart /></FigureShell>;
+  if (id === 'iron-lines-split') return <FigureShell id={id} number={number}><IronLinesChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }
