@@ -10,9 +10,19 @@ import {
   FIGURE_QUINT,
   FIGURE_ROD_RATIO,
   governingPressurePsi,
+  axisTicks,
+  FIGURE_HHP_EXAMPLES,
+  FIGURE_LOCKUP_RPM,
+  FIGURE_OPERATING_PSI,
+  FIGURE_ROD_PSI_MAX,
+  formatTick,
+  gearRateRows,
+  plungerLimitRows,
   rateAtConstantHhp,
   rateAtCrankRpm,
+  ripplePercent,
   rippleStats,
+  rodLoadPressurePsi,
 } from './pumpMath';
 
 describe('pump bulletin chart math', () => {
@@ -52,5 +62,60 @@ describe('pump bulletin chart math', () => {
     expect(fast).toBeCloseTo(slow * 2, 8);
     expect(slow).toBeCloseTo(100 * bblPerRev(5, 4.5, 8) * FIGURE_EFFICIENCY, 8);
     expect(rateAtCrankRpm(100, 5, 5, 8)).toBeGreaterThan(rateAtCrankRpm(100, 5, 4.5, 8));
+  });
+
+  it('formats axis ticks with thousands separators at round steps', () => {
+    expect(formatTick(12100)).toBe('12,100');
+    expect(formatTick(238000)).toBe('238,000');
+    expect(axisTicks(0, 16000, 4000)).toEqual([0, 4000, 8000, 12000, 16000]);
+    expect(axisTicks(0, 360, 60)).toEqual([0, 60, 120, 180, 240, 300, 360]);
+  });
+
+  it('labels the pressure where each example plunger meets the 238,000 lbf rating', () => {
+    expect(rodLoadPressurePsi(4, FIGURE_QUINT.maxRodLoadLbf)).toBeCloseTo(18939.4, 1);
+    expect(rodLoadPressurePsi(4.5, FIGURE_QUINT.maxRodLoadLbf)).toBeCloseTo(14964.5, 1);
+    expect(rodLoadPressurePsi(5, FIGURE_QUINT.maxRodLoadLbf)).toBeCloseTo(12121.2, 1);
+    expect(rodLoadPressurePsi(4, FIGURE_QUINT.maxRodLoadLbf)).toBeGreaterThan(FIGURE_ROD_PSI_MAX);
+    expect(rodLoadPressurePsi(4.5, FIGURE_QUINT.maxRodLoadLbf)).toBeLessThan(FIGURE_ROD_PSI_MAX);
+    expect(rodLoadPressurePsi(5, FIGURE_QUINT.maxRodLoadLbf)).toBeLessThan(FIGURE_ROD_PSI_MAX);
+  });
+
+  it('keeps the 1,800 HHP example inside the fluid-end ceiling at 9,000 psi and caps 6.0 BPM', () => {
+    expect(FIGURE_HHP_EXAMPLES).toEqual([1800, 2200, 2500]);
+    expect(rateAtConstantHhp(1800, FIGURE_OPERATING_PSI)).toBeCloseTo(8.16, 2);
+    expect((1800 * 40.8) / 6).toBeCloseTo(12240, 6);
+    expect(12240).toBeGreaterThan(FIGURE_QUINT.maxPsi);
+    expect(rateAtConstantHhp(1800, FIGURE_QUINT.maxPsi)).toBeCloseTo(6.069, 3);
+  });
+
+  it('reports triplex and quintuplex ripple as a percent of average flow', () => {
+    const triplex = ripplePercent(3);
+    const quint = ripplePercent(5);
+    expect(triplex.minPct).toBeCloseTo(79.1, 1);
+    expect(triplex.maxPct).toBeCloseTo(108.0, 1);
+    expect(quint.minPct).toBeCloseTo(93.9, 1);
+    expect(quint.maxPct).toBeCloseTo(102.1, 1);
+  });
+
+  it('calculates gear rates from lockup speed, ratio, pinion, and displacement', () => {
+    const rows = gearRateRows();
+    expect(rows).toHaveLength(8);
+    expect(FIGURE_LOCKUP_RPM).toBe(1400);
+    const sixth = rows[5];
+    expect(sixth?.ratio).toBe(1.36);
+    expect(sixth?.crankRpm).toBeCloseTo(1400 / (1.36 * FIGURE_QUINT.pinionRatio), 6);
+    expect(sixth?.bpm).toBeCloseTo(
+      rateAtCrankRpm(sixth?.crankRpm ?? 0, 5, 4.5, 8),
+      8,
+    );
+    expect(rows[0]?.bpm).toBeLessThan(rows[7]?.bpm ?? 0);
+  });
+
+  it('moves the governing limit from the fluid end to rod load as the plunger grows', () => {
+    const rows = plungerLimitRows();
+    expect(rows.find((row) => row.boreIn === 4.5)?.governs).toBe('fluid end');
+    expect(rows.find((row) => row.boreIn === 5)?.governingPsi).toBeCloseTo(12100, 6);
+    expect(rows.find((row) => row.boreIn === 5.5)?.governs).toBe('rod load');
+    expect(rows.find((row) => row.boreIn === 5.5)?.governingPsi).toBeCloseTo(10017.6, 1);
   });
 });

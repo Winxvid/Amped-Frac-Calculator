@@ -1,48 +1,60 @@
 .bulletin-manual {
   color: var(--text);
+  max-width: 46rem;
+}
+.bulletin-manual .manual-header {
+  margin: 0 0 18px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--fig-green, #0f6b3c);
+  background: var(--card);
 }
 .bulletin-manual .manual-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text2);
+}
+.bulletin-manual .manual-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
 }
 .bulletin-manual .manual-header h2 {
   margin: 0 0 8px;
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  font-size: clamp(22px, 6vw, 30px);
+  font-size: clamp(24px, 5vw, 32px);
   line-height: 1.15;
   color: var(--text);
 }
 .bulletin-manual .manual-deck {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 16px;
   line-height: 1.45;
   color: var(--text);
 }
 .bulletin-manual .manual-outcomes {
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+  margin: 0;
+  padding-left: 1.2em;
 }
 .bulletin-manual .manual-outcomes li {
-  margin: 0 0 8px;
-  padding-left: 1.1em;
-  text-indent: -1.1em;
+  margin: 0 0 6px;
   font-size: 15px;
   line-height: 1.45;
 }
-.bulletin-manual .manual-outcomes li::before {
-  content: '– ';
-  color: var(--text);
+.bulletin-manual .manual-critical {
+  margin: 0 0 16px;
 }
 .bulletin-manual .manual-section {
-  margin: 0 0 22px;
+  margin: 0 0 28px;
 }
 .bulletin-manual .manual-section h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 20px;
   line-height: 1.25;
@@ -52,28 +64,39 @@
 .bulletin-manual .bulletin-scenario {
   margin: 0 0 12px;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text);
 }
+.bulletin-manual .manual-list {
+  margin: 0 0 14px;
+  padding-left: 1.25em;
+}
+.bulletin-manual .manual-list li {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
 .bulletin-manual .manual-formula {
-  margin: 0 0 12px;
-  padding: 10px 0;
+  margin: 4px 0 16px;
+  padding: 12px 14px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 .bulletin-manual .manual-formula code {
   display: block;
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 .bulletin-manual .manual-formula dl {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
 }
 .bulletin-manual .manual-formula div {
   display: grid;
-  grid-template-columns: 4.5em 1fr;
+  grid-template-columns: 5.5em 1fr;
   gap: 8px;
   margin: 0 0 4px;
   font-size: 14px;
@@ -86,74 +109,213 @@
   margin: 0;
 }
 .manual-figure {
-  margin: 8px 0 16px;
+  --fig-green: #0f6b3c;
+  --fig-blue: #1a4f86;
+  --fig-warn: #8f1d1d;
+  --fig-grid: color-mix(in srgb, var(--text) 18%, transparent);
+  margin: 18px 0 22px;
+  max-width: 52rem;
+}
+html[data-theme='dark'] .manual-figure {
+  --fig-green: #8ee0b0;
+  --fig-blue: #9ec4f2;
+  --fig-warn: #f0b0b0;
 }
 .manual-figure figcaption {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 .manual-figure-kicker {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text2);
 }
 .manual-figure figcaption strong {
   display: block;
-  margin-top: 2px;
-  font-size: 16px;
+  margin-top: 3px;
+  font-size: 15px;
   line-height: 1.35;
   color: var(--text);
 }
 .manual-figure-plot {
   width: 100%;
+  max-width: 52rem;
+  padding: 8px 4px 4px;
   overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
 }
 .manual-figure svg {
   display: block;
   width: 100%;
   height: auto;
 }
+.fig-strokes {
+  display: grid;
+  gap: 14px;
+}
 .manual-figure .fig-label,
-.manual-figure .fig-small {
+.manual-figure .fig-small,
+.manual-figure .fig-tick,
+.manual-figure .fig-axis-title,
+.manual-figure .fig-callout-num {
   fill: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
 }
-.manual-figure .fig-label { font-size: 13px; font-weight: 700; }
-.manual-figure .fig-small { font-size: 12px; }
-.manual-figure .fig-box,
-.manual-figure .fig-line {
+.manual-figure .fig-label { font-size: 12px; font-weight: 700; }
+.manual-figure .fig-small { font-size: 11px; }
+.manual-figure .fig-tick { font-size: 10px; font-variant-numeric: tabular-nums; }
+.manual-figure .fig-axis-title { font-size: 11px; font-weight: 700; }
+.manual-figure .fig-callout-num { font-size: 9px; font-weight: 800; fill: #fff; }
+.manual-figure .fig-grid {
   fill: none;
-  stroke: var(--text);
-  stroke-width: 1.5;
+  stroke: var(--fig-grid);
+  stroke-width: 1;
 }
-.manual-figure .fig-fill {
-  fill: var(--surface2);
-  stroke: var(--text);
-  stroke-width: 1.5;
-}
-.manual-figure .fig-stroke,
 .manual-figure .fig-axis {
   fill: none;
   stroke: var(--text);
-  stroke-width: 1.75;
+  stroke-width: 1.4;
 }
-.manual-figure .fig-dash {
+.manual-figure .fig-line-a {
+  fill: none;
+  stroke: var(--fig-green);
+  stroke-width: 2.4;
+}
+.manual-figure .fig-line-b {
+  fill: none;
+  stroke: var(--fig-blue);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+}
+.manual-figure .fig-line-c {
   fill: none;
   stroke: var(--text);
-  stroke-width: 1.75;
-  stroke-dasharray: 5 4;
+  stroke-width: 1.6;
+  stroke-dasharray: 2 3;
+}
+.manual-figure .fig-limit {
+  fill: none;
+  stroke: var(--fig-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 3;
+}
+.manual-figure .fig-ceiling {
+  fill: none;
+  stroke: var(--fig-blue);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 2;
+}
+.manual-figure .fig-over {
+  fill: color-mix(in srgb, var(--fig-warn) 16%, transparent);
+}
+.manual-figure .fig-hhp-band {
+  fill: color-mix(in srgb, var(--fig-green) 14%, transparent);
+}
+.manual-figure .fig-point {
+  fill: var(--fig-warn);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+.manual-figure .fig-housing,
+.manual-figure .fig-equip,
+.manual-figure .fig-part {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.3;
+}
+.manual-figure .fig-solid { fill: var(--text); }
+.manual-figure .fig-rod,
+.manual-figure .fig-spring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.manual-figure .fig-stay {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.4;
+}
+.manual-figure .fig-rod-fill,
+.manual-figure .fig-plunger {
+  fill: color-mix(in srgb, var(--fig-blue) 18%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-gland {
+  fill: color-mix(in srgb, var(--fig-green) 22%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-bore {
+  fill: var(--card);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-valve-open {
+  fill: var(--card);
+  stroke: var(--fig-green);
+  stroke-width: 1.6;
+}
+.manual-figure .fig-valve-shut {
+  fill: var(--text);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.manual-figure .fig-seat {
+  fill: var(--surface2);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.manual-figure .fig-manifold {
+  fill: var(--surface2);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-flow {
+  fill: none;
+  stroke: var(--fig-blue);
+  stroke-width: 1.8;
+}
+.manual-figure .fig-flow-head { fill: var(--fig-blue); }
+.manual-figure .fig-callout {
+  fill: var(--fig-green);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+.manual-figure .fig-lp {
+  fill: none;
+  stroke: var(--fig-blue);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 3;
+}
+.manual-figure .fig-hp {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+}
+.manual-figure .fig-relief {
+  fill: none;
+  stroke: var(--fig-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 2;
+}
+.manual-figure .fig-bar {
+  fill: color-mix(in srgb, var(--fig-blue) 55%, var(--card));
+  stroke: var(--fig-blue);
+}
+.manual-figure .fig-bar-on {
+  fill: color-mix(in srgb, var(--fig-green) 55%, var(--card));
+  stroke: var(--fig-green);
 }
 .manual-figure-caption,
 .manual-figure-note,
 .manual-figure-desc {
-  margin: 6px 0 0;
-  font-size: 14px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
   line-height: 1.45;
-  color: var(--text);
-}
-.manual-figure-note {
   color: var(--text2);
 }
 .manual-figure-desc {
@@ -163,11 +325,104 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
-.manual-figure-plot {
-  max-width: 440px;
+.manual-figure-table,
+.manual-figure-legend {
+  margin: 10px 0 0;
+}
+.manual-figure-legend {
+  padding-left: 1.2em;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bulletin-manual .bulletin-table-block {
+  margin: 0 0 16px;
+}
+.bulletin-manual .tbl-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.bulletin-manual .tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.bulletin-manual .tbl th {
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 2px solid var(--text);
+}
+.bulletin-manual .tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+.bulletin-manual .manual-parts caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.bulletin-manual .manual-problem {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.bulletin-manual .manual-problem-label {
+  margin: 8px 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.bulletin-manual .bulletin-answer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .bulletin-manual .bulletin-callout {
   margin: 0 0 12px;
+}
+@media (max-width: 420px) {
+  .bulletin-manual .tbl,
+  .bulletin-manual .tbl thead,
+  .bulletin-manual .tbl tbody,
+  .bulletin-manual .tbl th,
+  .bulletin-manual .tbl td,
+  .bulletin-manual .tbl tr {
+    display: block;
+    width: 100%;
+  }
+  .bulletin-manual .tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .bulletin-manual .tbl tr {
+    margin: 0 0 10px;
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+  }
+  .bulletin-manual .tbl td {
+    border: 0;
+    padding: 3px 0;
+  }
+  .bulletin-manual .manual-formula div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .bulletin-manual * {
@@ -182,7 +437,11 @@
     display: none;
   }
   .bulletin-manual .manual-figure,
-  .bulletin-manual .manual-section {
+  .bulletin-manual .manual-section,
+  .bulletin-manual .manual-problem {
     break-inside: avoid;
+  }
+  .manual-figure-plot {
+    border-color: #222;
   }
 }

@@ -181,6 +181,9 @@ export const BULLETIN_FIGURE_IDS = [
   'hhp-rate-limit',
   'flow-ripple',
   'rate-vs-speed',
+  'failure-map',
+  'rate-falling-tree',
+  'gear-choice',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

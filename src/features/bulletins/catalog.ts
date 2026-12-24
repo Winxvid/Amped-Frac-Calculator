@@ -282,7 +282,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'High-Pressure Pumps for New Hands',
     subtitle: 'Power end, fluid end, what HHP means, and when to stay clear',
-    readMinutes: 10,
+    readMinutes: 15,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -300,7 +300,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Running High-Pressure Pumps',
     subtitle: 'Rod load, fluid-end limits, gears, suction, and deck inspection',
-    readMinutes: 10,
+    readMinutes: 16,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -318,7 +318,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Pump Horsepower, Gears, and Plunger Tradeoffs',
     subtitle: 'HHP versus rate and pressure, plunger size, and fleet power choices',
-    readMinutes: 11,
+    readMinutes: 16,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [

@@ -31,7 +31,7 @@ function BlockView({ block, figureNumber }: { block: BulletinBlock; figureNumber
   }
   if (block.type === 'list') {
     return (
-      <ul className="bulletin-concepts">
+      <ul className="bulletin-concepts manual-list">
         {block.items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -142,16 +142,24 @@ export function BulletinArticle({
         <button type="button" className="bulletin-back-btn" onClick={onBack}>
           ← Back
         </button>
-        <span className={`bulletin-level-badge level-${bulletin.level}`}>
-          {LEVEL_LABELS[bulletin.level]}
-        </span>
-        <span className="bulletin-read-badge">{bulletin.readMinutes} min read</span>
+        {manual ? null : (
+          <>
+            <span className={`bulletin-level-badge level-${bulletin.level}`}>
+              {LEVEL_LABELS[bulletin.level]}
+            </span>
+            <span className="bulletin-read-badge">{bulletin.readMinutes} min read</span>
+          </>
+        )}
       </div>
 
       {manual ? (
         <header className="manual-header">
-          <p className="manual-kicker">
-            {bulletin.sectionLabel} · {LEVEL_LABELS[bulletin.level]} · {bulletin.readMinutes} min read
+          <p className="manual-kicker">{bulletin.sectionLabel} field manual</p>
+          <p className="manual-meta">
+            <span className={`bulletin-level-badge level-${bulletin.level}`}>
+              {LEVEL_LABELS[bulletin.level]}
+            </span>
+            <span className="bulletin-read-badge">{bulletin.readMinutes} min read</span>
           </p>
           <h2>{bulletin.title}</h2>
           <p className="manual-deck">{bulletin.subtitle}</p>
@@ -178,8 +186,15 @@ export function BulletinArticle({
         </header>
       )}
 
+      {manual && bulletin.safety[0] ? (
+        <div className={`bulletin-callout ${bulletin.safety[0].tone} manual-critical`}>
+          <strong>{bulletin.safety[0].title}</strong>
+          {bulletin.safety[0].body}
+        </div>
+      ) : null}
+
       <section className="bulletin-tldr" id="bulletin-tldr">
-        <h3>Quick Summary (TL;DR)</h3>
+        <h3>{manual ? 'What to take from this manual' : 'Quick Summary (TL;DR)'}</h3>
         <ul>
           {bulletin.tldr.map((line) => (
             <li key={line}>{line}</li>
@@ -187,6 +202,7 @@ export function BulletinArticle({
         </ul>
       </section>
 
+      {manual ? null : (
       <details className="bulletin-fold" open id="bulletin-safety">
         <summary>Safety &amp; Common Mistakes</summary>
         <div className="bulletin-fold-body">
@@ -198,6 +214,7 @@ export function BulletinArticle({
           ))}
         </div>
       </details>
+      )}
 
       <nav className="bulletin-contents" aria-label="Bulletin contents">
         <div className="bulletin-contents-title">Contents</div>
@@ -306,15 +323,25 @@ export function BulletinArticle({
       )}
 
       <details className="bulletin-fold" open id="bulletin-examples">
-        <summary>Step-by-Step Worked Examples</summary>
+        <summary>{manual ? 'Worked problems' : 'Step-by-Step Worked Examples'}</summary>
         <div className="bulletin-fold-body">
           {bulletin.examples.map((ex) => (
-            <div key={ex.id} className="bulletin-example">
+            <div key={ex.id} className={manual ? 'bulletin-example manual-problem' : 'bulletin-example'}>
               <h4>{ex.title}</h4>
-              <p className="bulletin-scenario">
-                <strong>Scenario. </strong>
-                {ex.scenario}
-              </p>
+              {manual ? (
+                <>
+                  <p className="manual-problem-label">Given</p>
+                  <p className="bulletin-scenario">{ex.scenario}</p>
+                  <p className="manual-problem-label">Find</p>
+                  <p className="bulletin-scenario">{ex.title}</p>
+                  <p className="manual-problem-label">Solution</p>
+                </>
+              ) : (
+                <p className="bulletin-scenario">
+                  <strong>Scenario. </strong>
+                  {ex.scenario}
+                </p>
+              )}
               <div className="bulletin-formula">{ex.formula}</div>
               {ex.steps.map((step) => (
                 <div key={step.label} className="bulletin-step">
@@ -322,11 +349,23 @@ export function BulletinArticle({
                   {step.detail}
                 </div>
               ))}
-              <div className="bulletin-answer">Final answer: {ex.answer}</div>
+              <div className="bulletin-answer">{manual ? `Answer: ${ex.answer}` : `Final answer: ${ex.answer}`}</div>
             </div>
           ))}
         </div>
       </details>
+
+      {manual ? (
+        <section className="manual-section" id="bulletin-safety">
+          <h3>Safety notes for this level</h3>
+          {bulletin.safety.map((note) => (
+            <div key={note.title} className={`bulletin-callout ${note.tone}`}>
+              <strong>{note.title}</strong>
+              {note.body}
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       <details className="bulletin-fold" id="bulletin-trouble">
         <summary>Deck Troubleshooting</summary>

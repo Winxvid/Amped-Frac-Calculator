@@ -4,7 +4,14 @@
  * The connecting-rod ratio is a stated figure assumption, not an OEM dimension.
  */
 import { F } from '../../../lib/formulas';
-import { bblPerRev, DEFAULT_PUMP_EFFICIENCY, FLUID_ENDS } from '../../hp/pumps';
+import {
+  bblPerRev,
+  DEFAULT_LOCKUP_RPM,
+  DEFAULT_PUMP_EFFICIENCY,
+  FLUID_ENDS,
+  TRANSMISSION_GEARS,
+  type TransmissionId,
+} from '../../hp/pumps';
 import { hhpPerPump, maxSafePsi, plungerAreaIn2, rodLoadLbf } from '../../hp/rodLoad';
 
 /** Rod length divided by crank radius. Used only for the flow-ripple figure. */
@@ -104,4 +111,101 @@ export function rodLoadSeries(boreIn: number, psiMax: number, steps = 8): Array<
     points.push({ psi, lbf: bulletinRodLoadLbf(boreIn, psi) });
   }
   return points;
+}
+
+/** Thousands separators for chart ticks and labelled values. */
+export function formatTick(value: number, digits = 0): string {
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+}
+
+/** Inclusive tick list from min to max at a fixed step. */
+export function axisTicks(min: number, max: number, step: number): number[] {
+  if (!(step > 0) || max < min) return [];
+  const ticks: number[] = [];
+  const count = Math.round((max - min) / step);
+  for (let i = 0; i <= count; i++) ticks.push(min + i * step);
+  return ticks;
+}
+
+/** Pressure at which plunger area times pressure equals the power-end rating. */
+export function rodLoadPressurePsi(boreIn: number, maxRodLoadLbf: number): number {
+  const area = bulletinPlungerArea(boreIn);
+  if (!(area > 0) || !(maxRodLoadLbf > 0)) return 0;
+  return maxRodLoadLbf / area;
+}
+
+export function ripplePercent(plungers: number, rodRatio = FIGURE_ROD_RATIO): { minPct: number; maxPct: number } {
+  const stats = rippleStats(plungers, rodRatio);
+  if (!(stats.mean > 0)) return { minPct: 0, maxPct: 0 };
+  return { minPct: (100 * stats.min) / stats.mean, maxPct: (100 * stats.max) / stats.mean };
+}
+
+/** Example horsepower curves. These are chart examples, not fleet ratings. */
+export const FIGURE_HHP_EXAMPLES = [1800, 2200, 2500] as const;
+
+export const FIGURE_OPERATING_PSI = 9000;
+
+export const FIGURE_ROD_PSI_MAX = 16000;
+
+export const FIGURE_PLUNGER_BORES = [4, 4.5, 5] as const;
+
+/**
+ * Eight-speed ratio set from the Rate-Pressure calculator.
+ * Reader text names the ratios, not a transmission model.
+ */
+export const FIGURE_TRANSMISSION: TransmissionId = 'CX48-P2300/TH48';
+
+export const FIGURE_LOCKUP_RPM = DEFAULT_LOCKUP_RPM;
+
+export type GearRateRow = {
+  gear: number;
+  ratio: number;
+  crankRpm: number;
+  bpm: number;
+};
+
+/** Crank speed and rate at the calculator lockup speed for each available gear. */
+export function gearRateRows(
+  transmission: TransmissionId = FIGURE_TRANSMISSION,
+  engineRpm = FIGURE_LOCKUP_RPM,
+): GearRateRow[] {
+  const rows: GearRateRow[] = [];
+  TRANSMISSION_GEARS[transmission].forEach((ratio, index) => {
+    if (ratio == null) return;
+    const crankRpm = engineRpm / (ratio * FIGURE_QUINT.pinionRatio);
+    rows.push({
+      gear: index + 1,
+      ratio,
+      crankRpm,
+      bpm: rateAtCrankRpm(crankRpm, FIGURE_QUINT.plungers, FIGURE_QUINT.bore, FIGURE_QUINT.stroke),
+    });
+  });
+  return rows;
+}
+
+export type PlungerLimitRow = {
+  boreIn: number;
+  areaIn2: number;
+  rodLoadPsi: number;
+  governingPsi: number;
+  governs: 'fluid end' | 'rod load';
+};
+
+/** How plunger size moves the governing pressure on the named quintuplex ratings. */
+export function plungerLimitRows(bores: readonly number[] = [4, 4.5, 5, 5.5]): PlungerLimitRow[] {
+  return bores.map((boreIn) => {
+    const areaIn2 = bulletinPlungerArea(boreIn);
+    const rodLoadPsi = rodLoadPressurePsi(boreIn, FIGURE_QUINT.maxRodLoadLbf);
+    const governingPsi = governingPressurePsi(boreIn, FIGURE_QUINT.maxRodLoadLbf, FIGURE_QUINT.maxPsi);
+    return {
+      boreIn,
+      areaIn2,
+      rodLoadPsi,
+      governingPsi,
+      governs: rodLoadPsi < FIGURE_QUINT.maxPsi ? 'rod load' : 'fluid end',
+    };
+  });
 }
