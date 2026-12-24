@@ -173,11 +173,25 @@ export type BulletinTable = {
   rows: string[][];
 };
 
+export const BULLETIN_FIGURE_IDS = [
+  'pump-cutaway',
+  'fluid-path',
+  'pressure-traces',
+  'rod-load-pressure',
+  'hhp-rate-limit',
+  'flow-ripple',
+  'rate-vs-speed',
+] as const;
+
+export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];
+
 export type BulletinBlock =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'table'; table: BulletinTable }
-  | { type: 'callout'; tone: 'amber' | 'red'; title: string; body: string };
+  | { type: 'callout'; tone: 'amber' | 'red'; title: string; body: string }
+  | { type: 'figure'; figure: BulletinFigureId }
+  | { type: 'formula'; expression: string; variables: Array<{ symbol: string; meaning: string }> };
 
 export type BulletinBodySection = {
   id: string;
@@ -216,6 +230,10 @@ export type FieldBulletin = {
   safety: SafetyNote[];
   calculatorLinks: BulletinLink[];
   keywords: string;
+  /** Manual layout used by rewritten bulletins. Other bulletins keep the handbook layout. */
+  presentation?: 'manual';
+  /** What the reader should be able to do after this bulletin. */
+  outcomes?: string[];
   /** Ordered teaching sections rendered under the TL;DR and safety cards. */
   sections?: BulletinBodySection[];
   /** Five to eight questions. Answers stay collapsed until tapped. */

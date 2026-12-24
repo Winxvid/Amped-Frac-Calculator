@@ -13,6 +13,7 @@ import {
 } from './types';
 import { BulletinArticle } from './BulletinArticle';
 import './bulletins.css';
+import './manual.css';
 
 const SECTIONS: { id: BulletinSectionId | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },

@@ -9,9 +9,26 @@ import {
 } from './types';
 import { useState } from 'react';
 import type { BulletinBlock } from './types';
+import { BulletinFigure } from './charts/BulletinFigure';
 
-function BlockView({ block }: { block: BulletinBlock }) {
+function BlockView({ block, figureNumber }: { block: BulletinBlock; figureNumber?: number }) {
   if (block.type === 'p') return <p className="bulletin-scenario">{block.text}</p>;
+  if (block.type === 'figure') return <BulletinFigure id={block.figure} number={figureNumber} />;
+  if (block.type === 'formula') {
+    return (
+      <div className="manual-formula">
+        <code>{block.expression}</code>
+        <dl>
+          {block.variables.map((variable) => (
+            <div key={variable.symbol}>
+              <dt>{variable.symbol}</dt>
+              <dd>{variable.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    );
+  }
   if (block.type === 'list') {
     return (
       <ul className="bulletin-concepts">
@@ -108,8 +125,19 @@ export function BulletinArticle({
     ...(bulletin.selfCheck?.length ? [{ id: 'bulletin-self-check', label: 'Self-check' }] : []),
   ];
 
+  const manual = bulletin.presentation === 'manual';
+  const figureNumbers = new Map<string, number>();
+  let figureCount = 0;
+  bulletin.sections?.forEach((section) => {
+    section.blocks.forEach((block, index) => {
+      if (block.type !== 'figure') return;
+      figureCount += 1;
+      figureNumbers.set(`${section.id}-${index}`, figureCount);
+    });
+  });
+
   return (
-    <article id="bulletin-top">
+    <article id="bulletin-top" className={manual ? 'bulletin-manual' : undefined}>
       <div className="bulletin-article-top">
         <button type="button" className="bulletin-back-btn" onClick={onBack}>
           ← Back
@@ -120,18 +148,35 @@ export function BulletinArticle({
         <span className="bulletin-read-badge">{bulletin.readMinutes} min read</span>
       </div>
 
-      <header
-        className="bulletin-hero"
-        style={{
-          borderColor: bulletin.accent,
-          ['--bulletin-accent' as string]: bulletin.accent,
-          ['--bulletin-accent-soft' as string]: bulletin.accentSoft,
-        }}
-      >
-        <span className="bulletin-banner-kicker">{bulletin.sectionLabel} Bulletin</span>
-        <h2>{bulletin.title}</h2>
-        <p>{bulletin.subtitle}</p>
-      </header>
+      {manual ? (
+        <header className="manual-header">
+          <p className="manual-kicker">
+            {bulletin.sectionLabel} · {LEVEL_LABELS[bulletin.level]} · {bulletin.readMinutes} min read
+          </p>
+          <h2>{bulletin.title}</h2>
+          <p className="manual-deck">{bulletin.subtitle}</p>
+          {bulletin.outcomes?.length ? (
+            <ul className="manual-outcomes">
+              {bulletin.outcomes.map((outcome) => (
+                <li key={outcome}>{outcome}</li>
+              ))}
+            </ul>
+          ) : null}
+        </header>
+      ) : (
+        <header
+          className="bulletin-hero"
+          style={{
+            borderColor: bulletin.accent,
+            ['--bulletin-accent' as string]: bulletin.accent,
+            ['--bulletin-accent-soft' as string]: bulletin.accentSoft,
+          }}
+        >
+          <span className="bulletin-banner-kicker">{bulletin.sectionLabel} Bulletin</span>
+          <h2>{bulletin.title}</h2>
+          <p>{bulletin.subtitle}</p>
+        </header>
+      )}
 
       <section className="bulletin-tldr" id="bulletin-tldr">
         <h3>Quick Summary (TL;DR)</h3>
@@ -192,17 +237,37 @@ export function BulletinArticle({
         </div>
       ) : null}
 
-      {bulletin.sections?.map((section) => (
-        <details key={section.id} className="bulletin-fold" open id={section.id}>
-          <summary>{section.heading}</summary>
-          <div className="bulletin-fold-body">
+      {bulletin.sections?.map((section, sectionIndex) =>
+        manual ? (
+          <section key={section.id} className="manual-section" id={section.id}>
+            <h3>
+              {sectionIndex + 1}. {section.heading}
+            </h3>
             {section.blocks.map((block, index) => (
-              <BlockView key={`${section.id}-${index}`} block={block} />
+              <BlockView
+                key={`${section.id}-${index}`}
+                block={block}
+                figureNumber={figureNumbers.get(`${section.id}-${index}`)}
+              />
             ))}
-          </div>
-        </details>
-      ))}
+          </section>
+        ) : (
+          <details key={section.id} className="bulletin-fold" open id={section.id}>
+            <summary>{section.heading}</summary>
+            <div className="bulletin-fold-body">
+              {section.blocks.map((block, index) => (
+                <BlockView
+                  key={`${section.id}-${index}`}
+                  block={block}
+                  figureNumber={figureNumbers.get(`${section.id}-${index}`)}
+                />
+              ))}
+            </div>
+          </details>
+        ),
+      )}
 
+      {manual ? null : (
       <details className="bulletin-fold" open>
         <summary>How It Works &amp; Key Concepts</summary>
         <div className="bulletin-fold-body">
@@ -238,6 +303,7 @@ export function BulletinArticle({
           ))}
         </div>
       </details>
+      )}
 
       <details className="bulletin-fold" open id="bulletin-examples">
         <summary>Step-by-Step Worked Examples</summary>

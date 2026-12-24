@@ -1,3 +1,4 @@
+import { figureReaderText } from './charts/BulletinFigure';
 import type { FieldBulletin } from './types';
 
 const WORDS_PER_MINUTE = 200;
@@ -12,16 +13,18 @@ export function bulletinVisibleText(bulletin: FieldBulletin): string {
   push(parts, bulletin.title);
   push(parts, bulletin.subtitle);
   bulletin.tldr.forEach((line) => push(parts, line));
+  bulletin.outcomes?.forEach((line) => push(parts, line));
   bulletin.safety.forEach((note) => {
     push(parts, note.title);
     push(parts, note.body);
   });
-  bulletin.concepts.forEach((line) => push(parts, line));
-  bulletin.referenceTables?.forEach((table) => {
+  if (bulletin.presentation !== 'manual') bulletin.concepts.forEach((line) => push(parts, line));
+  if (bulletin.presentation !== 'manual') bulletin.referenceTables?.forEach((table) => {
     push(parts, table.caption);
     table.headers.forEach((header) => push(parts, header));
     table.rows.forEach((row) => row.forEach((cell) => push(parts, cell)));
   });
+  let figureNumber = 0;
   bulletin.sections?.forEach((section) => {
     push(parts, section.heading);
     section.blocks.forEach((block) => {
@@ -35,6 +38,17 @@ export function bulletinVisibleText(bulletin: FieldBulletin): string {
         push(parts, block.table.caption);
         block.table.headers.forEach((header) => push(parts, header));
         block.table.rows.forEach((row) => row.forEach((cell) => push(parts, cell)));
+      }
+      if (block.type === 'figure') {
+        figureNumber += 1;
+        push(parts, figureReaderText(block.figure, figureNumber));
+      }
+      if (block.type === 'formula') {
+        push(parts, block.expression);
+        block.variables.forEach((variable) => {
+          push(parts, variable.symbol);
+          push(parts, variable.meaning);
+        });
       }
     });
   });

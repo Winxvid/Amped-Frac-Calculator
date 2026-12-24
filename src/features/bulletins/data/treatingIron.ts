@@ -247,7 +247,7 @@ export const IRON_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On iron-green, walk the treating line from the pumps to the wellhead before the test. A hammer union that is loose, a line that is not restrained, or a valve that is not in the planned position is fixed before pressure goes on the iron. The green hand does not stand in the line of fire during the test, and the radio call names the line and the pressure with the unit attached."
+          "text": "Walk the treating line from the pumps to the wellhead before the test. A hammer union that is loose, a line that is not restrained, or a valve that is not in the planned position is fixed before pressure goes on the iron. The green hand does not stand in the line of fire during the test, and the radio call names the line and the pressure with the unit attached."
         },
         {
           "type": "p",

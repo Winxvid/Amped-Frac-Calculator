@@ -138,7 +138,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Breakdown is the peak when the rock first opens. Closure is the later pressure where the faces come back together. They are not the same number. Treating breakdown as if it were closure makes net pressure look larger than it is."
+          "text": "Breakdown is the peak when the rock first opens. Closure is the later pressure where the faces come back together. They are not the same number. Treating breakdown as if it were closure makes net pressure look smaller than it is."
         }
       ]
     },

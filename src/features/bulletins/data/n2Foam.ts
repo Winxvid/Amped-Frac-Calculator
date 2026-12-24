@@ -541,7 +541,7 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       "answer": "No. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric check."
     },
     {
-      "question": "What does 70 quality mean in the green-hand example?",
+      "question": "What does 70 quality mean?",
       "answer": "70 percent gas and 30 percent liquid by volume at the stated pressure and temperature."
     }
   ],
@@ -794,7 +794,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On n2-foam-experienced, nitrogen rate and liquid rate together set foam quality. A change in either one changes what the well sees. The experienced hand calls both rates with units, watches returns, and does not raise nitrogen on a guess when the foam at the sample point does not match the ticket."
+          "text": "Nitrogen rate and liquid rate together set foam quality. A change in either one changes what the well sees. The experienced hand calls both rates with units, watches returns, and does not raise nitrogen on a guess when the foam at the sample point does not match the ticket."
         },
         {
           "type": "p",

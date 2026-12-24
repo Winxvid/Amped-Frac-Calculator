@@ -20,7 +20,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
   tldr: [
     'Hydrochloric acid (HCl) dissolves carbonate rock and many scales. Hydrofluoric acid (HF) is used on sandstone and can kill even when the burn does not hurt at first.',
     'Always add acid to water. Never add water to acid.',
-    'Flush acid off skin and eyes with water right away. Do not neutralize acid on the body. On acid-stim-green, if HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure.'
+    'Flush acid off skin and eyes with water right away. Do not neutralize acid on the body. If HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure.'
   ],
   concepts: [
     'Acid jobs dissolve rock, scale, or damage so the well can flow. The common mineral acid is hydrochloric acid. Organic acids such as acetic and formic are weaker and are used where corrosion or chrome parts are a concern.',
@@ -88,7 +88,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     {
       tone: 'red',
       title: 'HF is a medical emergency',
-      body: 'HF burns may not hurt at first and can be fatal. On acid-stim-green, if HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure. Calcium gluconate must be on location before HF is handled.',
+      body: 'HF burns may not hurt at first and can be fatal. If HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure. Calcium gluconate must be on location before HF is handled.',
     },
     {
       tone: 'red',
@@ -221,7 +221,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Safety check, HF is a medical emergency: HF burns may not hurt at first and can be fatal. On acid-stim-green, if HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure. Calcium gluconate must be on location before HF is handled."
+          "text": "Safety check, HF is a medical emergency: HF burns may not hurt at first and can be fatal. If HF contacts skin or eyes, start flushing with water immediately and remove contaminated clothing, call for emergency medical help, then apply calcium gluconate gel to skin only, never in the eyes, per the site HF procedure. Calcium gluconate must be on location before HF is handled."
         },
         {
           "type": "p",

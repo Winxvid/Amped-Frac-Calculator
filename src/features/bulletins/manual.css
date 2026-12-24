@@ -1,0 +1,188 @@
+.bulletin-manual {
+  color: var(--text);
+}
+.bulletin-manual .manual-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.bulletin-manual .manual-header h2 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.15;
+  color: var(--text);
+}
+.bulletin-manual .manual-deck {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.bulletin-manual .manual-outcomes {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.bulletin-manual .manual-outcomes li {
+  margin: 0 0 8px;
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bulletin-manual .manual-outcomes li::before {
+  content: '– ';
+  color: var(--text);
+}
+.bulletin-manual .manual-section {
+  margin: 0 0 22px;
+}
+.bulletin-manual .manual-section h3 {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.bulletin-manual .manual-section p,
+.bulletin-manual .bulletin-scenario {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.bulletin-manual .manual-formula {
+  margin: 0 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.bulletin-manual .manual-formula code {
+  display: block;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.bulletin-manual .manual-formula dl {
+  margin: 8px 0 0;
+}
+.bulletin-manual .manual-formula div {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bulletin-manual .manual-formula dt {
+  font-weight: 800;
+}
+.bulletin-manual .manual-formula dd {
+  margin: 0;
+}
+.manual-figure {
+  margin: 8px 0 16px;
+}
+.manual-figure figcaption {
+  margin: 0 0 8px;
+}
+.manual-figure-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.manual-figure figcaption strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--text);
+}
+.manual-figure-plot {
+  width: 100%;
+  overflow: hidden;
+}
+.manual-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.manual-figure .fig-label,
+.manual-figure .fig-small {
+  fill: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.manual-figure .fig-label { font-size: 13px; font-weight: 700; }
+.manual-figure .fig-small { font-size: 12px; }
+.manual-figure .fig-box,
+.manual-figure .fig-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.manual-figure .fig-fill {
+  fill: var(--surface2);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.manual-figure .fig-stroke,
+.manual-figure .fig-axis {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+}
+.manual-figure .fig-dash {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 4;
+}
+.manual-figure-caption,
+.manual-figure-note,
+.manual-figure-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.manual-figure-note {
+  color: var(--text2);
+}
+.manual-figure-desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.manual-figure-plot {
+  max-width: 440px;
+}
+.bulletin-manual .bulletin-callout {
+  margin: 0 0 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulletin-manual * {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .bulletin-manual .bulletin-contents,
+  .bulletin-manual .bulletin-back-btn,
+  .bulletin-manual .bulletin-top-btn,
+  .bulletin-manual .bulletin-actions {
+    display: none;
+  }
+  .bulletin-manual .manual-figure,
+  .bulletin-manual .manual-section {
+    break-inside: avoid;
+  }
+}

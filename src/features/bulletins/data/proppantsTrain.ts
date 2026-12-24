@@ -512,7 +512,7 @@ export const PROPPANTS_GREEN: FieldBulletin = {
       "answer": "Silicosis, lung cancer, and other disease. Use the engineering controls on the exposure plan, then the respirator the plan requires."
     },
     {
-      "question": "How many pounds of proppant does the constant-cut green-hand example need?",
+      "question": "How many pounds of proppant does the constant-cut example need?",
       "answer": "113,400 lb."
     }
   ],

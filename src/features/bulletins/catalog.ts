@@ -250,7 +250,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
-      'Size suction and discharge independently with the owner hose rates, then derate long or low-head suction runs.',
+      'Size suction and discharge independently with the hose rates on the hose-count card, then derate long or low-head suction runs.',
       'Centrifugal cavitation shows up as falling boost, noise, and air to the frac pumps. Restore suction before you chase rate.',
       'Calibrate screws and additive pumps for the material actually on location. A bucket test beats a guessed fine-adjust.',
     ],
@@ -282,7 +282,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'High-Pressure Pumps for New Hands',
     subtitle: 'Power end, fluid end, what HHP means, and when to stay clear',
-    readMinutes: 13,
+    readMinutes: 10,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -300,7 +300,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Running High-Pressure Pumps',
     subtitle: 'Rod load, fluid-end limits, gears, suction, and deck inspection',
-    readMinutes: 13,
+    readMinutes: 10,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -318,7 +318,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Pump Horsepower, Gears, and Plunger Tradeoffs',
     subtitle: 'HHP versus rate and pressure, plunger size, and fleet power choices',
-    readMinutes: 13,
+    readMinutes: 11,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [

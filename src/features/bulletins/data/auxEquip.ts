@@ -30,7 +30,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
   ],
   referenceTables: [
     {
-      caption: 'Owner hose rates (suction / discharge). These win over older course charts.',
+      caption: 'Hose rates (suction / discharge). These win over older course charts.',
       headers: ['Hose', 'Suction', 'Discharge'],
       rows: [
         ['4"', '10 BPM', '15 BPM'],
@@ -347,7 +347,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Owner hose standards stay in force on every rig-up. Do not invent a higher rate for a hose because the job is behind."
+          "text": "Hose standards stay in force on every rig-up. Do not invent a higher rate for a hose because the job is behind."
         },
         {
           "type": "p",
@@ -442,7 +442,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       "answer": "Only authorized, trained people. Do not remove covers, stand against the housing, or try to fix a density reading yourself."
     },
     {
-      "question": "How many 4 inch suction hoses does the 55 BPM green-hand example need?",
+      "question": "How many 4 inch suction hoses does the 55 BPM example need?",
       "answer": "Six 4 inch suction hoses."
     }
   ],
@@ -467,13 +467,13 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
   accent: '#5b21b6',
   accentSoft: '#ede9fe',
   tldr: [
-    'Size suction and discharge independently with the owner hose rates, then derate long or low-head suction runs.',
+    'Size suction and discharge independently with the hose rates, then derate long or low-head suction runs.',
     'Centrifugal cavitation shows up as falling boost, noise, and air to the frac pumps. Restore suction before you chase rate.',
     'Calibrate screws and additive pumps for the material actually on location. A bucket test beats a guessed fine-adjust.'
   ],
   concepts: [
     'Available suction head must stay above what the centrifugal needs. Short, straight suction hoses, good O-rings, and no high spots keep air and vapor out of the impeller.',
-    'Owner hose rates stay in force: 4" 10/15 BPM, 6" 22/30, 8" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case.',
+    'Hose rates stay in force: 4" 10/15 BPM, 6" 22/30, 8" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case.',
     'Gelled fluids and high-vapor-pressure fluids need more suction capacity than thin water. Add hoses or drop rate rather than pulling a vacuum.',
     'Liquid additive pumps are often progressive-cavity units. Running one dry destroys the stator. Keep the chemical tank above the pump suction and the suction hose large enough to free-flow.',
     'A Coriolis meter is accurate on many liquid additives, but air in the line makes the rate jump. Size the meter for the GPM you actually pump.',
@@ -575,7 +575,7 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Owner hose rates stay in force: 4\" 10/15 BPM, 6\" 22/30, 8\" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case."
+          "text": "Hose rates stay in force: 4\" 10/15 BPM, 6\" 22/30, 8\" 40/55. Long runs, tight bends, and low tank level steal suction; the hose-count card uses an 18% suction derate for that case."
         },
         {
           "type": "p",
@@ -731,7 +731,7 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "Owner hose rates stay in force: 4 inch 10/15 BPM, 6 inch 22/30, 8 inch 40/55. The hose-count card uses an 18 percent suction derate for long runs, tight bends, and low tank level."
+          "text": "Hose rates stay in force: 4 inch 10/15 BPM, 6 inch 22/30, 8 inch 40/55. The hose-count card uses an 18 percent suction derate for long runs, tight bends, and low tank level."
         },
         {
           "type": "p",
@@ -921,7 +921,7 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
     'At the same head, heavier fluid makes more discharge pressure and needs more horsepower. Sand and viscosity cut head and efficiency, so slurry boost falls.'
   ],
   concepts: [
-    'Centrifugal head is feet of fluid, not a fixed psi. The same pump makes less boost on heavy slurry than on water because head is a height of fluid.',
+    'Centrifugal head is feet of fluid, not a fixed psi. At the same head, heavier fluid makes more discharge pressure and needs more horsepower. Sand and viscosity cut the head the pump can make, so slurry boost falls.',
     'In parallel, two similar pumps discharge into a common header. Rate adds; head stays near one pump’s head. Keep suctions from starving one pump, and do not run them at high head and very low rate or one pump can push fluid back through the other.',
     'In series, the second pump takes the first pump’s discharge. Head adds; rate stays near one pump’s rate. Know the case pressure rating of the second pump so the added head does not burst it.',
     'Water hammer is a pressure spike when a moving column is stopped suddenly. The pump case is often the weak point. A surge bottle can reduce the spike; it does not make a slam-shut valve safe.',
@@ -1009,7 +1009,7 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "Centrifugal head is feet of fluid, not a fixed psi. The same pump makes less boost on heavy slurry than on water because head is a height of fluid."
+          "text": "Centrifugal head is feet of fluid, not a fixed psi. At the same head, heavier fluid makes more discharge pressure and needs more horsepower. Sand and viscosity cut the head the pump can make, so slurry boost falls."
         }
       ]
     },
@@ -1286,8 +1286,8 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
   ],
   selfCheck: [
     {
-      "question": "Centrifugal head is in feet of fluid. Why does the same pump make less boost psi on heavy slurry than on water?",
-      "answer": "Head is a height of fluid. Heavier fluid turns that same head into more discharge psi, but sand and viscosity cut head and efficiency, so slurry boost falls."
+      "question": "Centrifugal head is in feet of fluid. What happens to discharge pressure and horsepower when the fluid gets heavier, and why can slurry boost still fall?",
+      "answer": "At the same head, heavier fluid makes more discharge pressure and needs more horsepower. Sand and viscosity cut the head the pump can make, so slurry boost can still fall."
     },
     {
       "question": "Two similar centrifugals run in parallel. What adds, rate or head?",

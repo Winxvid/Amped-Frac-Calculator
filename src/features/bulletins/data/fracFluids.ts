@@ -251,7 +251,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On frac-fluids-green, the fluid on the ticket is the fluid the crew mixes. Check the product name, the concentration, and the water source before the first barrel leaves the tank. If the fluid looks wrong at the blender, the green hand stops and calls the supervisor instead of sending it to the pumps. Write the fluid name and the tank number on the ticket before the stage starts."
+          "text": "The fluid on the ticket is the fluid the crew mixes. Check the product name, the concentration, and the water source before the first barrel leaves the tank. If the fluid looks wrong at the blender, the green hand stops and calls the supervisor instead of sending it to the pumps. Write the fluid name and the tank number on the ticket before the stage starts."
         },
         {
           "type": "p",
@@ -796,7 +796,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
       "blocks": [
         {
           "type": "p",
-          "text": "On frac-fluids-experienced, a fluid change during the job changes friction and sand transport together. Call the change, watch treating pressure and density, and do not treat the next pressure reading as if the old fluid were still in the pipe. The experienced hand confirms the new fluid matches the ticket before the sand schedule continues."
+          "text": "A fluid change during the job changes friction and sand transport together. Call the change, watch treating pressure and density, and do not treat the next pressure reading as if the old fluid were still in the pipe. The experienced hand confirms the new fluid matches the ticket before the sand schedule continues."
         },
         {
           "type": "p",

@@ -513,7 +513,7 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       "answer": "Out of the exclusion zone until the test is over and the supervisor says otherwise. The test is when weak iron shows itself."
     },
     {
-      "question": "What order does the green-hand example put flush, pressure test, and pumping the stage?",
+      "question": "What order do flush, pressure test, and pumping the stage go in?",
       "answer": "Flush, then pressure test, then pump the stage."
     }
   ],
@@ -1369,7 +1369,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           "type": "p",
-          "text": "The app constants and the owner hose limits still win when a remembered rule disagrees. Hydrostatic uses 0.05195. Hose rates stay at the owner standards."
+          "text": "The app constants and the hose rates in this app still win when a remembered rule disagrees. Hydrostatic uses 0.05195. Hose rates stay at the rates on the hose-count card."
         },
         {
           "type": "p",
