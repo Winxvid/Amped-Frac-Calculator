@@ -5,14 +5,20 @@ import { diluteHcl } from '../../lib/formulas';
 import { BULLETIN_CATALOG, searchCatalog } from './catalog';
 import { FIELD_BULLETINS, searchBulletins } from './data';
 import { F } from '../../lib/formulas';
-import { BULLETIN_DISCLAIMER, BULLETIN_IDS, LEVEL_STORAGE_KEY, TRAINING_TOPICS } from './types';
+import {
+  BULLETIN_DISCLAIMER,
+  BULLETIN_IDS,
+  LEVEL_STORAGE_KEY,
+  SEASONED_TOPICS,
+  TRAINING_TOPICS,
+} from './types';
 import { plungerAreaIn2, rodLoadLbf } from '../hp/rodLoad';
 import { hoseVelocityFtS } from '../hp/hoseCount';
 
 describe('bulletin catalog and data integrity', () => {
-  it('covers every calculator section, the hose handbook, and 24 training bulletins', () => {
-    expect(FIELD_BULLETINS).toHaveLength(33);
-    expect(BULLETIN_CATALOG).toHaveLength(33);
+  it('covers every calculator section, the hose handbook, and the training library', () => {
+    expect(FIELD_BULLETINS).toHaveLength(38);
+    expect(BULLETIN_CATALOG).toHaveLength(38);
     expect(FIELD_BULLETINS.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
     expect(BULLETIN_CATALOG.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
     for (const tab of CALC_TAB_IDS) {
@@ -21,6 +27,12 @@ describe('bulletin catalog and data integrity', () => {
     for (const topic of TRAINING_TOPICS) {
       const levels = FIELD_BULLETINS.filter((b) => b.topic === topic).map((b) => b.level);
       expect(levels).toEqual(['green', 'experienced', 'seasoned']);
+    }
+    for (const topic of SEASONED_TOPICS) {
+      const items = FIELD_BULLETINS.filter((b) => b.topic === topic);
+      expect(items).toHaveLength(1);
+      expect(items[0]?.level).toBe('seasoned');
+      expect(items[0]?.relatedBulletinIds?.length).toBeGreaterThan(0);
     }
     for (const b of FIELD_BULLETINS) {
       const cat = BULLETIN_CATALOG.find((c) => c.id === b.id);
@@ -135,5 +147,16 @@ describe('worked-example math checks', () => {
     const pumps = FIELD_BULLETINS.find((b) => b.id === 'hp-pumps-experienced');
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-rod')?.answer).toMatch(/143,139/);
     expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-maxpsi')?.answer).toMatch(/12,400/);
+  });
+
+  it('matches seasoned diagnostic net pressure and frac gradient examples', () => {
+    const hydro = 8.5 * 7900 * 0.05195;
+    expect(hydro).toBeCloseTo(3488.4425, 3);
+    expect(2180 + hydro - 4650).toBeCloseTo(1018.4425, 3);
+    expect(2180 / 7900 + 0.433).toBeCloseTo(0.7089, 3);
+    const diag = FIELD_BULLETINS.find((b) => b.id === 'frac-diagnostics-seasoned');
+    expect(diag?.examples.find((ex) => ex.id === 'fd-s-net')?.answer).toMatch(/1,018/);
+    expect(diag?.examples.find((ex) => ex.id === 'fd-s-gradient')?.answer).toMatch(/0\.709/);
+    expect(0.09 * 70 * 70).toBeCloseTo(441, 6);
   });
 });

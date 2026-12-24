@@ -89,7 +89,7 @@ Profiles: **Default**, **Amped**, **Liberty** (A/B color variants).
 
 ## Field Bulletins
 
-Home, the side menu, and each calculator section open **Field Bulletins** — 33 offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. Nine handbooks still match the calculator sections, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Eight training topics each have a Green Hat, Experienced Hand, and Seasoned Hand bulletin. The index can filter by level or section, or search across the library. The chosen level is saved on the device. Each article links back to the matching calculators, and training articles link to the other levels of the same topic.
+Home, the side menu, and each calculator section open **Field Bulletins** — 38 offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. Nine handbooks still match the calculator sections, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Nine training topics each have a Green Hat, Experienced Hand, and Seasoned Hand bulletin, including Running the Job. Two seasoned-only topics cover fracture pressure diagnostics and perforating, completions, and sand control. The index can filter by level or section, or search across the library. The chosen level is saved on the device. Each article links back to the matching calculators. Training articles link to the other levels of the same topic; seasoned-only articles link to the closest related bulletins.
 
 ## Suction / Discharge Hose Count
 

@@ -266,7 +266,7 @@ export function Dashboard() {
         <span className="bulletin-home-copy">
           <span className="bulletin-home-title">Field Bulletins</span>
           <span className="bulletin-home-sub">
-            33 pocket handbooks — calculator sections plus Green Hat, Experienced, and Seasoned training.
+            38 pocket handbooks — calculator sections, three-level training, and seasoned diagnostics.
           </span>
         </span>
         <span className="bulletin-home-go" aria-hidden="true">

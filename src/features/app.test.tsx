@@ -492,6 +492,16 @@ describe('Field Bulletins', () => {
     await waitFor(() => {
       expect(within(section('bulletins')).getByText(/Field Calculations for Experienced Hands/)).toBeTruthy();
     });
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /Back/ }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'All levels' }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'Frac Diagnostics' }));
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Fracture Mechanics and Pressure Diagnostics/)).toBeTruthy();
+    });
+    fireEvent.click(within(section('bulletins')).getByText(/Fracture Mechanics and Pressure Diagnostics/));
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText('Related bulletins')).toBeTruthy();
+    });
   });
 });
 
