@@ -14,6 +14,9 @@ import { LIME_BULLETIN } from './lime';
 import { MATH_BULLETIN } from './math';
 import { N2_FOAM_EXPERIENCED, N2_FOAM_GREEN, N2_FOAM_SEASONED } from './n2Foam';
 import { PROPPANTS_EXPERIENCED, PROPPANTS_GREEN, PROPPANTS_SEASONED } from './proppantsTrain';
+import { COMPLETIONS_SEASONED } from './completions';
+import { FRAC_DIAGNOSTICS_SEASONED } from './fracDiagnostics';
+import { RUNNING_JOB_EXPERIENCED, RUNNING_JOB_GREEN, RUNNING_JOB_SEASONED } from './runningJob';
 import { SAND_BULLETIN } from './sand';
 import { WELLBORE_BULLETIN } from './wellbore';
 
@@ -51,6 +54,11 @@ export const FIELD_BULLETINS: FieldBulletin[] = [
   N2_FOAM_GREEN,
   N2_FOAM_EXPERIENCED,
   N2_FOAM_SEASONED,
+  RUNNING_JOB_GREEN,
+  RUNNING_JOB_EXPERIENCED,
+  RUNNING_JOB_SEASONED,
+  FRAC_DIAGNOSTICS_SEASONED,
+  COMPLETIONS_SEASONED,
 ];
 
 export const BULLETIN_BY_ID: Record<BulletinId, FieldBulletin> = Object.fromEntries(
@@ -99,5 +107,9 @@ export function searchBulletins(
 }
 
 export function siblingBulletins(bulletin: FieldBulletin): FieldBulletin[] {
-  return FIELD_BULLETINS.filter((b) => b.topic === bulletin.topic && b.id !== bulletin.id);
+  const sameTopic = FIELD_BULLETINS.filter((b) => b.topic === bulletin.topic && b.id !== bulletin.id);
+  if (sameTopic.length > 0) return sameTopic;
+  return (bulletin.relatedBulletinIds ?? [])
+    .map((id) => BULLETIN_BY_ID[id])
+    .filter((b): b is FieldBulletin => Boolean(b));
 }

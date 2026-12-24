@@ -245,6 +245,7 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
     'Net positive suction head (NPSH) available must stay above NPSH required. Friction in long suction hose is the term you can change most easily by adding hoses or shortening the run.',
     'A densometer infers sand concentration from slurry density. Air, the wrong base-fluid density, or an unauthorized source adjustment will fake a PPA error. Only licensed, trained people work on the source.',
     'Modern blender control still depends on honest meters. If clean rate, dirty rate, screw RPM, and density disagree, believe the disagreement and find the bad instrument.',
+    'Some jobs filter the base fluid before the blender. Dirty water plugs meters and perforations. If the procedure calls for filtration, do not bypass the filters to save time.',
   ],
   examples: [
     {

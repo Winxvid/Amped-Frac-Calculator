@@ -228,6 +228,7 @@ export const FIELD_CALC_SEASONED: FieldBulletin = {
     'Friction rises with rate, viscosity, density, and length, and falls as pipe ID grows. Use a friction model or a measured step-down; do not invent a psi/100 ft number.',
     'Frac gradient (psi/ft) = BHTP ÷ TVD. Net pressure is BHTP minus closure stress. Rising net pressure at a steady rate can mean the fracture is packing off.',
     'If the well is shut in with a heavier fluid than the fluid used to measure ISIP, the new ISIP is lower by the hydrostatic difference. Recompute before you call the well.',
+    'The Wellbore frac-gradient card uses ISIP ÷ TVD + 0.433. Net pressure on that card is ISIP + hydrostatic − closure. Those are the same numbers used in the fracture-diagnostics bulletin.',
   ],
   examples: [
     {

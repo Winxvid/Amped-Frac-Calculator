@@ -33,6 +33,9 @@ const SECTIONS: { id: BulletinSectionId | 'all'; label: string }[] = [
   { id: 'n2-foam', label: 'N2 / CO2' },
   { id: 'acid-stim', label: 'Acid' },
   { id: 'proppants', label: 'Proppants' },
+  { id: 'running-job', label: 'Running Job' },
+  { id: 'frac-diagnostics', label: 'Frac Diagnostics' },
+  { id: 'completions', label: 'Completions' },
 ];
 
 const LEVEL_FILTERS: { id: BulletinFilterLevel; label: string; hint?: string }[] = [
@@ -110,7 +113,17 @@ export function BulletinsPage() {
       ) : selected ? (
         <BulletinArticle
           bulletin={selected}
-          siblings={articles?.filter((b) => b.topic === selected.topic && b.id !== selected.id) ?? []}
+          siblings={
+            articles
+              ? (() => {
+                  const sameTopic = articles.filter((b) => b.topic === selected.topic && b.id !== selected.id);
+                  if (sameTopic.length > 0) return sameTopic;
+                  return (selected.relatedBulletinIds ?? [])
+                    .map((id) => articles.find((b) => b.id === id))
+                    .filter((b): b is FieldBulletin => Boolean(b));
+                })()
+              : []
+          }
           onBack={() => closeBulletin(bulletinReturnTab ?? 'bulletins')}
           onOpenSibling={(id) => openBulletin(id, bulletinReturnTab ?? undefined)}
         />

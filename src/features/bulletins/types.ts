@@ -28,7 +28,13 @@ export const TRAINING_TOPICS = [
   'iron',
   'frac-fluids',
   'n2-foam',
+  'running-job',
 ] as const;
+
+/** Seasoned-only topics. They have no Green Hat or Experienced Hand version. */
+export const SEASONED_TOPICS = ['frac-diagnostics', 'completions'] as const;
+
+export type SeasonedTopicId = (typeof SEASONED_TOPICS)[number];
 
 export type TrainingTopicId = (typeof TRAINING_TOPICS)[number];
 
@@ -87,13 +93,18 @@ export const BULLETIN_IDS = [
   'n2-foam-green',
   'n2-foam-experienced',
   'n2-foam-seasoned',
+  'running-job-green',
+  'running-job-experienced',
+  'running-job-seasoned',
+  'frac-diagnostics-seasoned',
+  'completions-seasoned',
 ] as const;
 
 export type BulletinId = (typeof BULLETIN_IDS)[number];
 
 /**
  * Filter chips on the Bulletins page. Calculator sections stay, plus the
- * eight training topics. This is not the same as a bulletin id.
+ * training topics. This is not the same as a bulletin id.
  */
 export const BULLETIN_SECTIONS = [
   'math',
@@ -106,6 +117,7 @@ export const BULLETIN_SECTIONS = [
   'hp',
   'hoses',
   ...TRAINING_TOPICS,
+  ...SEASONED_TOPICS,
 ] as const;
 
 export type BulletinSectionId = (typeof BULLETIN_SECTIONS)[number];
@@ -187,6 +199,11 @@ export type FieldBulletin = {
   safety: SafetyNote[];
   calculatorLinks: BulletinLink[];
   keywords: string;
+  /**
+   * Closest related bulletins when this topic has no other experience level.
+   * Cross-level links use these instead of inventing a missing level.
+   */
+  relatedBulletinIds?: BulletinId[];
 };
 
 export type BulletinCatalogItem = Pick<

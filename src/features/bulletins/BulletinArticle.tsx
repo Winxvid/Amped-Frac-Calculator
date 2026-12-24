@@ -73,7 +73,11 @@ export function BulletinArticle({
 
       {orderedSiblings.length > 0 ? (
         <div className="bulletin-cross-level">
-          <div className="bulletin-cross-level-title">Same topic, other levels</div>
+          <div className="bulletin-cross-level-title">
+            {siblings.some((sib) => sib.topic === bulletin.topic)
+              ? 'Same topic, other levels'
+              : 'Related bulletins'}
+          </div>
           <div className="bulletin-cross-level-row">
             {orderedSiblings.map((sib) => (
               <button
@@ -83,7 +87,9 @@ export function BulletinArticle({
                 onClick={() => onOpenSibling(sib.id)}
               >
                 <span className="bulletin-cross-level-kicker">
-                  {crossLevelLabel(bulletin.level, sib.level)}
+                  {sib.topic === bulletin.topic
+                    ? crossLevelLabel(bulletin.level, sib.level)
+                    : sib.sectionLabel}
                 </span>
                 <span className="bulletin-cross-level-name">{sib.title}</span>
               </button>

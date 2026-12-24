@@ -209,6 +209,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
     'Electric and dual-fuel fleets still have to make the same HHP at the wellhead. Fuel choice does not raise a fluid-end rating.',
     'Older course pumps such as the HT-400 had their own fluid-end charts. Those figures belong to that model only. Do not paste them onto a current pump.',
     'Stay consistent with the Rod Load checker: governing psi is the lower of rod-load psi and fluid-end psi for the selected pump.',
+    'Electronic kickouts shut the pump down at a set pressure. That setting stays at or below the lowest-rated component and is set by the job procedure, not by the pump curve.',
   ],
   examples: [
     {

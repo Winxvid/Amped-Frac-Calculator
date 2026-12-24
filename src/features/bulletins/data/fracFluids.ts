@@ -212,6 +212,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
     'Guar leaves more residue than derivatized guar or cellulose. Residue and filter cake are conductivity problems, not just viscosity problems.',
     'Compatibility means the fluid, the crude, the clay, and the produced water can meet without emulsion, sludge, or scale. Test live and spent fluids when the design calls for it.',
     'Foam and emulsion fluids cut water volume and help leakoff control. They bring their own rate, quality, and flowback rules.',
+    'Viscoelastic surfactant fluids thicken without a polymer residue. They still need a compatibility check with the water and the crude. A field viscometer reading is a QC check, not a substitute for the lab design.',
     'Filter-cake cleanup volume can be estimated from proppant void space. A common planning form is about 3/7 of proppant pounds times absolute volume factor.',
   ],
   examples: [

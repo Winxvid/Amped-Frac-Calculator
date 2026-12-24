@@ -220,6 +220,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     'Diverters — ball sealers, graded particles, or viscous pills — send acid to the zones that are not taking fluid. Match solubility to the well: a water-soluble ball needs water to clean up; an oil-soluble ball needs oil.',
     'Iron dissolved by acid can precipitate as the acid spends and pH rises. Iron-control agents keep iron in solution. Spent acid left in the tubing still needs a flush.',
     'Paraffin and asphaltene can drop out when cold fluid or acid contacts crude. Emulsion and sludge tests with the actual crude belong in the design, not after the job.',
+    'Acid can be mixed at a plant and shipped, or mixed on the fly. Either way, titrate or otherwise confirm strength before pumping. A job fails when the wrong acid hits the wrong damage, diversion never happens, or returns are not checked.',
   ],
   examples: [
     {
