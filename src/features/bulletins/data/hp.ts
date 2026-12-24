@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const HP_BULLETIN: FieldBulletin = {
   id: 'hp',
+  section: 'hp',
+  level: 'experienced',
+  topic: 'hp',
   sectionLabel: 'HP',
   title: 'Frac Pump Ops, Rod Loads, Fluid Ends & Gear Selection',
   subtitle: 'HHP, plunger area, max PSI, gears, and deck watch-outs',

@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const SAND_BULLETIN: FieldBulletin = {
   id: 'sand',
+  section: 'sand',
+  level: 'experienced',
+  topic: 'sand',
   sectionLabel: 'Sand',
   title: 'Proppant Ops, PPA, Slurry Rate & Auger Control',
   subtitle: 'Clean vs slurry rate, yield, auger RPM, and design-vs-actual sand',

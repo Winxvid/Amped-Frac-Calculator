@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const BLENDER_BULLETIN: FieldBulletin = {
   id: 'blender',
+  section: 'blender',
+  level: 'experienced',
+  topic: 'blender',
   sectionLabel: 'Blender',
   title: 'Blender Ops, Timed Bucket Tests & Suction Management',
   subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',

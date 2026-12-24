@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const HYDRATION_BULLETIN: FieldBulletin = {
   id: 'hydration',
+  section: 'hydration',
+  level: 'experienced',
+  topic: 'hydration',
   sectionLabel: 'Hydration',
   title: 'Rules of Four, LGA Automation & Tub Hydration',
   subtitle: 'LGA, PPT, viscosity, tub residence time, and mid-stage gel tote swaps',

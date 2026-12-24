@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigation } from '../../context/NavigationContext';
 import { BULLETIN_CATALOG, searchCatalog } from './catalog';
-import type { BulletinSectionId, FieldBulletin } from './types';
+import {
+  BULLETIN_LEVELS,
+  LEVEL_LABELS,
+  LEVEL_SHORT,
+  LEVEL_STORAGE_KEY,
+  isBulletinFilterLevel,
+  type BulletinFilterLevel,
+  type BulletinSectionId,
+  type FieldBulletin,
+} from './types';
 import { BulletinArticle } from './BulletinArticle';
 import './bulletins.css';
 
@@ -16,13 +25,37 @@ const SECTIONS: { id: BulletinSectionId | 'all'; label: string }[] = [
   { id: 'wellbore', label: 'Wellbore' },
   { id: 'hp', label: 'HP' },
   { id: 'hoses', label: 'Hoses' },
+  { id: 'field-calc', label: 'Field Calc' },
+  { id: 'aux-equip', label: 'Blender Aux' },
+  { id: 'hp-pumps', label: 'HP Pumps' },
+  { id: 'iron', label: 'Iron' },
+  { id: 'frac-fluids', label: 'Frac Fluids' },
+  { id: 'n2-foam', label: 'N2 / CO2' },
+  { id: 'acid-stim', label: 'Acid' },
+  { id: 'proppants', label: 'Proppants' },
 ];
+
+const LEVEL_FILTERS: { id: BulletinFilterLevel; label: string; hint?: string }[] = [
+  { id: 'all', label: 'All levels' },
+  ...BULLETIN_LEVELS.map((id) => ({ id, label: LEVEL_LABELS[id], hint: LEVEL_SHORT[id] })),
+];
+
+function readStoredLevel(): BulletinFilterLevel {
+  try {
+    const raw = localStorage.getItem(LEVEL_STORAGE_KEY);
+    if (raw && isBulletinFilterLevel(raw)) return raw;
+  } catch {
+    /* ignore */
+  }
+  return 'all';
+}
 
 export function BulletinsPage() {
   const { tab, bulletinId, bulletinReturnTab, openBulletin, closeBulletin } = useNavigation();
   const active = tab === 'bulletins';
   const [query, setQuery] = useState('');
   const [section, setSection] = useState<BulletinSectionId | 'all'>('all');
+  const [level, setLevel] = useState<BulletinFilterLevel>(() => readStoredLevel());
   const [articles, setArticles] = useState<FieldBulletin[] | null>(null);
 
   useEffect(() => {
@@ -38,11 +71,21 @@ export function BulletinsPage() {
 
   const selected = bulletinId && articles ? articles.find((b) => b.id === bulletinId) : undefined;
 
+  const setLevelAndStore = (next: BulletinFilterLevel) => {
+    setLevel(next);
+    try {
+      localStorage.setItem(LEVEL_STORAGE_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  };
+
   const hits = useMemo(() => {
     if (articles) {
       const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
       return articles.filter((b) => {
-        if (section !== 'all' && b.id !== section) return false;
+        if (section !== 'all' && b.section !== section) return false;
+        if (level !== 'all' && b.level !== level) return false;
         if (tokens.length === 0) return true;
         const hay = [
           b.title,
@@ -57,8 +100,8 @@ export function BulletinsPage() {
         return tokens.every((tok) => hay.includes(tok));
       });
     }
-    return searchCatalog(query, section);
-  }, [articles, query, section]);
+    return searchCatalog(query, section, level);
+  }, [articles, query, section, level]);
 
   return (
     <div className={`section${active ? ' active' : ''}`} id="s-bulletins">
@@ -67,16 +110,39 @@ export function BulletinsPage() {
       ) : selected ? (
         <BulletinArticle
           bulletin={selected}
+          siblings={articles?.filter((b) => b.topic === selected.topic && b.id !== selected.id) ?? []}
           onBack={() => closeBulletin(bulletinReturnTab ?? 'bulletins')}
+          onOpenSibling={(id) => openBulletin(id, bulletinReturnTab ?? undefined)}
         />
       ) : (
         <>
           <div className="mb-4">
             <div className="sec-title">Field Bulletins</div>
-            <div className="sec-sub">Pocket handbooks for every calculator section</div>
+            <div className="sec-sub">
+              Pocket handbooks for every calculator section, plus three-level training topics
+            </div>
           </div>
 
           <div className="bulletin-page-toolbar">
+            <div
+              className="bulletin-level-row"
+              role="tablist"
+              aria-label="Filter bulletins by experience level"
+            >
+              {LEVEL_FILTERS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`bulletin-level-btn${level === item.id ? ' sel' : ''}`}
+                  aria-pressed={level === item.id}
+                  aria-label={item.hint ? `${item.label}, ${item.hint}` : item.label}
+                  onClick={() => setLevelAndStore(item.id)}
+                >
+                  <span>{item.label}</span>
+                  {item.hint ? <span className="bulletin-level-hint">{item.hint}</span> : null}
+                </button>
+              ))}
+            </div>
             <div className="tool-search">
               <input
                 type="search"
@@ -116,6 +182,9 @@ export function BulletinsPage() {
                 <span className="bulletin-index-body">
                   <span className="bulletin-index-meta">
                     <span className="bulletin-banner-kicker">{item.sectionLabel}</span>
+                    <span className={`bulletin-level-badge level-${item.level}`}>
+                      {LEVEL_LABELS[item.level]}
+                    </span>
                     <span className="bulletin-read-badge">{item.readMinutes} min read</span>
                   </span>
                   <span className="bulletin-index-title">{item.title}</span>

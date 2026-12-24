@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const WELLBORE_BULLETIN: FieldBulletin = {
   id: 'wellbore',
+  section: 'wellbore',
+  level: 'seasoned',
+  topic: 'wellbore',
   sectionLabel: 'Wellbore',
   title: 'Wellbore Capacity, Flush/Displacement, BHTP & Treating Pressure',
   subtitle: 'Multi-string displacement, hydrostatic head, frac gradient, and screen-out signs',

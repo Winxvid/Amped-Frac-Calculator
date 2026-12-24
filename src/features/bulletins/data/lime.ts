@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const LIME_BULLETIN: FieldBulletin = {
   id: 'lime',
+  section: 'lime',
+  level: 'experienced',
+  topic: 'lime',
   sectionLabel: 'LIME',
   title: 'Metering Calibration, K-Factors & 4–20 mA Instrumentation',
   subtitle: 'Correction vectors, K-factor throughput, mag vs micromotion, and transducer scaling',

@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const HOSES_BULLETIN: FieldBulletin = {
   id: 'hoses',
+  section: 'hoses',
+  level: 'experienced',
+  topic: 'hoses',
   sectionLabel: 'Hoses',
   title: 'Suction & Discharge Hoses: 4", 6", and 8" Sizing',
   subtitle: 'Fluid velocity, D² area scaling, safe BPM standards, and high-rate rig-up checks',

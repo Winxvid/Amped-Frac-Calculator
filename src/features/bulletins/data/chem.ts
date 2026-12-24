@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const CHEM_BULLETIN: FieldBulletin = {
   id: 'chem',
+  section: 'chem',
+  level: 'experienced',
+  topic: 'chem',
   sectionLabel: 'Chem',
   title: 'Chemical Dosing, Tank/Tote Strapping & Acid Safety',
   subtitle: 'Strap-to-gallons, GPT ↔ GPM, variance, tote swaps, and HCl mass-balance dilution',

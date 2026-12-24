@@ -1,17 +1,37 @@
 import { writeClipboardText } from '../../lib/copyCard';
 import { useNavigation } from '../../context/NavigationContext';
-import { BULLETIN_DISCLAIMER, type FieldBulletin } from './types';
+import {
+  BULLETIN_DISCLAIMER,
+  BULLETIN_LEVELS,
+  LEVEL_LABELS,
+  type BulletinId,
+  type FieldBulletin,
+} from './types';
 import { useState } from 'react';
+
+function crossLevelLabel(from: FieldBulletin['level'], to: FieldBulletin['level']): string {
+  const fromIdx = BULLETIN_LEVELS.indexOf(from);
+  const toIdx = BULLETIN_LEVELS.indexOf(to);
+  if (toIdx > fromIdx) return `Step up to ${LEVEL_LABELS[to]}`;
+  return `Drop back to ${LEVEL_LABELS[to]}`;
+}
 
 export function BulletinArticle({
   bulletin,
+  siblings,
   onBack,
+  onOpenSibling,
 }: {
   bulletin: FieldBulletin;
+  siblings: FieldBulletin[];
   onBack: () => void;
+  onOpenSibling: (id: BulletinId) => void;
 }) {
   const { navigate, openFavoriteTool } = useNavigation();
   const [copied, setCopied] = useState(false);
+  const orderedSiblings = [...siblings].sort(
+    (a, b) => BULLETIN_LEVELS.indexOf(a.level) - BULLETIN_LEVELS.indexOf(b.level),
+  );
 
   const copySummary = async () => {
     const text = [
@@ -34,6 +54,9 @@ export function BulletinArticle({
         <button type="button" className="bulletin-back-btn" onClick={onBack}>
           ← Back
         </button>
+        <span className={`bulletin-level-badge level-${bulletin.level}`}>
+          {LEVEL_LABELS[bulletin.level]}
+        </span>
         <span className="bulletin-read-badge">{bulletin.readMinutes} min read</span>
       </div>
 
@@ -47,6 +70,27 @@ export function BulletinArticle({
         <h2 style={{ color: bulletin.accent }}>{bulletin.title}</h2>
         <p style={{ color: '#1C1C1E' }}>{bulletin.subtitle}</p>
       </header>
+
+      {orderedSiblings.length > 0 ? (
+        <div className="bulletin-cross-level">
+          <div className="bulletin-cross-level-title">Same topic, other levels</div>
+          <div className="bulletin-cross-level-row">
+            {orderedSiblings.map((sib) => (
+              <button
+                key={sib.id}
+                type="button"
+                className="bulletin-cross-level-btn"
+                onClick={() => onOpenSibling(sib.id)}
+              >
+                <span className="bulletin-cross-level-kicker">
+                  {crossLevelLabel(bulletin.level, sib.level)}
+                </span>
+                <span className="bulletin-cross-level-name">{sib.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <section className="bulletin-tldr">
         <h3>Quick Summary (TL;DR)</h3>

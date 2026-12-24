@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const MATH_BULLETIN: FieldBulletin = {
   id: 'math',
+  section: 'math',
+  level: 'green',
+  topic: 'math',
   sectionLabel: 'Math',
   title: 'Frac Field Math, Unit Conversions & Sanity Checks',
   subtitle: 'Barrels, tank gallons, pipe capacity, and the 0.0009714 wellbore shortcut',

@@ -4,18 +4,30 @@ import { ALL_TOOLS } from '../toolCatalog';
 import { diluteHcl } from '../../lib/formulas';
 import { BULLETIN_CATALOG, searchCatalog } from './catalog';
 import { FIELD_BULLETINS, searchBulletins } from './data';
-import { BULLETIN_DISCLAIMER, BULLETIN_IDS } from './types';
+import { F } from '../../lib/formulas';
+import { BULLETIN_DISCLAIMER, BULLETIN_IDS, LEVEL_STORAGE_KEY, TRAINING_TOPICS } from './types';
 import { plungerAreaIn2, rodLoadLbf } from '../hp/rodLoad';
 import { hoseVelocityFtS } from '../hp/hoseCount';
 
 describe('bulletin catalog and data integrity', () => {
-  it('covers every calculator section plus the dedicated hose handbook', () => {
-    expect(FIELD_BULLETINS).toHaveLength(9);
-    expect(BULLETIN_CATALOG).toHaveLength(9);
+  it('covers every calculator section, the hose handbook, and 24 training bulletins', () => {
+    expect(FIELD_BULLETINS).toHaveLength(33);
+    expect(BULLETIN_CATALOG).toHaveLength(33);
     expect(FIELD_BULLETINS.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
     expect(BULLETIN_CATALOG.map((b) => b.id)).toEqual([...BULLETIN_IDS]);
     for (const tab of CALC_TAB_IDS) {
       expect(BULLETIN_IDS).toContain(tab);
+    }
+    for (const topic of TRAINING_TOPICS) {
+      const levels = FIELD_BULLETINS.filter((b) => b.topic === topic).map((b) => b.level);
+      expect(levels).toEqual(['green', 'experienced', 'seasoned']);
+    }
+    for (const b of FIELD_BULLETINS) {
+      const cat = BULLETIN_CATALOG.find((c) => c.id === b.id);
+      expect(cat?.section).toBe(b.section);
+      expect(cat?.level).toBe(b.level);
+      expect(cat?.topic).toBe(b.topic);
+      expect(cat?.title).toBe(b.title);
     }
   });
 
@@ -23,7 +35,7 @@ describe('bulletin catalog and data integrity', () => {
     for (const b of FIELD_BULLETINS) {
       expect(b.title.length).toBeGreaterThan(10);
       expect(b.readMinutes).toBeGreaterThanOrEqual(4);
-      expect(b.readMinutes).toBeLessThanOrEqual(6);
+      expect(b.readMinutes).toBeLessThanOrEqual(8);
       expect(b.tldr).toHaveLength(3);
       expect(b.concepts.length).toBeGreaterThanOrEqual(5);
       expect(b.examples.length).toBeGreaterThanOrEqual(2);
@@ -54,6 +66,11 @@ describe('bulletin catalog and data integrity', () => {
     expect(searchCatalog('rod load').map((b) => b.id)).toContain('hp');
     expect(searchBulletins('mass balance').map((b) => b.id)).toContain('chem');
     expect(searchBulletins('bucket', 'blender').map((b) => b.id)).toEqual(['blender']);
+    expect(searchCatalog('silica', 'all', 'green').every((b) => b.level === 'green')).toBe(true);
+    expect(searchBulletins('silica', 'proppants', 'green').map((b) => b.id)).toEqual([
+      'proppants-green',
+    ]);
+    expect(LEVEL_STORAGE_KEY).toBe('ampdFrac_bulletin_level_v1');
     expect(searchBulletins('zzzz-no-match')).toEqual([]);
     expect(searchCatalog('hose velocity').map((b) => b.id)).toContain('hoses');
     expect(searchBulletins('17.16').map((b) => b.id)).toContain('hoses');
@@ -106,5 +123,17 @@ describe('worked-example math checks', () => {
     expect(hoses?.calculatorLinks.some((l) => l.toolId === 'hp__suction-discharge-hose-count')).toBe(
       true,
     );
+  });
+
+  it('matches training-bulletin hydrostatic, HHP, iron velocity, and rod-load examples', () => {
+    expect(8.4 * 7200 * 0.05195).toBeCloseTo(3141.936, 3);
+    expect(48 * 7600 / 40.8).toBeCloseTo(8941.176, 2);
+    expect(F.ironVel(8, 2)).toBeCloseTo(34.314, 2);
+    expect(rodLoadLbf(4.5, 9000)).toBeCloseTo(143138.815, 2);
+    const green = FIELD_BULLETINS.find((b) => b.id === 'field-calc-green');
+    expect(green?.examples.find((ex) => ex.id === 'fc-g-hydro')?.answer).toMatch(/3,141\.9/);
+    const pumps = FIELD_BULLETINS.find((b) => b.id === 'hp-pumps-experienced');
+    expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-rod')?.answer).toMatch(/143,139/);
+    expect(pumps?.examples.find((ex) => ex.id === 'hpp-e-maxpsi')?.answer).toMatch(/12,400/);
   });
 });

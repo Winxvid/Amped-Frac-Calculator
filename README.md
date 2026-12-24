@@ -50,7 +50,7 @@ src/
     lime/                  # LIME calibration
     wellbore/              # Wellbore
     hp/                    # Horsepower / pumps
-    bulletins/             # Offline field bulletins (one handbook per section)
+    bulletins/             # Offline field bulletins (section handbooks + 3-level training)
     <section>/tools.ts     # Tool titles, subtitles, categories, search keywords
     toolCatalog.ts         # All tools (Home search, section empty states)
     shared/fieldData.ts    # Shared tables (proppant, totes, tubulars…) + strap chart schema
@@ -89,7 +89,7 @@ Profiles: **Default**, **Amped**, **Liberty** (A/B color variants).
 
 ## Field Bulletins
 
-Home, the side menu, and each calculator section open **Field Bulletins** — nine offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. The index can filter by section or search across all nine bulletins, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Each article links back to the matching calculators.
+Home, the side menu, and each calculator section open **Field Bulletins** — 33 offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. Nine handbooks still match the calculator sections, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Eight training topics each have a Green Hat, Experienced Hand, and Seasoned Hand bulletin. The index can filter by level or section, or search across the library. The chosen level is saved on the device. Each article links back to the matching calculators, and training articles link to the other levels of the same topic.
 
 ## Suction / Discharge Hose Count
 
