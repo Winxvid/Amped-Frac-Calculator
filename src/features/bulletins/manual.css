@@ -1,0 +1,524 @@
+.bulletin-manual {
+  color: var(--text);
+  max-width: 46rem;
+}
+.bulletin-manual .manual-header {
+  margin: 0 0 18px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid #4c3d6b;
+  background: var(--card);
+}
+.bulletin-manual .manual-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.bulletin-manual .manual-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.bulletin-manual .manual-header h2 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.15;
+  color: var(--text);
+}
+.bulletin-manual .manual-deck {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.bulletin-manual .manual-outcomes {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.bulletin-manual .manual-outcomes li {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bulletin-manual .manual-critical {
+  margin: 0 0 16px;
+}
+.bulletin-manual .manual-section,
+.bulletin-manual .manual-figure,
+.bulletin-manual .bulletin-tldr,
+.bulletin-manual #bulletin-examples,
+.bulletin-manual #bulletin-safety,
+.bulletin-manual #bulletin-trouble,
+.bulletin-manual #bulletin-self-check {
+  scroll-margin-top: 96px;
+}
+.bulletin-manual .manual-section {
+  margin: 0 0 28px;
+}
+.bulletin-manual .manual-section h3 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.bulletin-manual .manual-section p,
+.bulletin-manual .bulletin-scenario {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.bulletin-manual .manual-list {
+  margin: 0 0 14px;
+  padding-left: 1.25em;
+}
+.bulletin-manual .manual-list li {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.bulletin-manual .manual-formula {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.bulletin-manual .manual-formula code {
+  display: block;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.bulletin-manual .manual-formula dl {
+  margin: 10px 0 0;
+}
+.bulletin-manual .manual-formula div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bulletin-manual .manual-formula dt {
+  font-weight: 800;
+}
+.bulletin-manual .manual-formula dd {
+  margin: 0;
+}
+.manual-figure {
+  --fig-ink: #1c1c1e;
+  --fig-purple: #4c3d6b;
+  --fig-muted: #5c5c62;
+  --fig-warn: #8f1d1d;
+  --fig-grid: color-mix(in srgb, var(--text) 18%, transparent);
+  margin: 18px 0 22px;
+  max-width: 52rem;
+}
+html[data-theme='dark'] .manual-figure {
+  --fig-ink: #f4f4f5;
+  --fig-purple: #c4b5e0;
+  --fig-muted: #c8c8ce;
+  --fig-warn: #f0b0b0;
+}
+.manual-figure figcaption {
+  margin: 0 0 10px;
+}
+.manual-figure-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.manual-figure figcaption strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text);
+}
+.manual-figure-plot {
+  width: 100%;
+  max-width: 52rem;
+  padding: 8px 4px 4px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.manual-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fig-owner-drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .fig-owner-drawing svg,
+  .fig-failure-map svg {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+.manual-figure .fig-label,
+.manual-figure .fig-small,
+.manual-figure .fig-tick,
+.manual-figure .fig-axis-title,
+.manual-figure .fig-callout-num {
+  fill: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.manual-figure .fig-label { font-size: 12px; font-weight: 700; }
+.manual-figure .fig-small { font-size: 11px; }
+.manual-figure .fig-tick { font-size: 10px; font-variant-numeric: tabular-nums; }
+.manual-figure .fig-axis-title { font-size: 11px; font-weight: 700; }
+.manual-figure .fig-callout-num { font-size: 9px; font-weight: 800; fill: #fff; }
+.manual-figure .fig-grid {
+  fill: none;
+  stroke: var(--fig-grid);
+  stroke-width: 1;
+}
+.manual-figure .fig-axis {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.manual-figure .fig-line-a {
+  fill: none;
+  stroke: var(--fig-purple);
+  stroke-width: 2.4;
+}
+.manual-figure .fig-line-b {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+}
+.manual-figure .fig-line-c {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 3;
+}
+.manual-figure .fig-limit {
+  fill: none;
+  stroke: var(--fig-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 3;
+}
+.manual-figure .fig-ceiling {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 2;
+}
+.manual-figure .fig-over {
+  fill: color-mix(in srgb, var(--fig-warn) 16%, transparent);
+}
+.manual-figure .fig-hhp-band {
+  fill: color-mix(in srgb, var(--fig-purple) 14%, transparent);
+}
+.manual-figure .fig-point {
+  fill: var(--fig-warn);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+.manual-figure .fig-housing,
+.manual-figure .fig-equip,
+.manual-figure .fig-part {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.3;
+}
+.manual-figure .fig-solid { fill: var(--text); }
+.manual-figure .fig-rod,
+.manual-figure .fig-spring,
+.manual-figure .fig-leader,
+.manual-figure .fig-bore-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-leader-dot { fill: var(--text); }
+.manual-figure .fig-packing {
+  fill: color-mix(in srgb, var(--fig-muted) 35%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.fig-failure-map {
+  position: relative;
+}
+.manual-figure .fig-failure-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.manual-figure .fig-curve-label {
+  paint-order: stroke fill;
+  stroke: var(--card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.manual-figure .fig-stay {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.4;
+}
+.manual-figure .fig-rod-fill,
+.manual-figure .fig-plunger {
+  fill: color-mix(in srgb, var(--fig-purple) 16%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-gland {
+  fill: color-mix(in srgb, var(--fig-muted) 22%, var(--card));
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-bore {
+  fill: var(--card);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-valve-open {
+  fill: var(--card);
+  stroke: var(--fig-purple);
+  stroke-width: 1.6;
+}
+.manual-figure .fig-valve-shut {
+  fill: var(--text);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.manual-figure .fig-seat {
+  fill: var(--surface2);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.manual-figure .fig-manifold {
+  fill: var(--surface2);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.manual-figure .fig-flow {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-width: 1.8;
+}
+.manual-figure .fig-flow-head { fill: var(--fig-purple); }
+.manual-figure .fig-callout {
+  fill: var(--fig-purple);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+.manual-figure .fig-lp {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 3;
+}
+.manual-figure .fig-hp {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+}
+.manual-figure .fig-relief {
+  fill: none;
+  stroke: var(--fig-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 2;
+}
+.manual-figure .fig-bar {
+  fill: color-mix(in srgb, var(--fig-muted) 45%, var(--card));
+  stroke: var(--fig-ink);
+}
+.manual-figure .fig-bar-on {
+  fill: color-mix(in srgb, var(--fig-purple) 45%, var(--card));
+  stroke: var(--fig-purple);
+}
+.bulletin-manual .manual-section .manual-figure-caption,
+.bulletin-manual .manual-section .manual-figure-note,
+.bulletin-manual .manual-section .manual-figure-desc,
+.manual-figure-caption,
+.manual-figure-note,
+.manual-figure-desc {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text2);
+}
+.manual-figure-desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.manual-figure-table,
+.manual-figure-legend {
+  margin: 10px 0 0;
+}
+.manual-figure-legend {
+  padding-left: 1.2em;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bulletin-manual .bulletin-table-block {
+  margin: 0 0 16px;
+}
+.bulletin-manual .tbl-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.bulletin-manual .tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.bulletin-manual .tbl th {
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 2px solid var(--text);
+}
+.bulletin-manual .tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+.manual-figure-table {
+  overflow-x: auto;
+}
+.manual-figure-table .manual-parts {
+  width: 100%;
+}
+.manual-figure-table .manual-parts th:first-child,
+.manual-figure-table .manual-parts td:first-child {
+  width: 2rem;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .bulletin-manual .manual-parts th:first-child,
+  .bulletin-manual .manual-parts td:first-child {
+    width: 2rem;
+  }
+  .bulletin-manual .manual-parts th:nth-child(2),
+  .bulletin-manual .manual-parts td:nth-child(2) {
+    width: 7.4rem;
+  }
+}
+.bulletin-manual .manual-parts caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.bulletin-manual .manual-problem {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.bulletin-manual .manual-problem-label {
+  margin: 8px 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.bulletin-manual .bulletin-answer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.bulletin-manual .bulletin-callout {
+  margin: 0 0 12px;
+}
+@media (max-width: 420px) {
+  .bulletin-manual .tbl:not(.manual-parts),
+  .bulletin-manual .tbl:not(.manual-parts) thead,
+  .bulletin-manual .tbl:not(.manual-parts) tbody,
+  .bulletin-manual .tbl:not(.manual-parts) th,
+  .bulletin-manual .tbl:not(.manual-parts) td,
+  .bulletin-manual .tbl:not(.manual-parts) tr {
+    display: block;
+    width: 100%;
+  }
+  .bulletin-manual .manual-parts {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .bulletin-manual .manual-parts th:nth-child(2),
+  .bulletin-manual .manual-parts td:nth-child(2) {
+    width: 6.2rem;
+  }
+  .bulletin-manual .tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .bulletin-manual .tbl tr {
+    margin: 0 0 10px;
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+  }
+  .bulletin-manual .tbl td {
+    border: 0;
+    padding: 3px 0;
+  }
+  .bulletin-manual .manual-formula div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulletin-manual * {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .bulletin-manual .bulletin-contents,
+  .bulletin-manual .bulletin-back-btn,
+  .bulletin-manual .bulletin-top-btn,
+  .bulletin-manual .bulletin-actions {
+    display: none;
+  }
+  .bulletin-manual .manual-figure,
+  .bulletin-manual .manual-section,
+  .bulletin-manual .manual-problem {
+    break-inside: avoid;
+  }
+  .manual-figure-plot {
+    border-color: #222;
+  }
+}

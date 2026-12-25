@@ -50,7 +50,7 @@ src/
     lime/                  # LIME calibration
     wellbore/              # Wellbore
     hp/                    # Horsepower / pumps
-    bulletins/             # Offline field bulletins (one handbook per section)
+    bulletins/             # Offline field bulletins (section handbooks + 3-level training)
     <section>/tools.ts     # Tool titles, subtitles, categories, search keywords
     toolCatalog.ts         # All tools (Home search, section empty states)
     shared/fieldData.ts    # Shared tables (proppant, totes, tubulars…) + strap chart schema
@@ -66,6 +66,18 @@ public/                    # Manifest, PWA icons & logos
 5. **Next — mobile**
    - **Capacitor** (native store): wrap this Vite build for iOS/Android
    - **React Native** (later): reuse formula modules and design tokens
+
+## Home-screen icons
+
+The square artwork is saved in `public/app-icon-source.png`. To change it, replace
+the Apple touch icon, the 192px and 512px manifest icons, and the favicons with
+appropriately sized versions, then increment the icon and manifest `v` parameters
+in `index.html` and `public/manifest.webmanifest` before deploying.
+
+Devices control when installed icons refresh. Android browsers may update them
+after a delay; iOS home-screen icons may require removing and re-adding the app.
+The app's service worker updates cached assets, but cannot force the home screen
+to refresh an existing icon.
 
 ## Using the calculators
 
@@ -89,7 +101,7 @@ Profiles: **Default**, **Amped**, **Liberty** (A/B color variants).
 
 ## Field Bulletins
 
-Home, the side menu, and each calculator section open **Field Bulletins** — nine offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. The index can filter by section or search across all nine bulletins, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Each article links back to the matching calculators.
+Home, the side menu, and each calculator section open **Field Bulletins** — 38 offline pocket handbooks with TL;DR notes, worked field math, deck troubleshooting, and safety callouts. Nine handbooks still match the calculator sections, including a dedicated Suction & Discharge Hoses handbook for 4", 6", and 8" sizing. Nine training topics each have a Green Hat, Experienced Hand, and Seasoned Hand bulletin, including Running the Job. Two seasoned-only topics cover fracture pressure diagnostics and perforating, completions, and sand control. The index can filter by level or section, or search across the library. The chosen level is saved on the device. Each article links back to the matching calculators. Training articles link to the other levels of the same topic; seasoned-only articles link to the closest related bulletins.
 
 ## Suction / Discharge Hose Count
 

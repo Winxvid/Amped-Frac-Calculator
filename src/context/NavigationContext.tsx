@@ -8,17 +8,17 @@ import {
   type ReactNode,
 } from 'react';
 import { APP_STATE_KEY, isCalcTabId, isTabId, type TabId } from '../lib/constants';
-import type { BulletinSectionId } from '../features/bulletins/types';
+import type { BulletinId } from '../features/bulletins/types';
 import { useToolUi } from './ToolUiContext';
 
 type NavigationContextValue = {
   tab: TabId;
   menuOpen: boolean;
   settingsOpen: boolean;
-  bulletinId: BulletinSectionId | null;
+  bulletinId: BulletinId | null;
   bulletinReturnTab: TabId | null;
   navigate: (tab: TabId) => void;
-  openBulletin: (id: BulletinSectionId, returnTab?: TabId) => void;
+  openBulletin: (id: BulletinId, returnTab?: TabId) => void;
   closeBulletin: (fallback?: TabId) => void;
   openMenu: () => void;
   closeMenu: () => void;
@@ -52,7 +52,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<TabId>(() => loadInitialTab());
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [bulletinId, setBulletinId] = useState<BulletinSectionId | null>(null);
+  const [bulletinId, setBulletinId] = useState<BulletinId | null>(null);
   const [bulletinReturnTab, setBulletinReturnTab] = useState<TabId | null>(null);
   const { revealTool } = useToolUi();
 
@@ -76,7 +76,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     persistTab(next);
   }, []);
 
-  const openBulletin = useCallback((id: BulletinSectionId, returnTab?: TabId) => {
+  const openBulletin = useCallback((id: BulletinId, returnTab?: TabId) => {
     setBulletinId(id);
     setBulletinReturnTab(returnTab ?? null);
     setTab('bulletins');

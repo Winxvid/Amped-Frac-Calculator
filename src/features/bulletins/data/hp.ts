@@ -2,6 +2,9 @@ import type { FieldBulletin } from '../types';
 
 export const HP_BULLETIN: FieldBulletin = {
   id: 'hp',
+  section: 'hp',
+  level: 'experienced',
+  topic: 'hp',
   sectionLabel: 'HP',
   title: 'Frac Pump Ops, Rod Loads, Fluid Ends & Gear Selection',
   subtitle: 'HHP, plunger area, max PSI, gears, and deck watch-outs',
@@ -11,7 +14,7 @@ export const HP_BULLETIN: FieldBulletin = {
   tldr: [
     'Hydraulic horsepower = BPM × PSI ÷ 40.8. Rod load (lbf) = plunger area × treating PSI.',
     'A larger plunger hits max rod load at a lower pressure. Always check both rod load and fluid-end PSI.',
-    'Keep most pumps in the 4th–6th gear band so the deck can trim rate without living on the limiters.',
+    'Keep most pumps in the 4th–6th gear band so the deck can trim rate without living on the limiters.'
   ],
   concepts: [
     'Hydraulic horsepower is the power delivered to the fluid: HHP = rate (BPM) × treating pressure (PSI) ÷ 40.8. Engine BHP is higher because of mechanical efficiency.',
@@ -22,7 +25,7 @@ export const HP_BULLETIN: FieldBulletin = {
     'Displacement uses bbl/rev = plungers × π × bore² × stroke / 38,808. Pump rate = engine RPM / (gear ratio × pinion ratio) × bbl/rev × efficiency. Pressure limit = MIN(fluid-end max PSI, available HHP × 40.8 / rate). Available HHP = engine BHP × (1 − 0.15 driveline loss).',
     'Hose count = ceil(rate ÷ BPM per hose). 4" standards are 10 BPM suction / 15 BPM discharge. 6" is 22 / 30 BPM (2.25× area). 8" is 40 / 55 BPM (4.0× area). Derate suction 15–20% on long or low-head runs. Max rate per iron line ≈ 2 × ID² BPM. See the Suction & Discharge Hoses bulletin for velocity limits.',
     'Gear ratio = engine RPM ÷ pinion RPM. Mid-band 4th–6th gear gives the deck room to add or drop a tenth without jumping to extreme gears.',
-    'Watch valve washouts (rate fade, wash noise, falling efficiency), cavitation (knock, suction collapse, erratic rate), and lube-oil temperature/pressure on every pump, every stage.',
+    'Watch valve washouts (rate fade, wash noise, falling efficiency), cavitation (knock, suction collapse, erratic rate), and lube-oil temperature/pressure on every pump, every stage.'
   ],
   examples: [
     {
@@ -33,7 +36,7 @@ export const HP_BULLETIN: FieldBulletin = {
       formula: 'HHP = BPM × PSI ÷ 40.8',
       steps: [
         { label: 'Step 1 — Multiply rate and pressure', detail: '110 × 12,500 = 1,375,000.' },
-        { label: 'Step 2 — Divide by 40.8', detail: '1,375,000 ÷ 40.8 = 33,700.98.' },
+        { label: 'Step 2 — Divide by 40.8', detail: '1,375,000 ÷ 40.8 = 33,700.98.' }
       ],
       answer: '33,701 HHP',
     },
@@ -47,7 +50,7 @@ export const HP_BULLETIN: FieldBulletin = {
         { label: 'Step 1 — 4.5 in area', detail: 'Radius = 2.25 in. Area = π × 2.25² = 15.904 in².' },
         { label: 'Step 2 — 4.5 in rod load', detail: '15.904 × 10,000 = 159,043 lbf.' },
         { label: 'Step 3 — 5.0 in area', detail: 'Radius = 2.50 in. Area = π × 2.50² = 19.635 in².' },
-        { label: 'Step 4 — 5.0 in rod load', detail: '19.635 × 10,000 = 196,350 lbf.' },
+        { label: 'Step 4 — 5.0 in rod load', detail: '19.635 × 10,000 = 196,350 lbf.' }
       ],
       answer: '159,043 lbf on 4.5 in; 196,350 lbf on 5.0 in — the larger plunger carries 37,306 lbf more at the same PSI',
     },
@@ -60,7 +63,7 @@ export const HP_BULLETIN: FieldBulletin = {
       steps: [
         { label: 'Step 1 — TWS 2250 with 4.5 in', detail: '238,750 ÷ 15.904 = 15,011.7 psi from rod load. Fluid end is 15,000 psi, so the fluid end governs at 15,000 psi.' },
         { label: 'Step 2 — TWS 2250 with 5.0 in', detail: '238,750 ÷ 19.635 = 12,159 psi from rod load. That is below 15,000, so rod load governs at 12,159 psi.' },
-        { label: 'Step 3 — GD 2500 Q with 4.5 in', detail: '225,000 ÷ 15.904 = 14,147 psi from rod load. Fluid end is 12,400 psi, so the fluid end governs at 12,400 psi.' },
+        { label: 'Step 3 — GD 2500 Q with 4.5 in', detail: '225,000 ÷ 15.904 = 14,147 psi from rod load. Fluid end is 12,400 psi, so the fluid end governs at 12,400 psi.' }
       ],
       answer: '4.5 in TWS 2250: 15,000 psi (fluid end). 5.0 in TWS 2250: 12,159 psi (rod load). GD 2500 Q 4.5 in: 12,400 psi (fluid end).',
     },
@@ -76,10 +79,10 @@ export const HP_BULLETIN: FieldBulletin = {
         { label: 'Step 2 — Crank RPM', detail: '1,400 / (3.34 × 6.353) = 65.98 RPM.' },
         { label: 'Step 3 — Pump rate', detail: '65.98 × 0.06557 × 0.95 = 4.11 BPM.' },
         { label: 'Step 4 — Available HHP', detail: 'At 1,400 RPM the 2,500 BHP curve is 1,953.14 BHP. HHP = 1,953.14 × 0.85 = 1,660.17.' },
-        { label: 'Step 5 — Pressure limit', detail: '1,660.17 × 40.8 / 4.11 = 16,482 psi, capped by the 12,400 psi fluid end.' },
+        { label: 'Step 5 — Pressure limit', detail: '1,660.17 × 40.8 / 4.11 = 16,482 psi, capped by the 12,400 psi fluid end.' }
       ],
       answer: '4.11 BPM at lockup in 1st gear; pressure limit 12,400 psi (fluid end governs)',
-    },
+    }
   ],
   troubleshooting: [
     {
@@ -101,7 +104,7 @@ export const HP_BULLETIN: FieldBulletin = {
       see: 'Lube oil hot or pressure low',
       cause: 'Cooler fouling, low oil, or a power-end problem',
       action: 'Stay inside the power-end oil window, typically 60–180 psi and 40–175°F on these fluid ends. Do not keep pumping a dry or overheating power end.',
-    },
+    }
   ],
   safety: [
     {
@@ -113,13 +116,245 @@ export const HP_BULLETIN: FieldBulletin = {
       tone: 'amber',
       title: 'Stay out of the iron',
       body: 'Treat every discharge line as live. Use the exclusion zone on the JSA during pressure tests and stage start-up.',
+    }
+  ],
+  sections: [
+    {
+      "id": "hp-s1",
+      "heading": "Why this matters on location",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hydraulic horsepower is the power delivered to the fluid: HHP = rate (BPM) × treating pressure (PSI) ÷ 40.8. Engine BHP is higher because of mechanical efficiency."
+        }
+      ]
     },
+    {
+      "id": "hp-s2",
+      "heading": "How the work goes, step by step",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Plunger area (in²) = π × (bore ÷ 2)². A 4.5 in plunger is 15.90 in²; a 5.0 in plunger is 19.63 in²."
+        },
+        {
+          "type": "p",
+          "text": "Rod load is the force trying to push the plunger back into the power end: rod load (lbf) = area × PSI. Compare that force to the pump’s max rod-load rating from the OEM datasheet."
+        },
+        {
+          "type": "p",
+          "text": "Worked example, Hydraulic horsepower for a high-pressure stage. The fleet is pumping 110 BPM slurry at 12,500 psi. How much HHP is required?"
+        },
+        {
+          "type": "p",
+          "text": "The relationship used is: HHP = BPM × PSI ÷ 40.8"
+        },
+        {
+          "type": "p",
+          "text": "Walk the arithmetic in order. Step 1 — Multiply rate and pressure: 110 × 12,500 = 1,375,000. Step 2 — Divide by 40.8: 1,375,000 ÷ 40.8 = 33,700.98."
+        },
+        {
+          "type": "p",
+          "text": "The result to carry back to the ticket is: 33,701 HHP. If your number disagrees, check the unit on each line before you change the job."
+        }
+      ]
+    },
+    {
+      "id": "hp-s3",
+      "heading": "What normal looks and reads like",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Max pressure from rod load = max rod load ÷ plunger area. The governing limit is the lower of that value and the fluid-end max PSI. Bigger plungers make more rate and hit the rod-load ceiling sooner."
+        },
+        {
+          "type": "p",
+          "text": "Workbook fluid-end defaults used by the Rod Load & Pump Curve calculator: CAT WS255 4.5 in / 12,100 psi / 238,000 lbf; TWS 2250 4.5 in / 15,000 psi / 238,750 lbf; TWS 2500 4.5 in / 15,000 psi / 273,000 lbf; GD 2500 Q 4.5 in / 12,400 psi / 225,000 lbf; QWS 2500 4.0 or 4.5 in / 13,015 psi / 207,000 lbf; HD3000 5.0 in / 14,006 psi / 350,000 lbf. Verify the exact pump on location."
+        }
+      ]
+    },
+    {
+      "id": "hp-s4",
+      "heading": "First signs of trouble",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trouble sign 1: Rod-load percent in the amber or red band. A likely cause is pressure climbed, a larger plunger is installed, or the rating in the calculator is wrong. The action is confirm bore and OEM rod-load rating. Come down on pressure or rate before the power end is overloaded."
+        },
+        {
+          "type": "p",
+          "text": "Trouble sign 2: Pump knocking with suction pressure low. A likely cause is cavitation from a starving blender, too few suction hoses, or a packed suction strainer. The action is restore suction, drop rate if needed, and inspect valves after the stage."
+        },
+        {
+          "type": "p",
+          "text": "Trouble sign 3: One pump fading rate while RPM is steady. A likely cause is washed valve or seat, leaking packing, or a failing discharge valve. The action is isolate per SOP, compare displacement to the rest of the fleet, and schedule a fluid-end check."
+        },
+        {
+          "type": "p",
+          "text": "Trouble sign 4: Lube oil hot or pressure low. A likely cause is cooler fouling, low oil, or a power-end problem. The action is stay inside the power-end oil window, typically 60–180 psi and 40–175°F on these fluid ends. Do not keep pumping a dry or overheating power end."
+        },
+        {
+          "type": "p",
+          "text": "Displacement uses bbl/rev = plungers × π × bore² × stroke / 38,808. Pump rate = engine RPM / (gear ratio × pinion ratio) × bbl/rev × efficiency. Pressure limit = MIN(fluid-end max PSI, available HHP × 40.8 / rate). Available HHP = engine BHP × (1 − 0.15 driveline loss)."
+        }
+      ]
+    },
+    {
+      "id": "hp-s5",
+      "heading": "Job walk-through and decision points",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Worked example, Rod load on 4.5 in vs 5.0 in plungers at 10,000 psi. Two pumps see 10,000 psi treating pressure. One has 4.5 in plungers and one has 5.0 in plungers. Compare plunger area and rod load."
+        },
+        {
+          "type": "p",
+          "text": "The relationship used is: Area = π × (bore ÷ 2)². Rod load = Area × PSI."
+        },
+        {
+          "type": "p",
+          "text": "Walk the arithmetic in order. Step 1 — 4.5 in area: Radius = 2.25 in. Area = π × 2.25² = 15.904 in². Step 2 — 4.5 in rod load: 15.904 × 10,000 = 159,043 lbf. Step 3 — 5.0 in area: Radius = 2.50 in. Area = π × 2.50² = 19.635 in². Step 4 — 5.0 in rod load: 19.635 × 10,000 = 196,350 lbf."
+        },
+        {
+          "type": "p",
+          "text": "The result to carry back to the ticket is: 159,043 lbf on 4.5 in; 196,350 lbf on 5.0 in — the larger plunger carries 37,306 lbf more at the same PSI. If your number disagrees, check the unit on each line before you change the job."
+        },
+        {
+          "type": "p",
+          "text": "Worked example, Max safe PSI: rod load vs fluid-end rating. A TWS 2250 power end is rated 238,750 lbf with a 15,000 psi fluid end. Compare 4.5 in and 5.0 in plungers. Then check a GD 2500 Q (225,000 lbf, 12,400 psi fluid end) on 4.5 in plungers."
+        },
+        {
+          "type": "p",
+          "text": "The relationship used is: Rod-load PSI = max rod load ÷ area. Governing PSI = the lower of rod-load PSI and fluid-end PSI."
+        },
+        {
+          "type": "p",
+          "text": "Walk the arithmetic in order. Step 1 — TWS 2250 with 4.5 in: 238,750 ÷ 15.904 = 15,011.7 psi from rod load. Fluid end is 15,000 psi, so the fluid end governs at 15,000 psi. Step 2 — TWS 2250 with 5.0 in: 238,750 ÷ 19.635 = 12,159 psi from rod load. That is below 15,000, so rod load governs at 12,159 psi. Step 3 — GD 2500 Q with 4.5 in: 225,000 ÷ 15.904 = 14,147 psi from rod load. Fluid end is 12,400 psi, so the fluid end governs at 12,400 psi."
+        },
+        {
+          "type": "p",
+          "text": "The result to carry back to the ticket is: 4.5 in TWS 2250: 15,000 psi (fluid end). 5.0 in TWS 2250: 12,159 psi (rod load). GD 2500 Q 4.5 in: 12,400 psi (fluid end).. If your number disagrees, check the unit on each line before you change the job."
+        },
+        {
+          "type": "p",
+          "text": "Worked example, Gear rate and pressure limit from the pump curve. A GD 2500 Q with 4.5 in plungers, 8 in stroke, and 5 plungers is in 1st gear of a CX48 transmission (3.34:1) at 1,400 RPM lockup. Pinion ratio is 6.353 and efficiency is 95%. Engine rating is 2,500 BHP with 15% driveline loss. Find bbl/rev, pump rate, available HHP, and the pressure limit."
+        },
+        {
+          "type": "p",
+          "text": "The relationship used is: bbl/rev = plungers × π × bore² × stroke / 38,808. Rate = RPM / (gear × pinion) × bbl/rev × eff. HHP = BHP × 0.85. PSI limit = MIN(max PSI, HHP × 40.8 / rate)."
+        },
+        {
+          "type": "p",
+          "text": "Walk the arithmetic in order. Step 1 — Displacement: 5 × π × 4.5² × 8 / 38,808 = 0.06557 bbl/rev. Step 2 — Crank RPM: 1,400 / (3.34 × 6.353) = 65.98 RPM. Step 3 — Pump rate: 65.98 × 0.06557 × 0.95 = 4.11 BPM. Step 4 — Available HHP: At 1,400 RPM the 2,500 BHP curve is 1,953.14 BHP. HHP = 1,953.14 × 0.85 = 1,660.17. Step 5 — Pressure limit: 1,660.17 × 40.8 / 4.11 = 16,482 psi, capped by the 12,400 psi fluid end."
+        },
+        {
+          "type": "p",
+          "text": "The result to carry back to the ticket is: 4.11 BPM at lockup in 1st gear; pressure limit 12,400 psi (fluid end governs). If your number disagrees, check the unit on each line before you change the job."
+        }
+      ]
+    },
+    {
+      "id": "hp-s6",
+      "heading": "Checks before, during, and after",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Safety check, Never exceed rod load or fluid-end PSI: Overloading the power end or fluid end can crack iron and injure the deck. The pump-curve calculator is a field aid — the OEM datasheet and company limits win."
+        },
+        {
+          "type": "p",
+          "text": "Safety check, Stay out of the iron: Treat every discharge line as live. Use the exclusion zone on the JSA during pressure tests and stage start-up."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
+            "During the step, call rate and pressure with the units attached.",
+            "After the step, write what actually happened, including any reading that did not match the ticket."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hp-s7",
+      "heading": "Radio calls and handoffs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A pump radio call names the pump, rate, pressure, and suction. On the handoff, the next operator hears which pumps ran, the highest pressure, and any limit that was approached."
+        }
+      ]
+    },
+    {
+      "id": "hp-s8",
+      "heading": "Common mistakes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hose count = ceil(rate ÷ BPM per hose). 4\" standards are 10 BPM suction / 15 BPM discharge. 6\" is 22 / 30 BPM (2.25× area). 8\" is 40 / 55 BPM (4.0× area). Derate suction 15–20% on long or low-head runs. Max rate per iron line ≈ 2 × ID² BPM. See the Suction & Discharge Hoses bulletin for velocity limits."
+        },
+        {
+          "type": "p",
+          "text": "Gear ratio = engine RPM ÷ pinion RPM. Mid-band 4th–6th gear gives the deck room to add or drop a tenth without jumping to extreme gears."
+        },
+        {
+          "type": "p",
+          "text": "Hose count and iron velocity sit next to pump limits. A pump that can make the rate still cannot be fed through starved suction or washed iron."
+        },
+        {
+          "type": "p",
+          "text": "Mid-band gears leave room to trim. If the pump is already on the top or bottom gear, a small well change has nowhere to go."
+        },
+        {
+          "type": "p",
+          "text": "A radio call on the pumps names the pump, the rate, the pressure, and the suction reading. A knock with low suction is a different call from a leak at a fluid-end cover."
+        },
+        {
+          "type": "p",
+          "text": "On the handoff, the next operator hears which pumps ran, the highest pressure, and any limit that was approached. A chart mark with no words is not a handoff."
+        },
+        {
+          "type": "p",
+          "text": "Do not add rate to hide a suction or valve problem. Find the restriction, the density, or the lineup first."
+        },
+        {
+          "type": "p",
+          "text": "Do not carry a pressure limit from the last well onto a different fluid end. The pump on location and the procedure set the limit."
+        }
+      ]
+    }
+  ],
+  selfCheck: [
+    {
+      "question": "How do you get hydraulic horsepower from rate and treating pressure, and why is engine horsepower higher?",
+      "answer": "HHP equals rate in BPM times treating pressure in psi, divided by 40.8. Engine brake horsepower is higher because of mechanical losses."
+    },
+    {
+      "question": "What plunger areas does this handbook use for 4.5 in and 5.0 in bores?",
+      "answer": "A 4.5 in plunger is 15.90 square inches. A 5.0 in plunger is 19.63 square inches. Area is pi times the radius squared."
+    },
+    {
+      "question": "Rod load is area times pressure. What do you compare that force against?",
+      "answer": "The pump’s maximum rod-load rating from the OEM datasheet, not a remembered number from another fleet."
+    },
+    {
+      "question": "A bigger plunger makes more rate. Why can it also lower the maximum pressure?",
+      "answer": "Max pressure from rod load is max rod load divided by plunger area. The governing limit is the lower of that value and the fluid-end max psi."
+    },
+    {
+      "question": "The calculator and the OEM datasheet disagree on a limit. Which one wins?",
+      "answer": "The OEM datasheet and company limits win. The pump-curve calculator is a field aid."
+    },
+    {
+      "question": "What HHP does the high-pressure stage example produce?",
+      "answer": "33,701 HHP."
+    }
   ],
   calculatorLinks: [
     { label: 'Open HP calculators', tab: 'hp' },
     { label: 'Rod Load & Pump Curve Calculator', tab: 'hp', toolId: 'hp__rod-load-pump-curve-calculator' },
     { label: 'Stage Energy Analysis', tab: 'hp', toolId: 'hp__stage-energy-analysis' },
-    { label: 'Suction / Discharge Hose Count', tab: 'hp', toolId: 'hp__suction-discharge-hose-count' },
+    { label: 'Suction / Discharge Hose Count', tab: 'hp', toolId: 'hp__suction-discharge-hose-count' }
   ],
   keywords:
     'hp hhp rod load plunger psi fluid end gear torque cavitation valve washout lube tws ws255 2500q suction discharge hose 6 inch 8 inch',

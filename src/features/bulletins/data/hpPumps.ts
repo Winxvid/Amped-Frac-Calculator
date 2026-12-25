@@ -1,0 +1,1086 @@
+import type { FieldBulletin } from '../types';
+
+const PUMP_LINKS = [
+  { label: 'Rod Load & Pump Curve Calculator', tab: 'hp' as const, toolId: 'hp__rod-load-pump-curve-calculator' },
+  { label: 'Stage Energy Analysis', tab: 'hp' as const, toolId: 'hp__stage-energy-analysis' },
+];
+
+export const HP_PUMPS_GREEN: FieldBulletin = {
+  id: 'hp-pumps-green',
+  section: 'hp-pumps',
+  level: 'green',
+  topic: 'hp-pumps',
+  sectionLabel: 'HP Pumps',
+  title: 'High-Pressure Pumps for New Hands',
+  subtitle: 'What the pump is, what you do around it, and who to call',
+  readMinutes: 15,
+  accent: '#065f46',
+  accentSoft: '#d1fae5',
+  presentation: 'manual',
+  outcomes: [
+    'Walk the pump from the power end to the fluid end and name the main parts.',
+    'Tell a normal pump from a knock, a leak, or a lost prime from a safe spot.',
+    'Make a clear radio call and stay out of the line of fire.',
+  ],
+  tldr: [
+    'The power end turns rotation into a straight plunger stroke. The fluid end uses that stroke, and two valves, to move slurry.',
+    'Hydraulic horsepower is rate times pressure, divided by 40.8. The 40.8 is the unit factor for barrels per minute and psi.',
+    'A knock, a leak, a lost prime, or a falling rate is a call. It is not a repair you start beside live iron.',
+  ],
+  concepts: [
+    'A frac pump is a positive-displacement pump. Each stroke moves a fixed volume if the valves seal.',
+    'Suction hose feeds the pump. Discharge iron carries the high pressure.',
+    'The data plate and the company procedure set the limits for the pump on location.',
+    'People stay out of the exclusion zone while the iron is under pressure.',
+    'A new hand reports readings. The pump operator and the supervisor decide the change.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'Stay out of the line of fire',
+      body: 'Treat every discharge line as live during the test and while the stage is pumping. Follow the exclusion zone on the JSA. Do not touch or approach pressured iron.',
+    },
+    {
+      tone: 'amber',
+      title: 'Do not open a live pump',
+      body: 'A fluid-end cover, a packing gland, or a valve cap stays closed until the pump is isolated, bled, and locked out under the procedure.',
+    },
+  ],
+  sections: [
+    {
+      id: 'hp-pumps-green-path',
+      heading: 'Where the pump sits',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Clean fluid leaves the frac tanks and enters the blender. Those frac tanks are square-cornered 500 barrel trailers, not round tanks. The blender adds sand and chemicals, then sends slurry to the low-pressure side of the missile. The low-pressure side feeds the pump suction. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through the pump discharge check, then joins the high-pressure side of the missile.',
+        },
+        { type: 'figure', figure: 'fluid-path' },
+        {
+          type: 'p',
+          text: 'The low-pressure side ends at the pump suction. After the discharge valve, the iron is high pressure. A hose that is safe on the suction side is not a discharge line. A suction pulsation dampener, when the unit has one, sits on the suction side to take some of the pulse out of the feed. You do not adjust it.',
+        },
+        {
+          type: 'p',
+          text: 'From the high-pressure side of the missile, the main line runs through a relief valve and then the main-line check near the wellhead. The relief valve is upstream of that main-line check. The bleed-off sits between the main-line check and the wellhead master valve. Stay clear of the relief and the bleed-off while either can still hold pressure.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-stroke',
+      heading: 'Parts walk-around, from the crank to the covers',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Start at the power end. The crankshaft, connecting rod, and crosshead turn rotation into a straight stroke. The pony rod carries that stroke to the plunger. Stay rods clamp the fluid end to the power end. If a stay rod is loose, the fluid end can move against the power end. That is a supervisor call, not a wrench job for a new hand.',
+        },
+        { type: 'figure', figure: 'pump-cutaway' },
+        {
+          type: 'p',
+          text: 'On the suction stroke the plunger pulls back, toward the power end. Pressure in the bore falls. The suction valve lifts off its seat, and slurry fills the bore. The discharge valve stays seated, so high-pressure fluid cannot run backward into the pump. The valve lifts in the direction the fluid is moving.',
+        },
+        {
+          type: 'p',
+          text: 'On the discharge stroke the plunger moves forward, into the fluid end. The suction valve seats. When bore pressure rises above discharge pressure, the discharge valve lifts and the slurry leaves through the discharge outlet. Springs hold both valves toward their seats. Covers close the valve bores.',
+        },
+        {
+          type: 'p',
+          text: 'Packing and the gland seal the plunger where it enters the fluid end. The spacer, when the pump has one, keeps slurry and wash water off the power end. Oil in the power end lubricates the crank, rods, and crossheads. A separate plunger-lube system feeds the packing. Oil pressure and temperature limits are the ones marked for that pump.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-senses',
+      heading: 'What good and bad look, sound, and feel like',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Watch from the spot the supervisor assigned, outside the exclusion zone. A healthy pump has a steady rhythm, a flooded suction hose that is not jumping, and a discharge pressure that holds a narrow band. The power-end oil gauge sits in the marked range. You should not see slurry at the spacer or a spray at a cover.',
+        },
+        { type: 'figure', figure: 'pressure-traces' },
+        {
+          type: 'p',
+          text: 'A knock that starts as rate comes up often means the bore is not filling. The suction hose may flatten or jump with each stroke. That is something you can see without walking up to the iron. Call the pump number and say whether the hose is moving.',
+        },
+        {
+          type: 'p',
+          text: 'Packing that runs hot right at the start of pumping can mean the cylinder was dry or the pump was not primed. Packing that heats only after the pump reaches pressure can mean poor plunger lube, a discharge valve stuck open or washed, or a plunger that is not running straight. You report the heat and which plunger. You do not put a hand on the gland to confirm it.',
+        },
+        {
+          type: 'p',
+          text: 'A washed valve can show as a regular dip on that pump’s pressure and a rate that falls while crank speed stays the same. A cover that weeps, or a flange that mists, is a pressure leak. Get people back and call it. Do not wipe the weep to see where it starts.',
+        },
+        {
+          type: 'p',
+          text: 'Feel, for a new hand, means what you notice without touching the pump: a change in the sound of the deck, a hose that starts to slap, a smell of hot oil. If the ground or the rail is shaking more than it was, say so. Vibration is a report, not a diagnosis.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-job',
+      heading: 'Walk-down, prime-up, and the pressure test',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Before the job, walk the lines with the crew. Look for a kinked suction hose, a union that does not match, a missing restraint, or a cover that is not fully made up. Tell the supervisor. Do not start a repair on iron that may still be pressured.',
+        },
+        {
+          type: 'p',
+          text: 'From the new hand’s position, prime-up is something you watch, not something you direct. The crew fills the pumps and lines with clean fluid and pushes air out. A pump that still has air in the fluid end will not make a steady rate. If the prime looks dirty, or a pump will not take fluid, say so before the pressure test starts.',
+        },
+        {
+          type: 'p',
+          text: 'If sand reaches the pumps before the fluid end is full of clean fluid, the first strokes can pack sand in the bore. That is one reason prime-up comes before the stage. Stay outside the exclusion zone for the whole test. The test pressure, the hold time, and who may approach afterward come from the procedure.',
+        },
+        {
+          type: 'p',
+          text: 'When the stage starts, pumps come on line under the treater’s call. Rate rises in steps. During the stage you watch the pump you were assigned: suction hose, the pressure reading you were told to watch, and any new noise. If the treater calls for a rate change, the pump operator makes it.',
+        },
+        {
+          type: 'p',
+          text: 'If one pump has to come off line, the operator isolates it under the procedure. The other pumps may pick up rate, or the treater may drop the stage rate. Do not walk up to the pump that just came off until the operator says it is safe.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-radio',
+      heading: 'Radio calls, hands, and isolation',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A useful call names the unit, the reading, and what changed. Example: “Pump 4, suction hose jumping, rate coming up, I am clear of the iron.” Another: “Pump 2, slurry at the spacer, no spray on the discharge flange.” A third: “Pump 6, oil pressure moving down toward the marked low side.”',
+        },
+        {
+          type: 'p',
+          text: 'Do not say only “the pump sounds bad.” The person who has to act needs the pump number and the sign you saw. If you are not sure which pump, say which side of the missile you are on and what you hear. Wait for the operator to repeat the call.',
+        },
+        {
+          type: 'p',
+          text: 'Keep hands and clothing away from the pony rod, the plunger path, and any turning shaft. The pump can stroke while you are looking at a gauge. If work must be done near that path, the driver is disengaged and the pump is locked out under the site procedure first.',
+        },
+        {
+          type: 'p',
+          text: 'Energy isolation means the pump cannot start and the iron cannot still be holding pressure. Bleed uses the bleeder the procedure names. A gauge that reads low is not proof by itself. You do not open a cover, crack a union, or loosen a gland to “see if it is dead.”',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-shutdown',
+      heading: 'End of stage and rig-down',
+      blocks: [
+        {
+          type: 'p',
+          text: 'At shutdown, rate comes down and the pumps stop in the order the procedure gives. Iron stays live until it is bled. Rig-down starts only after the supervisor releases the area.',
+        },
+        {
+          type: 'p',
+          text: 'After the stage, the fluid end may still be hot and the iron may still hold pressure. Wait for the operator before you help with a washdown. Water on a hot fluid end is the operator’s call.',
+        },
+        {
+          type: 'p',
+          text: 'The fluid end and the related piping are flushed with clean water after the job when the procedure calls for it. If freezing weather is coming, the crew drains fluid that could freeze in the cylinder. You help only with the tasks you are assigned, and only after isolation.',
+        },
+        {
+          type: 'p',
+          text: 'A new hand does not set the kickout, choose the gear, or decide that a pump can stay on line. Those calls belong to the pump operator and the treater. See the change, name it, and stay clear while they act.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-power',
+      heading: 'Rate, pressure, and horsepower',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The well sees hydraulic horsepower, not the horsepower painted on the engine. Hydraulic horsepower rises when rate rises or when pressure rises.',
+        },
+        {
+          type: 'formula',
+          expression: 'HHP = BPM × psi ÷ 40.8',
+          variables: [
+            { symbol: 'HHP', meaning: 'Hydraulic horsepower delivered to the fluid' },
+            { symbol: 'BPM', meaning: 'Pump rate in barrels per minute' },
+            { symbol: 'psi', meaning: 'Treating pressure at the pump discharge' },
+            { symbol: '40.8', meaning: 'Unit factor from barrels per minute and psi to hydraulic horsepower' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. The engine has to supply more than that, because the driveline uses some of the engine power.',
+        },
+        {
+          type: 'p',
+          text: 'The pump on location may be a triplex or a quintuplex, and the fleet may be diesel, dual-fuel, or electric. Those differences change how the pump is driven. They do not change the exclusion zone or the rule that the data plate wins.',
+        },
+        {
+          type: 'p',
+          text: 'A check valve on the discharge keeps the well from feeding back through a pump that has stopped. If that pump is isolated and the check is holding, the other pumps can keep the stage. If the check is leaking, pressure can still be present on the isolated pump. Bleed and isolation follow the procedure, not a glance at the missile gauge.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-problems',
+      heading: 'Three problems a new hand can recognize',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Lost prime. The pump knocks, rate falls, and discharge pressure will not hold steady. Confirm by looking at the suction hose and asking whether boost is low. The pump operator restores suction, then brings the pump back. You stay clear.',
+        },
+        {
+          type: 'p',
+          text: 'Packing leak. You see slurry or a spray at the back of the plunger. Confirm that the leak is at the packing and not at a discharge flange. Tell the operator. The pump comes off line and is bled before anyone adjusts packing.',
+        },
+        {
+          type: 'p',
+          text: 'Washed valve. Rate from that pump falls even though crank speed did not, and the discharge pressure may dip on a regular beat. The operator can compare that pump with the others. Valve work waits until isolation and bleed are complete.',
+        },
+        {
+          type: 'p',
+          text: 'Who to tell depends on the hazard. A person in the exclusion zone, a leak that is spraying, or a hose that has come loose is an immediate stop call. A reading that is drifting, such as oil pressure moving toward the edge of the marked range, is still a call, made before the pump is damaged.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-glossary',
+      heading: 'Glossary',
+      blocks: [
+        {
+          type: 'table',
+          table: {
+            caption: 'Words used around the pump',
+            headers: ['Term', 'Meaning on this job'],
+            rows: [
+              ['Power end', 'Crank, rods, and crossheads that make the stroke'],
+              ['Fluid end', 'Block, bore, valves, plunger, and packing that move the slurry'],
+              ['Pony rod', 'Link between the crosshead and the plunger'],
+              ['Stay rod', 'Rod that holds the fluid end to the power end'],
+              ['Prime', 'Fill the pump and lines so the bore is not full of air'],
+              ['Boost', 'Suction pressure that keeps the manifold flooded'],
+              ['Rod load', 'Force on the power end, plunger area times pressure'],
+              ['Kickout', 'Pressure setting that unloads the pump, set by the procedure'],
+              ['Bleed', 'Release trapped pressure through the named bleeder'],
+              ['Exclusion zone', 'Area kept clear while iron is under pressure'],
+            ],
+          },
+        },
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'hpp-g-hhp',
+      title: 'Hydraulic horsepower for one pump',
+      scenario: 'One pump is holding 7.4 barrels per minute at 8,600 psi. Find the hydraulic horsepower.',
+      formula: 'HHP = BPM × psi ÷ 40.8',
+      steps: [
+        { label: 'Multiply rate by pressure', detail: '7.4 × 8,600 = 63,640.' },
+        { label: 'Divide by 40.8', detail: '63,640 ÷ 40.8 = 1,559.8.' },
+      ],
+      answer: 'About 1,560 HHP',
+    },
+    {
+      id: 'hpp-g-fleet',
+      title: 'Horsepower for six pumps',
+      scenario: 'Six pumps each make the same 1,559.8 HHP. Find the fleet hydraulic horsepower.',
+      formula: 'Fleet HHP = HHP per pump × number of pumps',
+      steps: [
+        { label: 'Use the unrounded pump horsepower', detail: '7.4 × 8,600 ÷ 40.8 = 1,559.8 HHP per pump.' },
+        { label: 'Multiply by six pumps', detail: '1,559.8 × 6 = 9,358.8.' },
+      ],
+      answer: 'About 9,359 HHP',
+    },
+    {
+      id: 'hpp-g-rate',
+      title: 'Rate from horsepower and pressure',
+      scenario: 'A pump can deliver 1,560 HHP. Treating pressure is 8,600 psi. What rate does that horsepower support?',
+      formula: 'BPM = HHP × 40.8 ÷ psi',
+      steps: [
+        { label: 'Multiply', detail: '1,560 × 40.8 = 63,648.' },
+        { label: 'Divide', detail: '63,648 ÷ 8,600 = 7.40.' },
+      ],
+      answer: 'About 7.4 BPM',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'A pump starts knocking as rate comes up.',
+      cause: 'The fluid end may not be filling. Suction hose, blender boost, or air in the pump can cause it.',
+      action: 'Call the pump number, the suction condition, and the rate. Stay out of the iron.',
+    },
+    {
+      see: 'Slurry is spraying at the plunger packing.',
+      cause: 'The packing or the plunger surface is no longer sealing.',
+      action: 'Tell the pump operator. Do not tighten a live gland unless the procedure assigns that job.',
+    },
+    {
+      see: 'Power-end oil pressure falls during the stage.',
+      cause: 'The lubrication system is not holding the pressure marked for that pump.',
+      action: 'Call the reading and the unit. The operator follows the shutdown steps in the procedure.',
+    },
+  ],
+  selfCheck: [
+    {
+      question: 'What does the power end do, and what does the fluid end do?',
+      answer: 'The crank and crosshead make the stroke. Valves in the fluid end then pull slurry in and push it out.',
+    },
+    {
+      question: 'On the suction stroke, which way is the plunger moving, and which valve is open?',
+      answer: 'The plunger is retracted. The suction valve is lifted. The discharge valve stays seated.',
+    },
+    {
+      question: 'Where does the low-pressure side of the job end?',
+      answer: 'At the pump suction. Discharge iron after the pump is high pressure.',
+    },
+    {
+      question: 'A pump is at 7.4 BPM and 8,600 psi. About how much hydraulic horsepower is that?',
+      answer: 'About 1,560 HHP. Multiply 7.4 by 8,600 and divide by 40.8.',
+    },
+    {
+      question: 'You see a packing spray on a running pump. What do you do?',
+      answer: 'Tell the pump operator and stay clear. Packing is adjusted only after isolation and bleed, unless the procedure says otherwise.',
+    },
+    {
+      question: 'The stage is in the pressure test. Where do you stand?',
+      answer: 'Clear of the iron, outside the exclusion zone, until the supervisor releases the area.',
+    },
+  ],
+  calculatorLinks: PUMP_LINKS,
+  keywords: 'hp pumps green power end fluid end stroke suction discharge hhp packing knock exclusion glossary',
+};
+
+export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
+  id: 'hp-pumps-experienced',
+  section: 'hp-pumps',
+  level: 'experienced',
+  topic: 'hp-pumps',
+  sectionLabel: 'HP Pumps',
+  title: 'Running High-Pressure Pumps',
+  subtitle: 'Suction, rod load, valves, and how to confirm a pump problem',
+  readMinutes: 15,
+  accent: '#065f46',
+  accentSoft: '#d1fae5',
+  presentation: 'manual',
+  outcomes: [
+    'Prime a pump, bring it on line, and swap a pump without starving the suction.',
+    'Calculate rod load and name the limit that governs pressure.',
+    'Separate a suction problem from a washed valve or a packing leak, and write the pump sheet.',
+  ],
+  tldr: [
+    'Rod load equals plunger area times treating pressure. The governing pressure is the lower of the rod-load limit and the fluid-end rating.',
+    'A higher crank speed gives the fluid end less time to fill. Boost, the suction layout, and the dampener have to keep up.',
+    'Confirm the symptom before the pump comes apart. Work on valves, seats, packing, or plungers only after isolation, bleed, and lockout.',
+  ],
+  concepts: [
+    'The Rod Load checker lists the pumps this app is built around.',
+    'Plunger area is pi times the radius squared.',
+    'Displacement depends on plunger count, bore, stroke, and volumetric efficiency.',
+    'Gear and engine speed set crank speed.',
+    'Company limits and the OEM manual set the oil window and the shutdown steps.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'Isolate, bleed, and lock out before a cover comes off',
+      body: 'A fluid end can hold pressure after the pump stops. Verify zero pressure under the procedure before a valve cover or packing gland is opened. Do not approach pressured iron.',
+    },
+    {
+      tone: 'amber',
+      title: 'Rod load and fluid-end pressure are both limits',
+      body: 'Do not run past the lower of the two. The checker is a field aid. The data plate and the company limit win if they are lower.',
+    },
+  ],
+  sections: [
+    {
+      id: 'hp-pumps-experienced-suction',
+      heading: 'Suction, boost, and cavitation',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The fluid end fills only while the plunger is retracting and the suction valve is open. If suction pressure is too low, the bore does not fill. The next discharge stroke then starts with a void. That collapse is cavitation. It sounds like a knock, and it can pit the fluid end and pound the valves.',
+        },
+        {
+          type: 'p',
+          text: 'Blender boost is what keeps the suction manifold flooded. Long suction hose, a low tank, a collapsed hose, a leaking charge-pump seal, or a high sand rate all steal that boost. Air can also enter through a loose suction connection. At a higher crank speed the fill time is shorter, so the same weak suction that was quiet at low rate can knock once the stage is up.',
+        },
+        {
+          type: 'p',
+          text: 'The suction layout matters. Hose should feed the manifold without a sharp restriction, and the manifold should stay full. A suction pulsation dampener that is flat or wrongly charged lets the suction pulse grow. Two pumps fed by one charge pump can fall into step and starve each other. Confirm the charge and the dampener against the equipment procedure, not against a remembered number.',
+        },
+        {
+          type: 'p',
+          text: 'Confirm a suction problem before changing valves. Look at boost pressure, hose shape, and whether every pump on that manifold is knocking or only one. If every pump knocks together, the suction side is the first suspect. If one pump knocks and the others do not, look at that pump’s suction valve, plunger, or a restriction on its own suction.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-run',
+      heading: 'Prime, bring on line, and swap a pump',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Walk the suction hose, the manifold, and the discharge iron. Fix a leak or a mismatch before the pump turns.',
+            'Confirm power-end oil level and plunger-lube level. A dry plunger at the first stroke can tear the packing.',
+            'Prime each pump slowly until the fluid end is full and the discharge is free of air. Check that valves are not stuck.',
+            'Hold the pressure test at the procedure pressure, at or below the lowest-rated piece of iron, the tree, and the casing limit.',
+            'Bring pumps on line one at a time, or in the order the treater calls. After each pump takes load, check suction, oil pressure, and rate.',
+            'Stage the rate up. A jump from idle to design rate is how a marginal suction becomes a knock.',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Watch for a leak at a valve cover, a packing gland, or a discharge flange during the test. A weep is bled before it is tightened. A pump that will not hold test pressure with its discharge closed is telling you about its own valves or packing. Isolate that pump and retest the line. Do not raise the test pressure to force a weak valve to seal.',
+        },
+        {
+          type: 'p',
+          text: 'To swap a pump mid-stage, the treater and the pump operator agree the plan first. The replacement pump is primed and brought on. The weak pump is unloaded and isolated. Rate on the remaining pumps is checked against rod load and the fluid-end limit before anyone asks them to carry the lost rate.',
+        },
+        {
+          type: 'p',
+          text: 'Shutdown follows the procedure: rate down, pumps off, iron bled. Do not open a discharge valve to see if the line is dead. Use the bleeder the procedure names.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-load',
+      heading: 'Rod load and the governing pressure',
+      blocks: [
+        {
+          type: 'formula',
+          expression: 'Rod load = area × psi',
+          variables: [
+            { symbol: 'area', meaning: 'Plunger face area, π × (bore ÷ 2)², in square inches' },
+            { symbol: 'psi', meaning: 'Treating pressure' },
+            { symbol: 'Rod load', meaning: 'Force on the power end, in pounds' },
+          ],
+        },
+        { type: 'figure', figure: 'rod-load-pressure' },
+        {
+          type: 'p',
+          text: 'A 4.5 inch plunger has an area of 15.904 square inches. At 9,000 psi the rod load is 15.904 × 9,000 = 143,139 pounds. Compare that force with the power-end rating for the pump you are running. On the figure, the example rating is 238,000 lbf. The 4.5 inch line meets that rating at about 14,964 psi. The 5.0 inch line meets it at about 12,121 psi. The 4.0 inch line does not meet it inside the 16,000 psi scale.',
+        },
+        {
+          type: 'p',
+          text: 'Maximum pressure from rod load is the rod-load rating divided by plunger area. Then take the lower of that pressure and the fluid-end rating. A larger plunger makes more rate at the same crank speed and reaches the rod-load limit sooner.',
+        },
+        { type: 'figure', figure: 'rate-vs-speed' },
+        {
+          type: 'p',
+          text: 'The marked point on the rate chart is the worked example: five plungers, 4.5 inch bore, 8 inch stroke, 180 rpm, efficiency 0.95, about 11.2 barrels per minute. Rate also depends on volumetric efficiency. Worn valves or packing let fluid slip back, so the pump can turn at the planned speed and still deliver less than the displacement math.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-failures',
+      heading: 'Valves, seats, packing, and plungers',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A suction valve that does not seal lets fluid fall back on the discharge stroke. A discharge valve that does not seal lets high-pressure fluid return on the suction stroke. Either one cuts rate and can show a regular dip on that pump’s pressure. A washed valve also makes the pump run rough.',
+        },
+        { type: 'figure', figure: 'pressure-traces' },
+        { type: 'figure', figure: 'failure-map' },
+        {
+          type: 'p',
+          text: 'Seat wash has more than one look. A wash on the seat taper often starts with a dirty deck. A wash between valve and seat follows a failed insert that was left running. Small washes around the seat can mean the valve is not lifting enough. Pounding and heavy metal wear go with too much lift or a bore that is not filling. Dents like bearing marks can come from air trapped as the valve closes. A seat that jumps out of the deck points to a deck that was not cleaned.',
+        },
+        {
+          type: 'p',
+          text: 'Packing heat has a clock. Hot immediately at startup, with a scorched look, points to a cylinder that was not filled or a pump that was not primed. Hot only after the pump reaches pressure points to short plunger lube, a discharge valve stuck open or washed so pressure never leaves the packing, or misalignment at the pony-rod joint. Hot after an hour or two can be a corrosive fluid, a lube reservoir that ran dry, a tank changeover that let the pump run short, or abrasives scoring the plunger.',
+        },
+        {
+          type: 'p',
+          text: 'A plunger that is scored, tapered, or out of round wears the packing brass on one side and lets packing extrude. A loose gland lets the packing move. Confirm with the leak, the plunger surface, and the gland after shutdown. Replace packing, and the plunger if the surface is cut. A cracked fluid end is a shutdown, not a rate adjustment.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-service',
+      heading: 'What valve, seat, packing, and plunger service involves',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Service starts only on a pump that is isolated, bled, and locked out, with zero pressure verified under the site procedure. The steps below are what the job involves and what to inspect. The current OEM manual sets the tools, the order, and the torque. Torque to that manual.',
+        },
+        {
+          type: 'p',
+          text: 'Valve and seat work: remove the covers, clear the plunger from the valve stop, and take out stops, springs, valves, and seats. Inspect the taper and the deck, and clean the tapered bore before a new seat goes in. Install the seat seal dry. Do not mix one maker’s valve with another maker’s seat. The suction stop goes back square to the plunger. Covers get new seals.',
+        },
+        {
+          type: 'p',
+          text: 'An older guide described seating a new seat by striking a bar on the valve, and freeing covers with a hammer wrench. On a current job, hammering is allowed only on a verified zero-pressure pump, and only as the current OEM manual and the site procedure allow. Never strike a cover or a nut while any pressure remains.',
+        },
+        {
+          type: 'p',
+          text: 'Packing and plunger work: back off the packing nuts, pull the plunger, and keep dirt out of the power end. Inspect the plunger for score, taper, and corrosion. Do not reuse packing brass that is egg-shaped or scored. Confirm the lube port is open and clean the packing bore. Install new rings in the order the packing drawing shows, with light oil only. Reinstall the plunger straight, torque to the OEM manual, and refit the covers.',
+        },
+        {
+          type: 'p',
+          text: 'After reassembly, prime the pump and bring it up under the procedure. A later packing check still follows the OEM manual, and it is not a reason to stand at a live gland.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-table',
+      heading: 'Symptom, cause, confirm, action',
+      blocks: [
+        { type: 'figure', figure: 'rate-falling-tree' },
+        {
+          type: 'table',
+          table: {
+            caption: 'Confirm the symptom before the pump comes apart',
+            headers: ['Symptom', 'Likely cause', 'How to confirm', 'Action'],
+            rows: [
+              ['Every pump knocks as rate rises', 'Suction boost short for the crank speed', 'Boost, hose shape, tank level', 'Restore suction or drop rate'],
+              ['One pump knocks, sisters are quiet', 'That pump is not filling', 'Compare suction at that pump only', 'Unload it and inspect its suction side after bleed'],
+              ['Rate low, crank speed on plan', 'Valve or packing slip', 'Compare rate with a sister pump', 'Isolate, bleed, inspect valves and packing'],
+              ['Regular pressure dip on one pump', 'Washed valve or seat', 'Hot cover after isolation, then the seat', 'Replace the valve, the seat, or both'],
+              ['Packing hot at the first strokes', 'Dry bore or incomplete prime', 'Prime history and scorched packing', 'Stop, prime fully, replace damaged packing'],
+              ['Packing hot only at pressure', 'Short lube, stuck discharge valve, or misalignment', 'Lube flow, then valve and pony-rod joint after bleed', 'Correct the cause before new packing goes in'],
+              ['Slurry spray at the gland', 'Loose packing or a scored plunger', 'Leak location after shutdown', 'Take the pump off line and bleed before adjustment'],
+              ['Low discharge and rough running', 'Worn valves, air in the fluid, or weak charge', 'Suction pressure and valve condition', 'Fix suction or change the failed valve'],
+              ['Power-end oil pressure low', 'Low oil, clogged filter, leak, or hot thin oil', 'Level, filter, and a second gauge if fitted', 'Bring the pump off line if pressure will not recover'],
+              ['Weep at a cover', 'Loose cover, cut seal, or cracked block', 'Only after isolation and bleed', 'Do not tighten a live cover'],
+              ['Fluid end moving on the stay rods', 'Loose stay-rod nuts', 'Visual check after lockout', 'Remove the pump from service and follow the OEM check'],
+              ['Knock after a tank changeover', 'Pump ran short of fluid', 'Tank and boost record', 'Restore feed before raising speed again'],
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-efficiency',
+      heading: 'Efficiency, the pump sheet, and routine checks',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Volumetric efficiency is the share of the swept volume that actually leaves the pump. If the calculator displacement at the measured crank speed predicts 11.2 barrels per minute and the pump is delivering 10.4, delivered efficiency is 10.4 ÷ 11.2 = 0.93, against a planned 0.95. Find the slip before you raise speed to hide it.',
+        },
+        {
+          type: 'formula',
+          expression: 'Delivered efficiency = actual BPM ÷ calculated BPM',
+          variables: [
+            { symbol: 'actual BPM', meaning: 'Rate that pump is delivering' },
+            { symbol: 'calculated BPM', meaning: 'Crank rpm × barrels per revolution × planned efficiency, or the swept rate before slip' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Before the stage, write plunger size, fluid-end rating, rod-load rating, and the governing pressure on the pump sheet. During the stage, log crank speed, rate, pressure, boost, oil pressure, and any knock, leak, or hot cover. After the stage, write which pump fell off and what was found. The next crew uses that note to decide which pump to inspect first.',
+        },
+        {
+          type: 'p',
+          text: 'Gear choice belongs with rate and pressure. If the engine is near the top of the gear and pressure is still climbing, the next move is a lower gear or a lower rate, called with the treater. Raising engine speed past the rated range is not a substitute for the gear the transmission actually has.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Typical interval set from an older manufacturer’s guide. The pump’s current manual controls.',
+            headers: ['Interval', 'Typical checks'],
+            rows: [
+              ['Daily', 'Power-end oil level, plunger-lube level, oil leaks, fluid leaks, suction-piping leaks'],
+              ['Weekly', 'Daily items, plus valves, inserts, seats, springs, cover seals, and dampener charge'],
+              ['About 100 hours', 'Daily and weekly items, fluid-end and pump mounting bolts, power-end oil filters, spare expendables'],
+              ['About 250 hours', 'Prior items, power-end oil and suction strainer, plunger and packing inspection, breathers'],
+              ['Yearly or as required', 'Worn plungers and packing brass, covers, stops, glands, flanges, seals, gauges, lube pump'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Use the current manual for the pump on location. The table is a teaching set, not a work order.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-walk',
+      heading: 'Walk-through: one pump falls off during the sand stages',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The stage is at design rate. One quintuplex starts knocking, and its share of the rate falls. Boost on the manifold is steady, and the other pumps are quiet. That pattern points at the knocking pump, not at the blender.',
+        },
+        {
+          type: 'p',
+          text: 'The operator unloads that pump. If the knock was load-related and the suction cover is hot after isolation, the valve or seat is the suspect. The pump is bled before the valve and seat are inspected. While it is down, the treater decides whether the remaining pumps can hold design rate inside their limits. If they cannot, stage rate comes down. The down pump returns only after it is primed and checked at low rate.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-experienced-oil',
+      heading: 'Power-end oil and what a change means',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The power end depends on oil pressure and oil temperature. The acceptable window is the one marked for that pump. A falling oil pressure with a rising temperature is a lubrication problem. Running through it damages bearings and the crank.',
+        },
+        {
+          type: 'p',
+          text: 'High vacuum at the lube-pump suction can mean cold oil, a clogged strainer, or a kinked hose. Low oil pressure with a normal vacuum can mean a leak, a worn lube pump, low level, or a clogged filter. Confirm the gauge when it is safe, and check oil level only after the pump is stopped.',
+        },
+        {
+          type: 'p',
+          text: 'Metal in the power-end strainer after a long run can mean bearing or gear wear. The fix is the lubrication system or the power end, not a higher gear.',
+        },
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'hpp-e-rod',
+      title: 'Rod load on a 4.5 inch plunger',
+      scenario: 'A 4.5 inch plunger is at 9,000 psi. Find plunger area and rod load.',
+      formula: 'Area = π × (bore ÷ 2)². Rod load = area × psi.',
+      steps: [
+        { label: 'Area', detail: 'π × 2.25² = 15.904 in².' },
+        { label: 'Rod load', detail: '15.904 × 9,000 = 143,139 lbf.' },
+      ],
+      answer: '15.904 in² and 143,139 lbf rod load',
+    },
+    {
+      id: 'hpp-e-limit',
+      title: 'Governing pressure from rod load',
+      scenario: 'A power end is rated at 238,000 lbf. The plunger is 4.5 inches. The fluid end is rated at 12,100 psi. Which pressure governs?',
+      formula: 'Rod-load pressure = max rod load ÷ area. Governing pressure = the lower of that value and the fluid-end rating.',
+      steps: [
+        { label: 'Rod-load pressure', detail: '238,000 ÷ 15.904 = 14,964 psi.' },
+        { label: 'Compare', detail: '12,100 is lower than 14,964, so the fluid end governs.' },
+      ],
+      answer: '12,100 psi, the fluid-end rating',
+    },
+    {
+      id: 'hpp-e-rate',
+      title: 'Rate at a stated crank speed',
+      scenario: 'A five-plunger pump has a 4.5 inch bore and an 8 inch stroke. Crank speed is 180 rpm. Volumetric efficiency is 0.95. Find the rate.',
+      formula: 'BPM = crank rpm × barrels per revolution × efficiency. Barrels per revolution = plungers × π × bore² × stroke ÷ 38,808.',
+      steps: [
+        { label: 'Displacement', detail: '5 × π × 4.5² × 8 ÷ 38,808 = 0.0656 bbl/rev.' },
+        { label: 'Rate', detail: '180 × 0.0656 × 0.95 = 11.21 BPM.' },
+      ],
+      answer: 'About 11.2 BPM',
+    },
+    {
+      id: 'hpp-e-eff',
+      title: 'Efficiency from actual and calculated rate',
+      scenario: 'The same pump at 180 rpm is calculated at 11.21 BPM with efficiency 0.95. The delivered rate is 10.4 BPM. Find the delivered efficiency against the swept rate.',
+      formula: 'Swept BPM = crank rpm × barrels per revolution. Delivered efficiency = actual BPM ÷ swept BPM.',
+      steps: [
+        { label: 'Swept rate', detail: '180 × 0.0656 = 11.80 BPM before slip.' },
+        { label: 'Delivered efficiency', detail: '10.4 ÷ 11.80 = 0.88.' },
+      ],
+      answer: 'About 0.88, below the planned 0.95',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Every pump on the manifold knocks as rate rises.',
+      cause: 'Suction boost is short for the crank speed.',
+      action: 'Check blender boost, hose, and tank level. Drop rate if suction cannot be restored.',
+    },
+    {
+      see: 'One pump loses rate and its valve cover runs hot.',
+      cause: 'A suction or discharge valve or seat is washed.',
+      action: 'Isolate and bleed that pump. Inspect the valve and seat before it goes back on line.',
+    },
+    {
+      see: 'Delivered rate is low while crank speed is on plan.',
+      cause: 'Volumetric efficiency has fallen. Valves or packing are slipping.',
+      action: 'Compare pumps. Take the weak pump off line and inspect valves and packing after it is bled.',
+    },
+  ],
+  selfCheck: [
+    {
+      question: 'Why can a pump that was quiet at low rate start knocking later in the stage?',
+      answer: 'Higher crank speed shortens the time the fluid end has to fill. A suction that was barely adequate can cavitate once speed rises.',
+    },
+    {
+      question: 'What rod load does the worked example calculate?',
+      answer: '143,139 pounds. Area is 15.904 square inches, times 9,000 psi.',
+    },
+    {
+      question: 'In the governing-pressure example, which limit wins?',
+      answer: 'The fluid end, at 12,100 psi. Use whichever ceiling is lower.',
+    },
+    {
+      question: 'Packing is hot on the first strokes, before the pump reaches pressure. What does that suggest?',
+      answer: 'The cylinder may have been dry or the pump may not have been primed. Stop and correct the prime before more packing is burned.',
+    },
+    {
+      question: 'Crank speed is on plan and rate is low. What does that suggest?',
+      answer: 'Volumetric efficiency has fallen. Fluid is slipping past valves or packing.',
+    },
+    {
+      question: 'When may a valve cover be opened?',
+      answer: 'Only when isolation, bleed, and lockout are done and the procedure confirms the pressure is gone.',
+    },
+  ],
+  calculatorLinks: PUMP_LINKS,
+  keywords: 'hp pumps experienced rod load suction cavitation valve packing efficiency crank speed pump sheet',
+};
+
+export const HP_PUMPS_SEASONED: FieldBulletin = {
+  id: 'hp-pumps-seasoned',
+  section: 'hp-pumps',
+  level: 'seasoned',
+  topic: 'hp-pumps',
+  sectionLabel: 'HP Pumps',
+  title: 'Pump Horsepower, Gears, and Plunger Tradeoffs',
+  subtitle: 'Limits, fleet decisions, failure analysis, and coaching the crew',
+  readMinutes: 16,
+  accent: '#065f46',
+  accentSoft: '#d1fae5',
+  presentation: 'manual',
+  outcomes: [
+    'Separate a horsepower limit from a rod-load or fluid-end limit.',
+    'Choose a gear from calculated crank speed and leave room to trim rate.',
+    'Read a failed part back to the decision that caused it, and coach the next crew.',
+  ],
+  tldr: [
+    'At fixed hydraulic horsepower, rate and pressure trade against each other. The pump still cannot pass its rod-load or fluid-end ceiling.',
+    'A larger plunger raises rate and rod load together. Gear choice has to leave trim for a pressure change.',
+    'Fluid-end life is a fatigue and wash problem. Hours, cycles, sand, and running near the limit all count.',
+  ],
+  concepts: [
+    'Hydraulic horsepower and engine horsepower are different limits.',
+    'Transmission gear and pinion ratio set crank speed from engine speed.',
+    'Engine torque falls away past the lug point, so a lugged engine loses rate.',
+    'Quintuplex discharge ripple is smaller than triplex ripple for the same ideal valve timing.',
+    'The fleet decision is which limit will be reached first on this well.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'A limit is not a target',
+      body: 'Rod load, fluid-end pressure, and iron rating are ceilings. The kickout and the procedure stay at or below the lowest ceiling. Do not send anyone to pressured iron to confirm a limit.',
+    },
+    {
+      tone: 'amber',
+      title: 'Do not coach a crew into a packed well',
+      body: 'A pressure climb with falling rate is a screen-out until proven otherwise. Adding rate or horsepower into a packed fracture is the wrong correction.',
+    },
+  ],
+  sections: [
+    {
+      id: 'hp-pumps-seasoned-limits',
+      heading: 'Which limit is actually governing',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Three limits sit on every pump: hydraulic horsepower, rod load, and fluid-end pressure. Horsepower ties rate and pressure together. Rod load ties pressure to plunger area. The fluid-end rating is a hard ceiling even when rod load still has margin.',
+        },
+        { type: 'figure', figure: 'hhp-rate-limit' },
+        {
+          type: 'p',
+          text: 'The chart curves are example horsepower values, not fleet ratings. The shaded band above the lowest curve is rate that horsepower cannot reach. The shaded band past 12,100 psi is pressure the named fluid end cannot take. The rod-load ceiling for the 4.5 inch plunger is about 14,964 psi, so the fluid end governs.',
+        },
+        {
+          type: 'p',
+          text: 'The marked point is 8.16 barrels per minute at 9,000 psi, which is 1,800 hydraulic horsepower and inside the fluid-end ceiling. If the well needs more pressure than that ceiling, the pump cannot give it, no matter how much horsepower is parked on location. If the well needs more rate than horsepower can support at the current pressure, the fleet is horsepower-limited. Those are different calls.',
+        },
+        {
+          type: 'formula',
+          expression: 'HHP = BPM × psi ÷ 40.8',
+          variables: [
+            { symbol: 'BPM', meaning: 'Rate in barrels per minute' },
+            { symbol: 'psi', meaning: 'Treating pressure' },
+            { symbol: '40.8', meaning: 'Converts barrels per minute and psi into hydraulic horsepower' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-gear',
+      heading: 'Engine, transmission, and gear choice',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Crank speed comes from engine speed, transmission gear, and the pump’s pinion ratio. A lower gear turns the crank slower and can hold more pressure before the engine lugs. A higher gear gives more rate and less pressure margin.',
+        },
+        { type: 'figure', figure: 'gear-choice' },
+        {
+          type: 'formula',
+          expression: 'Crank rpm = engine rpm ÷ (gear ratio × pinion ratio)',
+          variables: [
+            { symbol: 'engine rpm', meaning: 'Engine speed at the transmission input' },
+            { symbol: 'gear ratio', meaning: 'Ratio for the selected gear, from the Rate-Pressure calculator' },
+            { symbol: 'pinion ratio', meaning: 'Pump reduction from the same calculator entry, 6.353 in this example' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Worked gear example, using the eight-speed ratio set in the calculator and the quintuplex entry with pinion ratio 6.353. At 1,400 rpm lockup in gear 6, ratio 1.36, crank speed is 1,400 ÷ (1.36 × 6.353) = 162.0 rpm. With five plungers, a 4.5 inch bore, an 8 inch stroke, and efficiency 0.95, rate is about 10.09 barrels per minute. Gear 1 at the same engine speed is about 4.11 barrels per minute. Gear 8 is about 13.73. The bars are calculated at that single lockup speed. They are not a stage plan.',
+        },
+        {
+          type: 'p',
+          text: 'Start the stage in a gear that still has a gear above and a gear below. If the well pressures up, the operator can drop a gear instead of lugging the engine. If the well breaks down and pressure falls, there is still a gear left for rate. A pump that starts on the top gear has no trim when the treating pressure changes.',
+        },
+        {
+          type: 'p',
+          text: 'A lugged engine is no longer making its rated horsepower, and pump rate falls with crank speed. Drop a gear or drop rate. On the calculator’s 2,500 horsepower curve, brake horsepower at 1,400 rpm is about 1,953. After the 15 percent driveline loss, available hydraulic horsepower is about 1,660.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-plunger',
+      heading: 'Plunger size is a rate and load trade',
+      blocks: [
+        { type: 'figure', figure: 'rod-load-pressure' },
+        {
+          type: 'p',
+          text: 'Moving from a 4.5 inch plunger to a 5.0 inch plunger raises area from 15.904 to 19.635 square inches. At the same pressure, rod load rises in that same ratio. The larger plunger also raises barrels per revolution, so the pump makes more rate at the same crank speed.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Governing pressure on the example 238,000 lbf power end and 12,100 psi fluid end',
+            headers: ['Plunger', 'Area, in²', 'Rod-load pressure', 'Governing pressure', 'What governs'],
+            rows: [
+              ['4.0 in', '12.566', '18,939 psi', '12,100 psi', 'Fluid end'],
+              ['4.5 in', '15.904', '14,964 psi', '12,100 psi', 'Fluid end'],
+              ['5.0 in', '19.635', '12,121 psi', '12,100 psi', 'Fluid end, rod load close'],
+              ['5.5 in', '23.758', '10,018 psi', '10,018 psi', 'Rod load'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Use the larger plunger when the well needs rate and the pressure will stay inside the rod-load limit of that plunger. Stay with the smaller plunger when the treating pressure would put the larger plunger over the power-end rating. On this example, a 5.5 inch plunger moves the governing limit off the fluid end and onto rod load, at about 10,018 psi. Check both plungers in the Rod Load checker before the fluid end is changed.',
+        },
+        { type: 'figure', figure: 'flow-ripple' },
+        {
+          type: 'p',
+          text: 'A triplex and a quintuplex do not deliver the same discharge ripple. With ideal valves and the rod ratio stated on the figure, triplex flow swings from about 79.1 percent to 108.0 percent of its average. Quintuplex flow stays between about 93.9 percent and 102.1 percent. Five plungers keep the combined flow closer to the average.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-vibration',
+      heading: 'Ripple, dampeners, and iron vibration',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Discharge pulsation comes from the changing plunger speed through the crank turn. A quintuplex varies less than a triplex, so the iron sees a smaller flow swing. That can matter when the treating iron or the well tubulars are already near a stress limit. It does not raise a pressure rating.',
+        },
+        {
+          type: 'p',
+          text: 'Suction pulsation is the other source of shake. A suction dampener is there to reduce that pulse. A dampener that is flat, or a charge that cannot keep the manifold full, lets the pulse and the knock grow. If the iron is shaking, drop rate, check suction and restraints, and follow the site procedure.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-life',
+      heading: 'Fluid-end life, cycles, and reading the part',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A fluid end sees a pressure cycle on every stroke. Fatigue cracks start at bore intersections and grow with cycles, not only with the highest pressure of the day. A pad that pumps many hours puts more cycles on the block than a short job at the same pressure.',
+        },
+        {
+          type: 'formula',
+          expression: 'Cycles ≈ crank rpm × minutes',
+          variables: [
+            { symbol: 'crank rpm', meaning: 'Crank revolutions per minute' },
+            { symbol: 'minutes', meaning: 'Pumping time at that speed' },
+            { symbol: 'Cycles', meaning: 'One pressure cycle per plunger for each crank revolution' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Example: 180 crank rpm for 90 minutes is 180 × 90 = 16,200 cycles on each plunger bore. That count is not a fatigue life. The OEM sets inspection and retirement. The count tells you why a long stage at speed is harder on the block than a short stage at the same pressure.',
+        },
+        { type: 'figure', figure: 'failure-map' },
+        {
+          type: 'p',
+          text: 'Read the failure from the part. Packing burned at the first strokes says the bore ran dry. Packing that failed only after pressure came up says lube, a discharge valve that stayed open, or a plunger out of line. A wash on the seat taper says the seat did not land clean. A wash that ate the valve leg says the insert failed and the pump kept running. Dents on the seat say air was trapped at closure. A dull gray plunger says chemical attack. Streaks and score say abrasives or a packing failure. A crack at a bore intersection says fatigue or a pressure past the rating.',
+        },
+        {
+          type: 'p',
+          text: 'Wash is the other life limit. Sand, a leaking valve, or packing that has scored the plunger cuts metal where velocity is high. A washed seat then leaks, efficiency falls, and the crew raises speed to hold rate. That speed increase adds cycles and can add cavitation if suction was already tight.',
+        },
+        {
+          type: 'p',
+          text: 'Record pressure, rate, sand, hours, crank speed, and which valve failed. A fluid end taken past its working pressure, or one that shows a crack, comes out of service until the cause is named.',
+        },
+        {
+          type: 'p',
+          text: 'Stay rods that are loose let the fluid end breathe against the power end. That motion loads the remaining rods and can crack a rod or start a fatigue failure. Cover nuts and fluid-end mounting nuts that are not at the OEM torque do the same kind of damage. Check them on a locked-out pump, to the current manual.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-fleet',
+      heading: 'Fleet decisions on a multi-well pad',
+      blocks: [
+        {
+          type: 'p',
+          text: 'On a zipper pad, pumps may stay on one well while the other well is worked. On a simul-frac pad, the fleet is split and both wells are live. Write which pumps belong to which well before the stage. A rate change on one well must not silently overload the pumps left on that well.',
+        },
+        {
+          type: 'p',
+          text: 'Spare pumps are part of the rate plan. If the design rate needs every pump at a high crank speed, there is no spare when one pump washes a valve. A plan that holds design rate with one pump down is a different plan from a plan that needs every pump.',
+        },
+        {
+          type: 'p',
+          text: 'Worked spare-pump problem: the well needs 72 barrels per minute. Each pump is planned at 8.0 barrels per minute, so nine pumps on line make the design. If one pump drops and the other eight stay at 8.0, the fleet makes 64 barrels per minute. Holding 72 with one pump down needs a tenth pump in the plan, or a lower design rate. Do not ask the remaining pumps to make up the lost 8 barrels if that puts them past suction, rod load, or the fluid-end ceiling.',
+        },
+        {
+          type: 'p',
+          text: 'A mixed fleet is more than one pump rating or more than one plunger size on the same missile. The governing pressure for that well is the lowest ceiling among the pumps that are on line. A larger plunger on one pump does not raise the fluid-end rating of the pump beside it. Write each pump’s plunger, rating, and governing pressure before the stage.',
+        },
+        {
+          type: 'p',
+          text: 'Simul-frac allocation starts from hydraulic horsepower and from the ceiling of each group. If one well needs 40 barrels per minute at 8,400 psi, that well needs 40 × 8,400 ÷ 40.8 = 8,235 hydraulic horsepower, and the pumps on that well must also stay inside their own pressure ceilings. Splitting pumps by count alone can leave one well short of horsepower and the other well short of a spare.',
+        },
+        {
+          type: 'p',
+          text: 'Count delivered rate, not the number of engines running. A pump that is turning but slipping fluid is not delivering its share.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-coach',
+      heading: 'Coaching questions before the stage',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Which limit governs this pump: horsepower, rod load, or the fluid end?',
+            'If suction falls, which pump do you drop first, and what reading makes you stop rather than add speed?',
+            'What rate can this well hold if one pump washes a valve?',
+            'On a split fleet, which pumps belong to which well, and what is the lowest ceiling in each group?',
+            'If packing is hot only after pressure comes up, what three causes do you check after the pump is bled?',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'A crew that can answer those questions is ready to run the pumps. A crew that only knows the design rate is not. Have the operator name the governing limit before the stage, not after a spike.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-case',
+      heading: 'Failure walk-through: rate held, then the fluid end cracked',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A quintuplex held design rate for most of the stage. Late, one discharge valve washed, efficiency fell, and the operator raised crank speed to hold rate. Suction boost was already modest. The pump began to knock. The stage finished. After shutdown, a weep showed at a fluid-end bore.',
+        },
+        {
+          type: 'p',
+          text: 'The washed valve explains the lost efficiency. The speed increase explains the knock, because fill time got shorter while boost did not rise. The crack is a separate finding: the block had already taken the cycles, and the late high-speed running added more. Replacing only the valve and sending the same fluid end back out ignores the crack.',
+        },
+        {
+          type: 'p',
+          text: 'The coaching point is the order of decisions. When efficiency falls, take the pump off and inspect the valve. Do not buy the rate back with crank speed until suction margin is confirmed. After the job, the cracked block comes out of service. The valve failure and the crack are both written up.',
+        },
+        {
+          type: 'p',
+          text: 'Pressure-signature reading is a comparison, not a diagnosis by itself. A normal trace holds a band. A suction loss wanders and falls. A washed valve repeats a dip with the crank. Confirm with rate, temperature, and which pumps share the symptom. Then open the pump only after it is isolated, bled, and locked out.',
+        },
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'hpp-s-trade',
+      title: 'Horsepower at 9,000 psi, and the fluid-end ceiling at 6.0 BPM',
+      scenario: 'A pump can deliver 1,800 HHP. The fluid end is rated at 12,100 psi. Find the rate at 9,000 psi, and decide whether 6.0 BPM is allowed.',
+      formula: 'BPM = HHP × 40.8 ÷ psi. psi = HHP × 40.8 ÷ BPM.',
+      steps: [
+        { label: 'Rate at 9,000 psi', detail: '1,800 × 40.8 ÷ 9,000 = 8.16 BPM. That point is inside the 12,100 psi ceiling.' },
+        { label: 'Pressure at 6.0 BPM', detail: '1,800 × 40.8 ÷ 6.0 = 12,240 psi. Horsepower would allow it. The fluid end does not.' },
+        { label: 'Rate at the ceiling', detail: '1,800 × 40.8 ÷ 12,100 = 6.07 BPM. That is the most this horsepower can support at 12,100 psi.' },
+      ],
+      answer: '8.16 BPM at 9,000 psi. At 6.0 BPM, 12,240 psi is above the 12,100 psi ceiling, so 12,100 psi governs and 1,800 HHP supports about 6.07 BPM there.',
+    },
+    {
+      id: 'hpp-s-plunger',
+      title: 'Rod load after a plunger change',
+      scenario: 'Treating pressure is 8,800 psi. Compare rod load on a 4.5 inch plunger and a 5.0 inch plunger.',
+      formula: 'Rod load = π × (bore ÷ 2)² × psi',
+      steps: [
+        { label: '4.5 inch', detail: '15.904 × 8,800 = 139,958 lbf.' },
+        { label: '5.0 inch', detail: '19.635 × 8,800 = 172,788 lbf.' },
+      ],
+      answer: 'About 139,958 lbf on 4.5 inches; about 172,788 lbf on 5.0 inches',
+    },
+    {
+      id: 'hpp-s-fleet',
+      title: 'Horsepower the fleet must deliver',
+      scenario: 'The well needs 72 BPM at 8,400 psi. Find the hydraulic horsepower.',
+      formula: 'HHP = BPM × psi ÷ 40.8',
+      steps: [
+        { label: 'Multiply', detail: '72 × 8,400 = 604,800.' },
+        { label: 'Divide', detail: '604,800 ÷ 40.8 = 14,823.5.' },
+      ],
+      answer: 'About 14,824 HHP',
+    },
+    {
+      id: 'hpp-s-gear',
+      title: 'Rate in gear 6 at lockup',
+      scenario: 'Engine speed is 1,400 rpm. Gear ratio is 1.36. Pinion ratio is 6.353. The pump has five 4.5 inch plungers and an 8 inch stroke. Efficiency is 0.95. Find crank speed and rate.',
+      formula: 'Divide engine speed by the product of gear ratio and pinion ratio. Then multiply crank speed by displacement and efficiency.',
+      steps: [
+        { label: 'Crank speed', detail: '1,400 ÷ (1.36 × 6.353) = 162.0 rpm.' },
+        { label: 'Rate', detail: '162.0 × 0.06557 × 0.95 = 10.09 BPM.' },
+      ],
+      answer: 'About 162 rpm and about 10.1 BPM',
+    },
+    {
+      id: 'hpp-s-spare',
+      title: 'Spare pump for a 72 BPM design',
+      scenario: 'Design rate is 72 BPM. Each pump is planned at 8.0 BPM. Find how many pumps must be on line, and what the fleet makes if one of those pumps drops.',
+      formula: 'Pumps on line = design BPM ÷ BPM per pump. Remaining rate = pumps left × BPM per pump.',
+      steps: [
+        { label: 'Pumps for the design', detail: '72 ÷ 8.0 = 9 pumps on line.' },
+        { label: 'One pump down', detail: '8 × 8.0 = 64 BPM.' },
+      ],
+      answer: 'Nine pumps make 72 BPM. With one down, eight pumps make 64 BPM, so a spare or a lower design rate is required to hold 72.',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Pressure rises and the engine lugs. Rate falls.',
+      cause: 'The gear is too high for the pressure, or the well is taking less rate than the plan.',
+      action: 'Drop a gear or drop rate. Do not hold a lugged engine on the well.',
+    },
+    {
+      see: 'The planned pressure is above the fluid-end rating, and rod load still has margin.',
+      cause: 'The fluid end, not the power end, is the ceiling.',
+      action: 'Hold pressure at or below the fluid-end rating. A larger horsepower number does not raise that rating.',
+    },
+    {
+      see: 'One pump washed a valve, and the remaining pumps are already near their crank-speed limit.',
+      cause: 'The rate plan had no spare pump.',
+      action: 'Drop stage rate to what the remaining pumps can make inside suction and rod-load limits.',
+    },
+  ],
+  selfCheck: [
+    {
+      question: 'A pump can make 1,800 HHP. What rate does that support at 9,000 psi?',
+      answer: '8.16 BPM. Rate equals 1,800 times 40.8, divided by 9,000.',
+    },
+    {
+      question: 'Why can 1,800 HHP at 6.0 BPM not be run on a 12,100 psi fluid end?',
+      answer: 'That horsepower at 6.0 BPM is 12,240 psi. Horsepower would allow it, but the fluid end does not. At 12,100 psi the same horsepower supports about 6.07 BPM.',
+    },
+    {
+      question: 'Why does a larger plunger raise rod load at the same pressure?',
+      answer: 'Rod load is area times pressure. A larger bore has more area, so the same pressure is a larger force.',
+    },
+    {
+      question: 'The fluid-end rating is below the rod-load pressure. Which one governs?',
+      answer: 'The fluid-end rating. Horsepower and rod-load margin do not raise it.',
+    },
+    {
+      question: 'Why start a stage with a gear left above and below?',
+      answer: 'Treating pressure changes. A spare gear lets the operator trim without lugging the engine or running out of rate.',
+    },
+    {
+      question: 'What should be written before a simul-frac stage?',
+      answer: 'Which pumps belong to which well, the lowest ceiling in each group, and what rate those pumps can hold if one pump drops out.',
+    },
+  ],
+  calculatorLinks: PUMP_LINKS,
+  keywords: 'hp pumps seasoned horsepower gear plunger rod load fluid end fatigue ripple fleet spare',
+};

@@ -441,10 +441,10 @@ describe('Field Bulletins', () => {
     fireEvent.click(within(section('math')).getByRole('button', { name: /Read Math Bulletin/i }));
     await waitFor(() => {
       expect(section('bulletins').classList.contains('active')).toBe(true);
-      expect(within(section('bulletins')).getByRole('button', { name: /Back/ })).toBeTruthy();
+      expect(within(section('bulletins')).getByRole('button', { name: '← Back' })).toBeTruthy();
       expect(within(section('bulletins')).getByText(/Frac Field Math/)).toBeTruthy();
     });
-    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /Back/ }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: '← Back' }));
     expect(section('math').classList.contains('active')).toBe(true);
   });
 
@@ -457,7 +457,7 @@ describe('Field Bulletins', () => {
     fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'Chem' }));
     expect(within(section('bulletins')).getByText(/Chemical Dosing/)).toBeTruthy();
     expect(within(section('bulletins')).queryByText(/Proppant Ops/)).toBeNull();
-    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'All' }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: /^All$/ }));
     fireEvent.change(within(section('bulletins')).getByLabelText('Search field bulletins'), {
       target: { value: 'rod load' },
     });
@@ -465,6 +465,43 @@ describe('Field Bulletins', () => {
       expect(within(section('bulletins')).getByText(/Rod Loads/)).toBeTruthy();
     });
     expect(within(section('bulletins')).queryByText(/Chemical Dosing/)).toBeNull();
+  });
+
+  it('filters bulletins by experience level and remembers the choice', async () => {
+    localStorage.removeItem('ampdFrac_bulletin_level_v1');
+    renderApp();
+    fireEvent.click(document.getElementById('field-bulletins-home-card') as HTMLElement);
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Field Calculations for New Hands/)).toBeTruthy();
+    });
+    fireEvent.click(
+      within(section('bulletins')).getByRole('button', { name: 'Green Hat, New hands · under 2 years' }),
+    );
+    expect(within(section('bulletins')).getByText(/Field Calculations for New Hands/)).toBeTruthy();
+    expect(within(section('bulletins')).queryByText(/Job-Design Calculations for Seasoned Hands/)).toBeNull();
+    expect(localStorage.getItem('ampdFrac_bulletin_level_v1')).toBe('green');
+    fireEvent.click(within(section('bulletins')).getByText(/Field Calculations for New Hands/));
+    await waitFor(() => {
+      expect(
+        within(section('bulletins')).getByRole('button', { name: /Field Calculations for Experienced Hands/ }),
+      ).toBeTruthy();
+    });
+    fireEvent.click(
+      within(section('bulletins')).getByRole('button', { name: /Field Calculations for Experienced Hands/ }),
+    );
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Field Calculations for Experienced Hands/)).toBeTruthy();
+    });
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: '← Back' }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'All levels' }));
+    fireEvent.click(within(section('bulletins')).getByRole('button', { name: 'Frac Diagnostics' }));
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText(/Fracture Mechanics and Pressure Diagnostics/)).toBeTruthy();
+    });
+    fireEvent.click(within(section('bulletins')).getByText(/Fracture Mechanics and Pressure Diagnostics/));
+    await waitFor(() => {
+      expect(within(section('bulletins')).getByText('Related bulletins')).toBeTruthy();
+    });
   });
 });
 
