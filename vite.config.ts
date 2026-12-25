@@ -22,7 +22,7 @@ export default defineConfig({
           'apple-touch-icon.png',
           'manifest.webmanifest',
         ],
-        // index.html / manifest link icons as `/icon-192.png?v=2`.
+        // index.html / manifest link icons with a cache-busting `v` parameter.
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

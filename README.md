@@ -67,6 +67,18 @@ public/                    # Manifest, PWA icons & logos
    - **Capacitor** (native store): wrap this Vite build for iOS/Android
    - **React Native** (later): reuse formula modules and design tokens
 
+## Home-screen icons
+
+The square artwork is saved in `public/app-icon-source.png`. To change it, replace
+the Apple touch icon, the 192px and 512px manifest icons, and the favicons with
+appropriately sized versions, then increment the icon and manifest `v` parameters
+in `index.html` and `public/manifest.webmanifest` before deploying.
+
+Devices control when installed icons refresh. Android browsers may update them
+after a delay; iOS home-screen icons may require removing and re-adding the app.
+The app's service worker updates cached assets, but cannot force the home screen
+to refresh an existing icon.
+
 ## Using the calculators
 
 - **Collapsible cards** — every tool starts collapsed (title, one-line subtitle, ♡). Tap the header to open it.
