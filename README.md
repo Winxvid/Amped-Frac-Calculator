@@ -86,7 +86,7 @@ to refresh an existing icon.
 
 - **Collapsible cards** — every tool starts collapsed (title, one-line subtitle, ♡). Tap the header to open it.
 - **Search & filters** — each section has a sticky search box and category pills. Search matches tool names, subtitles and field keywords/acronyms (`strap`, `HCl`, `GPT`, `PPA`, `BHP`, `auger`…). The Home page has a global search that jumps to (and opens) the matching calculator.
-- **Favorites & recents** — favorited tools, then the last 3 opened tools, float to the top of their section.
+- **Favorites** — favorited tools float to the top of their section. Opening or closing a tool does not change its position.
 - **Empty inputs** — fields start empty with grey `e.g.` hints and results show `—` until required inputs are valid. Negative / non-numeric entries show an inline message. A subtle **Load example** button fills a card with sample values and badges the output as sample data (sample values never touch the shared stage).
 - **Active Stage** — Clean Rate, Slurry Rate, Treating Pressure, PPA, Proppant SG/type, Stage Clean Volume, pump counts / HP / efficiency, GPT and tote type are shared across calculators and saved in `localStorage`. Fields fed by it show a **Linked** pill; tap it to unlink that one field for a what-if (tap **Unlinked** to re-link). **Clear / New Stage** (side menu, or the Active Stage bar under the header) wipes everything between stages or pads.
 

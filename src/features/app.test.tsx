@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App';
 import { ALL_TOOLS, searchTools } from './toolCatalog';
-import { SETTINGS_KEY, FAVORITES_KEY } from '../lib/constants';
+import { SETTINGS_KEY, FAVORITES_KEY, RECENT_TOOLS_KEY } from '../lib/constants';
 import { STAGE_STORAGE_KEY } from '../lib/stage';
 
 function renderApp(profileId: 'default' | 'amped' | 'liberty' | 'nextier' = 'default') {
@@ -99,6 +99,27 @@ describe('collapsible cards', () => {
     expect(head.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(head);
     expect(head.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('keeps cards in place when opening and closing them in every section', () => {
+    localStorage.setItem(
+      RECENT_TOOLS_KEY,
+      JSON.stringify(ALL_TOOLS.filter((tool) => tool.tab === 'chem').slice(-3).map((tool) => tool.id)),
+    );
+    renderApp();
+    for (const tab of TABS) {
+      const list = cards(section(tab));
+      const orders = list.map((card) => card.style.order);
+      expect(orders.every((order) => order === '0'), tab).toBe(true);
+
+      const head = list[list.length - 1].querySelector('.tool-card-head') as HTMLElement;
+      fireEvent.click(head);
+      expect(head.getAttribute('aria-expanded'), tab).toBe('true');
+      expect(list.map((card) => card.style.order), tab).toEqual(orders);
+      fireEvent.click(head);
+      expect(head.getAttribute('aria-expanded'), tab).toBe('false');
+      expect(list.map((card) => card.style.order), tab).toEqual(orders);
+    }
   });
 
   it('renders only catalogued tools', () => {
@@ -273,14 +294,10 @@ describe('favorites', () => {
         target.dataset.toolLabel as string,
       ),
     ).toBeTruthy();
-  });
-
-  it('floats the most recently opened tools below favorites', () => {
-    renderApp();
-    const list = cards(section('chem'));
-    fireEvent.click(list[3].querySelector('.tool-card-head') as HTMLElement);
-    expect(list[3].style.order).toBe('-1000');
-    expect(list[0].style.order).toBe('0');
+    fireEvent.click(target.querySelector('.tool-card-head') as HTMLElement);
+    expect(target.style.order).toBe('-2000');
+    fireEvent.click(target.querySelector('.tool-card-head') as HTMLElement);
+    expect(target.style.order).toBe('-2000');
   });
 });
 

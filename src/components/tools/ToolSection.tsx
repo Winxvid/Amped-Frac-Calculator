@@ -22,7 +22,7 @@ type ToolSectionProps = {
 
 /**
  * Page shell for a calculator section: header, sticky search + category pills,
- * and a flex column so favorite / recent cards can float to the top.
+ * and a flex column so favorite cards can float to the top.
  */
 export function ToolSection({
   tab,

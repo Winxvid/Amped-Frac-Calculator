@@ -29,8 +29,8 @@ type ToolCardProps = {
 /**
  * Collapsible calculator card. Collapsed (default): title, one-line subtitle
  * and the favorite heart. Tap the header to expand. Hidden when it does not
- * match the section's search / category filter; favorites and the most
- * recently used tools float to the top via flex `order`.
+ * match the section's search / category filter; favorites float to the top
+ * via flex `order`.
  */
 export function ToolCard({
   tool,
@@ -44,7 +44,7 @@ export function ToolCard({
   const { isFavorite, toggleFavorite, favorites } = useFavorites();
   const { tab: activeTab } = useNavigation();
   const { theme, resolvedMode } = useTheme();
-  const { isOpen, toggleTool, filterFor, recent } = useToolUi();
+  const { isOpen, toggleTool, filterFor } = useToolUi();
   const bodyId = useId();
 
   const fav = isFavorite(toolId);
@@ -98,8 +98,7 @@ export function ToolCard({
   if (!visible) return null;
 
   const favIdx = favorites.findIndex((f) => f.id === toolId);
-  const recentIdx = recent.indexOf(toolId);
-  const order = fav ? -2000 + favIdx : recentIdx >= 0 ? -1000 + recentIdx : 0;
+  const order = fav ? -2000 + favIdx : 0;
 
   const smokeKey = inView
     ? `${sectionActive}-${tab}-${title}-${theme.profileId}-${theme.green}-${resolvedMode}`
