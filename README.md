@@ -28,6 +28,9 @@ npm run preview
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and `vite build` on pushes to `main` and on pull requests.
 
+Workbox currently uses a scoped npm override for `glob` to avoid vulnerable
+versions. Remove the override when Workbox supports a patched version directly.
+
 ## Project layout
 
 ```
