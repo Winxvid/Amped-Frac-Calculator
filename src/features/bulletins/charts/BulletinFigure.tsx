@@ -447,6 +447,11 @@ function PartsTable() {
   return (
     <div className="manual-figure-table">
       <table className="tbl manual-parts">
+        <colgroup>
+          <col className="parts-no" />
+          <col className="parts-name" />
+          <col className="parts-job" />
+        </colgroup>
         <caption>Parts in Figure, with the job of each part and what a failure looks like</caption>
         <thead>
           <tr>
