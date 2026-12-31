@@ -262,6 +262,52 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         },
       ],
     },
+    {
+      id: 'acid-green-volume',
+      heading: 'Reading an acid volume on the ticket',
+      blocks: [
+        {
+          type: 'p',
+          text: 'An acid ticket may list barrels or gallons. One barrel is 42 gallons. A call of 18 barrels is 18 × 42 = 756 gallons. A call of 756 gallons is 756 ÷ 42 = 18 barrels. Write the unit beside the number before the volume is repeated on the radio.',
+        },
+        {
+          type: 'p',
+          text: 'Tubing capacity tells you how much fluid the string holds. The worked tubing example is 2.441 inch inside diameter and 8,200 ft, which holds 47.46 barrels. An 18 barrel acid spot does not fill that string. The flush that follows is a separate volume on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'At 3.5 barrels per minute, 47.46 barrels takes 47.46 ÷ 3.5 = 13.6 minutes. That time is a check, not a replacement for the barrel counter. If the counter and the clock disagree, stop and call. Do not assume the clock is right.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Acid volume checks a new hand can repeat',
+            headers: ['Ticket number', 'Conversion', 'Result'],
+            rows: [
+              ['18 bbl', '18 × 42', '756 gal'],
+              ['756 gal', '756 ÷ 42', '18 bbl'],
+              ['47.46 bbl at 3.5 BPM', '47.46 ÷ 3.5', '13.6 min'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If the ticket says 18 barrels and the tank strap is in gallons, convert before anyone says the tank is short or long. A tank that holds 756 gallons holds 18 barrels. A tank that holds 756 barrels is a different job.',
+        },
+        {
+          type: 'p',
+          text: 'Do not add extra acid because the first number looks small. Pump the volume on the ticket. If the pumped volume and the ticket disagree, stop and call the supervisor. A new hand does not change an acid volume in the field.',
+        },
+        {
+          type: 'p',
+          text: 'A flush volume is not the acid volume. If the ticket lists 18 barrels of acid and 47.46 barrels of flush, those are two different calls. Pumping the acid volume and stopping leaves the acid in the tubing. The flush is what moves it to the planned place, and only the person running the job calls that flush complete.',
+        },
+        {
+          type: 'p',
+          text: 'If someone asks you to start the flush early, say what the ticket still shows as remaining acid. Do not start a flush because the clock looks long. The barrel counter and the ticket decide, and a disagreement is a call.',
+        },
+      ],
+    },
   ],
   examples: [
     {
@@ -575,6 +621,60 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         {
           type: 'p',
           text: 'HF strength, preflush volume, and who titrates on location come from the job design and the company procedure. An experienced hand runs the volumes on the ticket and stops if the ticket, the tanks, and the pumped volume disagree. Do not raise HF strength in the field to “help” a slow well.',
+        },
+      ],
+    },
+    {
+      id: 'acid-exp-numbers',
+      heading: 'Checking dilution, spot, and rate together',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The dilution example later cuts 750 gal of 28 percent acid down to 20 percent and needs 342.4 gal of water, finishing at 1,092.4 gal. The tank has to hold the final volume, not just the raw acid.',
+        },
+        {
+          type: 'p',
+          text: 'Always add the acid to the water. The water goes in the tank first. A titration that misses the target is a stop. Do not pump a mix that has not been checked, and do not “fix” a miss by adding a guessed splash of acid or water.',
+        },
+        {
+          type: 'p',
+          text: 'The spot example uses tubing that holds 47.46 bbl. A one-tubing-volume flush after the acid is that same 47.46 bbl. The acid volume and the flush volume are separate lines on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'Acid rate in gallons per minute is barrels per minute times 42. At 3.5 BPM, the rate is 3.5 × 42 = 147 GPM. At 2.0 BPM, the rate is 84 GPM. Write GPM only after the conversion. A pump display in GPM and a ticket in BPM will not match until one of them is converted.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Acid rate conversion',
+            headers: ['BPM', 'GPM'],
+            rows: [
+              ['2.0', '84'],
+              ['3.5', '147'],
+              ['5.0', '210'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If treating pressure rises above the matrix limit, stop the pumps and get the supervisor. Holding the limit matters more than keeping the planned rate. A matrix job that fractures is no longer the job on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'Write the raw strength, the water gallons, the final volume, the titration result, the acid barrels, and the flush barrels. A ticket that shows only “acid pumped” cannot be checked against the mix or the tubing capacity.',
+        },
+        {
+          type: 'p',
+          text: 'Check the mix-water volume against the tank before the acid is added. A tank that cannot hold 1,092.4 gal cannot take the 20 percent batch from the dilution example. Find a tank that can hold the final volume, or stop and call.',
+        },
+        {
+          type: 'p',
+          text: 'During the job, compare pumped acid barrels with the ticket at each stage of the spot. If the counter reaches the acid volume and the flush has not been called, stop and confirm. Starting the flush early leaves acid short of the planned place.',
+        },
+        {
+          type: 'p',
+          text: 'Keep the rate conversion on the ticket beside the BPM. A crew that hears 147 and a crew that hears 3.5 are talking about the same acid rate only if one number is GPM and the other is BPM. Say the unit with the number.',
         },
       ],
     },

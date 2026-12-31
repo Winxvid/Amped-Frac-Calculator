@@ -336,7 +336,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Acid and Chemical Stimulation for New Hands',
     subtitle: 'What the acids do, how to stay out of them, and when to stop',
-    readMinutes: 12,
+    readMinutes: 14,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -354,7 +354,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Acid',
     title: 'Running Acid Jobs',
     subtitle: 'Matrix versus fracture acid, spotting math, scale types, and mix QC',
-    readMinutes: 12,
+    readMinutes: 14,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -390,7 +390,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppants for New Hands',
     subtitle: 'What proppant does, the main types, and silica dust',
-    readMinutes: 12,
+    readMinutes: 14,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
@@ -408,7 +408,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppant QC and Delivery',
     subtitle: 'Sampling, mesh checks, slurry yield, and sand-system inspection',
-    readMinutes: 12,
+    readMinutes: 14,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
@@ -426,7 +426,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Proppants',
     title: 'Proppant Conductivity and Pack Damage',
     subtitle: 'Stress, embedment, crush, fines, gel residue, and mesh selection',
-    readMinutes: 12,
+    readMinutes: 14,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
