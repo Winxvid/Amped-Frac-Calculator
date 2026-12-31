@@ -188,6 +188,8 @@ export const BULLETIN_FIGURE_IDS = [
   'capacity-length',
   'hhp-versus-rate',
   'blender-flow',
+  'frac-pump-trailer',
+  'blender-trailer',
   'hose-velocity',
   'head-to-psi',
   'parallel-series',

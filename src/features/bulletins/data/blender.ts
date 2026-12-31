@@ -134,6 +134,11 @@ export const BLENDER_BULLETIN: FieldBulletin = {
           type: 'p',
           text: 'The blender sits between the tanks and the frac pumps. Low suction pressure, a collapsed hose, or a low tub will cavitate the blender and then the high-pressure pumps. Size suction for the hose-count rates: 10 BPM on 4 inch hose, 22 BPM on 6 inch hose, and 40 BPM on 8 inch hose. Derate 15 to 20 percent on long or low-head runs. The card uses 18 percent when that toggle is on.',
         },
+        {
+          type: 'p',
+          text: 'On the blender trailer, name engine/hydraulics, discharge motor and clutch, cab/controls, tub, sand screws, sand hopper, suction manifold, and discharge manifold. Those callouts are the side view of the unit that feeds the frac pumps.',
+        },
+        { type: 'figure', figure: 'blender-trailer' },
         { type: 'figure', figure: 'hose-velocity' },
         {
           type: 'p',

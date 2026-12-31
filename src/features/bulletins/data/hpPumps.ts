@@ -58,6 +58,11 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         { type: 'figure', figure: 'fluid-path' },
         {
           type: 'p',
+          text: 'The electric frac pump is one trailer. From the front, name the enclosure, the motor, the transmission, then the fan motor and hydraulics. The pump is the power end and the fluid end. Discharge leaves the fluid end. The suction manifold feeds that fluid end.',
+        },
+        { type: 'figure', figure: 'frac-pump-trailer' },
+        {
+          type: 'p',
           text: 'The low-pressure side ends at the pump suction. After the discharge valve, the iron is high pressure. A hose that is safe on the suction side is not a discharge line. A suction pulsation dampener, when the unit has one, sits on the suction side to take some of the pulse out of the feed. You do not adjust it.',
         },
         {
@@ -611,6 +616,11 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
+          text: 'Walk that electric trailer in callout order: enclosure, motor, transmission, fan motor and hydraulics, power end, fluid end, discharge, suction manifold. The constant-speed motor turns the powershift. The selected gear is what changes crank speed.',
+        },
+        { type: 'figure', figure: 'frac-pump-trailer' },
+        {
+          type: 'p',
           text: 'Both drives use a powershift transmission and can shift under load. Lockup ties the input to the selected ratio. Slipping shows as input speed rising without rate rising, or as heat. Stop and call.',
         },
         {
@@ -885,6 +895,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
           type: 'p',
           text: 'An electric pump uses a 3,000 hp motor at a constant 1,800 rpm and a 9-speed powershift transmission. Gear selection sets rate. The motor cannot be throttled down inside a gear. Watch motor load, amps, and the power available on location, including load sharing.',
         },
+        {
+          type: 'p',
+          text: 'The electric trailer drawing names enclosure, motor, transmission, fan motor and hydraulics, power end, fluid end, discharge, and suction manifold, in that order. Diesel units use a different prime mover. The pump end of the trailer is still the power end and the fluid end.',
+        },
+        { type: 'figure', figure: 'frac-pump-trailer' },
         {
           type: 'p',
           text: 'The ratios are the ratios behind the app’s gear optimizer rates. Crank rpm is input rpm divided by gear ratio times pinion ratio.',

@@ -118,6 +118,11 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
+          text: 'Read the electric trailer from the front: enclosure, motor, transmission, fan motor and hydraulics, power end, fluid end, discharge, suction manifold. The motor stays at speed. The transmission is the rate control.',
+        },
+        { type: 'figure', figure: 'frac-pump-trailer' },
+        {
+          type: 'p',
           text: 'The nine ratios below are the ratios behind the app’s gear optimizer rates. The table lists every gear rate for the constant electric input speed. The last two gears are extreme and are used only for critical rate situations.',
         },
         {

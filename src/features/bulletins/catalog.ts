@@ -84,7 +84,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender',
     title: 'Blender Ops, Timed Bucket Tests & Suction Management',
     subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
-    readMinutes: 12,
+    readMinutes: 13,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -228,7 +228,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender Aux',
     title: 'Blender and Auxiliary Equipment for New Hands',
     subtitle: 'What the blender, hoses, screws, and meters do, and when to stop and call',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -282,7 +282,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'High-Pressure Pumps for New Hands',
     subtitle: 'Power end, fluid end, what HHP means, and when to stay clear',
-    readMinutes: 16,
+    readMinutes: 17,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -318,7 +318,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'Pump Horsepower, Gears, and Plunger Tradeoffs',
     subtitle: 'HHP versus rate and pressure, plunger size, and fleet power choices',
-    readMinutes: 16,
+    readMinutes: 17,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [

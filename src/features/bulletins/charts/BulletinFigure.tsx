@@ -6,6 +6,8 @@ import pumpCutawaySvg from './pump-cutaway.svg?raw';
 import pumpFailureMapSvg from './pump-failure-map.svg?raw';
 import pumpFluidPathSvg from './pump-fluid-path.svg?raw';
 import blenderFlowSvg from './blender-flow.svg?raw';
+import fracPumpTrailerSvg from './frac-pump-trailer.svg?raw';
+import blenderTrailerSvg from './blender-trailer.svg?raw';
 import {
   bulletinRodLoadLbf,
   FIGURE_EFFICIENCY,
@@ -75,7 +77,7 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     title: 'The frac pump can only move what the suction side delivers',
     caption: 'Low-pressure flow is the dashed line. High-pressure flow is the solid line. Relief and bleed-off are the marked branches.',
     description: 'Process path from the frac tanks to the wellhead.',
-    assumptions: 'Owner layout drawing. Pump discharge check sits before the missile. Relief valve is upstream of the main-line check. Main-line check is near the wellhead. Bleed-off sits between that check and the wellhead.',
+    assumptions: 'Owner layout drawing. The blender and the frac pump are the owner trailer drawings. Pump discharge check sits before the missile. Relief valve is upstream of the main-line check. Main-line check is near the wellhead. Bleed-off sits between that check and the wellhead.',
   },
   'pressure-traces': {
     title: 'A washed valve and a lost prime do not draw the same pressure trace',
@@ -148,6 +150,18 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     caption: 'Suction is the dashed path. Discharge slurry is the solid path. Sand and chemical join the fluid in the tub.',
     description: 'Process path through a blender, from the frac tanks to the frac pumps.',
     assumptions: 'Owner layout drawing. Frac tanks are square-cornered trailers. The chemical tank is round. Densometer and flow meter sit on the discharge side.',
+  },
+  'frac-pump-trailer': {
+    title: 'The electric trailer carries the motor, the transmission, and the pump',
+    caption: 'Electric frac pump: constant-speed motor driving the pump through a powershift transmission.',
+    description: 'Side view of the electric frac pump trailer.',
+    assumptions: 'Owner drawing of the electric frac pump trailer. The motor runs at a constant speed. Rate changes by shifting the powershift transmission.',
+  },
+  'blender-trailer': {
+    title: 'The blender trailer mixes the job between the tanks and the pumps',
+    caption: 'Side view of the blender trailer. The callouts run from the engine and hydraulics to the sand hopper and the two manifolds.',
+    description: 'Side view of the blender trailer.',
+    assumptions: 'Owner drawing of the blender trailer. The tub and the suction and discharge manifold functions follow the reference view.',
   },
   'hose-velocity': {
     title: 'The same rate moves faster in a smaller hose',
@@ -970,6 +984,14 @@ function HhpRateChart() {
 
 function BlenderFlow() {
   return <OwnerDrawing markup={blenderFlowSvg} label={COPY['blender-flow'].description} />;
+}
+
+function FracPumpTrailer() {
+  return <OwnerDrawing markup={fracPumpTrailerSvg} label={COPY['frac-pump-trailer'].description} />;
+}
+
+function BlenderTrailer() {
+  return <OwnerDrawing markup={blenderTrailerSvg} label={COPY['blender-trailer'].description} />;
 }
 
 function HoseVelocityChart() {
@@ -1806,6 +1828,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'capacity-length') return <FigureShell id={id} number={number}><CapacityChart /></FigureShell>;
   if (id === 'hhp-versus-rate') return <FigureShell id={id} number={number}><HhpRateChart /></FigureShell>;
   if (id === 'blender-flow') return <FigureShell id={id} number={number}><BlenderFlow /></FigureShell>;
+  if (id === 'frac-pump-trailer') return <FigureShell id={id} number={number}><FracPumpTrailer /></FigureShell>;
+  if (id === 'blender-trailer') return <FigureShell id={id} number={number}><BlenderTrailer /></FigureShell>;
   if (id === 'hose-velocity') return <FigureShell id={id} number={number}><HoseVelocityChart /></FigureShell>;
   if (id === 'head-to-psi') return <FigureShell id={id} number={number}><HeadToPsiChart /></FigureShell>;
   if (id === 'parallel-series') return <FigureShell id={id} number={number}><ParallelSeries /></FigureShell>;
