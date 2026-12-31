@@ -138,7 +138,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP',
     title: 'Frac Pump Ops, Rod Loads, Fluid Ends & Gear Selection',
     subtitle: 'Horsepower, rod load, gear choice, and diesel versus electric drive',
-    readMinutes: 14,
+    readMinutes: 15,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -624,7 +624,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Executing the Frac Job',
     subtitle: 'Pre-job checks, the pressure ceiling, flush volume, and horsepower before the stage',
-    readMinutes: 14,
+    readMinutes: 15,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [

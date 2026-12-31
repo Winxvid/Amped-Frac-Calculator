@@ -506,7 +506,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. For this company, efficiency is 100 percent, so available hydraulic horsepower equals the input horsepower. A 3,000 hp input is 3,000 HHP available. Do not subtract a driveline loss from that input when you check the stage horsepower.',
+          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. An electric pump has no parasitic loss, so a 3,000 hp motor is 3,000 HHP. A diesel pump loses 15 percent to the radiator fan, hydraulics, accessories, and transmission, so 2,500 brake horsepower is 2,125 HHP.',
         },
         {
           type: 'formula',

@@ -11,8 +11,11 @@ export const ELECTRIC_MOTOR_HP = 3000;
 /** Electric motor speed. The motor runs at this constant speed. */
 export const ELECTRIC_MOTOR_RPM = 1800;
 
-/** Diesel transmission maximum input speed used in the worked examples. */
+/** Diesel transmission rated input speed. */
 export const DIESEL_INPUT_RPM_MAX = 1900;
+
+/** Highest diesel engine speed the owner has seen pumps run. */
+export const DIESEL_SEEN_RPM_MAX = 1950;
 
 /**
  * Nine-speed ratios behind the gear optimizer rates, gear 1 through gear 9.
@@ -54,7 +57,15 @@ export function optimizerRateBpm(inputRpm: number, gear: number): number {
   return row[1] * (inputRpm / ELECTRIC_MOTOR_RPM);
 }
 
-/** Available hydraulic horsepower equals input horsepower at 100 percent efficiency. */
+/** Electric available hydraulic horsepower equals motor horsepower. */
 export function availableHhp(inputHp: number): number {
   return inputHp;
+}
+
+/** Diesel parasitic loss from the owner's reference sheets. */
+export const DIESEL_PARASITIC_LOSS = 0.15;
+
+/** Diesel hydraulic horsepower after the 15 percent parasitic loss. */
+export function dieselAvailableHhp(brakeHp: number): number {
+  return brakeHp * (1 - DIESEL_PARASITIC_LOSS);
 }

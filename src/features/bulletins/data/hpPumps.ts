@@ -206,7 +206,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. For this company, efficiency is 100 percent, so that hydraulic horsepower is the input horsepower the pump is using.',
+          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. An electric pump has no parasitic loss. A diesel pump loses 15 percent to the radiator fan, hydraulics, accessories, and transmission before that fluid horsepower is available.',
         },
         {
           type: 'p',
@@ -603,7 +603,7 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'On a diesel pump, throttle and gear both change rate. If pressure climbs and the engine is near the top of the gear, drop a gear or drop rate. The example diesel input limit is 1,900 rpm.',
+          text: 'On a diesel pump, throttle and gear both change rate. If pressure climbs and the engine is near the top of the gear, drop a gear or drop rate. The transmission rated input is 1,900 rpm. Diesel units are seen running up to about 1,950 rpm.',
         },
         {
           type: 'p',
@@ -616,11 +616,12 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         {
           type: 'table',
           table: {
-            caption: 'Gear 6 optimizer rate. Ratio 2.01, pinion 6.353, efficiency 100 percent.',
+            caption: 'Gear 6 optimizer rate. Ratio 2.01, pinion 6.353. Diesel HHP uses the 15 percent parasitic loss.',
             headers: ['Drive', 'Input speed', 'Gear 6 ratio', 'Rate'],
             rows: [
               ['Electric', '1,800 rpm constant', '2.01', '9.2 BPM'],
-              ['Diesel at the input limit', '1,900 rpm', '2.01', '9.71 BPM'],
+              ['Diesel rated input', '1,900 rpm', '2.01', '9.71 BPM'],
+              ['Diesel seen running', '1,950 rpm', '2.01', '9.97 BPM'],
             ],
           },
         },
@@ -868,7 +869,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A lugged engine loses horsepower and rate. Drop a gear or drop rate. On the calculator 2,500 horsepower curve, 1,400 rpm is about 1,953 brake horsepower, and at 100 percent efficiency that is about 1,953 HHP.',
+          text: 'A lugged engine loses horsepower and rate. Drop a gear or drop rate. On the 2,500 BHP curve, 1,400 rpm is 1,953 brake horsepower. After the 15 percent parasitic loss, that is 1,660 HHP.',
         },
       ],
     },
@@ -878,7 +879,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A diesel pump changes rate with throttle and with the powershift gear. The input limit used here is 1,900 rpm. Pick a gear whose rate and pressure window fits the well, then trim with throttle. A powershift can shift under load. Lockup removes converter slip so the ratio sets crank speed.',
+          text: 'A diesel pump changes rate with throttle and with the powershift gear. The transmission rated input is 1,900 rpm. Diesel units are seen running up to about 1,950 rpm. Pick a gear whose rate and pressure window fits the well, then trim with throttle. A powershift can shift under load. Lockup removes converter slip so the ratio sets crank speed.',
         },
         {
           type: 'p',
@@ -891,11 +892,12 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         {
           type: 'table',
           table: {
-            caption: 'Gear 6 at the two input speeds. Ratio 2.01, the ratio behind the optimizer rate.',
+            caption: 'Gear 6 at the electric speed and the diesel input speeds. Ratio 2.01, the ratio behind the optimizer rate.',
             headers: ['Drive', 'Input', 'Crank speed', 'Rate'],
             rows: [
               ['Electric, 3,000 hp motor', '1,800 rpm', 'About 141 rpm', '9.2 BPM'],
-              ['Diesel at the input limit', '1,900 rpm', 'About 149 rpm', '9.71 BPM'],
+              ['Diesel rated input', '1,900 rpm', 'About 149 rpm', '9.71 BPM'],
+              ['Diesel seen running', '1,950 rpm', 'About 153 rpm', '9.97 BPM'],
             ],
           },
         },
@@ -905,7 +907,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Diesel rates scale by input speed. At 1,900 rpm, gear 6 is 9.71 BPM. On the 2,500 horsepower curve, 1,900 rpm is 2,500 brake horsepower and 2,500 HHP. At 9.71 BPM that horsepower supports 10,503 psi. On a 12,100 psi fluid end, diesel gear 5 at 8.34 BPM still has 12,232 psi from horsepower, so the fluid end governs, and horsepower becomes the limit in gear 6. On a 10,000 psi fluid end, gear 6 horsepower pressure is 10,503 psi, and horsepower becomes the limit in gear 7 at 11.19 BPM and 9,116 psi.',
+          text: 'Diesel rates scale by input speed. At 1,900 rpm, gear 6 is 9.71 BPM. At 1,950 rpm, gear 6 is 9.97 BPM. The dyno chart runs to 1,950 rpm at 2,500 brake horsepower, and 2,500 × 0.85 = 2,125 HHP after the parasitic loss. At 9.71 BPM that horsepower supports 8,928 psi. At 9.97 BPM it supports 8,699 psi. On a 12,100 psi fluid end at 1,900 rpm, diesel gear 4 at 7.07 BPM supports 12,259 psi, so the fluid end governs, and horsepower becomes the limit in gear 5 at 8.34 BPM and 10,397 psi. For the 10,000 psi ceiling, gear 5 still supports 10,397 psi, and horsepower becomes the limit in gear 6.',
+        },
+        {
+          type: 'p',
+          text: 'Electric drive keeps the full 3,000 HHP. Diesel drive loses 15 percent before the fluid end. That loss is the radiator fan, hydraulics, accessories, and transmission.',
         },
         {
           type: 'p',

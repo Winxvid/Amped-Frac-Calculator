@@ -48,7 +48,7 @@ export const HP_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. For this company, efficiency is 100 percent. A 3,000 hp motor input is 3,000 HHP available.',
+          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. An electric pump has no parasitic loss, so a 3,000 hp motor is 3,000 HHP. A diesel pump loses 15 percent before the fluid end.',
         },
         {
           type: 'formula',
@@ -110,7 +110,7 @@ export const HP_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A diesel pump changes rate with engine throttle and with a powershift transmission. The diesel transmission input limit used in these examples is 1,900 rpm. The operator picks a gear whose rate and pressure window fits the well, then trims with throttle inside that gear. A powershift can change gears under load. Lockup, when used, removes converter slip so the selected ratio sets crank speed more directly.',
+          text: 'A diesel pump changes rate with engine throttle and with a powershift transmission. The transmission rated input is 1,900 rpm. Diesel units are seen running up to about 1,950 rpm. The operator picks a gear whose rate and pressure window fits the well, then trims with throttle inside that gear. A powershift can change gears under load. Lockup, when used, removes converter slip so the selected ratio sets crank speed more directly.',
         },
         {
           type: 'p',
@@ -144,7 +144,18 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Diesel rates use the same ratios and scale with input speed. At 1,900 rpm, multiply the 1,800 rpm rate by 1,900 ÷ 1,800. Gear 6 is then 9.71 BPM. The calculator 2,500 horsepower curve lists 2,500 brake horsepower at 1,900 rpm, and with no driveline loss that is 2,500 HHP. At 9.71 BPM, 2,500 × 40.8 ÷ 9.71 = 10,503 psi. Fluid-end and rod-load ceilings still apply.',
+          text: 'Diesel rates use the same ratios and scale with input speed. At 1,900 rpm, multiply the 1,800 rpm rate by 1,900 ÷ 1,800. Gear 6 is then 9.71 BPM. At 1,950 rpm, multiply by 1,950 ÷ 1,800, and gear 6 is 9.97 BPM. The dyno chart runs to 1,950 rpm at 2,500 BHP. After the 15 percent parasitic loss, available horsepower is 2,500 × 0.85 = 2,125 HHP. At 9.71 BPM, 2,125 × 40.8 ÷ 9.71 = 8,928 psi. At 9.97 BPM, 2,125 × 40.8 ÷ 9.97 = 8,699 psi. Fluid-end and rod-load ceilings still apply.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Diesel gear 6 rates. Transmission rated input is 1,900 rpm. Units are seen up to about 1,950 rpm.',
+            headers: ['Input', 'Gear 6 rate', 'HHP after 15 percent loss', 'Horsepower pressure'],
+            rows: [
+              ['1,900 rpm rated input', '9.71 BPM', '2,125', '8,928 psi'],
+              ['1,950 rpm seen running', '9.97 BPM', '2,125', '8,699 psi'],
+            ],
+          },
         },
         {
           type: 'p',
@@ -152,7 +163,11 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'On the diesel pump at 1,900 rpm, gear 5 is 8.34 BPM and supports 12,232 psi, so a 12,100 psi fluid end still governs. Horsepower becomes the limit in diesel gear 6. For a 10,000 psi fluid end, diesel gear 6 still supports 10,503 psi, and horsepower becomes the limit in gear 7, where 11.19 BPM supports 9,116 psi.',
+          text: 'On the diesel pump at 1,900 rpm, gear 4 is 7.07 BPM and supports 12,259 psi, so a 12,100 psi fluid end still governs. Horsepower becomes the limit in diesel gear 5, where 8.34 BPM supports 10,397 psi. For a 10,000 psi fluid end, gear 5 still supports 10,397 psi, and horsepower becomes the limit in gear 6, where 9.71 BPM supports 8,928 psi.',
+        },
+        {
+          type: 'p',
+          text: 'The parasitic loss is the radiator fan, hydraulics, accessories, and transmission.',
         },
         {
           type: 'p',
@@ -222,7 +237,7 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'At 1,800 rpm, gear 6 makes 9.2 BPM. At 1,900 rpm the same gear makes 9.71 BPM. The electric motor stays at 1,800 rpm, so its gear-6 rate does not move with a throttle. The diesel rate moves when input speed moves.',
+          text: 'At 1,800 rpm, gear 6 makes 9.2 BPM. At the 1,900 rpm rated input the same gear makes 9.71 BPM. At 1,950 rpm it makes 9.97 BPM. The electric motor stays at 1,800 rpm, so its gear-6 rate does not move with a throttle. The diesel rate moves when input speed moves.',
         },
         {
           type: 'p',
@@ -285,15 +300,15 @@ export const HP_BULLETIN: FieldBulletin = {
     {
       id: 'hp-gear-rate-curve',
       title: 'Gear rate and pressure limit from the pump curve',
-      scenario: 'A diesel pump on the calculator 2,500 horsepower curve is at 1,400 rpm in gear 6. Gear 6 is 9.2 BPM at 1,800 rpm. The curve gives 1,953.14 brake horsepower at 1,400 rpm. Efficiency is 100 percent. Find the gear-6 rate and the pressure limit on a 12,100 psi fluid end.',
-      formula: 'Rate at another rpm = 1,800 rpm rate × rpm ÷ 1,800. HHP = brake horsepower. PSI limit = the lower of fluid-end max and HHP × 40.8 / rate.',
+      scenario: 'A diesel pump on the 2,500 BHP curve is at 1,400 rpm in gear 6. Gear 6 is 9.2 BPM at 1,800 rpm. The curve gives 1,953 brake horsepower at 1,400 rpm. Diesel parasitic loss is 15 percent. Find the gear-6 rate and the pressure limit on a 12,100 psi fluid end.',
+      formula: 'Rate at another rpm = 1,800 rpm rate × rpm ÷ 1,800. HHP = BHP × 0.85. PSI limit = the lower of fluid-end max and HHP × 40.8 / rate.',
       steps: [
         { label: 'Rate', detail: '9.2 × 1,400 ÷ 1,800 = 7.16 BPM.' },
-        { label: 'Available HHP', detail: '1,953.14 HHP, with no driveline loss.' },
-        { label: 'Horsepower pressure', detail: '1,953.14 × 40.8 ÷ 7.16 = 11,137 psi.' },
-        { label: 'Pressure limit', detail: '11,137 is below 12,100, so horsepower governs.' },
+        { label: 'Available HHP', detail: '1,953 × 0.85 = 1,660 HHP.' },
+        { label: 'Horsepower pressure', detail: '1,660 × 40.8 ÷ (9.2 × 1,400 ÷ 1,800) = 9,466 psi.' },
+        { label: 'Pressure limit', detail: '9,466 is below 12,100, so horsepower governs.' },
       ],
-      answer: '7.16 BPM in gear 6 at 1,400 rpm; pressure limit about 11,137 psi because horsepower governs',
+      answer: '7.16 BPM in gear 6 at 1,400 rpm; pressure limit about 9,466 psi because horsepower governs',
     },
     {
       id: 'hp-electric-gear',
