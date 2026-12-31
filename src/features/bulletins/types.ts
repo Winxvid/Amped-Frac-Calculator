@@ -201,6 +201,9 @@ export const BULLETIN_FIGURE_IDS = [
   'fluid-fr-gallons',
   'fluid-viscosity-time',
   'fluid-efficiency-leakoff',
+  'foam-liquid-fraction',
+  'foam-rate-quality',
+  'foam-hydrostatic-quality',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

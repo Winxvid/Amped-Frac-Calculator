@@ -215,6 +215,24 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Lab apparent viscosity versus time at 170 reciprocal seconds.',
     assumptions: 'Points are the lab sheet values at 170 sec⁻¹: 297, 299, 302, 270, 167, 37, and 0 cp at 0, 10, 20, 30, 40, 50, and 60 minutes. This is one fluid at 165 °F, not a universal curve.',
   },
+  'foam-liquid-fraction': {
+    title: 'Higher foam quality leaves less liquid in the same foam volume',
+    caption: 'The marked point is 70 quality, 30 percent liquid.',
+    description: 'Liquid fraction versus foam quality.',
+    assumptions: 'Liquid fraction = 1 − quality. Quality is gas volume divided by foam volume at the stated pressure and temperature. The marked point is 70 quality.',
+  },
+  'foam-rate-quality': {
+    title: 'Foam rate climbs as quality rises at a fixed liquid rate',
+    caption: 'The marked point is 12 BPM of liquid at 80 quality, 60 BPM of foam.',
+    description: 'Foam rate versus quality for 12 barrels per minute of liquid.',
+    assumptions: 'Foam rate = liquid rate ÷ (1 − quality). The curve is 12 BPM of liquid. Quality is a fraction, so 80 quality is 0.80. Rates are at the stated pressure and temperature.',
+  },
+  'foam-hydrostatic-quality': {
+    title: 'Foam hydrostatic falls as quality rises',
+    caption: 'The marked point is 70 quality foam from 8.40 lb/gal liquid at 6,000 ft, about 786 psi.',
+    description: 'Approximate foam hydrostatic versus quality.',
+    assumptions: 'Foam density ≈ liquid density × (1 − quality), ignoring the weight of the gas. Hydrostatic psi = density × TVD × 0.05195. Liquid is 8.40 lb/gal. True vertical depth is 6,000 ft. This is a teaching approximation, not a gas-table calculation.',
+  },
   'fluid-efficiency-leakoff': {
     title: 'Lower efficiency means more of the pumped fluid has leaked off',
     caption: 'The marked point is 10,000 bbl pumped at 50% efficiency, 5,000 bbl still in the fracture.',
@@ -1164,6 +1182,90 @@ function AcidSpotChart() {
   );
 }
 
+function FoamLiquidChart() {
+  const qMax = 90;
+  const liqMax = 100;
+  const series = axisTicks(0, qMax, 5).map((quality) => ({
+    x: plotX(quality, 0, qMax),
+    y: plotY(100 - quality, 0, liqMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['foam-liquid-fraction'].description}
+      xTicks={axisTicks(0, qMax, 15)}
+      yTicks={axisTicks(0, liqMax, 20)}
+      xMax={qMax}
+      yMax={liqMax}
+      xTitle="Foam quality, percent"
+      yTitle="Liquid in the foam, percent"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(10, 0, liqMax)} text="liquid %" />
+      <circle cx={plotX(70, 0, qMax)} cy={plotY(30, 0, liqMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, qMax)} py={plotY(30, 0, liqMax)} text="70 quality, 30% liquid" side="left" />
+    </ChartFrame>
+  );
+}
+
+function FoamRateChart() {
+  const qMin = 50;
+  const qMax = 85;
+  const rateMax = 90;
+  const liquid = 12;
+  const rateAt = (quality: number) => liquid / (1 - quality / 100);
+  const series = axisTicks(50, 85, 1).map((quality) => ({
+    x: plotX(quality, qMin, qMax),
+    y: plotY(rateAt(quality), 0, rateMax),
+  }));
+  const example = rateAt(80);
+  return (
+    <ChartFrame
+      label={COPY['foam-rate-quality'].description}
+      xTicks={axisTicks(50, 85, 5)}
+      yTicks={axisTicks(0, rateMax, 15)}
+      xMin={qMin}
+      xMax={qMax}
+      yMax={rateMax}
+      xTitle="Foam quality, percent"
+      yTitle="Foam rate, BPM"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(rateAt(85), 0, rateMax)} text="12 BPM liquid" />
+      <circle cx={plotX(80, qMin, qMax)} cy={plotY(example, 0, rateMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(80, qMin, qMax)} py={plotY(example, 0, rateMax)} text={`80 quality, ${example.toFixed(0)} BPM`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function FoamHydroChart() {
+  const qMax = 85;
+  const psiMax = 2800;
+  const dens = 8.4;
+  const tvd = 6000;
+  const psiAt = (quality: number) => dens * (1 - quality / 100) * tvd * 0.05195;
+  const series = axisTicks(0, qMax, 5).map((quality) => ({
+    x: plotX(quality, 0, qMax),
+    y: plotY(psiAt(quality), 0, psiMax),
+  }));
+  const example = psiAt(70);
+  return (
+    <ChartFrame
+      label={COPY['foam-hydrostatic-quality'].description}
+      xTicks={axisTicks(0, qMax, 17)}
+      yTicks={axisTicks(0, psiMax, 700)}
+      xMax={qMax}
+      yMax={psiMax}
+      xTitle="Foam quality, percent"
+      yTitle="Approx. hydrostatic, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(psiAt(85), 0, psiMax)} text="8.40 lb/gal" />
+      <circle cx={plotX(70, 0, qMax)} cy={plotY(example, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, qMax)} py={plotY(example, 0, psiMax)} text={`70 quality, ${Math.round(example)} psi`} side="left" />
+    </ChartFrame>
+  );
+}
+
 function FluidFrChart() {
   const bblMax = 4000;
   const galMax = 90;
@@ -1537,5 +1639,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'fluid-fr-gallons') return <FigureShell id={id} number={number}><FluidFrChart /></FigureShell>;
   if (id === 'fluid-viscosity-time') return <FigureShell id={id} number={number}><FluidViscosityChart /></FigureShell>;
   if (id === 'fluid-efficiency-leakoff') return <FigureShell id={id} number={number}><FluidEfficiencyChart /></FigureShell>;
+  if (id === 'foam-liquid-fraction') return <FigureShell id={id} number={number}><FoamLiquidChart /></FigureShell>;
+  if (id === 'foam-rate-quality') return <FigureShell id={id} number={number}><FoamRateChart /></FigureShell>;
+  if (id === 'foam-hydrostatic-quality') return <FigureShell id={id} number={number}><FoamHydroChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

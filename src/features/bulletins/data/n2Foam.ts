@@ -1,5 +1,13 @@
 import type { FieldBulletin } from '../types';
 
+const GAS = '#155e75';
+const GAS_SOFT = '#cffafe';
+
+const GAS_LINKS = [
+  { label: 'Open Wellbore calculators', tab: 'wellbore' as const },
+  { label: 'Open HP calculators', tab: 'hp' as const },
+];
+
 export const N2_FOAM_GREEN: FieldBulletin = {
   id: 'n2-foam-green',
   section: 'n2-foam',
@@ -7,22 +15,251 @@ export const N2_FOAM_GREEN: FieldBulletin = {
   topic: 'n2-foam',
   sectionLabel: 'N2 / CO2',
   title: 'Nitrogen, CO2, and Foam for New Hands',
-  subtitle: 'What the gases are, cryogenic burns, and why you never trap the liquid',
-  readMinutes: 6,
-  accent: '#155e75',
-  accentSoft: '#cffafe',
+  subtitle: 'Cold liquids, oxygen checks, foam quality, and why a trapped line can burst',
+  readMinutes: 14,
+  accent: GAS,
+  accentSoft: GAS_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Name the cold, oxygen, and pressure hazards of nitrogen and CO2.',
+    'Read foam quality as a gas fraction and find the liquid left in the foam.',
+    'Stay clear, call what you see, and stop before a pit, a relief outlet, or a trapped line is approached.',
+  ],
   tldr: [
     'Nitrogen and CO2 arrive as very cold liquids. A splash can freeze skin and eyes.',
-    'A trapped pocket of cryogenic liquid can turn into a huge volume of gas and burst the line.',
-    'Nitrogen and CO2 can displace air. Low spots, pits, and tanks can become oxygen-deficient.'
+    'A trapped pocket of cryogenic liquid can warm into a large volume of gas and burst the line.',
+    'Foam quality is the gas fraction. At 70 quality, 30 percent of the foam volume is still liquid.',
   ],
   concepts: [
-    'Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning.',
-    'Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools.',
-    'Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires.',
-    'If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help.',
-    'A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path.',
-    'Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume.'
+    'Nitrogen can push oxygen out of a space even though it does not burn.',
+    'CO2 is heavier than air and collects in pits and low spots.',
+    'Cryogenic liquid needs its own gloves, face shield, and first aid.',
+    'Every closed section of cold line needs a relief path.',
+    'A new hand does not operate the gas pump.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'Nitrogen and CO2 can displace oxygen',
+      body: 'Do not enter a pit, tank, or low spot after a gas job until the air has been checked. A person who falls in a low-oxygen space needs a supplied-air rescue, not a second person walking in.',
+    },
+    {
+      tone: 'red',
+      title: 'Never trap cryogenic liquid',
+      body: 'A line closed at both ends has no place for expanding gas to go. Warming liquid builds pressure. Every section of cold line needs a relief path before valves are closed.',
+    },
+    {
+      tone: 'amber',
+      title: 'Cold burns need lukewarm water',
+      body: 'Wear the cryogenic gloves, face shield, and clothing on the JSA. If liquid hits skin or eyes, start a lukewarm-water thaw. Rubbing and hot water are both wrong. Get medical help.',
+    },
+  ],
+  sections: [
+    {
+      id: 'n2-green-gases',
+      heading: 'What nitrogen and CO2 are on this location',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Nitrogen and carbon dioxide are pumped as liquids that are far colder than ice. The truck and the pump keep them cold until the job needs gas. Once the liquid warms, it becomes gas and takes up a much larger volume. That expansion is useful in the well. It is dangerous in a closed pipe, on bare skin, and in a low spot where the gas can push air away.',
+        },
+        {
+          type: 'p',
+          text: 'Nitrogen does not burn. That fact does not make a nitrogen cloud safe to breathe. Air has to contain enough oxygen. A nitrogen release can drop the oxygen in a pit, a tank, or a ditch with little warning and no strong smell. OSHA treats air below 19.5 percent oxygen as oxygen-deficient. A new hand does not guess the oxygen. The monitor and the supervisor decide whether a space can be entered.',
+        },
+        {
+          type: 'p',
+          text: 'Carbon dioxide is also an asphyxiant, and it is heavier than air. It settles into pits, cellars, and low ground instead of rising away. CO2 can also freeze into dry ice when the pressure drops quickly. A dry-ice plug can hold pressure behind it. Do not heat a plugged cold line with an open flame, and do not stand in line with a fitting that might clear.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Hazards a new hand has to recognize before the gas job starts',
+            headers: ['Hazard', 'Where it shows up', 'What you do'],
+            rows: [
+              ['Cryogenic burn', 'Liquid splash, frosted iron, relief outlet', 'Stay clear. Lukewarm water if skin is hit.'],
+              ['Oxygen shortage', 'Pits, tanks, low spots, vapor clouds', 'Do not enter. Call the alarm and stay upwind.'],
+              ['Trapped liquid', 'A line closed at both ends', 'Stop. The relief path must be open.'],
+              ['Dry-ice plug', 'CO2 line or choke after a pressure drop', 'Stay clear. No flame on the plug.'],
+              ['Energized returns', 'Flowback after the pumps stop', 'Rigid iron only. No rubber hose.'],
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'n2-green-cold',
+      heading: 'Cold liquid, frost, and first aid',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Liquid nitrogen boils at about −320 °F at atmospheric pressure. Liquid CO2 is stored under pressure and is also far below freezing. Either liquid can freeze skin on contact. Frost on a line is a clue that cold fluid is present. Frost is not proof that the line is safe to touch, and a line with no frost can still hold cold fluid if the insulation is doing its job.',
+        },
+        {
+          type: 'p',
+          text: 'Cryogenic gloves are not acid gloves, and acid gloves are not cryogenic gloves. Use the gear the SOP names for cold liquid, including eye and face protection. Do not tuck a glove cuff so that liquid can run inside. If liquid does get on skin, clothing, or in the eyes, start lukewarm water right away. Hot water adds a burn on top of the freeze. Rubbing tears frozen tissue.',
+        },
+        {
+          type: 'p',
+          text: 'Take off clothing only when it is free of the skin. Leave frozen cloth in place and keep the thaw going with water. A cold injury can be deeper than a later red patch suggests, so medical help is still required. Tell the medic which liquid was involved.',
+        },
+        {
+          type: 'callout',
+          tone: 'amber',
+          title: 'A white cloud is not ordinary steam',
+          body: 'Cold gas condenses moisture and looks like a white cloud. Stay upwind. For CO2, also stay uphill of the cloud, because the gas collects low. Do not walk into the cloud to find the leak.',
+        },
+      ],
+    },
+    {
+      id: 'n2-green-trap',
+      heading: 'Why a closed cold line can burst',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Cryogenic liquid that is trapped between two closed valves has nowhere to go as it warms. The liquid turns to gas, and the pressure climbs until a fitting, a hose, or the pipe fails. The line may frost and sweat before it fails. That frost is a warning, not a repair.',
+        },
+        {
+          type: 'p',
+          text: 'Every section of cryogenic line needs a relief path. Before anyone closes the second valve, the relief path for that section has to be open and pointed where the SOP says. A relief valve that lifts can discharge cold gas or liquid with little warning. Keep people away from relief outlets. Do not bag, plug, or tie down a relief device.',
+        },
+        {
+          type: 'p',
+          text: 'If a shut-in cold section begins to frost and sweat, clear the area and tell the supervisor. Do not open a valve blindly. Opening the wrong valve can dump cold liquid toward people or trap a different section. The cryogenic SOP names who may operate those valves.',
+        },
+      ],
+    },
+    {
+      id: 'n2-green-quality',
+      heading: 'Foam quality is the gas fraction',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam volume that is gas, at a stated pressure and temperature. The rest of the volume is liquid. Higher quality means less liquid in the same foam volume. Quality is not a guess from how white the returns look.',
+        },
+        { type: 'figure', figure: 'foam-liquid-fraction' },
+        {
+          type: 'p',
+          text: 'The chart falls in a straight line. At 0 quality the fluid is all liquid. At 70 quality, 30 percent of the volume is liquid. At 80 quality, 20 percent is liquid. Many foam designs sit between 65 and 85 quality, but the ticket for this job is the number that counts. If the sample at the designated point does not look like the ticket, call it. Do not change a gas rate yourself.',
+        },
+        {
+          type: 'formula',
+          expression: 'Liquid fraction = 1 − quality',
+          variables: [
+            { symbol: 'quality', meaning: 'Gas volume divided by foam volume, written as a fraction' },
+            { symbol: 'Liquid fraction', meaning: 'The share of the foam volume that is still liquid' },
+          ],
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Liquid left in the foam at common design qualities',
+            headers: ['Quality', 'Gas in the foam', 'Liquid in the foam'],
+            rows: [
+              ['60', '60%', '40%'],
+              ['70', '70%', '30%'],
+              ['75', '75%', '25%'],
+              ['80', '80%', '20%'],
+              ['85', '85%', '15%'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Quality is stated at a pressure and temperature because gas compresses. The same foam can show a different quality at the wellhead than it shows downhole. A new hand reports the quality the ticket and the sample point name. You do not convert wellhead quality to bottom-hole quality.',
+        },
+      ],
+    },
+    {
+      id: 'n2-green-job',
+      heading: 'What a new hand does on a gas job',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Before the job, confirm that oxygen monitors are in place, cryogenic PPE is available, and the exclusion zone is marked. A gas job does not start on a verbal assurance that the air is fine. Know which way is upwind. Know where the pits and low spots are, because that is where CO2 will collect.',
+        },
+        {
+          type: 'p',
+          text: 'During the job, stay out of the exclusion zone unless you are assigned inside it. Watch for frost, a white cloud, a relief lift, or an oxygen alarm. Call each of those immediately. Gas hazards do not wait for the end of the stage. A green hand does not operate the nitrogen or CO2 pump. The job is to stay clear, watch, and call what you see.',
+        },
+        {
+          type: 'p',
+          text: 'After the pumps stop, energized fluid can still be in the well and the iron. The well is opened only when flowback iron, the choke, and the exclusion zone are ready. Do not use rubber hose on gas-cut returns. Gas slugs can surge and whip a hose. Low spots still need an oxygen check after the job, because the gas does not leave just because the pumps are quiet.',
+        },
+        {
+          type: 'list',
+          items: [
+            'Call a leak, a relief lift, frost between closed valves, or an oxygen alarm as soon as you see it.',
+            'Stay out of pits and low spots until the air is checked.',
+            'Keep rubber hose off energized returns.',
+            'Do not operate the gas pump unless that is your assigned job and you are trained for it.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'n2-green-returns',
+      heading: 'Returns, flowback, and the end of the job',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Foam and energized fluid come back with gas still in them. The returns can surge. People stay out of the line of fire of the flowback iron. The flowback path is rigid iron with restraints, not a hose laid across the location. If a hose is already in that service, stop and tell the supervisor. Do not stand beside it to see whether it holds.',
+        },
+        {
+          type: 'p',
+          text: 'A sample of foam is taken only at the point the procedure names, and only by the person assigned to sample. Do not open a sample valve on cold iron or on a line that may hold CO2. The sample tells the experienced hand whether quality matches the ticket. Your part is to keep people clear while that sample is taken.',
+        },
+        {
+          type: 'p',
+          text: 'When the stage ends, the location is not clear just because the rate is zero. Gas can still vent, relief devices can still lift, and low spots can still be short of oxygen. Keep the monitors in place until the supervisor says the air has been checked again. Write down any alarm, leak, or relief lift, including the time.',
+        },
+      ],
+    },
+    {
+      id: 'n2-green-equipment',
+      heading: 'The equipment a new hand will see',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The nitrogen or CO2 unit sits apart from the frac pumps. It has a cold tank or receives liquid from a transport, a pump that can handle cryogenic liquid, and lines that frost when they are cold. The liquid leaves that unit and joins the treating fluid before the mixture goes to the well. You do not need to name every valve. You do need to know that the cold lines, the vents, and the relief outlets are not places to stand or lean.',
+        },
+        {
+          type: 'p',
+          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. They hold water and mixed fluid. They are not the nitrogen tank and not the CO2 tank. Chemical tanks and acid tanks are round. If someone says “the tank by the gas unit,” walk there and read the label before you repeat the instruction. A wrong tank on a gas job can put the wrong fluid into a cold line or leave a vent pointed at people.',
+        },
+        {
+          type: 'p',
+          text: 'The treating iron still carries the foam or the energized fluid to the well. Foam rate can be several times the liquid rate, so the iron sees more barrels per minute than the blender liquid rate alone. A new hand does not calculate that velocity. You do call a leak, a moving joint, or a restraint that is missing. Cold iron can also sweat and drip. That drip may be condensed moisture, or it may be a leak. Treat an unidentified drip on a cold line as a leak until the supervisor says otherwise.',
+        },
+        {
+          type: 'p',
+          text: 'Oxygen monitors may be personal units or fixed units at pits and low spots. Know where the alarm sounds and who is assigned to watch it. An alarm is a stop for entry, not a cue to go look. If your personal monitor alarms, leave the area the way the JSA says and report it. Do not silence an alarm and keep working. After the alarm, the space stays closed until a fresh reading and the supervisor clear it.',
+        },
+      ],
+    },
+    {
+      id: 'n2-green-limits',
+      heading: 'Limits that still apply on a gas job',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Iron ratings, restraints, and the exclusion zone still apply. Adding nitrogen or CO2 does not raise a pressure rating. A cold line can also be brittle. Do not strike frosted iron, and do not use a hammer to free a frozen valve unless the procedure says that method is allowed.',
+        },
+        {
+          type: 'p',
+          text: 'Company procedure controls who may enter a pit, who may operate cryogenic valves, and when a job is shut down. This handbook gives the hazards and the quality arithmetic. It does not replace the SOP, the JSA, or the SDS. If the ticket and the procedure disagree, stop and get the disagreement resolved before gas is pumped.',
+        },
+        {
+          type: 'list',
+          items: [
+            'Confirm oxygen monitors, cryogenic PPE, and the exclusion zone before the job.',
+            'Confirm every cold section has a relief path before the second valve is closed.',
+            'Confirm flowback iron is rigid and the returns path is clear of people.',
+            'Confirm low spots are checked again after the pumps stop.',
+          ],
+        },
+      ],
+    },
   ],
   examples: [
     {
@@ -31,525 +268,98 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       scenario: 'A foam job is called 70 quality. What fraction of the foam volume is gas, and what fraction is liquid?',
       formula: 'Quality = gas volume ÷ foam volume. Liquid fraction = 1 − quality.',
       steps: [
-        { label: 'Step 1 — Gas', detail: '70 quality means 70% gas.' },
-        { label: 'Step 2 — Liquid', detail: '100% − 70% = 30% liquid.' }
+        { label: 'Gas share', detail: '70 quality means 70 percent of the foam volume is gas.' },
+        { label: 'Liquid share', detail: '1 − 0.70 = 0.30, so 30 percent of the volume is liquid.' },
       ],
-      answer: '70% gas and 30% liquid by volume at the stated pressure and temperature',
+      answer: '70 percent gas and 30 percent liquid at the stated pressure and temperature',
+    },
+    {
+      id: 'n2-g-liquid-volume',
+      title: 'Liquid left in 200 barrels of foam',
+      scenario: 'The well has 200 bbl of 70 quality foam in it at the stated conditions. How many barrels of that volume are liquid?',
+      formula: 'Liquid volume = foam volume × (1 − quality).',
+      steps: [
+        { label: 'Liquid fraction', detail: '1 − 0.70 = 0.30.' },
+        { label: 'Liquid volume', detail: '200 × 0.30 = 60 bbl of liquid.' },
+        { label: 'Gas volume', detail: '200 − 60 = 140 bbl of gas at those conditions.' },
+      ],
+      answer: '60 barrels of liquid and 140 barrels of gas',
     },
     {
       id: 'n2-g-burn',
       title: 'Cryogenic splash first aid',
       scenario: 'Liquid nitrogen splashes a worker’s forearm. What is the first aid?',
-      formula: 'Thaw with lukewarm water. Do not rub. Get medical help.',
+      formula: 'Start a lukewarm-water thaw. No rubbing, no hot water, then medical help.',
       steps: [
-        { label: 'Step 1 — Water', detail: 'Flush or soak with lukewarm water. Do not use hot water.' },
-        { label: 'Step 2 — Clothing', detail: 'Remove clothing that is not frozen to the skin. Do not rub the burn.' }
+        { label: 'Water', detail: 'Flush or soak the forearm with lukewarm water. Hot water is the wrong temperature.' },
+        { label: 'Skin and clothing', detail: 'Leave the skin alone. Take off only the clothing that is free.' },
+        { label: 'Help', detail: 'Send the worker for medical care even if the patch later looks only red.' },
       ],
       answer: 'Lukewarm water, no rubbing, medical help',
     },
     {
-      id: "n2-g-burn",
-      title: "Cryogenic splash",
-      scenario: "Liquid nitrogen splashes a forearm. What is the first aid?",
-      formula: "Thaw with lukewarm water. Do not rub. Get medical help.",
+      id: 'n2-g-pit',
+      title: 'A dizzy worker near a pit after nitrogen',
+      scenario: 'After a nitrogen stage, a worker feels dizzy beside an open pit and starts to sit down. What do you do?',
+      formula: 'Get people out. Do not enter to rescue without supplied air and a plan.',
       steps: [
-        { label: "Step 1 — Water", detail: "Flush with lukewarm water. Do not use hot water." },
-        { label: "Step 2 — Skin", detail: "Do not rub. Remove clothing that is not frozen to the skin." }
+        { label: 'Alarm', detail: 'Call for help and keep other people from walking up to the pit.' },
+        { label: 'Rescue limit', detail: 'Do not enter the low spot. A rescue needs supplied air and the confined-space plan.' },
+        { label: 'Air check', detail: 'The pit stays closed until the oxygen reading and the supervisor clear it.' },
       ],
-      answer: "Lukewarm water, no rubbing, medical help",
-    }
+      answer: 'Clear the area, do not enter, and get a supplied-air rescue',
+    },
   ],
   troubleshooting: [
     {
       see: 'White vapor cloud at a fitting',
       cause: 'A leak of cold gas or liquid',
-      action: 'Stay upwind and uphill of CO2. Do not walk into the cloud. Tell the supervisor.',
+      action: 'Stay upwind, and uphill of CO2. Do not walk into the cloud. Tell the supervisor.',
     },
     {
-      see: 'A line between two closed valves starting to frost and sweat',
+      see: 'A shut-in cold section beginning to frost and sweat',
       cause: 'Trapped cryogenic liquid warming up',
       action: 'Clear the area. Do not open a valve blindly. Follow the cryogenic SOP.',
     },
     {
-      see: 'Someone feeling dizzy near a pit or tank after a nitrogen job',
+      see: 'Someone dizzy near a pit or tank after a gas job',
       cause: 'Possible oxygen deficiency',
-      action: 'Get people out, do not enter to rescue without supplied air and a plan, and call for help.',
-    }
-  ],
-  safety: [
-    {
-      tone: 'red',
-      title: 'Asphyxiation',
-      body: 'Nitrogen and CO2 can displace oxygen. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric checks in the SOP. Rescue needs supplied air.',
+      action: 'Get people out. Do not enter without supplied air and a plan. Call for help.',
     },
     {
-      tone: 'red',
-      title: 'Trapped liquid',
-      body: 'Never close both ends of a cryogenic line without a relief path. Expanding liquid can burst the pipe.',
+      see: 'Flowback hose jumping after the pumps stop',
+      cause: 'Energized returns in hose that should not be in that service',
+      action: 'Clear the line of fire and tell the supervisor. Flowback belongs in rigid iron.',
     },
-    {
-      tone: 'amber',
-      title: 'Cryogenic PPE and first aid',
-      body: 'Wear cryogenic gloves, face shield, and the clothing on the JSA. For a burn, use lukewarm water, do not rub, and get medical help.',
-    }
-  ],
-  sections: [
-    {
-      "id": "n2-foam-green-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Nitrogen (N2) is an inert gas. It does not burn, but it can push oxygen out of a space. Breathing air needs enough oxygen; a nitrogen cloud can knock a person down with little warning."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Carbon dioxide (CO2) is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools."
-        },
-        {
-          "type": "p",
-          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, What 70 quality means. A foam job is called 70 quality. What fraction of the foam volume is gas, and what fraction is liquid?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Quality = gas volume ÷ foam volume. Liquid fraction = 1 − quality."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Gas: 70 quality means 70% gas. Step 2 — Liquid: 100% − 70% = 30% liquid."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 70% gas and 30% liquid by volume at the stated pressure and temperature. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help."
-        },
-        {
-          "type": "p",
-          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Trouble sign 1: White vapor cloud at a fitting. A likely cause is a leak of cold gas or liquid. The action is stay upwind and uphill of CO2. Do not walk into the cloud. Tell the supervisor."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 2: A line between two closed valves starting to frost and sweat. A likely cause is trapped cryogenic liquid warming up. The action is clear the area. Do not open a valve blindly. Follow the cryogenic SOP."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 3: Someone feeling dizzy near a pit or tank after a nitrogen job. A likely cause is possible oxygen deficiency. The action is get people out, do not enter to rescue without supplied air and a plan, and call for help."
-        },
-        {
-          "type": "p",
-          "text": "Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam that is gas. Higher quality means less liquid in the same foam volume."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Worked example, Cryogenic splash first aid. Liquid nitrogen splashes a worker’s forearm. What is the first aid?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Thaw with lukewarm water. Do not rub. Get medical help."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Water: Flush or soak with lukewarm water. Do not use hot water. Step 2 — Clothing: Remove clothing that is not frozen to the skin. Do not rub the burn."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Lukewarm water, no rubbing, medical help. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Cryogenic splash. Liquid nitrogen splashes a forearm. What is the first aid?"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Water: Flush with lukewarm water. Do not use hot water. Step 2 — Skin: Do not rub. Remove clothing that is not frozen to the skin."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Safety check, Asphyxiation: Nitrogen and CO2 can displace oxygen. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric checks in the SOP. Rescue needs supplied air."
-        },
-        {
-          "type": "p",
-          "text": "Safety check, Trapped liquid: Never close both ends of a cryogenic line without a relief path. Expanding liquid can burst the pipe."
-        },
-        {
-          "type": "p",
-          "text": "Safety check, Cryogenic PPE and first aid: Wear cryogenic gloves, face shield, and the clothing on the JSA. For a burn, use lukewarm water, do not rub, and get medical help."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "A gas-job call names a leak, a relief lift, or an oxygen alarm. On the handoff, the next hand hears whether lines are cold, whether the area is monitored, and whether flowback iron is ready."
-        }
-      ]
-    },
-    {
-      "id": "n2-foam-green-s8",
-      "heading": "Common mistakes",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Nitrogen is an inert gas. It does not burn, but it can push oxygen out of a space. A nitrogen cloud can knock a person down with little warning."
-        },
-        {
-          "type": "p",
-          "text": "Carbon dioxide is also an asphyxiant and is heavier than air, so it collects in low places. CO2 can also form dry ice plugs when it expands and cools."
-        },
-        {
-          "type": "p",
-          "text": "Cryogenic means extremely cold. Liquid nitrogen and liquid CO2 can freeze skin on contact. Wear the cryogenic gloves, face shield, and clothing the SOP requires."
-        },
-        {
-          "type": "p",
-          "text": "If cryogenic liquid hits skin or eyes, thaw the area with lukewarm water. Do not rub, and do not use hot water. Get medical help."
-        },
-        {
-          "type": "p",
-          "text": "A closed valve on both ends of a line can trap liquid. As the liquid warms, pressure climbs. Every section of cryogenic line needs a relief path."
-        },
-        {
-          "type": "p",
-          "text": "Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric check."
-        },
-        {
-          "type": "p",
-          "text": "Foam quality is the gas fraction. Seventy quality means about 70 percent gas and 30 percent liquid at the stated pressure and temperature."
-        },
-        {
-          "type": "p",
-          "text": "Gas-cut returns can surge. Do not use rubber hose on energized flowback. Use rigid iron, restraints, and the flowback exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Frost on a line is a clue that cryogenic fluid is present. It is not proof that the line is safe to touch or to open."
-        },
-        {
-          "type": "p",
-          "text": "Keep people away from relief outlets. A relief valve that lifts can discharge cold gas or liquid without a long warning."
-        },
-        {
-          "type": "p",
-          "text": "Oxygen monitors are part of the gas job, not an optional extra. A normal-looking pit can still be short of oxygen."
-        },
-        {
-          "type": "p",
-          "text": "If a line plugs with dry ice, stay clear and follow the procedure. Do not heat a plugged cryogenic line with an open flame."
-        },
-        {
-          "type": "p",
-          "text": "Report a leak, a relief lift, or a low oxygen alarm immediately. Gas hazards do not wait for the end of the stage."
-        },
-        {
-          "type": "p",
-          "text": "After the job, energized fluid can still be in the well and the iron. The well is opened only when flowback iron and the exclusion zone are ready."
-        },
-        {
-          "type": "p",
-          "text": "Cryogenic PPE is different from acid PPE. Use the gear the SOP names for cold liquid, including face and hand protection."
-        },
-        {
-          "type": "p",
-          "text": "A green hand does not operate the nitrogen or CO2 pump. The job is to stay clear, watch for leaks, and call what you see."
-        },
-        {
-          "type": "p",
-          "text": "Seventy quality means 70 percent gas and 30 percent liquid by volume at the stated pressure and temperature."
-        },
-        {
-          "type": "p",
-          "text": "Nitrogen can push oxygen out of a space. Do not enter a pit, tank, or low spot after a gas job without the atmospheric check."
-        },
-        {
-          "type": "p",
-          "text": "CO2 is heavier than air and collects in low places. It can also form dry ice plugs."
-        },
-        {
-          "type": "p",
-          "text": "Cryogenic liquid can freeze skin. Wear the gloves, face shield, and clothing the SOP requires."
-        },
-        {
-          "type": "p",
-          "text": "Thaw a cold injury with lukewarm water. Do not rub, and do not use hot water."
-        },
-        {
-          "type": "p",
-          "text": "Every section of cryogenic line needs a relief path. Trapped liquid builds pressure as it warms."
-        },
-        {
-          "type": "p",
-          "text": "Do not use rubber hose on energized flowback."
-        },
-        {
-          "type": "p",
-          "text": "Frost on a line is a clue, not proof that the line is safe to touch."
-        },
-        {
-          "type": "p",
-          "text": "Keep people away from relief outlets."
-        },
-        {
-          "type": "p",
-          "text": "Oxygen monitors are part of the gas job."
-        },
-        {
-          "type": "p",
-          "text": "Do not heat a plugged cryogenic line with an open flame."
-        },
-        {
-          "type": "p",
-          "text": "A green hand stays clear, watches for leaks, and calls what they see."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of low spots after a nitrogen or CO2 job until the air is checked."
-        },
-        {
-          "type": "p",
-          "text": "Wear cryogenic PPE when cold liquid or cold iron may be touched."
-        },
-        {
-          "type": "p",
-          "text": "Do not rub a frozen area or use hot water."
-        },
-        {
-          "type": "p",
-          "text": "Never trap cryogenic liquid between two closed valves."
-        },
-        {
-          "type": "p",
-          "text": "Keep clear of relief outlets."
-        },
-        {
-          "type": "p",
-          "text": "Use an oxygen monitor. A pit can be short of oxygen and still look normal."
-        },
-        {
-          "type": "p",
-          "text": "Do not use rubber hose on gas-cut returns."
-        },
-        {
-          "type": "p",
-          "text": "Report frost, leaks, and alarms immediately."
-        },
-        {
-          "type": "p",
-          "text": "Do not heat a plugged cold line with a flame."
-        },
-        {
-          "type": "p",
-          "text": "A new hand does not operate the gas pump. Stay clear and call what you see."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of low spots until the air is checked."
-        },
-        {
-          "type": "p",
-          "text": "Wear cryogenic PPE around cold liquid and cold iron."
-        },
-        {
-          "type": "p",
-          "text": "Do not rub a frozen injury or use hot water."
-        },
-        {
-          "type": "p",
-          "text": "Do not trap cryogenic liquid between closed valves."
-        },
-        {
-          "type": "p",
-          "text": "Keep clear of relief outlets."
-        },
-        {
-          "type": "p",
-          "text": "Use the oxygen monitor."
-        },
-        {
-          "type": "p",
-          "text": "Keep rubber hose off gas-cut returns."
-        },
-        {
-          "type": "p",
-          "text": "Report frost, leaks, and alarms immediately."
-        },
-        {
-          "type": "p",
-          "text": "Do not flame-heat a plugged cold line."
-        },
-        {
-          "type": "p",
-          "text": "Stay clear of the gas pump and call what you see."
-        },
-        {
-          "type": "p",
-          "text": "Before the gas job, confirm oxygen monitors, cryogenic PPE, and the exclusion zone. A gas job is not started on a verbal “it should be fine.”"
-        },
-        {
-          "type": "p",
-          "text": "Stay out of pits and low spots until the air is checked. Nitrogen and CO2 can displace oxygen without a strong warning smell."
-        },
-        {
-          "type": "p",
-          "text": "If cold liquid contacts skin, use lukewarm water and get medical help. Do not rub the area and do not use hot water."
-        },
-        {
-          "type": "p",
-          "text": "Never leave cryogenic liquid trapped between two closed valves. Warming liquid builds pressure."
-        },
-        {
-          "type": "p",
-          "text": "Keep rubber hose off energized returns. Gas-cut fluid can surge and whip a hose."
-        },
-        {
-          "type": "p",
-          "text": "Report frost, a leak, a relief lift, or an oxygen alarm as soon as it is seen."
-        },
-        {
-          "type": "p",
-          "text": "A new hand stays clear of the gas pump and calls what they see. Operating that pump is not a green-hand task."
-        },
-        {
-          "type": "p",
-          "text": "Before the gas job, confirm monitors, PPE, and the exclusion zone are in place."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of low spots until oxygen is checked."
-        },
-        {
-          "type": "p",
-          "text": "Report frost, leaks, relief lifts, and alarms immediately."
-        },
-        {
-          "type": "p",
-          "text": "Keep rubber hose off energized returns."
-        },
-        {
-          "type": "p",
-          "text": "If a cold line is plugged, stay clear and follow the procedure. Do not use a flame."
-        },
-        {
-          "type": "p",
-          "text": "Confirm monitors, cryogenic PPE, and the exclusion zone before the gas job starts."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of low spots until oxygen is checked."
-        },
-        {
-          "type": "p",
-          "text": "Report frost, leaks, relief lifts, and alarms as soon as they are seen."
-        },
-        {
-          "type": "p",
-          "text": "Keep rubber hose off energized returns, and do not flame-heat a plugged cold line."
-        },
-        {
-          "type": "p",
-          "text": "A new hand stays clear of the gas pump and calls what they see."
-        },
-        {
-          "type": "p",
-          "text": "The gas job does not start until oxygen monitors, cryogenic PPE, and the exclusion zone are in place. Low spots stay closed until the air is checked."
-        },
-        {
-          "type": "p",
-          "text": "Frost, a leak, a relief lift, or an oxygen alarm is called immediately. Rubber hose stays off energized returns."
-        },
-        {
-          "type": "p",
-          "text": "Before anyone opens a cryogenic line, confirm the relief path is open and the oxygen monitor is reading. A closed relief path is a stop-work item."
-        },
-        {
-          "type": "p",
-          "text": "Keep the oxygen reading and the exclusion zone in place until the gas job is finished and the air has been checked again."
-        }
-      ]
-    }
   ],
   selfCheck: [
     {
-      "question": "Nitrogen does not burn. Why is a nitrogen cloud still deadly?",
-      "answer": "It can push oxygen out of a space. Breathing air needs enough oxygen, and a nitrogen cloud can knock a person down with little warning."
+      question: 'Nitrogen does not burn. Why is a nitrogen cloud still dangerous?',
+      answer: 'It can push oxygen out of a space, and a person can collapse with little warning.',
     },
     {
-      "question": "Why is CO2 a particular hazard in pits and low spots?",
-      "answer": "It is an asphyxiant and heavier than air, so it collects low. It can also form dry ice plugs when it expands and cools."
+      question: 'Why is CO2 a particular hazard in pits?',
+      answer: 'It is heavier than air, so it collects low. It can also form dry-ice plugs.',
     },
     {
-      "question": "Cryogenic liquid hits skin. How do you thaw the area?",
-      "answer": "With lukewarm water. Do not rub, and do not use hot water. Get medical help."
+      question: 'How do you thaw a cryogenic burn?',
+      answer: 'Use lukewarm water. Leave the skin alone and keep hot water away.',
     },
     {
-      "question": "A cryogenic line is valved closed on both ends. What happens as the trapped liquid warms?",
-      "answer": "Pressure climbs. Every section of cryogenic line needs a relief path."
+      question: 'What does 70 quality mean?',
+      answer: '70 percent gas and 30 percent liquid by volume at the stated pressure and temperature.',
     },
     {
-      "question": "May you enter a pit or tank after a gas job without a check?",
-      "answer": "No. Do not enter a pit, tank, or low spot after a gas job without the confined-space and atmospheric check."
+      question: 'How much liquid is in 200 barrels of 70 quality foam?',
+      answer: '60 barrels.',
     },
     {
-      "question": "What does 70 quality mean?",
-      "answer": "70 percent gas and 30 percent liquid by volume at the stated pressure and temperature."
-    }
+      question: 'May a new hand open a valve on a frosted line between two closed valves?',
+      answer: 'No. Clear the area and follow the cryogenic SOP.',
+    },
   ],
-  calculatorLinks: [
-    { label: 'Open Wellbore calculators', tab: 'wellbore' },
-    { label: 'Open HP calculators', tab: 'hp' }
-  ],
-  keywords: 'n2 co2 foam green hat cryogenic asphyxiation quality burn lukewarm water trapped liquid',
+  calculatorLinks: GAS_LINKS,
+  keywords: 'n2 co2 foam green hat cryogenic asphyxiation quality burn lukewarm water trapped liquid oxygen',
 };
 
 export const N2_FOAM_EXPERIENCED: FieldBulletin = {
@@ -559,75 +369,27 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
   topic: 'n2-foam',
   sectionLabel: 'N2 / CO2',
   title: 'Pumping Nitrogen, CO2, and Foam',
-  subtitle: 'Foam quality, gas rates, cooldown, and flowback rules',
-  readMinutes: 7,
-  accent: '#155e75',
-  accentSoft: '#cffafe',
+  subtitle: 'Foam rate, sand loading, cooldown, and how to read a drifting quality',
+  readMinutes: 14,
+  accent: GAS,
+  accentSoft: GAS_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Turn a liquid rate and a quality into foam rate and gas rate.',
+    'Convert sand loading from the liquid stream to the foam stream.',
+    'Separate a rate drift, a foamer miss, and a CO2 cooldown problem by what the gauges show.',
+  ],
   tldr: [
-    'Foam rate = liquid rate ÷ (1 − quality). Gas volume = foam volume × quality.',
-    'Sand per gallon of foam is lower than sand per gallon of liquid at the same PPA on the liquid.',
-    'Do not flow back energized fluid through rubber hose. Use rigid iron and the flowback SOP.'
+    'Foam rate equals liquid rate divided by 1 minus quality. Gas rate is foam rate minus liquid rate.',
+    'Sand that enters only with the liquid is diluted by the gas. Foam PPA is lower than liquid PPA.',
+    'Do not flow energized returns through rubber hose. Use rigid iron and the flowback procedure.',
   ],
   concepts: [
-    'Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses.',
-    'If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate.',
-    'PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase.',
-    'Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check.',
-    'CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem.',
-    'Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire.',
-    'Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac.'
-  ],
-  examples: [
-    {
-      id: 'n2-e-foam-rate',
-      title: 'Foam rate at 80 quality',
-      scenario: 'Liquid rate is 12 BPM and foam quality is 80%. Find foam rate and gas rate at that quality.',
-      formula: 'Foam rate = liquid rate ÷ (1 − quality). Gas rate = foam rate − liquid rate.',
-      steps: [
-        { label: 'Step 1 — Foam rate', detail: '1 − 0.80 = 0.20. Then 12 ÷ 0.20 = 60 BPM foam.' },
-        { label: 'Step 2 — Gas rate', detail: '60 − 12 = 48 BPM of gas at that quality.' }
-      ],
-      answer: '60 BPM foam; 48 BPM gas at 80 quality',
-    },
-    {
-      id: 'n2-e-ppa',
-      title: 'PPA on the foam',
-      scenario: 'Sand is added at 2.0 PPA on the liquid. Foam quality is 70%. What is PPA on the foam?',
-      formula: 'PPA on foam = PPA on liquid × (1 − quality)',
-      steps: [
-        { label: 'Step 1 — Liquid fraction', detail: '1 − 0.70 = 0.30.' },
-        { label: 'Step 2 — Foam PPA', detail: '2.0 × 0.30 = 0.60 PPA on the foam.' }
-      ],
-      answer: '0.60 PPA on the foam',
-    },
-    {
-      id: 'n2-e-volume',
-      title: 'Foam volume from 120 bbl of liquid at 80 quality',
-      scenario: '120 bbl of liquid is foamed to 80 quality. Find foam volume and gas volume at that quality.',
-      formula: 'Foam volume = liquid volume ÷ (1 − quality). Gas volume = foam × quality.',
-      steps: [
-        { label: 'Step 1 — Foam', detail: '120 ÷ 0.20 = 600 bbl foam.' },
-        { label: 'Step 2 — Gas', detail: '600 × 0.80 = 480 bbl gas at that quality.' }
-      ],
-      answer: '600 bbl foam; 480 bbl gas at 80 quality',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Foam quality swinging',
-      cause: 'Liquid rate or gas rate drifting, or a foamer problem',
-      action: 'Hold one rate steady, check the other, and confirm foamer delivery.',
-    },
-    {
-      see: 'CO2 pump icing or losing prime',
-      cause: 'Cooldown incomplete, vapor lock, or a supply problem',
-      action: 'Follow the CO2 unit procedure. Do not force a pump that is not cooled down.',
-    },
-    {
-      see: 'Flowback hose jumping',
-      cause: 'Energized fluid in a hose that should not be in that service',
-      action: 'Shut in per the SOP. Flow back through rigid iron.',
-    }
+    'Quality is stated at a pressure and temperature.',
+    'A change in either liquid rate or gas rate changes quality.',
+    'Cooldown comes before the pump is asked to make rate.',
+    'CO2 can plug a line with dry ice after a pressure drop.',
+    'Record both rates, the quality, and any plug or surge.',
   ],
   safety: [
     {
@@ -637,486 +399,333 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
     },
     {
       tone: 'amber',
-      title: 'CO2 dry ice plugs',
-      body: 'A sudden pressure drop can freeze CO2 into a plug. Treat a plugged CO2 line as pressurized until it is proven otherwise.',
-    }
+      title: 'A CO2 plug is still pressurized',
+      body: 'Treat a plugged CO2 line or choke as cold and pressurized until it is proven otherwise. Do not clear it with a flame.',
+    },
   ],
   sections: [
     {
-      "id": "n2-foam-experienced-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'n2-exp-rates',
+      heading: 'Foam rate from liquid rate and quality',
+      blocks: [
         {
-          "type": "p",
-          "text": "Foam quality is usually stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses."
-        }
-      ]
+          type: 'p',
+          text: 'The blender or the liquid pump sets the liquid rate. The nitrogen or CO2 unit sets the gas rate. Together they set foam quality at the stated pressure and temperature. If the liquid rate and the target quality are known, foam rate is the liquid rate divided by the liquid fraction. Gas rate is then foam rate minus liquid rate.',
+        },
+        { type: 'figure', figure: 'foam-rate-quality' },
+        {
+          type: 'p',
+          text: 'The chart holds liquid rate at 12 BPM. At 50 quality the foam rate is 24 BPM. At 80 quality the foam rate is 60 BPM. The curve steepens as quality rises, because each extra point of quality removes liquid fraction from a smaller remainder. A small miss in quality near 80 is a large miss in foam rate.',
+        },
+        {
+          type: 'formula',
+          expression: 'Foam rate = liquid rate ÷ (1 − quality)',
+          variables: [
+            { symbol: 'liquid rate', meaning: 'Liquid barrels per minute' },
+            { symbol: 'quality', meaning: 'Gas fraction at the stated pressure and temperature' },
+          ],
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Foam rate and gas rate at 12 BPM of liquid',
+            headers: ['Quality', 'Liquid fraction', 'Foam rate, BPM', 'Gas rate, BPM'],
+            rows: [
+              ['60', '0.40', '30.0', '18.0'],
+              ['70', '0.30', '40.0', '28.0'],
+              ['75', '0.25', '48.0', '36.0'],
+              ['80', '0.20', '60.0', '48.0'],
+              ['85', '0.15', '80.0', '68.0'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Call both rates with units. “Twelve and forty-eight” is not a complete call unless the radio already agreed that the first number is liquid BPM and the second is gas BPM at the stated quality. If one pump drifts, quality drifts, and the well sees a different fluid from the one on the ticket.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-experienced-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'n2-exp-sand',
+      heading: 'Sand loading on the liquid and on the foam',
+      blocks: [
         {
-          "type": "p",
-          "text": "If liquid rate and quality are known, foam rate = liquid rate ÷ (1 − quality). Nitrogen or CO2 rate is then foam rate minus liquid rate."
+          type: 'p',
+          text: 'Sand is usually added to the liquid before the gas joins it. The pounds of sand per gallon of liquid are not the pounds of sand per gallon of foam. Foam occupies more volume than the liquid, so the same sand is spread through more barrels. When the sand enters only with that liquid, foam PPA equals liquid PPA times the liquid fraction.',
         },
         {
-          "type": "p",
-          "text": "PPA on the foam is PPA on the liquid times (1 − quality), if sand is added only to the liquid phase."
+          type: 'formula',
+          expression: 'Foam PPA = liquid PPA × (1 − quality)',
+          variables: [
+            { symbol: 'liquid PPA', meaning: 'Pounds of sand per gallon of clean liquid' },
+            { symbol: 'quality', meaning: 'Gas fraction of the foam' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Worked example, Foam rate at 80 quality. Liquid rate is 12 BPM and foam quality is 80%. Find foam rate and gas rate at that quality."
+          type: 'table',
+          table: {
+            caption: 'Foam PPA when the liquid carries 2.0 pounds per gallon',
+            headers: ['Quality', 'Liquid fraction', 'PPA on the foam'],
+            rows: [
+              ['60', '0.40', '0.80'],
+              ['70', '0.30', '0.60'],
+              ['75', '0.25', '0.50'],
+              ['80', '0.20', '0.40'],
+              ['85', '0.15', '0.30'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Foam rate = liquid rate ÷ (1 − quality). Gas rate = foam rate − liquid rate."
+          type: 'p',
+          text: 'Do not compare a foam-job densometer reading with a slickwater PPA as if they were the same fluid. Write which stream the PPA belongs to. A ticket that says 2.0 PPA and 70 quality has to name the stream for that 2.0. If the ticket is silent, stop and ask before the sand starts.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Foam rate: 1 − 0.80 = 0.20. Then 12 ÷ 0.20 = 60 BPM foam. Step 2 — Gas rate: 60 − 12 = 48 BPM of gas at that quality."
+          type: 'p',
+          text: 'Sand volume still comes from the liquid. Pounds equal clean liquid barrels times 42 times the liquid PPA. Foaming the fluid does not create sand and does not remove sand. It changes the concentration in the stream that enters the well.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 60 BPM foam; 48 BPM gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "n2-foam-experienced-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'n2-exp-volume',
+      heading: 'Foam volume from a liquid volume',
+      blocks: [
         {
-          "type": "p",
-          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check."
+          type: 'p',
+          text: 'A stage may be written as barrels of liquid or as barrels of foam. Those are not the same number. Foam volume equals liquid volume divided by the liquid fraction. Gas volume at that quality equals foam volume times quality. This is a volume balance at the stated pressure and temperature. It is not a conversion to standard cubic feet.',
         },
         {
-          "type": "p",
-          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem."
-        }
-      ]
+          type: 'p',
+          text: 'Nitrogen volume in standard cubic feet depends on pressure and temperature. Do not invent a standard-cubic-foot factor on the deck. Use the gas tables or the job model for the nitrogen or CO2 quantity. The volume balance still tells you whether the foam rate and the liquid rate agree with the quality.',
+        },
+        {
+          type: 'p',
+          text: 'If the ticket calls for 120 bbl of liquid at 80 quality, the foam volume at that quality is 600 bbl and the gas volume is 480 bbl. If the pumps deliver 120 bbl of liquid and only 300 bbl of foam, the quality is not 80. Recheck both rates before more sand is committed.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-experienced-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'n2-exp-cooldown',
+      heading: 'Cooldown, prime, and a pump that will not make rate',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Foam quality swinging. A likely cause is liquid rate or gas rate drifting, or a foamer problem. The action is hold one rate steady, check the other, and confirm foamer delivery."
+          type: 'p',
+          text: 'A cryogenic pump and its lines have to be cooled to operating temperature before the job. Cooldown uses liquid that becomes gas and is vented or otherwise handled by the unit procedure. Skipping cooldown can vapor-lock the pump, ice the suction, and leave the job short of gas rate. Rushing cooldown wastes gas and can still leave the pump warm.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: CO2 pump icing or losing prime. A likely cause is cooldown incomplete, vapor lock, or a supply problem. The action is follow the CO2 unit procedure. Do not force a pump that is not cooled down."
+          type: 'p',
+          text: 'Signs of incomplete cooldown include a pump that will not prime, discharge that swings, and frost that has not reached the point the procedure names. Do not force a pump that is not cooled down. Follow the nitrogen or CO2 unit procedure for venting, cooldown volume, and the temperature check. The experienced hand confirms cooldown is complete before the stage is called ready.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Flowback hose jumping. A likely cause is energized fluid in a hose that should not be in that service. The action is shut in per the SOP. Flow back through rigid iron."
+          type: 'p',
+          text: 'CO2 adds a plug hazard. A sudden pressure drop can freeze CO2 into dry ice in a line or a choke. Rate falls, pressure upstream of the plug rises, and the iron gets colder. Treat that as a pressure and cold hazard. Do not hammer the line and do not heat it with a flame.',
         },
-        {
-          "type": "p",
-          "text": "Energized returns can surge. Flow back through rigid iron, not rubber hose. Keep people out of the line of fire."
-        }
-      ]
+      ],
     },
     {
-      "id": "n2-foam-experienced-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'n2-exp-watch',
+      heading: 'What to watch while foam is going away',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, PPA on the foam. Sand is added at 2.0 PPA on the liquid. Foam quality is 70%. What is PPA on the foam?"
+          type: 'p',
+          text: 'Quality at the wellhead is not the same as quality at the perforations, because gas compresses as pressure rises. The ticket names the quality and the place it is judged. Watch liquid rate, gas rate, treating pressure, and the foam sample if one is required. A treating-pressure change can come from the formation, from rate, or from quality. Do not assign the cause from one gauge.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: PPA on foam = PPA on liquid × (1 − quality)"
+          type: 'p',
+          text: 'If quality swings, hold the rate that is steady and check the rate that is moving. Then confirm foamer delivery. A foamer miss can leave the gas and liquid poorly mixed even when both rates are right. The foam then looks wet or broken at the sample point. Call the rates and the sample. Do not raise nitrogen on a guess.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Liquid fraction: 1 − 0.70 = 0.30. Step 2 — Foam PPA: 2.0 × 0.30 = 0.60 PPA on the foam."
+          type: 'p',
+          text: 'Record liquid rate, gas rate, quality, sand loading, and any plug or surge. Those numbers are the handoff for flowback. After the pumps stop, energized fluid can unload. The well stays shut until flowback iron, the choke, and the exclusion zone are ready. Rubber hose stays off that service.',
         },
         {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 0.60 PPA on the foam. If your number disagrees, check the unit on each line before you change the job."
+          type: 'list',
+          items: [
+            'Confirm cooldown and prime before the stage is called ready.',
+            'Confirm the ticket names which stream the sand loading belongs to.',
+            'Call liquid rate, gas rate, and quality with units.',
+            'Keep flowback on rigid iron.',
+          ],
         },
-        {
-          "type": "p",
-          "text": "Worked example, Foam volume from 120 bbl of liquid at 80 quality. 120 bbl of liquid is foamed to 80 quality. Find foam volume and gas volume at that quality."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Foam volume = liquid volume ÷ (1 − quality). Gas volume = foam × quality."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Foam: 120 ÷ 0.20 = 600 bbl foam. Step 2 — Gas: 600 × 0.80 = 480 bbl gas at that quality."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 600 bbl foam; 480 bbl gas at 80 quality. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "n2-foam-experienced-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'n2-exp-handoff',
+      heading: 'Handoff at the end of a foam stage',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, No rubber hose on energized flowback: Gas-cut returns can surge and whip hose. Use rigid iron, restraints, and the flowback exclusion zone."
+          type: 'p',
+          text: 'The next hand needs the last stable liquid rate, the last stable gas rate, the quality those rates produced, and whether cooldown stayed complete. A stage that finished the volume with a drifting gas pump is not the same as a stage that held quality. Write the drift down even if the volume was made up later.',
         },
         {
-          "type": "p",
-          "text": "Safety check, CO2 dry ice plugs: A sudden pressure drop can freeze CO2 into a plug. Treat a plugged CO2 line as pressurized until it is proven otherwise."
+          type: 'p',
+          text: 'Also hand off any CO2 plug, any relief lift, and any oxygen alarm. Flowback cannot be planned from the pump chart alone if the returns path was never confirmed. State whether the well is still shut in and whether the flowback iron is ready.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'If the design quality was missed for part of the stage, say how long and by how much. Sand placed during that interval saw a different foam PPA. The seasoned review starts from that record. A chart with no rate notes cannot show whether the well received the foam that was designed.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-experienced-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'n2-exp-quality-math',
+      heading: 'Checking quality from the two rates',
+      blocks: [
         {
-          "type": "p",
-          "text": "A foam call names liquid rate, gas rate, and quality. On the handoff, the next hand hears cooldown status and any plug or surge."
-        }
-      ]
+          type: 'p',
+          text: 'When both rates are known at the same pressure and temperature, quality equals gas rate divided by foam rate. Foam rate equals liquid rate plus gas rate. This check catches a drift that a single gauge will not show. If the ticket says 80 quality and the rates say 70, the ticket is not what the well is receiving, even if treating pressure looks ordinary.',
+        },
+        {
+          type: 'formula',
+          expression: 'Quality = gas rate ÷ (liquid rate + gas rate)',
+          variables: [
+            { symbol: 'gas rate', meaning: 'Gas barrels per minute at the stated conditions' },
+            { symbol: 'liquid rate', meaning: 'Liquid barrels per minute' },
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Work the check every time either pump is adjusted. A liquid increase at constant gas rate lowers quality. A gas increase at constant liquid rate raises quality. Write the new quality before sand or rate is changed again. If the two pumps cannot hold the ratio, stop adding sand until the ratio is back on the ticket or the supervisor changes the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'The rates used in this check have to be at the same stated conditions. A gas rate read at the unit is not automatically the gas rate in the foam at the wellhead. Use the rates the job sheet names for the quality calculation. If the sheet does not say which meters to use, ask before the stage starts.',
+        },
+        {
+          type: 'p',
+          text: 'A sample still matters when the rates look right. Rates can be correct while the foamer is off, and the returns then separate instead of staying foamed. Call the sample appearance with the rates. “Rates on ticket, sample broken” is a different problem from “gas rate low.” The first points at mixing. The second points at the gas pump.',
+        },
+        {
+          type: 'p',
+          text: 'Keep a short rate log during the stage: time, liquid BPM, gas BPM, calculated quality, and sand PPA on the liquid. A log with only treating pressure cannot show a quality drift. If the log and the ticket disagree for more than a brief adjustment, call the supervisor before the next sand step. Making up volume at the wrong quality does not repair the interval that already went away.',
+        },
+        {
+          type: 'p',
+          text: 'At the end of the stage, compare the logged quality with the design quality for each sand step. A step that ran at 70 instead of 80 carried more liquid and a higher foam PPA. That is a placement fact. Hand it off with the volumes, not as a side comment after the chart is filed.',
+        },
+        {
+          type: 'p',
+          text: 'If the gas unit has to stop for cooldown trouble or a supply swap, hold the liquid and the sand until gas rate is restored, or flush as the procedure directs. Pumping liquid and sand with no gas turns the foam job into a liquid job at a different hydrostatic and a different sand concentration. That change is a supervisor decision, not a quiet continuation. Write the stop time, the volumes pumped without gas, and the quality when gas returned. Do not restart sand until both rates and the calculated quality are back on the ticket. A restart at the old sand rate can pack the perforations if quality is still low. Tell the blender and the gas unit the same restart condition so one side does not start alone.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-experienced-s8",
-      "heading": "Common mistakes",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Nitrogen rate and liquid rate together set foam quality. A change in either one changes what the well sees. The experienced hand calls both rates with units, watches returns, and does not raise nitrogen on a guess when the foam at the sample point does not match the ticket."
-        },
-        {
-          "type": "p",
-          "text": "Gas-energized jobs still need the same iron ratings, restraints, and exclusion zone as a conventional frac."
-        },
-        {
-          "type": "p",
-          "text": "Foam quality is stated at a pressure and temperature. Quality at the wellhead is not the same as quality at the perforations because gas compresses."
-        },
-        {
-          "type": "p",
-          "text": "If liquid rate and quality are known, foam rate equals liquid rate divided by 1 minus quality. Gas rate is then foam rate minus liquid rate."
-        },
-        {
-          "type": "p",
-          "text": "PPA on the foam is PPA on the liquid times 1 minus quality, if sand is added only to the liquid phase."
-        },
-        {
-          "type": "p",
-          "text": "Cooldown of the cryogenic pump and lines comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check."
-        },
-        {
-          "type": "p",
-          "text": "CO2 can form dry ice when pressure drops. A plugged line or choke is a CO2 hazard as well as a rate problem."
-        },
-        {
-          "type": "p",
-          "text": "Do not flow back energized fluid through rubber hose. Use rigid iron, restraints, and the flowback exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "A quality change at constant liquid rate changes foam rate and hydrostatic. Call the new quality and the new rates. Do not leave the chart to explain itself."
-        },
-        {
-          "type": "p",
-          "text": "Sand concentration on the foam is lower than sand concentration on the liquid. A densometer on the liquid side is not the foam density."
-        },
-        {
-          "type": "p",
-          "text": "Cooldown wastes gas if it is rushed, and it can damage the pump if it is skipped. Follow the cooldown volume and the temperature check."
-        },
-        {
-          "type": "p",
-          "text": "Gas rate and liquid rate have to stay in the ratio the quality requires. If one pump drifts, quality drifts, and the well sees a different fluid."
-        },
-        {
-          "type": "p",
-          "text": "Energized jobs still need iron ratings, restraints, and an exclusion zone. Gas does not make a weak union acceptable."
-        },
-        {
-          "type": "p",
-          "text": "Record liquid rate, gas rate, quality, and any plug or surge. Those numbers are the handoff for flowback."
-        },
-        {
-          "type": "p",
-          "text": "At 80 quality and 12 BPM liquid, foam rate is 60 BPM and gas rate is 48 BPM. Quality is a fraction, so 1 minus 0.80 is 0.20."
-        },
-        {
-          "type": "p",
-          "text": "Foam quality at the wellhead is not the same as quality at the perforations because gas compresses."
-        },
-        {
-          "type": "p",
-          "text": "PPA on the foam is PPA on the liquid times 1 minus quality, if sand is added only to the liquid."
-        },
-        {
-          "type": "p",
-          "text": "Cooldown comes before the job. Frost, leaks, and a stable pump temperature are part of the pre-job check."
-        },
-        {
-          "type": "p",
-          "text": "A plugged CO2 line or choke is a hazard as well as a rate problem."
-        },
-        {
-          "type": "p",
-          "text": "Gas-cut returns can surge and whip hose. Use rigid iron and the flowback exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "A quality change at constant liquid rate changes foam rate and hydrostatic. Call the new rates."
-        },
-        {
-          "type": "p",
-          "text": "A densometer on the liquid side is not the foam density."
-        },
-        {
-          "type": "p",
-          "text": "If one pump drifts, quality drifts, and the well sees a different fluid."
-        },
-        {
-          "type": "p",
-          "text": "Energized jobs still need iron ratings, restraints, and an exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Record liquid rate, gas rate, quality, and any plug or surge."
-        },
-        {
-          "type": "p",
-          "text": "Sand concentration on the foam is lower than sand concentration on the liquid at the same liquid PPA."
-        },
-        {
-          "type": "p",
-          "text": "Calculate foam rate from liquid rate and quality before the pumps start. At 80 quality, foam rate is liquid rate divided by 0.20."
-        },
-        {
-          "type": "p",
-          "text": "Remember that quality changes with pressure. Wellhead quality is not bottom-hole quality."
-        },
-        {
-          "type": "p",
-          "text": "Sand added to the liquid is diluted by the gas. Foam PPA is lower than liquid PPA."
-        },
-        {
-          "type": "p",
-          "text": "Finish cooldown before the job rate is called. A warm pump is not ready."
-        },
-        {
-          "type": "p",
-          "text": "Watch for CO2 plugs at chokes and pressure drops."
-        },
-        {
-          "type": "p",
-          "text": "Keep liquid rate and gas rate in the ratio the quality requires."
-        },
-        {
-          "type": "p",
-          "text": "Flow back through rigid iron only."
-        },
-        {
-          "type": "p",
-          "text": "Write quality, liquid rate, and gas rate on the same line of the log."
-        },
-        {
-          "type": "p",
-          "text": "A densometer on the liquid does not read foam density."
-        },
-        {
-          "type": "p",
-          "text": "Energized iron still needs ratings, restraints, and an exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Calculate foam rate from liquid rate and quality before pumping."
-        },
-        {
-          "type": "p",
-          "text": "Do not treat wellhead quality as bottom-hole quality."
-        },
-        {
-          "type": "p",
-          "text": "Remember that foam PPA is lower than liquid PPA."
-        },
-        {
-          "type": "p",
-          "text": "Finish cooldown before the job rate is called."
-        },
-        {
-          "type": "p",
-          "text": "Watch CO2 chokes for plugs."
-        },
-        {
-          "type": "p",
-          "text": "Hold liquid and gas rates in the quality ratio."
-        },
-        {
-          "type": "p",
-          "text": "Flow back through rigid iron only."
-        },
-        {
-          "type": "p",
-          "text": "Log quality, liquid rate, and gas rate together."
-        },
-        {
-          "type": "p",
-          "text": "Do not read foam density from a liquid densometer."
-        },
-        {
-          "type": "p",
-          "text": "Keep ratings, restraints, and the exclusion zone on energized iron."
-        },
-        {
-          "type": "p",
-          "text": "If quality drifts, call both pump rates."
-        },
-        {
-          "type": "p",
-          "text": "A warm cryogenic pump is not ready for the job rate."
-        },
-        {
-          "type": "p",
-          "text": "Before pumping, calculate foam rate from liquid rate and quality. At 80 quality, divide liquid rate by 0.20."
-        },
-        {
-          "type": "p",
-          "text": "Write wellhead quality and remember that bottom-hole quality will differ because gas compresses."
-        },
-        {
-          "type": "p",
-          "text": "If sand is added only to the liquid, foam PPA is lower than liquid PPA. Do not set the densometer target from the liquid PPA alone."
-        },
-        {
-          "type": "p",
-          "text": "Finish cooldown and confirm a stable pump temperature before the job rate is called."
-        },
-        {
-          "type": "p",
-          "text": "Hold liquid rate and gas rate in the ratio the quality requires. If one drifts, call both."
-        },
-        {
-          "type": "p",
-          "text": "Watch CO2 chokes and pressure drops for plugs. A plug is a rate problem and a cold-fluid hazard."
-        },
-        {
-          "type": "p",
-          "text": "Flow back through rigid iron, restraints, and the exclusion zone. Rubber hose stays off energized returns."
-        },
-        {
-          "type": "p",
-          "text": "Log quality, liquid rate, and gas rate on the same line so the handoff can rebuild the stage."
-        },
-        {
-          "type": "p",
-          "text": "Before pumping, write liquid rate, gas rate, and quality on the job sheet."
-        },
-        {
-          "type": "p",
-          "text": "Confirm cooldown is finished before the job rate is called."
-        },
-        {
-          "type": "p",
-          "text": "If quality drifts, call both pump rates and correct the ratio."
-        },
-        {
-          "type": "p",
-          "text": "Watch CO2 chokes for plugs during pressure changes."
-        },
-        {
-          "type": "p",
-          "text": "Flow back only through rigid iron and the exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Do not set a foam density target from the liquid densometer alone."
-        },
-        {
-          "type": "p",
-          "text": "Write liquid rate, gas rate, and quality on the job sheet before pumping."
-        },
-        {
-          "type": "p",
-          "text": "Confirm cooldown is finished before the job rate is called."
-        },
-        {
-          "type": "p",
-          "text": "If quality drifts, call both pump rates and correct the ratio."
-        },
-        {
-          "type": "p",
-          "text": "Watch CO2 chokes for plugs when pressure changes."
-        },
-        {
-          "type": "p",
-          "text": "Flow back only through rigid iron and the exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Do not set a foam density target from the liquid densometer alone."
-        },
-        {
-          "type": "p",
-          "text": "Write liquid rate, gas rate, and quality before pumping, and confirm cooldown is finished before the job rate is called."
-        },
-        {
-          "type": "p",
-          "text": "If quality drifts, call both pump rates and correct the ratio. Flow back only through rigid iron and the exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "Do not set a foam density target from the liquid densometer, and watch CO2 chokes for plugs when pressure changes."
-        },
-        {
-          "type": "p",
-          "text": "Before the foam rate is called, write the liquid rate, the gas rate, and the quality, and confirm those three numbers match the design ratio."
-        },
-        {
-          "type": "p",
-          "text": "If the design quality changes during the stage, recalculate foam rate and gas rate before the pumps are moved to the new setpoint."
-        }
-      ]
-    }
+      id: 'n2-exp-limits',
+      heading: 'Limits that still govern the foam rates',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Foam rate can be much higher than liquid rate. The iron, the wellhead, and the treating line still have velocity and pressure limits. Do not raise foam rate past those limits to chase a volume. If the design foam rate exceeds what the iron can carry, the design has to change before the job, not during it.',
+        },
+        {
+          type: 'p',
+          text: 'Gas-unit procedures control cooldown, venting, and who may adjust the gas pump. This handbook gives the rate and sand relationships. It does not replace those procedures. If the calculated gas rate and the unit limit disagree, stop and resolve it before the stage.',
+        },
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'n2-e-foam-rate',
+      title: 'Foam rate at 80 quality',
+      scenario: 'Liquid rate is 12 BPM and foam quality is 80 percent. Find foam rate and gas rate at that quality.',
+      formula: 'Foam rate = liquid rate ÷ (1 − quality). Gas rate = foam rate − liquid rate.',
+      steps: [
+        { label: 'Liquid fraction', detail: '1 − 0.80 = 0.20.' },
+        { label: 'Foam rate', detail: '12 ÷ 0.20 = 60 BPM of foam.' },
+        { label: 'Gas rate', detail: '60 − 12 = 48 BPM of gas at that quality.' },
+      ],
+      answer: '60 BPM foam and 48 BPM gas at 80 quality',
+    },
+    {
+      id: 'n2-e-ppa',
+      title: 'PPA on the foam',
+      scenario: 'Sand is added at 2.0 PPA on the liquid. Foam quality is 70 percent. What is PPA on the foam when the sand travels only in that liquid?',
+      formula: 'Foam PPA = liquid PPA × (1 − quality).',
+      steps: [
+        { label: 'Liquid fraction', detail: '1 − 0.70 = 0.30.' },
+        { label: 'Foam PPA', detail: '2.0 × 0.30 = 0.60 PPA on the foam.' },
+      ],
+      answer: '0.60 PPA on the foam',
+    },
+    {
+      id: 'n2-e-volume',
+      title: 'Foam volume from 120 barrels of liquid',
+      scenario: '120 bbl of liquid is foamed to 80 quality. Find foam volume and gas volume at that quality.',
+      formula: 'Foam volume = liquid volume ÷ (1 − quality). Gas volume = foam volume × quality.',
+      steps: [
+        { label: 'Foam volume', detail: '120 ÷ 0.20 = 600 bbl of foam.' },
+        { label: 'Gas volume', detail: '600 × 0.80 = 480 bbl of gas at that quality.' },
+      ],
+      answer: '600 barrels of foam and 480 barrels of gas at 80 quality',
+    },
+    {
+      id: 'n2-e-drift',
+      title: 'Liquid rate holds while gas rate falls',
+      scenario: 'The ticket calls for 12 BPM liquid and 48 BPM gas, which is 80 quality. Liquid stays at 12 BPM. Gas falls to 28 BPM. Find the new foam rate and quality, and say what to do.',
+      formula: 'Foam rate = liquid rate + gas rate. Quality = gas rate ÷ foam rate.',
+      steps: [
+        { label: 'New foam rate', detail: '12 + 28 = 40 BPM of foam.' },
+        { label: 'New quality', detail: '28 ÷ 40 = 0.70, so quality is now 70.' },
+        { label: 'Sand check', detail: 'If the liquid is still at 2.0 PPA, foam PPA rises from 0.40 to 0.60 because more of the foam is liquid.' },
+        { label: 'Decision', detail: 'Call the drift. Do not add sand as if quality were still 80. Restore the gas rate or stop and reset the stage with the supervisor.' },
+      ],
+      answer: 'Quality fell to 70. Call it and do not keep pumping the 80 quality sand schedule',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Foam rate high, liquid rate steady, sample looks dry',
+      cause: 'Gas rate above the ticket, so quality is high',
+      action: 'Confirm both rates. Bring gas back to the ticket or stop. Do not chase the sample by changing liquid first.',
+    },
+    {
+      see: 'Both rates on ticket, sample looks wet or broken',
+      cause: 'Foamer delivery missed, or the sample point is wrong',
+      action: 'Check foamer rate and the sample point before changing gas or liquid.',
+    },
+    {
+      see: 'Gas pump will not prime and suction is iced',
+      cause: 'Cooldown incomplete or vapor in the suction',
+      action: 'Follow the unit cooldown procedure. Do not force the pump.',
+    },
+    {
+      see: 'CO2 rate falls while upstream pressure climbs and the line frosts hard',
+      cause: 'Dry-ice plug after a pressure drop',
+      action: 'Treat the line as pressurized and cold. Follow the CO2 procedure. No flame.',
+    },
+    {
+      see: 'Returns hose jumping after shutdown',
+      cause: 'Energized fluid in hose',
+      action: 'Shut in per the procedure. Move flowback to rigid iron.',
+    },
   ],
   selfCheck: [
     {
-      "question": "Why is foam quality at the wellhead not the same as quality at the perforations?",
-      "answer": "Gas compresses. Quality is stated at a pressure and temperature."
+      question: 'At 12 BPM liquid and 80 quality, what is foam rate?',
+      answer: '60 BPM.',
     },
     {
-      "question": "Liquid rate and quality are known. How do you get foam rate?",
-      "answer": "Foam rate equals liquid rate divided by 1 minus quality. Gas rate is then foam rate minus liquid rate."
+      question: 'What gas rate goes with that 60 BPM foam rate?',
+      answer: '48 BPM.',
     },
     {
-      "question": "Sand is added only to the liquid phase. How does foam PPA compare with liquid PPA?",
-      "answer": "Foam PPA is liquid PPA times 1 minus quality."
+      question: 'Liquid PPA is 2.0 and quality is 70. What is foam PPA when sand travels only in the liquid?',
+      answer: '0.60 PPA.',
     },
     {
-      "question": "What has to happen to the cryogenic pump and lines before the job?",
-      "answer": "Cooldown. Frost, leaks, and a stable pump temperature are part of the pre-job check."
+      question: 'Why is a standard-cubic-foot factor not invented on the deck?',
+      answer: 'Nitrogen and CO2 volume depends on pressure and temperature. Use the gas tables or the job model.',
     },
     {
-      "question": "May rubber hose be used on energized flowback?",
-      "answer": "No. Gas-cut returns can surge and whip hose. Use rigid iron, restraints, and the flowback exclusion zone."
+      question: 'Liquid stays at 12 BPM and gas falls from 48 to 28 BPM. What is the new quality?',
+      answer: '70 quality.',
     },
     {
-      "question": "What foam and gas rates does the 80 quality example produce?",
-      "answer": "60 BPM foam and 48 BPM gas."
-    }
+      question: 'May energized returns go through rubber hose?',
+      answer: 'No. Use rigid iron and the flowback procedure.',
+    },
   ],
-  calculatorLinks: [
-    { label: 'Open HP calculators', tab: 'hp' },
-    { label: 'Iron rate limit', tab: 'hp', toolId: 'hp__iron-rate-limit-max-pressure' }
-  ],
+  calculatorLinks: GAS_LINKS,
   keywords: 'n2 co2 foam experienced quality foam rate ppa cooldown flowback rigid iron dry ice',
 };
 
@@ -1127,517 +736,345 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
   topic: 'n2-foam',
   sectionLabel: 'N2 / CO2',
   title: 'Energized Fluid Design and Well Control',
-  subtitle: 'Hydrostatic of foam, gas volumes, cooldown, and energized flowback',
-  readMinutes: 7,
-  accent: '#155e75',
-  accentSoft: '#cffafe',
+  subtitle: 'Foam hydrostatic, gas volume, cooldown, and the decision to open the well',
+  readMinutes: 14,
+  accent: GAS,
+  accentSoft: GAS_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Estimate foam hydrostatic and say when that estimate is not enough for the design.',
+    'Separate a quality miss from a formation response by rates, pressure, and the foam sample.',
+    'Decide whether the well can be opened, held, or shut in from the flowback readiness and the pressure trend.',
+  ],
   tldr: [
-    'Foam hydrostatic is much lower than the liquid hydrostatic because gas takes up volume.',
-    'Nitrogen volume depends on pressure and temperature. Use the gas tables or the job model. Do not invent a standard-cubic-foot factor on the deck.',
-    'Energized wells can unload suddenly. Flowback design, chokes, and iron matter as much as the pump schedule.'
+    'Foam hydrostatic is much lower than liquid hydrostatic because gas takes up volume.',
+    'A standard-cubic-foot quantity comes from gas tables or the job model, not from a deck guess.',
+    'An energized well can unload suddenly. Flowback iron, choke, and exclusion zone have to be ready before the well is opened.',
   ],
   concepts: [
-    'A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water.',
-    'Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate.',
-    'CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards.',
-    'Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment.',
-    'After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened.',
-    'Do not use rubber hose on energized flowback. Debris, plugs, and gas slugs make hose a poor choice.',
-    'Low spots around the wellhead and tanks can hold nitrogen or CO2 after the job. Atmospheric checks still apply after the pumps stop.'
-  ],
-  examples: [
-    {
-      id: 'n2-s-hydro',
-      title: 'Approximate foam hydrostatic',
-      scenario:
-        'Base liquid is 8.40 lb/gal. Foam quality is 70%, so liquid fraction is 0.30. Ignore gas density and estimate foam density and hydrostatic at 6,000 ft TVD.',
-      formula: 'Foam density ≈ liquid density × (1 − quality). Hydrostatic = density × TVD × 0.05195.',
-      steps: [
-        { label: 'Step 1 — Foam density', detail: '8.40 × 0.30 = 2.52 lb/gal.' },
-        { label: 'Step 2 — Hydrostatic', detail: '2.52 × 6,000 × 0.05195 = 785.5 psi.' }
-      ],
-      answer: 'About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density',
-    },
-    {
-      id: 'n2-s-gas-vol',
-      title: 'Gas volume at the stated quality',
-      scenario:
-        'A job will pump 180 bbl of liquid as 70 quality foam. Find foam volume and gas volume at that quality. This is a volume balance, not a standard-cubic-foot conversion.',
-      formula: 'Foam volume = liquid ÷ (1 − quality). Gas volume = foam × quality.',
-      steps: [
-        { label: 'Step 1 — Foam volume', detail: '180 ÷ 0.30 = 600 bbl of foam.' },
-        { label: 'Step 2 — Gas volume', detail: '600 × 0.70 = 420 bbl of gas at the stated pressure and temperature.' }
-      ],
-      answer: '600 bbl foam; 420 bbl gas at 70 quality',
-    },
-    {
-      id: 'n2-s-liquid-hydro',
-      title: 'Compare with the liquid column',
-      scenario: 'The same 8.40 lb/gal liquid fills 6,000 ft TVD with no gas. Find hydrostatic and compare with the foam case.',
-      formula: 'Hydrostatic = density × TVD × 0.05195',
-      steps: [
-        { label: 'Step 1 — Liquid hydrostatic', detail: '8.40 × 6,000 × 0.05195 = 2,618.3 psi.' },
-        { label: 'Step 2 — Difference', detail: '2,618 − 786 = 1,832 psi less hydrostatic on the foam estimate.' }
-      ],
-      answer: '2,618 psi liquid hydrostatic versus about 786 psi on the 70 quality foam estimate',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Wellhead pressure lower than the model on a foam job',
-      cause: 'Quality higher than planned, or hydrostatic overestimated',
-      action: 'Recheck liquid and gas rates, then recompute foam density.',
-    },
-    {
-      see: 'Sudden unload during flowback',
-      cause: 'Gas breaking out of the foam or the liquid',
-      action: 'Follow the flowback SOP. Keep people off the iron and off rubber hose.',
-    },
-    {
-      see: 'CO2 job with a frozen choke',
-      cause: 'Joule-Thomson cooling and dry ice',
-      action: 'Treat the choke as a pressure and cold hazard. Follow the CO2 flowback procedure.',
-    }
+    'Use foam density, not water density, when the column is foam.',
+    'The gas-weight approximation is a teaching check, not a gas-table result.',
+    'CO2 is denser and more soluble than nitrogen.',
+    'Cooldown is part of the design volume, not an optional warm-up.',
+    'Opening the well is a well-control decision.',
   ],
   safety: [
     {
       tone: 'red',
-      title: 'Energized flowback',
-      body: 'Open the well only with the flowback iron, choke, and exclusion zone in place. Do not use rubber hose on energized returns.',
+      title: 'Do not open an energized well early',
+      body: 'Open the well only with flowback iron, the choke, and the exclusion zone in place. Do not use rubber hose on energized returns.',
     },
     {
       tone: 'amber',
-      title: 'After the pumps stop',
-      body: 'Gas can still collect in low spots. Keep atmospheric checks and ignition control in place until the location is clear.',
-    }
+      title: 'Low spots stay suspect after shutdown',
+      body: 'Nitrogen and CO2 can still collect after the pumps stop. Keep atmospheric checks in place until the location is cleared.',
+    },
   ],
   sections: [
     {
-      "id": "n2-foam-seasoned-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'n2-seasoned-hydro',
+      heading: 'Foam hydrostatic is not water hydrostatic',
+      blocks: [
         {
-          "type": "p",
-          "text": "A 70 quality foam is about 30% liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water."
-        }
-      ]
+          type: 'p',
+          text: 'Bottom-hole pressure on a foam job depends on the foam column, not on a water column of the same height. A first estimate ignores the weight of the gas and multiplies liquid density by the liquid fraction. Foam density is then about liquid density times 1 minus quality. Hydrostatic pressure is that density times true vertical depth times 0.05195.',
+        },
+        { type: 'figure', figure: 'foam-hydrostatic-quality' },
+        {
+          type: 'p',
+          text: 'The chart uses 8.40 lb/gal liquid and 6,000 ft true vertical depth. Liquid with no gas makes about 2,618 psi. At 70 quality the same estimate makes about 786 psi. At 80 quality it makes about 524 psi. The estimate is useful as a check. It is not a substitute for the job model when gas density, compressibility, and temperature matter.',
+        },
+        {
+          type: 'formula',
+          expression: 'Foam density ≈ liquid density × (1 − quality)',
+          variables: [
+            { symbol: 'liquid density', meaning: 'Base liquid density in pounds per gallon' },
+            { symbol: 'quality', meaning: 'Gas fraction at the stated conditions' },
+          ],
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Approximate hydrostatic at 6,000 ft from 8.40 lb/gal liquid, ignoring gas weight',
+            headers: ['Quality', 'Approx. foam density, lb/gal', 'Approx. hydrostatic, psi'],
+            rows: [
+              ['0', '8.40', '2,618'],
+              ['50', '4.20', '1,309'],
+              ['70', '2.52', '786'],
+              ['80', '1.68', '524'],
+              ['85', '1.26', '393'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If surface treating pressure is read as if the column were water, the bottom-hole pressure will be overstated on a foam job. That error can hide a screenout or invent one. Write the quality beside every hydrostatic number used in the review.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'n2-seasoned-gas',
+      heading: 'Gas quantity is a pressure and temperature problem',
+      blocks: [
         {
-          "type": "p",
-          "text": "Nitrogen volume depends on pressure and temperature. A simple scf-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate."
+          type: 'p',
+          text: 'Foam volume and gas volume at a stated quality are a volume balance. They tell you how the rates must agree. They do not tell you how many standard cubic feet of nitrogen left the tank. That quantity depends on pressure and temperature along the job. Use the gas tables or the job model. A single scf-per-barrel factor used without those conditions is a planning guess, and it does not belong on the deck as a final number.',
         },
         {
-          "type": "p",
-          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards."
+          type: 'table',
+          table: {
+            caption: 'Volume balance at 70 quality for three liquid volumes',
+            headers: ['Liquid, bbl', 'Foam, bbl', 'Gas at 70 quality, bbl'],
+            rows: [
+              ['90', '300', '210'],
+              ['120', '400', '280'],
+              ['180', '600', '420'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "Worked example, Approximate foam hydrostatic. Base liquid is 8.40 lb/gal. Foam quality is 70%, so liquid fraction is 0.30. Ignore gas density and estimate foam density and hydrostatic at 6,000 ft TVD."
+          type: 'p',
+          text: 'CO2 is denser than nitrogen and more soluble in water. A CO2 foam can carry more hydrostatic than a nitrogen foam of the same quality, and it can also create colder iron and a worse plug hazard. Do not copy a nitrogen cooldown and flowback plan onto a CO2 job. The CO2 procedure owns the extra cold and the dry-ice risk.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Foam density ≈ liquid density × (1 − quality). Hydrostatic = density × TVD × 0.05195."
+          type: 'p',
+          text: 'Compare planned nitrogen or CO2 quantity with what the unit can deliver after cooldown. A design that needs more gas than the unit can supply after cooldown volume is reserved is not ready. Do not shorten cooldown to save gas for the stage.',
         },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Foam density: 8.40 × 0.30 = 2.52 lb/gal. Step 2 — Hydrostatic: 2.52 × 6,000 × 0.05195 = 785.5 psi."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'n2-seasoned-pressure',
+      heading: 'Reading pressure when quality and the formation both move',
+      blocks: [
         {
-          "type": "p",
-          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment."
+          type: 'p',
+          text: 'Treating pressure can rise because the formation is harder, because rate rose, or because quality fell and the column got heavier. It can fall because the fracture took fluid, because rate fell, or because quality rose and the column got lighter. One pressure trace does not separate those causes. Put liquid rate, gas rate, quality, and pressure on the same review.',
         },
         {
-          "type": "p",
-          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened."
-        }
-      ]
+          type: 'p',
+          text: 'If wellhead pressure is lower than the model and the rates show quality above the ticket, the lighter column is the first suspect. Recheck the rates and recompute the foam estimate before calling a formation break. If rates and quality match the ticket and pressure is still low, then look at the formation and the model assumptions.',
+        },
+        {
+          type: 'p',
+          text: 'If pressure climbs while foam rate and quality hold, look at sand, near-wellbore restriction, and the iron. A foam job can screen out. The lower hydrostatic does not remove that risk. Hold the pressure limit of the lowest rated component. Do not finish the volume after that limit is crossed.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'n2-seasoned-flowback',
+      heading: 'The decision to open an energized well',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Wellhead pressure lower than the model on a foam job. A likely cause is quality higher than planned, or hydrostatic overestimated. The action is recheck liquid and gas rates, then recompute foam density."
+          type: 'p',
+          text: 'After the pumps stop, gas in the well can break out and unload fluid at a high rate. The well is not opened because the stage volume is finished. It is opened when flowback iron, the choke, restraints, and the exclusion zone are ready, and when the procedure says the well may be opened. Rubber hose is not part of that path.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Sudden unload during flowback. A likely cause is gas breaking out of the foam or the liquid. The action is follow the flowback SOP. Keep people off the iron and off rubber hose."
+          type: 'p',
+          text: 'A sudden unload during flowback is a gas event. People stay off the iron. The choke and the procedure control the rate. Do not walk up to a jumping line to identify the fluid. If the returns path is not ready, the decision is to keep the well shut in.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: CO2 job with a frozen choke. A likely cause is joule-Thomson cooling and dry ice. The action is treat the choke as a pressure and cold hazard. Follow the CO2 flowback procedure."
+          type: 'p',
+          text: 'CO2 flowback adds freeze risk at the choke. A frozen choke is a pressure and cold hazard. Follow the CO2 flowback procedure. Do not thaw a choke with a flame, and do not assume the downstream line is depressured because the choke looks blocked.',
         },
         {
-          "type": "p",
-          "text": "Do not use rubber hose on energized flowback. Debris, plugs, and gas slugs make hose a poor choice."
-        }
-      ]
+          type: 'list',
+          items: [
+            'Keep the well shut if flowback iron, choke, or exclusion zone is not ready.',
+            'Open only under the flowback procedure.',
+            'Treat a sudden unload as a gas event, not as ordinary returns.',
+            'Keep oxygen checks in place after the well is opened.',
+          ],
+        },
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'n2-seasoned-design',
+      heading: 'Design choices that change the well control plan',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Gas volume at the stated quality. A job will pump 180 bbl of liquid as 70 quality foam. Find foam volume and gas volume at that quality. This is a volume balance, not a standard-cubic-foot conversion."
+          type: 'p',
+          text: 'Higher quality lowers hydrostatic and raises foam rate for the same liquid rate. That can help a well that needs less fluid leakoff, and it can also put the treating line closer to a velocity limit. Check both effects before accepting a higher quality. A quality that the iron cannot carry is not a better design.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Foam volume = liquid ÷ (1 − quality). Gas volume = foam × quality."
+          type: 'p',
+          text: 'Sand on a foam job has to be reviewed at the foam concentration and at the liquid concentration. The blender sees the liquid PPA. The fracture sees the foam PPA. A design that names only one of those numbers is incomplete. Write both on the job sheet.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Foam volume: 180 ÷ 0.30 = 600 bbl of foam. Step 2 — Gas volume: 600 × 0.70 = 420 bbl of gas at the stated pressure and temperature."
+          type: 'p',
+          text: 'Energized fluid can help flowback, which is often the reason it is chosen. That benefit arrives only if the well can be opened safely. If the location cannot rig rigid flowback iron, the energized design is not ready, even if the pump schedule is complete.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 600 bbl foam; 420 bbl gas at 70 quality. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Compare with the liquid column. The same 8.40 lb/gal liquid fills 6,000 ft TVD with no gas. Find hydrostatic and compare with the foam case."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Hydrostatic = density × TVD × 0.05195"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Liquid hydrostatic: 8.40 × 6,000 × 0.05195 = 2,618.3 psi. Step 2 — Difference: 2,618 − 786 = 1,832 psi less hydrostatic on the foam estimate."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 2,618 psi liquid hydrostatic versus about 786 psi on the 70 quality foam estimate. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'n2-seasoned-review',
+      heading: 'Review the gas job before the next design',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Energized flowback: Open the well only with the flowback iron, choke, and exclusion zone in place. Do not use rubber hose on energized returns."
+          type: 'p',
+          text: 'After flowback, compare planned quality, actual rates, and the pressure trend. Note every interval where quality drifted, every cooldown delay, and every plug. Those intervals placed a different fluid from the design. The next well should not inherit the plan without that note.',
         },
         {
-          "type": "p",
-          "text": "Safety check, After the pumps stop: Gas can still collect in low spots. Keep atmospheric checks and ignition control in place until the location is clear."
+          type: 'p',
+          text: 'Compare the hydrostatic estimate with the model, and mark which one was used for any bottom-hole number. An estimate that ignored gas weight should be labeled that way. A later review that treats the estimate as a measured bottom-hole pressure will misread the job.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Keep the gas quantity, the cooldown volume, and the flowback record with the chart. If the well was opened before the returns path was ready, that is a well-control event even if no one was hurt. Write it down.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'n2-seasoned-numbers',
+      heading: 'A worked pressure check before the well is opened',
+      blocks: [
         {
-          "type": "p",
-          "text": "A seasoned energized-fluid call names quality, bottom-hole density assumption, and flowback readiness. On the handoff, the next hand hears gas and liquid totals and any CO2 plug concern."
-        }
-      ]
+          type: 'p',
+          text: 'Suppose the model expected about 786 psi of foam hydrostatic at 6,000 ft for 70 quality, and the liquid column would have been 2,618 psi. Surface treating pressure during the job has to be read with the foam number in mind. If someone subtracts 2,618 psi from surface pressure, the bottom-hole estimate is about 1,832 psi too high. That error is large enough to change a screenout call.',
+        },
+        {
+          type: 'p',
+          text: 'Now suppose quality drifted from 70 to 80 while the stage was pumping. The same approximation drops foam hydrostatic from about 786 psi to about 524 psi, another 262 psi lighter. Surface pressure can fall even if the formation did not change. The decision is to confirm the rates before calling a break. If the rates confirm 80 quality and the ticket required 70, the stage did not follow the design, and the review has to say so.',
+        },
+        {
+          type: 'p',
+          text: 'After shutdown, the column can change again as gas breaks out and liquid falls back. A shut-in pressure taken immediately and a shut-in pressure taken after the foam separates are not the same measurement. Write the time and the quality state beside each shut-in. Do not average them into one number for the next design.',
+        },
+        {
+          type: 'p',
+          text: 'The open-well decision still comes last. A favorable pressure trend does not replace flowback iron. If pressure is falling because the well is unloading through a leak or an unready returns path, the decision is to control the path, not to open wider. Keep the exclusion zone until the flowback rate is stable and the procedure releases it.',
+        },
+        {
+          type: 'p',
+          text: 'A second check is the sand that was actually placed. If quality ran high, foam PPA ran low, and the fracture received a thinner sand slurry than the design. If quality ran low, foam PPA ran high, and the risk of a near-wellbore restriction rose. Either miss changes the next stage. The decision is to record the miss and review it before the next design is copied.',
+        },
+        {
+          type: 'p',
+          text: 'Cooldown volume also belongs in the review. Gas used to cool the pump is not gas placed in the fracture. If the unit ran short near the end of the stage, compare delivered gas with the model quantity after cooldown is subtracted. A shortfall that was hidden by raising liquid rate is a quality miss, and the decision is to treat it as one.',
+        },
+        {
+          type: 'p',
+          text: 'Finally, decide what the next crew is allowed to assume. They may assume the design only where the log shows rates, quality, and pressure stayed on plan. Everywhere else, the log is the design that actually happened. Write that limit on the handoff so the next stage is not pumped from a chart that hides the drift. If the log is incomplete, the decision is to treat the missing interval as unknown, not as on plan. Ask for the missing rates before the next design is approved.',
+        },
+      ],
     },
     {
-      "id": "n2-foam-seasoned-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'n2-seasoned-limits',
+      heading: 'Limits that still govern an energized job',
+      blocks: [
         {
-          "type": "p",
-          "text": "Low spots around the wellhead and tanks can hold nitrogen or CO2 after the job. Atmospheric checks still apply after the pumps stop."
+          type: 'p',
+          text: 'Casing, tubing, wellhead, and iron ratings still cap pressure. Cold temperature limits on iron and elastomers still apply. A foam job does not relax those limits. Company procedure controls who may open the well and who may change quality during the stage.',
         },
         {
-          "type": "p",
-          "text": "A 70 quality foam is about 30 percent liquid, so its density and hydrostatic head are far below the base liquid. Surface pressure and bottom-hole calculations have to use the foam, not the water."
+          type: 'p',
+          text: 'This handbook gives the hydrostatic estimate, the volume balance, and the decision points. It does not replace gas tables, the job model, or the flowback procedure. If the estimate and the model disagree by enough to change a decision, use the model and record the difference.',
         },
-        {
-          "type": "p",
-          "text": "Nitrogen volume depends on pressure and temperature. A simple standard-cubic-feet-per-barrel factor is only a planning estimate. Use the gas tables or the job model for the real rate."
-        },
-        {
-          "type": "p",
-          "text": "CO2 is denser and more soluble than nitrogen. It can help hydrostatic and can also create more severe cold and plug hazards."
-        },
-        {
-          "type": "p",
-          "text": "Cooldown volume is the liquid needed to bring the pump and lines to operating temperature before the job. Skipping cooldown wastes gas and can damage equipment."
-        },
-        {
-          "type": "p",
-          "text": "After the job, energized fluid in the wellbore can flow back at high rate. Choke size, iron, and the exclusion zone have to be ready before the well is opened."
-        },
-        {
-          "type": "p",
-          "text": "Foam friction and foam hydrostatic both change with quality and pressure. A water friction number cannot be pasted onto a foam stage."
-        },
-        {
-          "type": "p",
-          "text": "On a horizontal well, foam quality at the perforations depends on bottom-hole pressure and temperature. Wellhead quality is the wrong input for a bottom-hole density."
-        },
-        {
-          "type": "p",
-          "text": "A sudden choke or a sudden pressure drop can flash CO2 and form plugs. Rate control on an energized job is also a plug-control job."
-        },
-        {
-          "type": "p",
-          "text": "If the design uses foam to lower hydrostatic, the surface treating pressure will look different from a water job at the same bottom-hole pressure. Do not chase a water-job pressure target."
-        },
-        {
-          "type": "p",
-          "text": "Flowback of energized fluid can unload liquid slugs. The iron, the choke, and the exclusion zone have to handle that surge."
-        },
-        {
-          "type": "p",
-          "text": "Gas volume, liquid volume, and sand all have to be reconciled after the stage. A quality miss changes both the foam volume and the sand concentration in the fracture."
-        },
-        {
-          "type": "p",
-          "text": "Older energized-fluid charts do not replace the current job model, the SDS, or the flowback procedure. Use them only as background if the procedure allows."
-        },
-        {
-          "type": "p",
-          "text": "The foam hydrostatic example is about 2.52 lb/gal and 786 psi, ignoring gas density. Use the foam, not the base water, in that calculation."
-        },
-        {
-          "type": "p",
-          "text": "A 70 quality foam is about 30 percent liquid, so hydrostatic head is far below the base liquid."
-        },
-        {
-          "type": "p",
-          "text": "A simple nitrogen volume factor is only a planning estimate. Use the gas tables or the job model for the real rate."
-        },
-        {
-          "type": "p",
-          "text": "CO2 is denser and more soluble than nitrogen, and it can create more severe cold and plug hazards."
-        },
-        {
-          "type": "p",
-          "text": "Skipping cooldown wastes gas and can damage equipment."
-        },
-        {
-          "type": "p",
-          "text": "Open the well only with flowback iron, choke, and exclusion zone in place."
-        },
-        {
-          "type": "p",
-          "text": "A water friction number cannot be pasted onto a foam stage."
-        },
-        {
-          "type": "p",
-          "text": "Wellhead quality is the wrong input for a bottom-hole foam density on a horizontal well."
-        },
-        {
-          "type": "p",
-          "text": "A sudden pressure drop can flash CO2 and form plugs."
-        },
-        {
-          "type": "p",
-          "text": "Do not chase a water-job surface pressure target on a foam job."
-        },
-        {
-          "type": "p",
-          "text": "Flowback of energized fluid can unload liquid slugs. The iron and choke have to handle that surge."
-        },
-        {
-          "type": "p",
-          "text": "Reconcile gas volume, liquid volume, and sand after the stage. A quality miss changes both foam volume and sand concentration."
-        },
-        {
-          "type": "p",
-          "text": "Use foam density, not water density, for hydrostatic on an energized job."
-        },
-        {
-          "type": "p",
-          "text": "Do not use a single nitrogen volume factor as the pump rate. Pressure and temperature change the volume."
-        },
-        {
-          "type": "p",
-          "text": "CO2 needs extra attention at cold spots and chokes because it can form plugs."
-        },
-        {
-          "type": "p",
-          "text": "Cooldown volume is part of the job plan. Skipping it damages equipment and wastes gas."
-        },
-        {
-          "type": "p",
-          "text": "Have the choke and flowback iron ready before the well is opened."
-        },
-        {
-          "type": "p",
-          "text": "A foam stage will not match a water-job surface pressure at the same bottom-hole pressure."
-        },
-        {
-          "type": "p",
-          "text": "On a horizontal well, estimate bottom-hole quality from bottom-hole pressure and temperature."
-        },
-        {
-          "type": "p",
-          "text": "Reconcile gas, liquid, and sand after the stage. Quality error moves both volume and sand concentration."
-        },
-        {
-          "type": "p",
-          "text": "Expect slugs on energized flowback. The exclusion zone stays in place."
-        },
-        {
-          "type": "p",
-          "text": "Follow the current procedure and SDS. An old chart does not replace them."
-        },
-        {
-          "type": "p",
-          "text": "Use foam density for hydrostatic."
-        },
-        {
-          "type": "p",
-          "text": "Do not pump a single nitrogen volume factor as the real rate."
-        },
-        {
-          "type": "p",
-          "text": "Watch CO2 cold spots and chokes for plugs."
-        },
-        {
-          "type": "p",
-          "text": "Include cooldown volume in the plan."
-        },
-        {
-          "type": "p",
-          "text": "Have choke and flowback iron ready before opening the well."
-        },
-        {
-          "type": "p",
-          "text": "Do not chase a water-job surface pressure on a foam stage."
-        },
-        {
-          "type": "p",
-          "text": "Estimate bottom-hole quality from bottom-hole conditions."
-        },
-        {
-          "type": "p",
-          "text": "Reconcile gas, liquid, and sand after the stage."
-        },
-        {
-          "type": "p",
-          "text": "Keep the exclusion zone up for energized flowback slugs."
-        },
-        {
-          "type": "p",
-          "text": "Use foam density for hydrostatic and bottom-hole pressure. Water density will overstate the fluid column on a high-quality foam."
-        },
-        {
-          "type": "p",
-          "text": "Use the gas tables or the job model for nitrogen rate. A single volume factor is only a planning estimate."
-        },
-        {
-          "type": "p",
-          "text": "On CO2, watch cold spots and chokes. A pressure drop can flash the fluid and form a plug."
-        },
-        {
-          "type": "p",
-          "text": "Have the choke, rigid iron, and exclusion zone ready before the well is opened. Energized flowback can unload slugs."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, reconcile gas volume, liquid volume, and sand. A quality miss changes both the foam volume and the sand concentration in the fracture."
-        },
-        {
-          "type": "p",
-          "text": "Do not chase a water-job surface pressure on a foam stage. The lighter column changes the surface pressure for the same bottom-hole pressure."
-        },
-        {
-          "type": "p",
-          "text": "Before the stage, confirm the hydrostatic calculation uses foam density, not water density."
-        },
-        {
-          "type": "p",
-          "text": "Have flowback iron and the choke ready before the well is opened."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, reconcile gas, liquid, and sand against the quality that was actually held."
-        },
-        {
-          "type": "p",
-          "text": "On a horizontal well, do not use wellhead quality as the bottom-hole quality."
-        },
-        {
-          "type": "p",
-          "text": "Confirm the hydrostatic calculation uses foam density before the stage."
-        },
-        {
-          "type": "p",
-          "text": "Have flowback iron and the choke ready before the well is opened."
-        },
-        {
-          "type": "p",
-          "text": "Reconcile gas, liquid, and sand against the quality that was actually held."
-        },
-        {
-          "type": "p",
-          "text": "On a horizontal well, do not use wellhead quality as bottom-hole quality."
-        },
-        {
-          "type": "p",
-          "text": "Use foam density for hydrostatic, have the choke and flowback iron ready before the well is opened, and reconcile gas, liquid, and sand after the stage."
-        },
-        {
-          "type": "p",
-          "text": "On a horizontal well, bottom-hole quality is not the same as wellhead quality, because pressure and temperature change the gas volume."
-        },
-        {
-          "type": "p",
-          "text": "Before the well is opened after an energized stage, confirm the choke, the rigid iron, and the exclusion zone are ready for slugs."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'n2-s-hydro',
+      title: 'Approximate foam hydrostatic at 70 quality',
+      scenario: 'Base liquid is 8.40 lb/gal. Foam quality is 70 percent. Ignore gas density and estimate foam density and hydrostatic at 6,000 ft true vertical depth.',
+      formula: 'Foam density ≈ liquid density × (1 − quality). Hydrostatic psi = density × TVD × 0.05195.',
+      steps: [
+        { label: 'Foam density', detail: '8.40 × 0.30 = 2.52 lb/gal.' },
+        { label: 'Hydrostatic', detail: '2.52 × 6,000 × 0.05195 = 785.5 psi.' },
+        { label: 'Decision', detail: 'Use this only as a check. Do not replace the job model with 786 psi if the design depends on gas density.' },
+      ],
+      answer: 'About 2.52 lb/gal and 786 psi, ignoring gas weight; use the model if the decision needs it',
+    },
+    {
+      id: 'n2-s-liquid-hydro',
+      title: 'Compare foam hydrostatic with the liquid column',
+      scenario: 'The same 8.40 lb/gal liquid fills 6,000 ft with no gas. Compare that hydrostatic with the 70 quality foam estimate, and say which number belongs in a foam bottom-hole check.',
+      formula: 'Hydrostatic psi = density × TVD × 0.05195.',
+      steps: [
+        { label: 'Liquid hydrostatic', detail: '8.40 × 6,000 × 0.05195 = 2,618.3 psi.' },
+        { label: 'Difference', detail: '2,618 − 786 = 1,832 psi less on the foam estimate.' },
+        { label: 'Decision', detail: 'A foam bottom-hole check uses the foam column. Using 2,618 psi would overstate bottom-hole pressure by about 1,832 psi on this estimate.' },
+      ],
+      answer: 'Use about 786 psi for the foam check, not the 2,618 psi liquid column',
+    },
+    {
+      id: 'n2-s-gas-vol',
+      title: 'Gas volume at 70 quality',
+      scenario: 'A job will pump 180 bbl of liquid as 70 quality foam. Find foam volume and gas volume at that quality. Then say what this result does not give you.',
+      formula: 'Foam volume = liquid ÷ (1 − quality). Gas volume = foam × quality.',
+      steps: [
+        { label: 'Foam volume', detail: '180 ÷ 0.30 = 600 bbl of foam.' },
+        { label: 'Gas volume', detail: '600 × 0.70 = 420 bbl of gas at the stated pressure and temperature.' },
+        { label: 'Decision', detail: 'This is not the standard-cubic-foot quantity. Take that from the gas tables or the job model before the nitrogen or CO2 order is locked.' },
+      ],
+      answer: '600 bbl foam and 420 bbl gas at 70 quality; scf still comes from the tables or the model',
+    },
+    {
+      id: 'n2-s-open',
+      title: 'Stage volume is finished and flowback iron is not ready',
+      scenario: 'The foam stage has pumped the design volume. Wellhead pressure is holding. Rigid flowback iron is still being rigged, and a rubber hose is lying at the wellhead. What is the decision?',
+      formula: 'Open an energized well only when flowback iron, choke, and exclusion zone are ready.',
+      steps: [
+        { label: 'Pressure', detail: 'Holding pressure means the well is still charged. It is not a reason to open early.' },
+        { label: 'Returns path', detail: 'Rigid iron is not ready, and rubber hose is not an acceptable substitute.' },
+        { label: 'Decision', detail: 'Keep the well shut in. Finish the flowback iron, set the choke and exclusion zone, then open under the procedure.' },
+      ],
+      answer: 'Keep the well shut in until the rigid returns path, the choke, and the exclusion zone are ready',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Wellhead pressure below the model, gas rate high, sample dryer than the ticket',
+      cause: 'Quality above plan, so the column is lighter than the model',
+      action: 'Recheck rates and quality before calling a formation break. Recompute the foam hydrostatic.',
+    },
+    {
+      see: 'Wellhead pressure below the model, rates and sample on ticket',
+      cause: 'Formation taking fluid, or the model hydrostatic is wrong',
+      action: 'Hold the rates. Review the model and the formation response with the supervisor.',
+    },
+    {
+      see: 'Pressure climbing while foam rate and quality hold',
+      cause: 'Restriction, sand, or iron, not a quality miss',
+      action: 'Watch the pressure limit. Do not raise rate to finish the volume.',
+    },
+    {
+      see: 'Sudden unload as soon as the well is opened',
+      cause: 'Gas breaking out of the foam or the liquid',
+      action: 'Follow the flowback procedure. Keep people off the iron and off any hose.',
+    },
+    {
+      see: 'CO2 choke frosted shut and downstream pressure falling',
+      cause: 'Dry ice and cold at the choke',
+      action: 'Treat the choke as pressurized upstream. Follow the CO2 flowback procedure. No flame.',
+    },
   ],
   selfCheck: [
     {
-      "question": "A 70 quality foam is about 30 percent liquid. What does that do to hydrostatic calculations?",
-      "answer": "Density and hydrostatic head are far below the base liquid. Surface pressure and BHP calculations have to use the foam, not the water."
+      question: 'What approximate density does 8.40 lb/gal liquid make at 70 quality if gas weight is ignored?',
+      answer: '2.52 lb/gal.',
     },
     {
-      "question": "Is a simple scf-per-barrel nitrogen factor enough for the real pump rate?",
-      "answer": "No. It is only a planning estimate. Nitrogen volume depends on pressure and temperature. Use the gas tables or the job model."
+      question: 'About what hydrostatic does that foam make at 6,000 ft?',
+      answer: 'About 786 psi.',
     },
     {
-      "question": "How does CO2 differ from nitrogen on density, solubility, and plug risk?",
-      "answer": "CO2 is denser and more soluble. It can help hydrostatic and can also create more severe cold and plug hazards."
+      question: 'Why is 2,618 psi the wrong hydrostatic for that foam check?',
+      answer: '2,618 psi is the liquid column with no gas. The foam column is much lighter.',
     },
     {
-      "question": "What is cooldown volume, and what happens if it is skipped?",
-      "answer": "It is the liquid needed to bring the pump and lines to operating temperature. Skipping it wastes gas and can damage equipment."
+      question: 'Does 420 barrels of gas at 70 quality equal the nitrogen order in standard cubic feet?',
+      answer: 'No. Standard cubic feet depend on pressure and temperature and come from the tables or the model.',
     },
     {
-      "question": "When may the well be opened after an energized job?",
-      "answer": "Only with the flowback iron, choke, and exclusion zone in place. Do not use rubber hose on energized returns."
+      question: 'The stage volume is finished and rigid flowback iron is not ready. Do you open the well?',
+      answer: 'No. Keep it shut in until the returns path, choke, and exclusion zone are ready.',
     },
     {
-      "question": "What foam density and hydrostatic does the seasoned example produce?",
-      "answer": "About 2.52 lb/gal and 786 psi hydrostatic, ignoring gas density."
-    }
+      question: 'Pressure is below the model and the foam sample is dryer than the ticket. What do you check first?',
+      answer: 'Gas and liquid rates, then quality. The column may be lighter than the model.',
+    },
   ],
-  calculatorLinks: [
-    { label: 'Bottom hole pressure', tab: 'wellbore', toolId: 'wellbore__bottom-hole-pressure-bhp' },
-    { label: 'Open Wellbore calculators', tab: 'wellbore' }
-  ],
+  calculatorLinks: GAS_LINKS,
   keywords: 'n2 co2 foam seasoned hydrostatic quality cooldown energized flowback dry ice well control',
 };

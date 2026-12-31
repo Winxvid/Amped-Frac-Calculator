@@ -276,6 +276,9 @@ describe('worked-example math checks', () => {
       'frac-fluids-green',
       'frac-fluids-experienced',
       'frac-fluids-seasoned',
+      'n2-foam-green',
+      'n2-foam-experienced',
+      'n2-foam-seasoned',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
