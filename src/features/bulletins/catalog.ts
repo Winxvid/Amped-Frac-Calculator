@@ -120,7 +120,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Wellbore',
     title: 'Wellbore Capacity, Flush/Displacement, BHTP & Treating Pressure',
     subtitle: 'Multi-string displacement, hydrostatic head, frac gradient, and screen-out signs',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#374151',
     accentSoft: '#e5e7eb',
     tldr: [
