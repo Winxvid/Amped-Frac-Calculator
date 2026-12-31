@@ -686,14 +686,14 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
   tldr: [
     'Pick the acid system from mineralogy, temperature, and the damage, not from a product nickname.',
     'HF can drop sodium, potassium, calcium, and aluminum precipitates if the preflush, mix water, or flush is wrong.',
-    'A balanced spot needs equal fluid weights. An overflush pushes live acid and precipitates away from the wellbore.',
+    'A balanced spot needs equal hydrostatic pressure inside and outside the tubing at the bottom. Same-density fluids then stand level, and the acid stays put. An overflush pushes live acid and precipitates away from the wellbore.',
   ],
   concepts: [
     'Carbonate acid spends on limestone and dolomite.',
     'Sandstone acid needs a preflush, an HF stage, and a flush.',
     'Precipitation can plug more than the original damage.',
     'Diverters send acid to the tighter zone only if they actually divert.',
-    'A balanced spot uses matching hydrostatic weights.',
+    'Balance is a pressure match at the tubing shoe. When both sides hold the same fluid, those columns have the same height.',
   ],
   safety: [
     {
@@ -764,11 +764,15 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       id: 'acid-seasoned-balance',
-      heading: 'A balanced spot depends on fluid weight',
+      heading: 'A balanced spot matches pressure at the bottom of the tubing',
       blocks: [
         {
           type: 'p',
-          text: 'A balanced spot places acid across a zone with the hydrostatic weights matched so the acid does not U-tube out of place. If the acid is heavier than the fluid above or below it, the column moves. If the flush is lighter, it can swap places with the acid. Calculate hydrostatic pressure with density, true vertical depth, and 0.05195 before the spot is called balanced.',
+          text: 'Balance means the hydrostatic pressure inside the tubing equals the hydrostatic pressure in the annulus at the bottom of the string. With the same fluids on both sides, that normally means equal fluid heights in the tubing and in the annulus. The acid is spotted so the columns stand level and nothing U-tubes. Matching density alone does not balance the spot if one column is taller than the other.',
+        },
+        {
+          type: 'p',
+          text: 'If the fluids are not the same density, equal heights do not give equal pressure. Then each column is checked with density, true vertical depth of that column, and 0.05195, and the heights are adjusted until the pressures at the bottom of the tubing match. After the pumps stop, a taller or heavier column will U-tube into the other side and move the acid off the zone.',
         },
         {
           type: 'formula',
@@ -785,7 +789,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
         { type: 'figure', figure: 'acid-dilution-water' },
         {
           type: 'p',
-          text: 'The dilution chart is the mix check before the spot. A 20 percent target from 750 gallons of 28 percent acid needs 342.4 gallons of water. If the mixed acid density is not what the balance calculation used, the spot is no longer balanced. Recheck density after the mix, not only the titration.',
+          text: 'The dilution chart is the mix check before the spot. A 20 percent target from 750 gallons of 28 percent acid needs 342.4 gallons of water. If the mixed acid density differs from the fluid in the annulus, equal heights no longer give equal pressure. Recheck density after the mix, not only the titration, and reset the column heights if the densities do not match.',
         },
       ],
     },
@@ -882,7 +886,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
           items: [
             'Confirm mineralogy and damage before the acid system is locked.',
             'Confirm mix water, preflush, and flush against the HF design.',
-            'Confirm fluid densities before a balanced spot.',
+            'Confirm tubing and annulus capacities, fluid heights, and densities before a balanced spot.',
             'Confirm iron, elastomer, and inhibitor limits against temperature and acid.',
           ],
         },
@@ -914,15 +918,29 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       id: 'acid-s-balance',
-      title: 'Compare two fluid columns at the same depth',
-      scenario: 'Compare a 9.80 lb/gal acid column with an 8.60 lb/gal fluid column at 7,400 ft true vertical depth. Find both hydrostatic pressures and the difference.',
-      formula: 'Hydrostatic psi = density × TVD × 0.05195',
+      title: 'Equal heights do not balance unequal densities',
+      scenario: 'A 9.80 lb/gal acid column and an 8.60 lb/gal fluid column both stand 7,400 ft. Find both hydrostatic pressures and decide whether the spot is balanced.',
+      formula: 'Hydrostatic psi = density × TVD × 0.05195. A balanced spot needs those pressures equal at the bottom of the tubing.',
       steps: [
-        { label: 'Heavier fluid', detail: '9.80 × 7,400 × 0.05195 = 3,767.414 psi.' },
-        { label: 'Lighter fluid', detail: '8.60 × 7,400 × 0.05195 = 3,306.138 psi.' },
-        { label: 'Difference', detail: '3,767.414 − 3,306.138 = 461.276 psi.' },
+        { label: 'Acid column', detail: '9.80 × 7,400 × 0.05195 = 3,767.414 psi.' },
+        { label: 'Lighter column', detail: '8.60 × 7,400 × 0.05195 = 3,306.138 psi.' },
+        { label: 'Difference', detail: '3,767.414 − 3,306.138 = 461.276 psi. Equal heights did not balance the spot.' },
       ],
-      answer: '3,767 psi versus 3,306 psi; difference about 461 psi',
+      answer: 'Not balanced: 3,767 psi versus 3,306 psi, about 461 psi apart, so the columns will U-tube',
+    },
+    {
+      id: 'acid-s-level-spot',
+      title: 'Spot acid so the tubing and annulus columns stand level',
+      scenario: 'Tubing ID is 2.441 in. Casing ID is 4.892 in and tubing OD is 2.875 in. Tubing is at 8,200 ft. The same fluid fills both sides. Spot enough acid to stand 800 ft in the tubing and 800 ft in the annulus. Find both capacities, the acid volume, the height of that acid if it were all in one side, and the displacement that leaves the columns level.',
+      formula: 'Capacity bbl/ft = ID² × 0.0009714 for tubing. Annulus bbl/ft = (casing ID² − tubing OD²) × 0.0009714. Height = volume ÷ capacity. Displacement = tubing capacity × (tubing length − acid height).',
+      steps: [
+        { label: 'Tubing capacity', detail: '2.441² × 0.0009714 = 0.005788 bbl/ft.' },
+        { label: 'Annulus capacity', detail: '(4.892² − 2.875²) × 0.0009714 = 0.015218 bbl/ft.' },
+        { label: 'Acid volume', detail: '800 × 0.005788 = 4.630 bbl in the tubing. 800 × 0.015218 = 12.174 bbl in the annulus. Total acid = 16.804 bbl.' },
+        { label: 'Height if unsplit', detail: '16.804 ÷ 0.005788 = 2,903 ft if all the acid stayed in the tubing. 16.804 ÷ 0.015218 = 1,104 ft if all of it stood in the annulus.' },
+        { label: 'Displacement', detail: 'Leave 800 ft of acid in the tubing. Displacement = (8,200 − 800) × 0.005788 = 42.83 bbl. The annulus then holds the other 800 ft, the columns stand level, and the spot does not U-tube.' },
+      ],
+      answer: '16.80 bbl of acid, 800 ft in each column, displaced with 42.83 bbl so the spot stays balanced',
     },
   ],
   troubleshooting: [
@@ -938,8 +956,8 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       see: 'Acid moves after the pumps stop on a spot',
-      cause: 'Fluid weights were not balanced',
-      action: 'Recalculate hydrostatic pressure with the measured densities and true vertical depth.',
+      cause: 'Hydrostatic pressure inside the tubing did not match the annulus at the bottom of the tubing, so the columns U-tubed',
+      action: 'Recalculate both columns from capacities, fluid heights, and measured densities. Spot again so the pressures match. With the same fluids, that means equal heights.',
     },
   ],
   selfCheck: [
@@ -953,7 +971,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       question: 'What makes a spot balanced?',
-      answer: 'The fluid weights match so the acid column does not move out of place.',
+      answer: 'Tubing-side hydrostatic pressure equals the outside pressure at the shoe. Same-density fluids then stand level, so the acid does not move.',
     },
     {
       question: 'What hydrostatic pressure does 9.80 lb/gal acid make at 7,400 ft?',
