@@ -119,6 +119,10 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
           text: 'Watch the iron as well as the gauges. A moving joint, a loose restraint, or a leak at a union is a stop-and-call item. Stay out of the line of fire of a pressurized connection. The exclusion zone is not a suggestion that ends when the test ends. It stays in force while the line is pressurized.',
         },
         {
+          type: 'p',
+          text: 'Some pumps are diesel and some are electric. A diesel pump changes rate with engine throttle and gear. An electric pump motor stays at 1,800 rpm, and rate changes by shifting the transmission. A new hand does not choose the gear. You do call a pump that drops offline, a shift that does not take, or a power alarm on an electric unit.',
+        },
+        {
           type: 'callout',
           tone: 'red',
           title: 'A fast pressure climb is a call, not a wait',
@@ -474,6 +478,18 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
               ['90', '8,900', '19,632'],
             ],
           },
+        },
+        {
+          type: 'p',
+          text: 'On a mixed fleet, count diesel and electric pumps separately. A diesel pump can trim rate with throttle inside a gear, up to the 1,900 rpm transmission input limit used in these examples. An electric pump motor stays at 1,800 rpm. Its rate steps come from gear changes. Example gear ratios are teaching values, not confirmed owner ratios.',
+        },
+        {
+          type: 'p',
+          text: 'One electric motor is rated 3,000 hp. Assume the calculator driveline loss of 15 percent. That assumption is not a measured fleet efficiency. Available hydraulic horsepower is then 3,000 × 0.85 = 2,550 HHP. At 10 BPM, 2,550 × 40.8 ÷ 10 = 10,404 psi from horsepower. If the fluid end is rated lower, the fluid end governs.',
+        },
+        {
+          type: 'p',
+          text: 'Electric pumps share the power generated on location. Before the stage, confirm the power plan can carry the electric pumps that will be on line. If available power is short, reduce the number of electric pumps on line or change the rate plan. Do not start and hope the generation holds.',
         },
       ],
     },
@@ -911,6 +927,14 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         {
           type: 'p',
           text: 'If rate falls because horsepower is short, the decision is to cut rate to what the remaining pumps can hold, and to cut sand so concentration does not jump. Holding the sand pounds while rate falls raises PPA. That can pack the well even though the chart only shows a rate loss. Say the new rate and the new sand setting together.',
+        },
+        {
+          type: 'p',
+          text: 'On a diesel pump, a pressure rise can be met by dropping a gear or easing throttle, if the transmission input stays at or below 1,900 rpm. On an electric pump, the motor stays at 1,800 rpm, so the rate step is a gear change. If motor load or amps climb, or location power sags, take load off before the next gear. A slipping or overheating transmission shows heat, or input speed rising without rate rising. Do not keep that pump on the well.',
+        },
+        {
+          type: 'p',
+          text: 'Example gear 6, ratio 1.85, is a teaching ratio, not a confirmed owner ratio. At 1,800 rpm the example electric rate is about 9.54 BPM. At 1,900 rpm the example diesel rate is about 10.07 BPM. Use those only as examples. The gear calculator and the confirmed ratio set, when the owner issues one, control the real stage.',
         },
         {
           type: 'p',
