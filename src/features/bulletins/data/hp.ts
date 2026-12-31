@@ -26,7 +26,7 @@ export const HP_BULLETIN: FieldBulletin = {
     'HHP is rate times pressure divided by 40.8.',
     'A larger plunger raises rod load at the same pressure.',
     'Crank rpm = input rpm ÷ (gear ratio × pinion ratio).',
-    'Example gear ratios are not confirmed owner ratios.',
+    'Gear rates are the High-Rate Gear Optimizer rates.',
     'The OEM datasheet and company limits win over a remembered number.',
   ],
   safety: [
@@ -48,7 +48,7 @@ export const HP_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. Input horsepower is higher because the driveline uses some of the power. The calculator assumes a 15 percent driveline loss. That 15 percent is an assumption, not a measured value for every pump on location.',
+          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. For this company, efficiency is 100 percent. A 3,000 hp motor input is 3,000 HHP available.',
         },
         {
           type: 'formula',
@@ -86,7 +86,7 @@ export const HP_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Crank speed equals input speed divided by the product of gear ratio and pinion ratio. Rate equals crank speed times barrels per revolution times efficiency. Displacement is plungers × π × bore² × stroke / 38,808. The example pump used here has five plungers, a 4.5 inch bore, and an 8 inch stroke, which is 0.06557 barrels per revolution.',
+          text: 'Crank speed equals input speed divided by the product of gear ratio and pinion ratio. At 100 percent efficiency, rate equals crank speed times barrels per revolution. Displacement is plungers × π × bore² × stroke / 38,808. The pump used here has five plungers, a 4.5 inch bore, and an 8 inch stroke, which is 0.0656 barrels per revolution.',
         },
         { type: 'figure', figure: 'gear-choice' },
         {
@@ -95,7 +95,7 @@ export const HP_BULLETIN: FieldBulletin = {
           variables: [
             { symbol: 'input rpm', meaning: 'Engine or motor speed at the transmission input' },
             { symbol: 'gear ratio', meaning: 'Ratio for the selected gear' },
-            { symbol: 'pinion ratio', meaning: 'Pump reduction, 6.353 in the example' },
+            { symbol: 'pinion ratio', meaning: 'Pump reduction, 6.353 for these gear rates' },
           ],
         },
         {
@@ -118,28 +118,41 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The nine ratios used below are example ratios from the calculator’s nine-speed set. They are not confirmed owner ratios. They live in one teaching constant so they can be swapped when the owner confirms a set. Do not treat them as the ratios on the pump in front of you until that confirmation exists.',
+          text: 'The nine ratios below are the ratios behind the app’s gear optimizer rates. The table lists every gear rate for the constant electric input speed. The last two gears are extreme and are used only for critical rate situations.',
         },
         {
           type: 'table',
           table: {
-            caption: 'Example rates at 1,800 rpm electric input. Example ratios, pinion 6.353, efficiency 0.95.',
-            headers: ['Gear', 'Example ratio', 'Example rate, BPM'],
+            caption: 'Gear optimizer rates at 1,800 rpm. Ratios behind those rates, pinion 6.353, efficiency 100 percent.',
+            headers: ['Gear', 'Ratio', 'Rate, BPM', 'Use'],
             rows: [
-              ['1', '4.67', '3.78'],
-              ['5', '2.22', '7.95'],
-              ['6', '1.85', '9.54'],
-              ['9', '1.00', '17.65'],
+              ['1', '4.45', '4.2', 'Normal'],
+              ['2', '3.84', '4.9', 'Normal'],
+              ['3', '3.26', '5.7', 'Normal'],
+              ['4', '2.74', '6.7', 'Normal'],
+              ['5', '2.36', '7.9', 'Normal'],
+              ['6', '2.01', '9.2', 'Normal'],
+              ['7', '1.75', '10.6', 'Normal'],
+              ['8', '1.51', '12.4', 'Extreme'],
+              ['9', '1.28', '14.6', 'Extreme'],
             ],
           },
         },
         {
           type: 'p',
-          text: 'Assume the calculator driveline loss of 15 percent. Available hydraulic horsepower from a 3,000 hp electric input is 3,000 × 0.85 = 2,550 HHP. At the example gear-6 rate of 9.54 BPM, that horsepower supports about 10,906 psi. If the fluid-end rating is lower, the fluid end governs.',
+          text: 'A 3,000 hp electric input has 3,000 HHP available. At gear 6 and 9.2 BPM, 3,000 × 40.8 ÷ 9.2 = 13,304 psi. That is above a 12,100 psi or 10,000 psi fluid end, so the fluid end or the pop-off limits pressure in gear 6. Horsepower is not the limit there.',
         },
         {
           type: 'p',
-          text: 'A diesel comparison uses the calculator curve, not an invented fleet rating. That curve lists 2,500 brake horsepower at 1,900 rpm. After the same 15 percent assumption, available hydraulic horsepower is 2,125. At the example diesel gear-6 rate of about 10.07 BPM, that supports about 8,610 psi. Fluid-end and rod-load ceilings still apply on both drives.',
+          text: 'Diesel rates use the same ratios and scale with input speed. At 1,900 rpm, multiply the 1,800 rpm rate by 1,900 ÷ 1,800. Gear 6 is then 9.71 BPM. The calculator 2,500 horsepower curve lists 2,500 brake horsepower at 1,900 rpm, and with no driveline loss that is 2,500 HHP. At 9.71 BPM, 2,500 × 40.8 ÷ 9.71 = 10,503 psi. Fluid-end and rod-load ceilings still apply.',
+        },
+        {
+          type: 'p',
+          text: 'On the electric pump, gear 6 horsepower pressure is 13,304 psi. A 12,100 psi fluid end still governs in gear 6. The horsepower ceiling falls under 12,100 psi in gear 7, where 10.6 BPM supports 11,547 psi. A 10,000 psi fluid end still governs through gear 7. The horsepower ceiling falls under 10,000 psi in gear 8, where 12.4 BPM supports 9,871 psi. Gear 8 is an extreme gear.',
+        },
+        {
+          type: 'p',
+          text: 'On the diesel pump at 1,900 rpm, gear 5 is 8.34 BPM and supports 12,232 psi, so a 12,100 psi fluid end still governs. Horsepower becomes the limit in diesel gear 6. For a 10,000 psi fluid end, diesel gear 6 still supports 10,503 psi, and horsepower becomes the limit in gear 7, where 11.19 BPM supports 9,116 psi.',
         },
         {
           type: 'p',
@@ -209,7 +222,7 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Compare the example electric gear-6 rate with the diesel example only as a teaching contrast. At 1,800 rpm the example electric rate in gear 6 is about 9.54 BPM. At the 1,900 rpm diesel input limit, the same example ratio gives about 10.07 BPM. Those two rates are not a fleet plan. They show that input speed and gear together set crank speed, and that the electric input speed does not move.',
+          text: 'At 1,800 rpm, gear 6 makes 9.2 BPM. At 1,900 rpm the same gear makes 9.71 BPM. The electric motor stays at 1,800 rpm, so its gear-6 rate does not move with a throttle. The diesel rate moves when input speed moves.',
         },
         {
           type: 'p',
@@ -272,29 +285,27 @@ export const HP_BULLETIN: FieldBulletin = {
     {
       id: 'hp-gear-rate-curve',
       title: 'Gear rate and pressure limit from the pump curve',
-      scenario: 'The example quintuplex is in 1st gear of an eight-speed calculator set, ratio 3.34, at 1,400 rpm lockup. Pinion ratio is 6.353 and efficiency is 95 percent. The calculator curve gives 1,953.14 brake horsepower at 1,400 rpm, with the assumed 15 percent driveline loss. Find rate and the pressure limit. The 3.34 ratio is a calculator example, not a confirmed owner ratio.',
-      formula: 'Rate = RPM / (gear × pinion) × bbl/rev × efficiency. HHP = BHP × 0.85. PSI limit = the lower of fluid-end max and HHP × 40.8 / rate.',
+      scenario: 'A diesel pump on the calculator 2,500 horsepower curve is at 1,400 rpm in gear 6. Gear 6 is 9.2 BPM at 1,800 rpm. The curve gives 1,953.14 brake horsepower at 1,400 rpm. Efficiency is 100 percent. Find the gear-6 rate and the pressure limit on a 12,100 psi fluid end.',
+      formula: 'Rate at another rpm = 1,800 rpm rate × rpm ÷ 1,800. HHP = brake horsepower. PSI limit = the lower of fluid-end max and HHP × 40.8 / rate.',
       steps: [
-        { label: 'Displacement', detail: '5 × π × 4.5² × 8 / 38,808 = 0.06557 bbl/rev.' },
-        { label: 'Crank speed', detail: '1,400 / (3.34 × 6.353) = 65.98 rpm.' },
-        { label: 'Rate', detail: '65.98 × 0.06557 × 0.95 = 4.11 BPM.' },
-        { label: 'Available HHP', detail: '1,953.14 × 0.85 = 1,660.17 HHP.' },
-        { label: 'Pressure limit', detail: '1,660.17 × 40.8 / 4.11 = 16,482 psi, capped by the 12,400 psi fluid end.' },
+        { label: 'Rate', detail: '9.2 × 1,400 ÷ 1,800 = 7.16 BPM.' },
+        { label: 'Available HHP', detail: '1,953.14 HHP, with no driveline loss.' },
+        { label: 'Horsepower pressure', detail: '1,953.14 × 40.8 ÷ 7.16 = 11,137 psi.' },
+        { label: 'Pressure limit', detail: '11,137 is below 12,100, so horsepower governs.' },
       ],
-      answer: '4.11 BPM at lockup in 1st gear; pressure limit 12,400 psi because the fluid end governs',
+      answer: '7.16 BPM in gear 6 at 1,400 rpm; pressure limit about 11,137 psi because horsepower governs',
     },
     {
       id: 'hp-electric-gear',
       title: 'Electric gear-6 rate and the 3,000 hp pressure limit',
-      scenario: 'An electric pump motor is rated 3,000 hp and runs at 1,800 rpm. Example gear 6 ratio is 1.85. Find example rate and the horsepower pressure limit after the assumed 15 percent driveline loss. Then decide whether that pressure may be run on a 10,000 psi fluid end.',
-      formula: 'Crank rpm = 1,800 ÷ (ratio × 6.353). Available HHP = 3,000 × 0.85. Psi limit = HHP × 40.8 ÷ rate.',
+      scenario: 'An electric pump motor is rated 3,000 hp and runs at 1,800 rpm. Gear 6 ratio is 2.01, and the optimizer rate is 9.2 BPM. Efficiency is 100 percent. Find the horsepower pressure in gear 6, then find the gear where horsepower becomes the limit on a 12,100 psi fluid end and on a 10,000 psi fluid end.',
+      formula: 'Available HHP = 3,000. Psi from horsepower = 3,000 × 40.8 ÷ rate.',
       steps: [
-        { label: 'Rate', detail: 'Crank speed is about 153 rpm. Rate is about 9.54 BPM.' },
-        { label: 'Available horsepower', detail: '3,000 × 0.85 = 2,550 HHP.' },
-        { label: 'Pressure limit', detail: '2,550 × 40.8 ÷ 9.54 = about 10,906 psi.' },
-        { label: 'Decision', detail: 'Do not run about 10,906 psi on a 10,000 psi fluid end. A lower rate needs a lower gear, not a lower motor speed.' },
+        { label: 'Gear 6', detail: '9.2 BPM. 3,000 × 40.8 ÷ 9.2 = 13,304 psi. The fluid end or pop-off limits pressure.' },
+        { label: '12,100 psi', detail: 'Gear 6 horsepower pressure is 13,304 psi, above 12,100. Gear 7 is 10.6 BPM and 11,547 psi, below 12,100. Horsepower becomes the limit in gear 7.' },
+        { label: '10,000 psi', detail: 'Gear 7 horsepower pressure is 11,547 psi, above 10,000. Gear 8 is 12.4 BPM and 9,871 psi, below 10,000. Horsepower becomes the limit in gear 8, an extreme gear.' },
       ],
-      answer: 'About 9.54 BPM and about 10,906 psi from horsepower. Hold the 10,000 psi fluid-end limit.',
+      answer: 'Gear 6 is 9.2 BPM and 13,304 psi from horsepower, so the fluid end limits. Horsepower becomes the limit in gear 7 at 12,100 psi and in gear 8 at 10,000 psi.',
     },
   ],
   troubleshooting: [
@@ -338,12 +349,12 @@ export const HP_BULLETIN: FieldBulletin = {
       answer: 'By shifting the transmission. The motor stays at 1,800 rpm.',
     },
     {
-      question: 'What available HHP does a 3,000 hp input have after the assumed 15 percent loss?',
-      answer: '2,550 HHP.',
+      question: 'What available HHP does a 3,000 hp input have at 100 percent efficiency?',
+      answer: '3,000 HHP.',
     },
     {
-      question: 'Are the example gear ratios confirmed owner ratios?',
-      answer: 'No. They are teaching ratios. Replace them after the owner confirms a set.',
+      question: 'What gear-6 rate does the gear optimizer list at 1,800 rpm?',
+      answer: '9.2 BPM. The top two gears are extreme gears.',
     },
     {
       question: 'The calculator and the datasheet disagree. Which wins?',

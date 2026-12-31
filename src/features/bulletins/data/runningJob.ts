@@ -481,11 +481,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'On a mixed fleet, count diesel and electric pumps separately. A diesel pump can trim rate with throttle inside a gear, up to the 1,900 rpm transmission input limit used in these examples. An electric pump motor stays at 1,800 rpm. Its rate steps come from gear changes. Example gear ratios are teaching values, not confirmed owner ratios.',
+          text: 'On a mixed fleet, count diesel and electric pumps separately. A diesel pump can trim rate with throttle inside a gear, up to the 1,900 rpm transmission input limit used in these examples. An electric pump motor stays at 1,800 rpm. Its rate steps come from gear changes. The gear rates are the High-Rate Gear Optimizer rates.',
         },
         {
           type: 'p',
-          text: 'One electric motor is rated 3,000 hp. Assume the calculator driveline loss of 15 percent. That assumption is not a measured fleet efficiency. Available hydraulic horsepower is then 3,000 × 0.85 = 2,550 HHP. At 10 BPM, 2,550 × 40.8 ÷ 10 = 10,404 psi from horsepower. If the fluid end is rated lower, the fluid end governs.',
+          text: 'One electric motor is rated 3,000 hp. Efficiency is 100 percent, so available hydraulic horsepower is 3,000 HHP. Gear 6 is 9.2 BPM, and 3,000 × 40.8 ÷ 9.2 = 13,304 psi from horsepower. If the fluid end is rated lower, the fluid end governs.',
         },
         {
           type: 'p',
@@ -934,7 +934,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Example gear 6, ratio 1.85, is a teaching ratio, not a confirmed owner ratio. At 1,800 rpm the example electric rate is about 9.54 BPM. At 1,900 rpm the example diesel rate is about 10.07 BPM. Use those only as examples. The gear calculator and the confirmed ratio set, when the owner issues one, control the real stage.',
+          text: 'Gear 6 is ratio 2.01, one of the ratios behind the gear optimizer rates. At 1,800 rpm the electric rate is 9.2 BPM. At 1,900 rpm the diesel rate is 9.71 BPM. Gears 8 and 9 are extreme gears, used only for critical rate situations.',
         },
         {
           type: 'p',

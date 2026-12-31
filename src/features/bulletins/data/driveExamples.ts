@@ -1,8 +1,9 @@
 /**
- * Teaching constants for mixed diesel and electric frac pumps.
- * Gear ratios are examples for worked problems. They are not confirmed
- * owner ratios and can be swapped here when the owner confirms a set.
+ * Drive constants for the mixed diesel and electric bulletin examples.
+ * Gear ratios are the ratios behind the app's High-Rate Gear Optimizer rates.
  */
+
+import { BASE_GEARS, EXTRA_GEARS } from '../../shared/fieldData';
 
 /** Electric frac-pump motor rating used in the worked examples, horsepower. */
 export const ELECTRIC_MOTOR_HP = 3000;
@@ -14,28 +15,27 @@ export const ELECTRIC_MOTOR_RPM = 1800;
 export const DIESEL_INPUT_RPM_MAX = 1900;
 
 /**
- * Example nine-speed ratios, gear 1 through gear 9.
- * These match the nine-speed set already stored for the gear calculator.
- * They are example ratios, not the owner's confirmed ratios.
+ * Nine-speed ratios behind the gear optimizer rates, gear 1 through gear 9.
+ * At 1,800 rpm these ratios produce the optimizer per-pump rates.
  */
-export const EXAMPLE_POWERSHIFT_RATIOS = [4.67, 3.43, 3.03, 2.53, 2.22, 1.85, 1.64, 1.36, 1.0] as const;
+export const POWERSHIFT_RATIOS = [4.45, 3.84, 3.26, 2.74, 2.36, 2.01, 1.75, 1.51, 1.28] as const;
 
-/** Example pinion ratio already used in the pump bulletins. */
-export const EXAMPLE_PINION_RATIO = 6.353;
+/** Pinion ratio used with these gear rates. */
+export const PINION_RATIO = 6.353;
 
-/** Example pump: five plungers, 4.5 inch bore, 8 inch stroke. */
+/** Pump used with these examples: five plungers, 4.5 inch bore, 8 inch stroke. */
 export const EXAMPLE_PLUNGERS = 5;
 export const EXAMPLE_BORE_IN = 4.5;
 export const EXAMPLE_STROKE_IN = 8;
 
-/** App volumetric-efficiency assumption used with these examples. */
-export const EXAMPLE_PUMP_EFFICIENCY = 0.95;
+/** Company efficiency used in the bulletin examples. */
+export const PUMP_EFFICIENCY = 1;
 
-/**
- * Assumed driveline loss from input horsepower to hydraulic horsepower.
- * This is the calculator assumption of 15 percent, not a measured fleet value.
- */
-export const ASSUMED_DRIVELINE_LOSS = 0.15;
+/** Optimizer per-pump rates at 1,800 rpm, gears 1 through 9. */
+export const OPTIMIZER_GEAR_RATES: ReadonlyArray<readonly [number, number]> = [
+  ...BASE_GEARS,
+  ...EXTRA_GEARS,
+];
 
 export function exampleBblPerRev(): number {
   return (
@@ -44,14 +44,17 @@ export function exampleBblPerRev(): number {
 }
 
 export function exampleCrankRpm(inputRpm: number, gear: number): number {
-  const ratio = EXAMPLE_POWERSHIFT_RATIOS[gear - 1];
-  return inputRpm / (ratio * EXAMPLE_PINION_RATIO);
+  const ratio = POWERSHIFT_RATIOS[gear - 1];
+  return inputRpm / (ratio * PINION_RATIO);
 }
 
-export function exampleRateBpm(inputRpm: number, gear: number): number {
-  return exampleCrankRpm(inputRpm, gear) * exampleBblPerRev() * EXAMPLE_PUMP_EFFICIENCY;
+/** Optimizer rate at 1,800 rpm, scaled by input speed. */
+export function optimizerRateBpm(inputRpm: number, gear: number): number {
+  const row = OPTIMIZER_GEAR_RATES[gear - 1];
+  return row[1] * (inputRpm / ELECTRIC_MOTOR_RPM);
 }
 
-export function assumedAvailableHhp(inputHp: number): number {
-  return inputHp * (1 - ASSUMED_DRIVELINE_LOSS);
+/** Available hydraulic horsepower equals input horsepower at 100 percent efficiency. */
+export function availableHhp(inputHp: number): number {
+  return inputHp;
 }

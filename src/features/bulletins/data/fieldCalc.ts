@@ -506,7 +506,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. Engine horsepower is higher because the driveline loses some of the engine output. Use the pump checker for the unit on location when you need that loss.',
+          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. For this company, efficiency is 100 percent, so available hydraulic horsepower equals the input horsepower. A 3,000 hp input is 3,000 HHP available. Do not subtract a driveline loss from that input when you check the stage horsepower.',
         },
         {
           type: 'formula',

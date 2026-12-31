@@ -206,7 +206,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. The prime mover has to supply more than that, because the driveline uses some of the input power.',
+          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. For this company, efficiency is 100 percent, so that hydraulic horsepower is the input horsepower the pump is using.',
         },
         {
           type: 'p',
@@ -499,7 +499,7 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         { type: 'figure', figure: 'rate-vs-speed' },
         {
           type: 'p',
-          text: 'The marked point on the rate chart is the worked example: five plungers, 4.5 inch bore, 8 inch stroke, 180 rpm, efficiency 0.95, about 11.2 barrels per minute. Rate also depends on volumetric efficiency. Worn valves or packing let fluid slip back, so the pump can turn at the planned speed and still deliver less than the displacement math.',
+          text: 'The marked point on the rate chart is the worked example: five plungers, 4.5 inch bore, 8 inch stroke, 180 rpm, efficiency 100 percent, about 11.8 barrels per minute. Worn valves or packing let fluid slip back, so the pump can turn at the planned speed and still deliver less than the displacement math.',
         },
       ],
     },
@@ -587,7 +587,7 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Volumetric efficiency is the share of the swept volume that actually leaves the pump. If the calculator displacement at the measured crank speed predicts 11.2 barrels per minute and the pump is delivering 10.4, delivered efficiency is 10.4 ÷ 11.2 = 0.93, against a planned 0.95. Find the slip before you raise speed to hide it.',
+          text: 'A pump planned at 100 percent efficiency and 180 rpm should deliver about 11.8 barrels per minute. If it delivers 10.4, delivered efficiency is 10.4 ÷ 11.8 = 0.88. Find the slip before you raise speed to hide it.',
         },
         {
           type: 'formula',
@@ -616,11 +616,11 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         {
           type: 'table',
           table: {
-            caption: 'Example rates at gear 6. Ratios are examples, not confirmed owner ratios. Pinion ratio 6.353, efficiency 0.95.',
-            headers: ['Drive', 'Input speed', 'Example gear 6 ratio', 'Example rate'],
+            caption: 'Gear 6 optimizer rate. Ratio 2.01, pinion 6.353, efficiency 100 percent.',
+            headers: ['Drive', 'Input speed', 'Gear 6 ratio', 'Rate'],
             rows: [
-              ['Electric', '1,800 rpm constant', '1.85', 'About 9.54 BPM'],
-              ['Diesel at the input limit', '1,900 rpm', '1.85', 'About 10.07 BPM'],
+              ['Electric', '1,800 rpm constant', '2.01', '9.2 BPM'],
+              ['Diesel at the input limit', '1,900 rpm', '2.01', '9.71 BPM'],
             ],
           },
         },
@@ -703,24 +703,24 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
     {
       id: 'hpp-e-rate',
       title: 'Rate at a stated crank speed',
-      scenario: 'A five-plunger pump has a 4.5 inch bore and an 8 inch stroke. Crank speed is 180 rpm. Volumetric efficiency is 0.95. Find the rate.',
-      formula: 'BPM = crank rpm × barrels per revolution × efficiency. Barrels per revolution = plungers × π × bore² × stroke ÷ 38,808.',
+      scenario: 'A five-plunger pump has a 4.5 inch bore and an 8 inch stroke. Crank speed is 180 rpm. Efficiency is 100 percent. Find the rate.',
+      formula: 'BPM = crank rpm × barrels per revolution. Barrels per revolution = plungers × π × bore² × stroke ÷ 38,808.',
       steps: [
         { label: 'Displacement', detail: '5 × π × 4.5² × 8 ÷ 38,808 = 0.0656 bbl/rev.' },
-        { label: 'Rate', detail: '180 × 0.0656 × 0.95 = 11.21 BPM.' },
+        { label: 'Rate', detail: '180 × 0.0656 = 11.80 BPM.' },
       ],
-      answer: 'About 11.2 BPM',
+      answer: 'About 11.8 BPM',
     },
     {
       id: 'hpp-e-eff',
       title: 'Efficiency from actual and calculated rate',
-      scenario: 'The same pump at 180 rpm is calculated at 11.21 BPM with efficiency 0.95. The delivered rate is 10.4 BPM. Find the delivered efficiency against the swept rate.',
-      formula: 'Swept BPM = crank rpm × barrels per revolution. Delivered efficiency = actual BPM ÷ swept BPM.',
+      scenario: 'The same pump at 180 rpm is planned at 11.80 BPM and 100 percent efficiency. The delivered rate is 10.4 BPM. Find the delivered efficiency against the planned rate.',
+      formula: 'Planned BPM = crank rpm × barrels per revolution. Delivered efficiency = actual BPM ÷ planned BPM.',
       steps: [
-        { label: 'Swept rate', detail: '180 × 0.0656 = 11.80 BPM before slip.' },
+        { label: 'Planned rate', detail: '180 × 0.0656 = 11.80 BPM.' },
         { label: 'Delivered efficiency', detail: '10.4 ÷ 11.80 = 0.88.' },
       ],
-      answer: 'About 0.88, below the planned 0.95',
+      answer: 'About 0.88, below the planned 100 percent',
     },
   ],
   troubleshooting: [
@@ -860,7 +860,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'At 1,400 rpm lockup in gear 6, example ratio 1.36, crank speed is about 162 rpm and rate is about 10.09 BPM on the example quintuplex. The chart is that single lockup speed, not a stage plan.',
+          text: 'The chart shows each optimizer gear rate for the constant electric input. Gear 6 is ratio 2.01 and 9.2 BPM. The top two gears are extreme and are used only for critical rate situations.',
         },
         {
           type: 'p',
@@ -868,7 +868,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A lugged engine loses horsepower and rate. Drop a gear or drop rate. On the calculator 2,500 horsepower curve, 1,400 rpm is about 1,953 brake horsepower, or about 1,660 HHP after the 15 percent loss.',
+          text: 'A lugged engine loses horsepower and rate. Drop a gear or drop rate. On the calculator 2,500 horsepower curve, 1,400 rpm is about 1,953 brake horsepower, and at 100 percent efficiency that is about 1,953 HHP.',
         },
       ],
     },
@@ -886,26 +886,26 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Example ratios are for teaching only. They are not confirmed owner ratios. Crank rpm is input rpm divided by gear ratio times pinion ratio.',
+          text: 'The ratios are the ratios behind the app’s gear optimizer rates. Crank rpm is input rpm divided by gear ratio times pinion ratio.',
         },
         {
           type: 'table',
           table: {
-            caption: 'Example gear 6 at the two input speeds. Example ratio 1.85. Not a confirmed owner ratio.',
-            headers: ['Drive', 'Input', 'Example crank speed', 'Example rate'],
+            caption: 'Gear 6 at the two input speeds. Ratio 2.01, the ratio behind the optimizer rate.',
+            headers: ['Drive', 'Input', 'Crank speed', 'Rate'],
             rows: [
-              ['Electric, 3,000 hp motor', '1,800 rpm', 'About 153 rpm', 'About 9.54 BPM'],
-              ['Diesel at the input limit', '1,900 rpm', 'About 162 rpm', 'About 10.07 BPM'],
+              ['Electric, 3,000 hp motor', '1,800 rpm', 'About 141 rpm', '9.2 BPM'],
+              ['Diesel at the input limit', '1,900 rpm', 'About 149 rpm', '9.71 BPM'],
             ],
           },
         },
         {
           type: 'p',
-          text: 'Assume the calculator driveline loss of 15 percent. That is not a measured fleet efficiency. A 3,000 hp electric input then has 2,550 HHP available. At 9.54 BPM, 2,550 × 40.8 ÷ 9.54 is about 10,906 psi. A lower fluid-end rating governs.',
+          text: 'A 3,000 hp electric input has 3,000 HHP available. At 9.2 BPM, 3,000 × 40.8 ÷ 9.2 = 13,304 psi. That is above a 12,100 psi or 10,000 psi fluid end, so the fluid end or pop-off limits pressure in gear 6. On a 12,100 psi fluid end, the horsepower ceiling falls below the fluid end in gear 7, at 10.6 BPM and 11,547 psi. On a 10,000 psi fluid end, that crossover is the first extreme gear, where 12.4 BPM supports 9,871 psi.',
         },
         {
           type: 'p',
-          text: 'The calculator diesel curve lists 2,500 brake horsepower at 1,900 rpm. After the same 15 percent assumption, available hydraulic horsepower is 2,125. At 10.07 BPM that supports about 8,610 psi. Fluid-end and rod-load ceilings still apply.',
+          text: 'Diesel rates scale by input speed. At 1,900 rpm, gear 6 is 9.71 BPM. On the 2,500 horsepower curve, 1,900 rpm is 2,500 brake horsepower and 2,500 HHP. At 9.71 BPM that horsepower supports 10,503 psi. On a 12,100 psi fluid end, diesel gear 5 at 8.34 BPM still has 12,232 psi from horsepower, so the fluid end governs, and horsepower becomes the limit in gear 6. On a 10,000 psi fluid end, gear 6 horsepower pressure is 10,503 psi, and horsepower becomes the limit in gear 7 at 11.19 BPM and 9,116 psi.',
         },
         {
           type: 'p',
@@ -1111,13 +1111,13 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
     {
       id: 'hpp-s-gear',
       title: 'Rate in gear 6 at lockup',
-      scenario: 'Engine speed is 1,400 rpm. Gear ratio is 1.36. Pinion ratio is 6.353. The pump has five 4.5 inch plungers and an 8 inch stroke. Efficiency is 0.95. Find crank speed and rate.',
-      formula: 'Divide engine speed by the product of gear ratio and pinion ratio. Then multiply crank speed by displacement and efficiency.',
+      scenario: 'Input speed is 1,800 rpm. Gear 6 ratio is 2.01. Pinion ratio is 6.353. Efficiency is 100 percent. Find crank speed and the optimizer rate.',
+      formula: 'Crank rpm = input rpm ÷ (gear ratio × pinion ratio). Use the optimizer gear-6 rate.',
       steps: [
-        { label: 'Crank speed', detail: '1,400 ÷ (1.36 × 6.353) = 162.0 rpm.' },
-        { label: 'Rate', detail: '162.0 × 0.06557 × 0.95 = 10.09 BPM.' },
+        { label: 'Crank speed', detail: '1,800 ÷ (2.01 × 6.353) = 141.0 rpm.' },
+        { label: 'Rate', detail: 'Gear 6 optimizer rate is 9.2 BPM.' },
       ],
-      answer: 'About 162 rpm and about 10.1 BPM',
+      answer: 'About 141 rpm and 9.2 BPM',
     },
     {
       id: 'hpp-s-spare',
@@ -1133,16 +1133,15 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
     {
       id: 'hpp-s-electric-limit',
       title: 'Electric gear rate and the 3,000 hp pressure limit',
-      scenario: 'A 3,000 hp electric motor runs at 1,800 rpm in example gear 6, ratio 1.85. Find example rate and the pressure limit after an assumed 15 percent driveline loss. May 10,906 psi be run on a 10,000 psi fluid end?',
-      formula: 'Crank rpm = input rpm ÷ (gear ratio × pinion ratio). Rate = crank rpm × bbl/rev × efficiency. Available HHP = input hp × (1 − assumed loss). Psi limit = HHP × 40.8 ÷ rate.',
+      scenario: 'A 3,000 hp electric motor runs at 1,800 rpm in gear 6, ratio 2.01, at the optimizer rate of 9.2 BPM. Efficiency is 100 percent. Find the horsepower pressure. May that pressure be run on a 10,000 psi fluid end? Where does horsepower become the limit?',
+      formula: 'Available HHP = 3,000. Psi from horsepower = 3,000 × 40.8 ÷ rate.',
       steps: [
-        { label: 'Crank speed', detail: '1,800 ÷ (1.85 × 6.353) = 153.2 rpm.' },
-        { label: 'Rate', detail: '153.2 × 0.06557 × 0.95 = about 9.54 BPM.' },
-        { label: 'Available horsepower', detail: '3,000 × 0.85 = 2,550 HHP, using the assumed 15 percent loss.' },
-        { label: 'Pressure limit', detail: '2,550 × 40.8 ÷ 9.54 = about 10,906 psi from horsepower.' },
-        { label: 'Decision', detail: 'Do not run 10,906 psi on a 10,000 psi fluid end. The fluid end governs. On this electric pump, a lower rate needs a lower gear, not a lower motor speed.' },
+        { label: 'Rate', detail: 'Gear 6 at 1,800 rpm is 9.2 BPM.' },
+        { label: 'Available horsepower', detail: '3,000 HHP.' },
+        { label: 'Pressure from horsepower', detail: '3,000 × 40.8 ÷ 9.2 = 13,304 psi.' },
+        { label: 'Decision', detail: 'Do not run 13,304 psi on a 10,000 psi fluid end. The fluid end governs in gear 6. The horsepower ceiling drops under 10,000 psi in the first extreme gear.' },
       ],
-      answer: 'About 9.54 BPM and about 10,906 psi from horsepower. Hold the 10,000 psi fluid-end limit.',
+      answer: '9.2 BPM and 13,304 psi from horsepower. Hold the 10,000 psi fluid-end limit. Horsepower becomes the limit in gear 8.',
     },
   ],
   troubleshooting: [

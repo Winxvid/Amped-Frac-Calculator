@@ -105,7 +105,7 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     title: 'At the same crank speed, a larger plunger moves more rate',
     caption: `The marked point is the worked example: 4.5 inch plunger, 180 rpm, ${RATE_180.toFixed(1)} BPM.`,
     description: 'Rate versus crank speed for three plunger sizes.',
-    assumptions: `Five plungers, 8 inch stroke, volumetric efficiency ${FIGURE_EFFICIENCY}. Displacement uses the Rod Load calculator formula.`,
+    assumptions: `Five plungers, 8 inch stroke, efficiency ${FIGURE_EFFICIENCY * 100} percent. Displacement uses the Rod Load calculator formula.`,
   },
   'failure-map': {
     title: 'Read the failure from where the part is damaged',
@@ -121,9 +121,9 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
   },
   'gear-choice': {
     title: 'Gear choice sets crank speed, and crank speed sets rate',
-    caption: `Bars are calculated rate at ${formatTick(FIGURE_LOCKUP_RPM)} rpm lockup, 4.5 inch plunger, five plungers, 8 inch stroke, efficiency ${FIGURE_EFFICIENCY}.`,
-    description: 'Calculated rate in each gear at lockup speed.',
-    assumptions: `Crank speed equals lockup rpm divided by gear ratio and pinion ratio ${FIGURE_QUINT.pinionRatio}. Rate uses barrels per revolution and efficiency. These rates are examples at one engine speed, not a job plan.`,
+    caption: `Bars are the gear optimizer rates at ${formatTick(FIGURE_LOCKUP_RPM)} rpm. Gears 8 and 9 are extreme gears.`,
+    description: 'Gear optimizer rate in each of the nine gears at 1,800 rpm.',
+    assumptions: 'Bars use optimizer rates at the constant electric input. The pinion is 6.353. Efficiency is full. The top two gears are extreme.',
   },
   'hydrostatic-depth': {
     title: 'Hydrostatic pressure rises with depth and with density',
@@ -820,7 +820,7 @@ function GearChart() {
   const left = 48;
   const top = 18;
   const height = 168;
-  const barW = 28;
+  const barW = 24;
   return (
     <svg viewBox="0 0 400 250" role="img" aria-label={COPY['gear-choice'].description}>
       {axisTicks(0, 16, 4).map((tick) => {
@@ -837,12 +837,12 @@ function GearChart() {
       <line x1={left} y1={top} x2={left} y2={top + height} className="fig-axis" />
       <line x1={left} y1={top + height} x2="380" y2={top + height} className="fig-axis" />
       {GEAR_ROWS.map((row, index) => {
-        const x = left + 16 + index * 40;
+        const x = left + 10 + index * 36;
         const h = (row.bpm / bpmMax) * height;
         const y = top + height - h;
         return (
           <g key={row.gear}>
-            <rect x={x} y={y} width={barW} height={h} className={index === 5 ? 'fig-bar-on' : 'fig-bar'} />
+            <rect x={x} y={y} width={barW} height={h} className={index >= 7 ? 'fig-bar' : index === 5 ? 'fig-bar-on' : 'fig-bar'} />
             <text x={x + barW / 2} y={y - 4} textAnchor="middle" className="fig-tick">
               {row.bpm.toFixed(1)}
             </text>
@@ -859,7 +859,7 @@ function GearChart() {
         Rate, BPM
       </text>
       <text x="214" y="244" textAnchor="middle" className="fig-small">
-        Gear 6 example: ratio 1.36, about {GEAR_ROWS[5]?.bpm.toFixed(2)} BPM
+        Gear 6: ratio 2.01, {GEAR_ROWS[5]?.bpm.toFixed(1)} BPM. Gears 8–9 extreme.
       </text>
     </svg>
   );
