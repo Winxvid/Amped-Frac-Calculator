@@ -102,7 +102,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'LIME',
     title: 'Metering Calibration, K-Factors & 4–20 mA Instrumentation',
     subtitle: 'Correction vectors, K-factor throughput, mag vs micromotion, and transducer scaling',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#9d174d',
     accentSoft: '#fce7f3',
     tldr: [
