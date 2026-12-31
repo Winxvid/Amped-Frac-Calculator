@@ -251,6 +251,12 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Teaching trace of surface pressure after a flush shutdown.',
     assumptions: 'The trace falls from a last pumping pressure of 4,827 psi to a stable 2,350 psi. Those two pressures are the worked-example values. The shape between them is a teaching trace, not a recorded job.',
   },
+  'diag-net-pressure': {
+    title: 'Net pressure rises with ISIP when density, depth, and closure stay fixed',
+    caption: 'The marked point is 2,180 psi ISIP, about 1,018 psi net pressure.',
+    description: 'Net pressure versus ISIP for 8.50 lb/gal fluid at 7,900 ft and 4,650 psi closure.',
+    assumptions: 'Hydrostatic = 8.50 × 7,900 × 0.05195 = 3,488 psi. Net pressure = ISIP + hydrostatic − 4,650 psi closure. The line moves if density, depth, or closure changes.',
+  },
   'fluid-efficiency-leakoff': {
     title: 'Lower efficiency means more of the pumped fluid has leaked off',
     caption: 'The marked point is 10,000 bbl pumped at 50% efficiency, 5,000 bbl still in the fracture.',
@@ -1376,6 +1382,37 @@ function JobIsipChart() {
   );
 }
 
+function DiagNetChart() {
+  const isipMin = 1200;
+  const isipMax = 3200;
+  const netMax = 2200;
+  const hydro = 8.5 * 7900 * 0.05195;
+  const closure = 4650;
+  const netAt = (isip: number) => isip + hydro - closure;
+  const series = axisTicks(isipMin, isipMax, 100).map((isip) => ({
+    x: plotX(isip, isipMin, isipMax),
+    y: plotY(netAt(isip), 0, netMax),
+  }));
+  const example = netAt(2180);
+  return (
+    <ChartFrame
+      label={COPY['diag-net-pressure'].description}
+      xTicks={axisTicks(isipMin, isipMax, 400)}
+      yTicks={axisTicks(0, netMax, 400)}
+      xMin={isipMin}
+      xMax={isipMax}
+      yMax={netMax}
+      xTitle="ISIP, psi"
+      yTitle="Net pressure, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(netAt(isipMax), 0, netMax)} text="8.50 lb/gal" />
+      <circle cx={plotX(2180, isipMin, isipMax)} cy={plotY(example, 0, netMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(2180, isipMin, isipMax)} py={plotY(example, 0, netMax)} text={`2,180 psi, ${Math.round(example).toLocaleString()} psi`} side="left" />
+    </ChartFrame>
+  );
+}
+
 function FluidFrChart() {
   const bblMax = 4000;
   const galMax = 90;
@@ -1755,5 +1792,6 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'job-test-hold') return <FigureShell id={id} number={number}><JobTestChart /></FigureShell>;
   if (id === 'job-hhp-rate') return <FigureShell id={id} number={number}><JobHhpChart /></FigureShell>;
   if (id === 'job-isip-decline') return <FigureShell id={id} number={number}><JobIsipChart /></FigureShell>;
+  if (id === 'diag-net-pressure') return <FigureShell id={id} number={number}><DiagNetChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

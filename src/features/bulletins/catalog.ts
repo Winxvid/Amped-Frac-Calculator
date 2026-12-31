@@ -660,7 +660,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     topic: 'frac-diagnostics',
     sectionLabel: 'Frac Diagnostics',
     title: 'Fracture Mechanics and Pressure Diagnostics',
-    subtitle: 'What the pressure chart is saying: closure, net pressure, ISIP, step-down, DFIT, and screen-out',
+    subtitle: 'Closure, net pressure, ISIP, step-down, DFIT, and the decision a chart supports',
     readMinutes: 14,
     accent: '#1e3a5f',
     accentSoft: '#dbeafe',

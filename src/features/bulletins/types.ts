@@ -207,6 +207,7 @@ export const BULLETIN_FIGURE_IDS = [
   'job-test-hold',
   'job-hhp-rate',
   'job-isip-decline',
+  'diag-net-pressure',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];
