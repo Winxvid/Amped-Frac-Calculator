@@ -286,6 +286,7 @@ describe('worked-example math checks', () => {
       'completions-seasoned',
       'hp',
       'math',
+      'sand',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;

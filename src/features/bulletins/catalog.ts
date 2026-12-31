@@ -30,7 +30,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Sand',
     title: 'Proppant Ops, PPA, Slurry Rate & Auger Control',
     subtitle: 'Clean vs slurry rate, yield, auger RPM, and design-vs-actual sand',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
