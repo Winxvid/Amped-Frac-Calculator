@@ -48,7 +48,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Chem',
     title: 'Chemical Dosing, Tank/Tote Strapping & Acid Safety',
     subtitle: 'Strap-to-gallons, GPT ↔ GPM, variance, tote swaps, and HCl mass-balance dilution',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
