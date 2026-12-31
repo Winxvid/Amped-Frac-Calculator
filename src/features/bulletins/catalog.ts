@@ -12,7 +12,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Math',
     title: 'Frac Field Math, Unit Conversions & Sanity Checks',
     subtitle: 'Barrels, tank gallons, pipe capacity, and the 0.0009714 wellbore shortcut',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#1e40af',
     accentSoft: '#dbeafe',
     tldr: [
