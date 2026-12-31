@@ -679,13 +679,13 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     topic: 'completions',
     sectionLabel: 'Completions',
     title: 'Perforating, Completions, and Sand Control',
-    subtitle: 'Limited entry, plug-and-perf, perforation erosion, casing limits, and gravel or frac packs',
-    readMinutes: 13,
+    subtitle: 'Limited entry, perforation erosion, casing limits, and gravel or frac packs',
+    readMinutes: 14,
     accent: '#3f3f46',
     accentSoft: '#f4f4f5',
     tldr: [
-      'Limited entry uses perforation friction to push fluid into more than one cluster. Too little friction lets the heel clusters take most of the slurry.',
-      'Perforations erode as sand passes. A hole that grows larger loses friction, so later slurry can shift toward the clusters that eroded first.',
+      'Limited entry uses perforation friction to push fluid into more than one cluster. Weak friction lets the heel clusters take most of the slurry.',
+      'Sand wears the perforations. Larger holes lose friction, and later slurry can shift toward the clusters that washed out first.',
       'Casing, tree, and packer limits still cap surface pressure. Gravel-pack and frac-pack tool positions change what the pump operator sees at surface.',
     ],
     keywords:

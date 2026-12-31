@@ -7,77 +7,27 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
   topic: 'completions',
   sectionLabel: 'Completions',
   title: 'Perforating, Completions, and Sand Control',
-  subtitle: 'Limited entry, plug-and-perf, perforation erosion, casing limits, and gravel or frac packs',
-  readMinutes: 8,
+  subtitle: 'Limited entry, perforation erosion, casing limits, and gravel or frac packs',
+  readMinutes: 14,
   accent: '#3f3f46',
   accentSoft: '#f4f4f5',
+  presentation: 'manual',
+  outcomes: [
+    'Calculate perforation friction from the app formula and say how rate changes that friction.',
+    'Separate hole erosion from a formation break by rate, pressure, and when the pressure falls.',
+    'Decide whether a gravel-pack returns change is a moved crossover, a plugged path, or fluid leaving to the formation.',
+  ],
   tldr: [
-    'Limited entry uses perforation friction to push fluid into more than one cluster. Too little friction lets the heel clusters take most of the slurry.',
-    'Perforations erode as sand passes. A hole that grows larger loses friction, so later slurry can shift toward the clusters that eroded first.',
-    'Casing, tree, and packer limits still cap surface pressure. Gravel-pack and frac-pack tool positions change what the pump operator sees at surface.'
+    'Limited entry uses perforation friction to push fluid into more than one cluster. Weak friction lets the heel clusters take most of the slurry.',
+    'Sand wears the perforations. Larger holes lose friction, and later slurry can shift toward the clusters that washed out first.',
+    'Casing, tree, and packer limits still cap surface pressure. Gravel-pack and frac-pack tool positions change what the pump operator sees at surface.',
   ],
   concepts: [
-    'Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little.',
-    'Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck.',
-    'Perforation friction in this app is f_perf × rate². If holes erode, the real friction falls even if the coefficient on the ticket stays the same. Watch treating pressure during the sand ramp.',
-    'Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly.',
-    'Casing burst, collapse, and the tree rating are load cases, not suggestions. Surface treating pressure plus hydrostatic differences can load the casing even when the wellhead gauge looks acceptable. The job procedure names the limits.',
-    'A gravel pack places sized gravel around a screen to hold formation sand. A frac pack combines a short fracture with a gravel pack. The crossover tool has squeeze, circulate, and reverse positions. The pump operator sees returns, circulating pressure, and whether the annulus is taking fluid.',
-    'In squeeze, fluid goes into the formation and returns stop or slow. In circulate, fluid goes down the work string and back up the annulus. In reverse, fluid goes down the annulus and up the work string to clean leftover slurry. Exact tool movements belong to the tool hand and the procedure.',
-    'Open-hole gravel packs need the filter cake and hydrostatic overbalance kept in place. A sudden pressure surge or swab while moving the work string can drop that overbalance. Watch annulus pressure when the procedure says the hole is open.'
-  ],
-  examples: [
-    {
-      id: 'cp-s-perf',
-      title: 'Perforation friction from the app formula',
-      scenario: 'f_perf is 0.090 and the stage rate is 70 BPM. Find perforation friction.',
-      formula: 'Perf friction = f_perf × rate²',
-      steps: [
-        { label: 'Step 1 — Square the rate', detail: '70² = 4,900.' },
-        { label: 'Step 2 — Multiply', detail: '0.090 × 4,900 = 441 psi.' }
-      ],
-      answer: '441 psi perforation friction',
-    },
-    {
-      id: 'cp-s-rate-share',
-      title: 'Rate per cluster if every cluster takes fluid',
-      scenario: 'A stage has 6 clusters and the pump rate is 84 BPM. If every cluster takes the same share, what is the rate per cluster?',
-      formula: 'Rate per cluster = total rate ÷ cluster count',
-      steps: [
-        { label: 'Step 1 — Divide', detail: '84 ÷ 6 = 14 BPM per cluster.' },
-        { label: 'Step 2 — What it means', detail: 'If only 3 clusters are open, those 3 would each see about 28 BPM, and friction and erosion would rise on those holes.' }
-      ],
-      answer: '14 BPM per cluster if all 6 take fluid evenly',
-    },
-    {
-      id: 'cp-s-casing',
-      title: 'Surface pressure ceiling from the casing limit',
-      scenario:
-        'The procedure lists a casing burst limit of 8,200 psi at surface equivalent, a tree rating of 10,000 psi, and treating iron rated 9,500 psi. What is the surface-pressure ceiling?',
-      formula: 'Ceiling = the lowest of the listed limits',
-      steps: [
-        { label: 'Step 1 — Compare', detail: '8,200 is lower than 10,000 and 9,500.' },
-        { label: 'Step 2 — Apply', detail: 'Treating pressure, test pressure, kickouts, and pop-offs stay at or below 8,200 psi, or lower if the procedure says so.' }
-      ],
-      answer: '8,200 psi, unless the job procedure sets a lower limit',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Treating pressure falls during the sand ramp while rate holds',
-      cause: 'Perforations eroding, a cluster opening up, or friction reducer improving',
-      action: 'Tell the treater. Do not assume the well is breaking down in a useful way.',
-    },
-    {
-      see: 'Returns stop while circulating a gravel pack',
-      cause: 'Tool moved out of circulate, a plug, or fluid going to the formation',
-      action: 'Stop and confirm tool position with the tool hand. Do not keep pumping blind.',
-    },
-    {
-      see: 'Annulus pressure drops while moving pipe on an open-hole pack',
-      cause: 'Swab or loss of hydrostatic overbalance',
-      action: 'Stop moving pipe and follow the gravel-pack procedure. Protect the filter cake.',
-    }
+    'Plug-and-perf isolates a stage, then perforates several clusters.',
+    'Limited entry needs enough perforation friction to split the rate.',
+    'Eroded holes lose friction and can steal later slurry.',
+    'Casing, tree, and packer limits still cap the job.',
+    'Squeeze, circulate, and reverse send fluid to different places.',
   ],
   safety: [
     {
@@ -87,296 +37,373 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
     },
     {
       tone: 'amber',
-      title: 'Tool positions',
+      title: 'Confirm the tool position before the rate changes',
       body: 'Squeeze, circulate, and reverse change where the fluid goes. Confirm the position before changing rate. Do not reverse without the returns path the procedure requires.',
-    }
+    },
   ],
   sections: [
     {
-      "id": "completions-seasoned-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'cp-seasoned-plug',
+      heading: 'Plug-and-perf and cluster efficiency',
+      blocks: [
         {
-          "type": "p",
-          "text": "Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little."
+          type: 'p',
+          text: 'Plug-and-perf isolates a stage with a plug, then perforates several clusters. Cluster efficiency means how many of those clusters actually take fluid and sand. Fiber and production logs often show that some clusters take little. The pump chart shows one treating pressure for the whole stage. It does not show which cluster took the slurry.',
         },
         {
-          "type": "p",
-          "text": "Skin collects every near-wellbore restriction into one number. Positive skin means extra pressure drop. Partial completion, too few open perforations, crushed zones around the holes, and formation damage can all add skin. A frac or an acid job is aimed at part of that restriction, not at the whole well history."
-        }
-      ]
+          type: 'p',
+          text: 'If every cluster takes the same share, rate per cluster is total rate divided by cluster count. A stage at 84 BPM with 6 clusters is 14 BPM per cluster only if all 6 are open. If only 3 clusters take fluid, those 3 see about 28 BPM each. Friction and erosion rise on the holes that are actually open.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Rate per open cluster at 84 BPM',
+            headers: ['Open clusters', 'Rate per open cluster, BPM'],
+            rows: [
+              ['6', '14'],
+              ['4', '21'],
+              ['3', '28'],
+              ['2', '42'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'A seasoned hand does not declare cluster efficiency from the treating chart alone. A pressure drop can be erosion, a new cluster opening, or a fluid change. The completion design and the logs, when they exist, are what show which clusters took fluid.',
+        },
+      ],
     },
     {
-      "id": "completions-seasoned-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'cp-seasoned-limited',
+      heading: 'Limited entry and perforation friction',
+      blocks: [
         {
-          "type": "p",
-          "text": "Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck."
+          type: 'p',
+          text: 'Limited entry leaves fewer or smaller holes so the pressure drop across the perforations is high enough to force fluid into the harder clusters. The design rate and hole count come from the completion design, not from a rule of thumb on the deck. If friction is too low, most of the slurry enters the heel clusters.',
+        },
+        { type: 'figure', figure: 'comp-perf-friction' },
+        {
+          type: 'p',
+          text: 'The chart uses f_perf 0.090. At 70 BPM, perforation friction is 441 psi. At 35 BPM the same coefficient gives 110 psi, because friction falls with the square of rate. Cutting the rate in half cuts this friction term to one-fourth.',
         },
         {
-          "type": "p",
-          "text": "Perforation friction in this app is f_perf × rate². If holes erode, the real friction falls even if the coefficient on the ticket stays the same. Watch treating pressure during the sand ramp."
+          type: 'formula',
+          expression: 'Perforation friction = f_perf × BPM²',
+          variables: [
+            { symbol: 'f_perf', meaning: 'Perforation friction coefficient from the design or the Wellbore card' },
+            { symbol: 'BPM', meaning: 'Stage rate in barrels per minute' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Worked example, Perforation friction from the app formula. f_perf is 0.090 and the stage rate is 70 BPM. Find perforation friction."
+          type: 'table',
+          table: {
+            caption: 'Perforation friction at f_perf 0.090',
+            headers: ['Rate, BPM', 'Rate squared', 'Friction, psi'],
+            rows: [
+              ['35', '1,225', '110'],
+              ['50', '2,500', '225'],
+              ['70', '4,900', '441'],
+              ['84', '7,056', '635'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Perf friction = f_perf × rate²"
+          type: 'p',
+          text: 'If the design depends on limited entry and the treating pressure shows almost no perforation friction, the holes may already be larger than designed, or fewer holes may be open than the ticket says. Call that to the treater. Do not raise rate just to create friction after sand has already started, unless the procedure says to.',
         },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Square the rate: 70² = 4,900. Step 2 — Multiply: 0.090 × 4,900 = 441 psi."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 441 psi perforation friction. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Perforations are not an open pipe. Flow has to turn into each hole, so a short perforated interval or too few open holes adds skin even when the rock itself is clean. On a frac, those same holes also set the perforation friction the step-down test is trying to measure."
-        }
-      ]
+      ],
     },
     {
-      "id": "completions-seasoned-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'cp-seasoned-erosion',
+      heading: 'Perforation erosion during the sand ramp',
+      blocks: [
         {
-          "type": "p",
-          "text": "Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly."
+          type: 'p',
+          text: 'Perforations erode as sand passes. A larger hole loses friction, and later slurry can move toward the clusters that washed out first. Heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out and slurry is no longer split evenly.',
         },
         {
-          "type": "p",
-          "text": "Casing burst, collapse, and the tree rating are load cases, not suggestions. Surface treating pressure plus hydrostatic differences can load the casing even when the wellhead gauge looks acceptable. The job procedure names the limits."
+          type: 'p',
+          text: 'The ticket coefficient does not update itself when holes erode. The Wellbore card still uses the coefficient that was entered. If treating pressure falls during the sand ramp while rate holds, the real friction may be lower than the card. Tell the treater. Do not assume the well is breaking down in a useful way.',
         },
         {
-          "type": "p",
-          "text": "A gravel pack places sized gravel between the formation and a screen. The screen holds the gravel. The gravel holds formation sand. The gravel is larger than the average formation grain, so formation sand is retained while fluid can still pass. If the pack is incomplete, formation sand reaches the screen and can erode it."
-        }
-      ]
+          type: 'p',
+          text: 'Erosion and a formation break can look alike: both can drop treating pressure. Separate them by timing and by rate. A gradual fall through the sand ramp, with rate held, fits erosion better than a sudden break at the start of the pad. A sudden fall with rate held, before much sand has passed, fits a formation or cluster change better. Neither reading is a redesign by itself. The decision is to record the timing and call the treater.',
+        },
+      ],
     },
     {
-      "id": "completions-seasoned-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'cp-seasoned-limits',
+      heading: 'Casing, tree, and packer limits',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Treating pressure falls during the sand ramp while rate holds. A likely cause is perforations eroding, a cluster opening up, or friction reducer improving. The action is tell the treater. Do not assume the well is breaking down in a useful way."
+          type: 'p',
+          text: 'Casing burst, collapse, and the tree rating are load cases, not suggestions. Surface treating pressure plus hydrostatic differences can load the casing even when the wellhead gauge looks acceptable. The job procedure names the limits. The ceiling is the lowest of the listed limits, or lower if the procedure says so.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Returns stop while circulating a gravel pack. A likely cause is tool moved out of circulate, a plug, or fluid going to the formation. The action is stop and confirm tool position with the tool hand. Do not keep pumping blind."
+          type: 'p',
+          text: 'In the worked example, casing is 8,200 psi, the tree is 10,000 psi, and the treating iron is 9,500 psi. The ceiling is 8,200 psi. A test, a kickout, or a pop-off above 8,200 psi would be above the casing limit even if the iron could hold it.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Annulus pressure drops while moving pipe on an open-hole pack. A likely cause is swab or loss of hydrostatic overbalance. The action is stop moving pipe and follow the gravel-pack procedure. Protect the filter cake."
+          type: 'table',
+          table: {
+            caption: 'Example limits and the ceiling they produce',
+            headers: ['Component', 'Limit, psi'],
+            rows: [
+              ['Casing', '8,200'],
+              ['Treating iron', '9,500'],
+              ['Tree', '10,000'],
+              ['Ceiling', '8,200'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "A gravel pack places sized gravel around a screen to hold formation sand. A frac pack combines a short fracture with a gravel pack. The crossover tool has squeeze, circulate, and reverse positions. The pump operator sees returns, circulating pressure, and whether the annulus is taking fluid."
+          type: 'p',
+          text: 'A packer or a liner top can be the lowest limit even when casing and tree ratings are higher. If the procedure lists a packer limit, include it in the comparison. Do not leave a limit out because it was not on the last well.',
         },
-        {
-          "type": "p",
-          "text": "Gravel size comes from the formation sand, not from habit. A pack that is too coarse lets formation sand invade. A pack that is too fine plugs and cuts production. Confirm the gravel on location matches the ticket."
-        }
-      ]
+      ],
     },
     {
-      "id": "completions-seasoned-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'cp-seasoned-pack',
+      heading: 'Gravel packs and frac packs',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Rate per cluster if every cluster takes fluid. A stage has 6 clusters and the pump rate is 84 BPM. If every cluster takes the same share, what is the rate per cluster?"
+          type: 'p',
+          text: 'A gravel pack places sized gravel around a screen to hold formation sand. A frac pack combines a short fracture with a gravel pack. The crossover tool has squeeze, circulate, and reverse positions. The pump operator sees returns, circulating pressure, and whether the annulus is taking fluid.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Rate per cluster = total rate ÷ cluster count"
+          type: 'p',
+          text: 'In squeeze, fluid goes into the formation and returns stop or slow. In circulate, fluid goes down the work string and back up the annulus. In reverse, fluid goes down the annulus and up the work string to clean leftover slurry. Exact tool movements belong to the tool hand and the procedure. The pump operator confirms the position before changing rate.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Divide: 84 ÷ 6 = 14 BPM per cluster. Step 2 — What it means: If only 3 clusters are open, those 3 would each see about 28 BPM, and friction and erosion would rise on those holes."
+          type: 'table',
+          table: {
+            caption: 'What the pump operator expects in each tool position',
+            headers: ['Position', 'Where fluid goes', 'What returns should do'],
+            rows: [
+              ['Squeeze', 'Into the formation', 'Returns stop or slow'],
+              ['Circulate', 'Down the work string, up the annulus', 'Returns come back'],
+              ['Reverse', 'Down the annulus, up the work string', 'Returns come up the work string'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 14 BPM per cluster if all 6 take fluid evenly. If your number disagrees, check the unit on each line before you change the job."
+          type: 'p',
+          text: 'If returns stop while the tool is supposed to be circulating, the crossover may have moved, the path may be plugged, or fluid may be leaving to the formation. Stop and have the tool hand confirm the crossover before any more fluid is pumped.',
         },
-        {
-          "type": "p",
-          "text": "Worked example, Surface pressure ceiling from the casing limit. The procedure lists a casing burst limit of 8,200 psi at surface equivalent, a tree rating of 10,000 psi, and treating iron rated 9,500 psi. What is the surface-pressure ceiling?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Ceiling = the lowest of the listed limits"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Compare: 8,200 is lower than 10,000 and 9,500. Step 2 — Apply: Treating pressure, test pressure, kickouts, and pop-offs stay at or below 8,200 psi, or lower if the procedure says so."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 8,200 psi, unless the job procedure sets a lower limit. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Returns, circulating pressure, and whether the annulus is taking fluid are what the pump operator can see while the crossover is in position. A sudden change in those readings is a tool or pack problem until the tool hand says otherwise."
-        },
-        {
-          "type": "p",
-          "text": "A choked fracture or a damaged fracture face can make a completed well flow poorly even after the perforations and the pack look acceptable. High treating pressure with modest rate is a clue during the job. Poor cleanup is a clue afterward."
-        },
-        {
-          "type": "p",
-          "text": "On a modern plug-and-perf horizontal, limited entry and cluster efficiency sit on top of the same perforation physics. Too little perforation friction lets the easy clusters take the slurry. The design rate and hole count come from the completion design."
-        }
-      ]
+      ],
     },
     {
-      "id": "completions-seasoned-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'cp-seasoned-openhole',
+      heading: 'Open-hole packs and hydrostatic overbalance',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Casing and tree limits: Do not exceed the casing, tree, or packer limits on the job procedure. A surface gauge below the iron rating can still be above a casing limit."
+          type: 'p',
+          text: 'Open-hole gravel packs need the filter cake and hydrostatic overbalance kept in place. A sudden pressure surge or swab while moving the work string can drop that overbalance. Watch annulus pressure when the procedure says the hole is open.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Tool positions: Squeeze, circulate, and reverse change where the fluid goes. Confirm the position before changing rate. Do not reverse without the returns path the procedure requires."
+          type: 'p',
+          text: 'If annulus pressure drops while pipe is moving, stop moving pipe and follow the gravel-pack procedure. Protect the filter cake. Do not speed up the pipe movement to finish the trip. A lost cake can turn a pack into a lost-circulation job.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'p',
+          text: 'Hydrostatic overbalance is a density and height calculation, using the same 0.05195 constant as the wellbore handbook. If the fluid density in the hole is not the density the procedure assumed, the overbalance is not the planned overbalance. Write the measured density before the pack starts.',
+        },
+      ],
     },
     {
-      "id": "completions-seasoned-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'cp-seasoned-watch',
+      heading: 'Look-alike chart signs during a completion stage',
+      blocks: [
         {
-          "type": "p",
-          "text": "A completions call names cluster response, perforation friction, and casing limit. On the handoff, the next hand hears any washed-out cluster, tool position, and whether skin or cleanup is the open question."
-        }
-      ]
+          type: 'table',
+          table: {
+            caption: 'Pressure and returns signs that look alike',
+            headers: ['What you see', 'Possible causes', 'First decision'],
+            rows: [
+              ['Pressure falls during sand, rate holds', 'Hole erosion, a cluster opening, or better friction reduction', 'Tell the treater. Do not call it a useful breakdown'],
+              ['Pressure falls suddenly before sand', 'Formation break or a cluster opening', 'Hold rate and call the treater'],
+              ['Returns stop in circulate', 'Wrong tool position, a plug, or fluid leaving to the formation', 'Stop and confirm tool position'],
+              ['Annulus pressure drops while moving pipe', 'Swab or lost overbalance', 'Stop moving pipe and follow the pack procedure'],
+              ['Surface pressure near the casing limit', 'Rate, friction, or a restriction', 'Hold the ceiling. Do not finish the volume above it'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'The first decision protects the well and the people. The cause can be named after the rate is safe and the tool position is known. A chart note that says only “pressure fell” is not enough for the next stage.',
+        },
+      ],
     },
     {
-      "id": "completions-seasoned-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'cp-seasoned-review',
+      heading: 'Review the completion before the next stage',
+      blocks: [
         {
-          "type": "p",
-          "text": "In squeeze, fluid goes into the formation and returns stop or slow. In circulate, fluid goes down the work string and back up the annulus. In reverse, fluid goes down the annulus and up the work string to clean leftover slurry. Exact tool movements belong to the tool hand and the procedure."
+          type: 'p',
+          text: 'After the stage, write the cluster count, the rate, the maximum pressure, and any pressure fall during the sand ramp. Note whether limited entry was part of the design. If holes eroded, the next stage on a similar completion may need a different rate or a different hole plan. That decision belongs to the completion design, not to a deck guess.',
         },
         {
-          "type": "p",
-          "text": "Open-hole gravel packs need the filter cake and hydrostatic overbalance kept in place. A sudden pressure surge or swab while moving the work string can drop that overbalance. Watch annulus pressure when the procedure says the hole is open."
+          type: 'p',
+          text: 'For a gravel pack or frac pack, write the tool positions, the returns, and any annulus-pressure drop. A pack that lost returns and kept pumping is not a clean pack, even if the gravel volume was placed.',
         },
         {
-          "type": "p",
-          "text": "Positive skin is extra pressure drop near the well. It can come from damage, partial completion, too few open perforations, a choked fracture, or a damaged fracture face."
+          type: 'p',
+          text: 'Keep the casing and tree limits with the stage record. A stage that stayed under the iron rating and crossed the casing limit is not a successful stage. Write the ceiling that was actually used.',
         },
         {
-          "type": "p",
-          "text": "Perforation flow is a restriction. Too few open holes, crushed tunnels, or debris raise the pressure drop. Limited entry uses that drop on purpose so harder clusters take fluid."
+          type: 'list',
+          items: [
+            'Confirm the ceiling includes casing, tree, packer, and iron.',
+            'Confirm tool position before a gravel-pack rate change.',
+            'Record a pressure fall during the sand ramp, with the time.',
+            'Stop pipe movement if open-hole annulus pressure drops.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cp-seasoned-handoff',
+      heading: 'What the next stage needs from this one',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The next plug-and-perf stage needs the plug depth, the cluster depths, the hole count, and whether the previous stage screened out or eroded. A stage that lost limited-entry friction late may have left the heel clusters washed out. Say that on the handoff. The next design cannot see erosion from a chart that only lists total sand.',
         },
         {
-          "type": "p",
-          "text": "A gravel pack places sized gravel between the formation and the screen. The gravel is larger than the average formation grain so it holds sand back and still lets fluid through. Size comes from the sand sample and the ticket."
+          type: 'p',
+          text: 'If a cluster was skipped or a gun misfired, write that before the stage is called complete. Pumping the design volume through fewer holes changes rate per hole and erosion. The treater needs the actual hole count, not the planned hole count.',
         },
         {
-          "type": "p",
-          "text": "Crossover-tool positions change where the fluid goes: squeeze, circulate, or reverse. Confirm the position before changing rate. Exact tool movements belong to the tool hand and the procedure."
+          type: 'p',
+          text: 'On a gravel pack, the handoff includes the tool positions used, the volumes reversed, and whether returns stayed matched to the position. A reverse that was started without the returns path ready is a note, even if the pack later finished.',
         },
         {
-          "type": "p",
-          "text": "On a plug-and-perf horizontal, heel clusters often erode first because they see sand first and for longer. A late-stage pressure drop with steady rate can mean holes have washed out."
+          type: 'p',
+          text: 'Write the fluid density used for any overbalance check. If the density was assumed, mark it assumed. The next open-hole trip depends on that number. An unmarked assumption becomes a false measurement by the next shift. If the measured density and the planned density disagree, stop and reset the overbalance before the pack continues. Do not keep circulating on the planned density after the measurement disagrees. Write the measured density and the new overbalance on the pack record before circulation resumes. Tell the tool hand the same numbers.',
+        },
+      ],
+    },
+    {
+      id: 'cp-seasoned-handbook-limits',
+      heading: 'Limits of this handbook',
+      blocks: [
+        {
+          type: 'p',
+          text: 'This handbook gives the perforation-friction formula, the cluster-rate split, the pressure ceiling, and the tool-position checks. It does not set hole count, gravel size, or pack design. Those come from the completion design and the procedure.',
         },
         {
-          "type": "p",
-          "text": "A choked fracture or face damage can make a completed well flow poorly even after the perforations and the pack look acceptable. High treating pressure with modest rate is a clue during the job. Poor cleanup is a clue afterward."
+          type: 'p',
+          text: 'If the chart, the tool hand, and the procedure disagree, stop and get the disagreement resolved before more fluid is pumped. A completion pumped against an unresolved tool position is not a finished job.',
         },
-        {
-          "type": "p",
-          "text": "The perforation-friction example is 441 psi. In this app, perforation friction is the coefficient times rate squared."
-        },
-        {
-          "type": "p",
-          "text": "If only 3 of 6 clusters are open, those 3 see about twice the rate, and friction and erosion rise on those holes."
-        },
-        {
-          "type": "p",
-          "text": "The surface-pressure ceiling is the lowest of the casing, tree, and iron limits. A surface gauge below the iron rating can still be above a casing limit."
-        },
-        {
-          "type": "p",
-          "text": "In squeeze, fluid goes into the formation. In circulate, fluid goes down the work string and back up the annulus. In reverse, fluid goes down the annulus and up the work string."
-        },
-        {
-          "type": "p",
-          "text": "Do not reverse without the returns path the procedure requires."
-        },
-        {
-          "type": "p",
-          "text": "Gravel size comes from the sand sample and the ticket. The gravel is larger than the average formation grain."
-        },
-        {
-          "type": "p",
-          "text": "If treating pressure falls late in the stage while rate is steady, check whether heel clusters have eroded and stolen the fluid."
-        },
-        {
-          "type": "p",
-          "text": "Positive skin after the job is a reason to look at damage, perforations, and fracture connection, not only at the sand volume."
-        },
-        {
-          "type": "p",
-          "text": "Check heel-cluster erosion if pressure falls late while rate stays steady."
-        },
-        {
-          "type": "p",
-          "text": "In the stage review, note any late pressure drop at steady rate. Heel clusters that washed out can steal fluid from the rest of the stage."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'cp-s-perf',
+      title: 'Perforation friction from the app formula',
+      scenario: 'f_perf is 0.090 and the stage rate is 70 BPM. Find perforation friction, and say what happens to that friction if the rate is later cut to 35 BPM.',
+      formula: 'Perf friction = f_perf × rate².',
+      steps: [
+        { label: 'At 70 BPM', detail: '70² = 4,900. Then 0.090 × 4,900 = 441 psi.' },
+        { label: 'At 35 BPM', detail: '35² = 1,225. Then 0.090 × 1,225 = 110.25 psi.' },
+        { label: 'Decision', detail: 'Halving the rate cuts this friction term to about one-fourth. Do not expect the same limited-entry split at the lower rate.' },
+      ],
+      answer: '441 psi at 70 BPM, and about 110 psi at 35 BPM. The lower rate weakens limited entry.',
+    },
+    {
+      id: 'cp-s-rate-share',
+      title: 'Rate per cluster if every cluster takes fluid',
+      scenario: 'A stage has 6 clusters and the pump rate is 84 BPM. If every cluster takes the same share, what is the rate per cluster? What changes if only 3 clusters are open?',
+      formula: 'Rate per cluster = total rate ÷ open cluster count.',
+      steps: [
+        { label: 'All 6 open', detail: '84 ÷ 6 = 14 BPM per cluster.' },
+        { label: 'Only 3 open', detail: '84 ÷ 3 = 28 BPM per cluster.' },
+        { label: 'Decision', detail: 'If logs or the pressure response show only 3 clusters open, treat those holes as seeing about 28 BPM. Do not assume the 14 BPM split.' },
+      ],
+      answer: '14 BPM per cluster if all 6 take fluid. About 28 BPM each if only 3 are open.',
+    },
+    {
+      id: 'cp-s-casing',
+      title: 'Surface pressure ceiling from the casing limit',
+      scenario: 'The procedure lists a casing burst limit of 8,200 psi at surface equivalent, a tree rating of 10,000 psi, and treating iron rated 9,500 psi. What is the surface-pressure ceiling, and what is the decision if treating pressure reaches 8,200 psi?',
+      formula: 'Ceiling = the lowest of the listed limits.',
+      steps: [
+        { label: 'Compare', detail: '8,200 is lower than 10,000 and 9,500.' },
+        { label: 'Decision', detail: 'Hold 8,200 psi, or a lower procedure limit. Do not finish the volume above the casing limit.' },
+      ],
+      answer: '8,200 psi is the ceiling. Hold that limit even if the volume is unfinished.',
+    },
+    {
+      id: 'cp-s-returns',
+      title: 'Returns stop during a gravel-pack circulate',
+      scenario: 'The tool hand says the crossover is in circulate. Returns up the annulus stop, and circulating pressure rises. What is the decision?',
+      formula: 'In circulate, returns should come back up the annulus.',
+      steps: [
+        { label: 'Compare with the position', detail: 'Stopped returns do not match circulate.' },
+        { label: 'Decision', detail: 'Stop pumping and confirm tool position with the tool hand. Do not keep pumping blind. The cause may be a moved tool, a plug, or fluid leaving to the formation.' },
+      ],
+      answer: 'Stop and confirm tool position. Do not keep pumping with no returns.',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Treating pressure falls gradually through the sand ramp while rate holds',
+      cause: 'Perforations eroding, so friction is falling',
+      action: 'Tell the treater and record the time. A falling gauge is not proof of a useful breakdown.',
+    },
+    {
+      see: 'Treating pressure falls suddenly before much sand has passed, rate holds',
+      cause: 'A cluster opening or a formation break, more than late erosion',
+      action: 'Hold rate and call the treater. Do not add sand to chase the lower pressure.',
+    },
+    {
+      see: 'Annulus returns stop during a planned circulate',
+      cause: 'Tool moved out of circulate, a plug, or fluid going to the formation',
+      action: 'Stop the pumps and check the crossover with the tool hand before any more fluid goes away.',
+    },
+    {
+      see: 'Open-hole annulus pressure falls during a pipe move',
+      cause: 'Swab or loss of hydrostatic overbalance',
+      action: 'Stop the trip and follow the gravel-pack procedure so the filter cake stays in place.',
+    },
+    {
+      see: 'Surface pressure reaches the casing limit while iron is still below its rating',
+      cause: 'The casing, not the iron, is the ceiling',
+      action: 'Hold the casing limit. Do not continue because the iron rating is higher.',
+    },
   ],
   selfCheck: [
     {
-      "question": "What does cluster efficiency mean on a plug-and-perf stage?",
-      "answer": "How many of the perforated clusters actually take fluid and sand. A plug isolates the stage, then several clusters are shot."
+      question: 'f_perf is 0.090 and rate is 70 BPM. What perforation friction does the app formula give?',
+      answer: '441 psi.',
     },
     {
-      "question": "Why does limited entry leave fewer or smaller holes?",
-      "answer": "So the pressure drop across the perforations is high enough to force fluid into the harder clusters. Rate and hole count come from the design."
+      question: '84 BPM through 6 equal clusters. What rate does each cluster see?',
+      answer: '14 BPM.',
     },
     {
-      "question": "Holes erode during the stage. What happens to real perforation friction even if the ticket coefficient stays the same?",
-      "answer": "It falls. Perforation friction in this app is the coefficient times rate squared. Watch treating pressure during the stage."
+      question: 'Casing 8,200 psi, iron 9,500 psi, tree 10,000 psi. What is the ceiling?',
+      answer: '8,200 psi.',
     },
     {
-      "question": "Positive skin is reported after the job. What kinds of extra pressure drop can that include?",
-      "answer": "Damage, partial completion, too few open perforations, a choked fracture, or a damaged fracture face. High treating pressure with modest rate is a clue during the job. Poor cleanup is a clue afterward."
+      question: 'Pressure falls gradually during the sand ramp and rate holds. What do you do?',
+      answer: 'Tell the treater. The holes may be washing out, and the fall is not a useful breakdown.',
     },
     {
-      "question": "A gravel pack is planned. How is gravel sized against the formation sand?",
-      "answer": "The gravel is larger than the average formation grain so it holds the sand back and still lets fluid through. Size comes from the sand sample and the ticket, not from a guessed mesh."
+      question: 'Returns stop while the tool should be circulating. What is the decision?',
+      answer: 'Stop the job and verify the crossover position before pumping resumes.',
     },
     {
-      "question": "What perforation friction does the app-formula example produce?",
-      "answer": "441 psi."
-    }
+      question: 'Annulus pressure drops while moving pipe on an open-hole pack. What do you do?',
+      answer: 'Stop the trip and follow the open-hole pack procedure.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Perf friction', tab: 'wellbore', toolId: 'wellbore__perforation-pressure-drop-open-perfs-solver' },
-    { label: 'Friction breakdown', tab: 'wellbore', toolId: 'wellbore__friction-loss-breakdown-pipe-friction-solver' },
-    { label: 'Open Wellbore calculators', tab: 'wellbore' }
+    { label: 'Open Wellbore calculators', tab: 'wellbore' },
+    { label: 'Hydrostatic pressure', tab: 'wellbore' },
+    { label: 'Open HP calculators', tab: 'hp' },
   ],
-  keywords:
-    'completions seasoned limited entry plug and perf cluster erosion casing gravel pack frac pack crossover squeeze circulate reverse',
+  keywords: 'completions seasoned limited entry plug and perf perforation erosion casing gravel pack frac pack',
   relatedBulletinIds: ['frac-diagnostics-seasoned', 'proppants-seasoned', 'wellbore'],
 };

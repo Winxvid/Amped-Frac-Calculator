@@ -257,6 +257,12 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     description: 'Net pressure versus ISIP for 8.50 lb/gal fluid at 7,900 ft and 4,650 psi closure.',
     assumptions: 'Hydrostatic = 8.50 × 7,900 × 0.05195 = 3,488 psi. Net pressure = ISIP + hydrostatic − 4,650 psi closure. The line moves if density, depth, or closure changes.',
   },
+  'comp-perf-friction': {
+    title: 'Perforation friction rises with the square of rate',
+    caption: 'The marked point is 70 BPM at f_perf 0.090, 441 psi.',
+    description: 'Perforation friction versus rate for f_perf 0.090.',
+    assumptions: 'Perforation friction = f_perf × BPM². The curve uses f_perf 0.090 from the worked example. A different coefficient moves the curve. Hole erosion lowers the real friction even if the ticket coefficient stays the same.',
+  },
   'fluid-efficiency-leakoff': {
     title: 'Lower efficiency means more of the pumped fluid has leaked off',
     caption: 'The marked point is 10,000 bbl pumped at 50% efficiency, 5,000 bbl still in the fracture.',
@@ -1413,6 +1419,33 @@ function DiagNetChart() {
   );
 }
 
+function CompPerfChart() {
+  const bpmMax = 100;
+  const psiMax = 1000;
+  const coeff = 0.09;
+  const series = axisTicks(0, bpmMax, 5).map((bpm) => ({
+    x: plotX(bpm, 0, bpmMax),
+    y: plotY(coeff * bpm * bpm, 0, psiMax),
+  }));
+  const example = coeff * 70 * 70;
+  return (
+    <ChartFrame
+      label={COPY['comp-perf-friction'].description}
+      xTicks={axisTicks(0, bpmMax, 20)}
+      yTicks={axisTicks(0, psiMax, 200)}
+      xMax={bpmMax}
+      yMax={psiMax}
+      xTitle="Rate, BPM"
+      yTitle="Perforation friction, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(coeff * bpmMax * bpmMax, 0, psiMax)} text="f_perf 0.090" />
+      <circle cx={plotX(70, 0, bpmMax)} cy={plotY(example, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, bpmMax)} py={plotY(example, 0, psiMax)} text={`70 BPM, ${example.toFixed(0)} psi`} side="left" />
+    </ChartFrame>
+  );
+}
+
 function FluidFrChart() {
   const bblMax = 4000;
   const galMax = 90;
@@ -1793,5 +1826,6 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'job-hhp-rate') return <FigureShell id={id} number={number}><JobHhpChart /></FigureShell>;
   if (id === 'job-isip-decline') return <FigureShell id={id} number={number}><JobIsipChart /></FigureShell>;
   if (id === 'diag-net-pressure') return <FigureShell id={id} number={number}><DiagNetChart /></FigureShell>;
+  if (id === 'comp-perf-friction') return <FigureShell id={id} number={number}><CompPerfChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }
