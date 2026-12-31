@@ -66,7 +66,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Hydration',
     title: 'Rules of Four, LGA Automation & Tub Hydration',
     subtitle: 'LGA, PPT, viscosity, tub residence time, and mid-stage gel tote swaps',
-    readMinutes: 13,
+    readMinutes: 14,
     accent: '#3730a3',
     accentSoft: '#e0e7ff',
     tldr: [

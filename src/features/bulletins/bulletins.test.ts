@@ -288,6 +288,7 @@ describe('worked-example math checks', () => {
       'math',
       'sand',
       'chem',
+      'hydration',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
