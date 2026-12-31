@@ -1,5 +1,13 @@
 import type { FieldBulletin } from '../types';
 
+const JOB = '#1f2937';
+const JOB_SOFT = '#e5e7eb';
+
+const JOB_LINKS = [
+  { label: 'Open HP calculators', tab: 'hp' as const },
+  { label: 'Open Wellbore calculators', tab: 'wellbore' as const },
+];
+
 export const RUNNING_JOB_GREEN: FieldBulletin = {
   id: 'running-job-green',
   section: 'running-job',
@@ -7,58 +15,279 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
   topic: 'running-job',
   sectionLabel: 'Running Job',
   title: 'Running the Job for New Hands',
-  subtitle: 'What happens from rig-up to rig-down, and when to stop and call',
-  readMinutes: 5,
-  accent: '#1f2937',
-  accentSoft: '#e5e7eb',
+  subtitle: 'The order of the job, the pressure test, and when to stop and call',
+  readMinutes: 14,
+  accent: JOB,
+  accentSoft: JOB_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Put rig-up, flush, pressure test, pumping, flush, and rig-down in order.',
+    'Stay out of the exclusion zone during the pressure test and during pumping.',
+    'Call a leak, a kickout, a fast pressure climb, or a gauge that is not at zero.',
+  ],
   tldr: [
     'A frac job follows a set order: rig up, prime and flush, pressure test, pump, flush, rig down.',
-    'During the pressure test, stay out of the exclusion zone. A leak found on the test is cheaper than a leak found while pumping.',
-    'If treating pressure climbs fast or a kickout trips, get clear and call the supervisor. Do not reset a kickout on your own.'
+    'During the pressure test, stay out of the exclusion zone. Finding a leak on the test beats finding it after sand is in the line.',
+    'A fast pressure climb or a kicked-out pump means leave the iron and notify the supervisor. Do not reset a kickout on your own.',
   ],
   concepts: [
-    'Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps.',
-    'Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve.',
-    'The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits.',
-    'A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component.',
-    'During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise.',
-    'After the stage, the flush pushes the last slurry to the perforations. Then the well is shut in or handed to the next operation per the procedure.',
-    'Rig-down starts only after lines are bled to zero and the supervisor releases the iron.'
+    'The job does not start with the pumps. It starts with a walked line and a known valve lineup.',
+    'Prime and flush fill the pumps and lines and push air and leftover sand out.',
+    'The pressure test proves the iron and wellhead before the stage.',
+    'A kickout shuts a pump down at a set pressure. A pop-off opens and relieves pressure.',
+    'Rig-down starts only after the lines are bled to zero and the supervisor releases the iron.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'Stay out during the pressure test',
+      body: 'The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says the line is clear.',
+    },
+    {
+      tone: 'amber',
+      title: 'Do not change a kickout or a pop-off',
+      body: 'Those settings protect the weakest piece of iron, casing, or tree. Only the job procedure and the supervisor change them.',
+    },
+  ],
+  sections: [
+    {
+      id: 'rj-green-order',
+      heading: 'The order of a frac stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A frac stage has an order, and skipping a step hides a problem until the pumps are already loaded. The crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a valve in the wrong position get fixed before anyone pumps. A new hand who sees one of those problems calls it. You do not leave it for the pressure test to find if you can see it now.',
+        },
+        {
+          type: 'p',
+          text: 'Prime and flush comes next. The pumps and lines are filled with clean fluid, and air and leftover sand are pushed out. Dirty lines can plug perforations or wash a valve. The flush is not finished because fluid showed up at the far end. It is finished when the returns and the procedure say the lines are clean.',
+        },
+        {
+          type: 'p',
+          text: 'The pressure test comes after the lines are full and before the stage. The test proves the surface iron and the wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. A new hand does not pick the test pressure.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Job order a new hand should be able to say',
+            headers: ['Step', 'What it is for', 'What you do'],
+            rows: [
+              ['Rig up', 'Connect and walk the iron', 'Call a missing restraint or a bad union'],
+              ['Prime and flush', 'Fill lines and clear air and sand', 'Stay clear of the returns path'],
+              ['Pressure test', 'Prove the iron before the stage', 'Stay out of the exclusion zone'],
+              ['Pump the stage', 'Place the fluid and sand', 'Call a fast pressure climb'],
+              ['Flush', 'Push the last slurry to the perforations', 'Do not leave early'],
+              ['Rig down', 'Take iron apart after zero pressure', 'Confirm the gauge is at zero'],
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'rj-green-test',
+      heading: 'What the pressure test is proving',
+      blocks: [
+        {
+          type: 'p',
+          text: 'During the test, the line is brought to the test pressure and held. People stay out of the exclusion zone. A union that weeps, a hose that moves, or a gauge that will not hold is a failed test. The line is bled before anyone touches a union. A weep caught on the test is easier to repair than a weep found with sand already pumping.',
+        },
+        { type: 'figure', figure: 'job-test-hold' },
+        {
+          type: 'p',
+          text: 'The chart is a teaching picture, not a recorded job. One trace holds at 8,600 psi. The other drops to 7,900 psi by the eighth minute. A falling gauge during the hold is not a pass. Call it. Do not ask the pump operator to bump the pressure back up and call the test good.',
+        },
+        {
+          type: 'p',
+          text: 'The 8,600 psi value is the casing ceiling from the experienced-hand example, used here so the chart has a real ceiling. Your job procedure may set a lower test pressure. The chart does not authorize 8,600 psi on a well whose procedure names a lower number.',
+        },
+      ],
+    },
+    {
+      id: 'rj-green-pumping',
+      heading: 'What to watch while the stage is pumping',
+      blocks: [
+        {
+          type: 'p',
+          text: 'During pumping, the numbers that matter are rate, pressure, and density. A new hand does not have to interpret the whole chart. You do have to call a sudden change. A sudden pressure climb with falling rate is a screen-out until proven otherwise. Leave the iron and tell the supervisor. Do not chase rate into a rising pressure.',
+        },
+        {
+          type: 'p',
+          text: 'A kickout is an automatic pump shutdown at a set pressure. When the kickout stops a pump and the treating gauge is still high, leave the area and report it. Do not reset the kickout, and do not ask anyone to raise the setting so the stage can continue. A pop-off is a relief valve that opens at a set pressure. If a pop-off opens, stay clear of the discharge and call it. Do not stand in the path of the relief.',
+        },
+        {
+          type: 'p',
+          text: 'Watch the iron as well as the gauges. A moving joint, a loose restraint, or a leak at a union is a stop-and-call item. Stay out of the line of fire of a pressurized connection. The exclusion zone is not a suggestion that ends when the test ends. It stays in force while the line is pressurized.',
+        },
+        {
+          type: 'p',
+          text: 'Some pumps are diesel and some are electric. A diesel pump changes rate with engine throttle and gear. An electric pump motor stays at 1,800 rpm, and rate changes by shifting the transmission. A new hand does not choose the gear. You do call a pump that drops offline, a shift that does not take, or a power alarm on an electric unit.',
+        },
+        {
+          type: 'callout',
+          tone: 'red',
+          title: 'A fast pressure climb is a call, not a wait',
+          body: 'If treating pressure jumps and rate falls, call the supervisor immediately. Do not wait to see if it settles. Do not walk up to the wellhead to look.',
+        },
+      ],
+    },
+    {
+      id: 'rj-green-flush',
+      heading: 'Flush, shut-in, and the end of the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'After the sand is pumped, the flush pushes the last slurry to the perforations. The flush volume comes from the procedure. A new hand does not shorten the flush because the tanks look low or because the next crew is waiting. Sand left in the casing is a problem for the next stage and for the well.',
+        },
+        {
+          type: 'p',
+          text: 'When the flush ends, the well is shut in or handed to the next operation as the procedure directs. Do not open a bleeder or a wellhead valve because the pumps stopped. Shut-in pressure is information. Bleeding it off without an order throws that information away and can move fluid in the well.',
+        },
+        {
+          type: 'p',
+          text: 'If the job used nitrogen, CO2, or foam, the well may still be energized after the pumps stop. Flowback waits for rigid iron, the choke, and the exclusion zone. Rubber hose is not the flowback path. That rule is covered in the nitrogen and foam handbook. On this job, your part is to stay clear until the supervisor says the returns path is ready.',
+        },
+      ],
+    },
+    {
+      id: 'rj-green-rigdown',
+      heading: 'Bleed to zero before iron comes apart',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Rig-down starts only after lines are bled to zero and the supervisor releases the iron. A gauge that still shows pressure means the line is not ready to break. Open the bleeder only if that is your assigned job, and watch the gauge fall. If pressure stays, stop and call. A check valve can trap pressure past a bleeder that looks open.',
+        },
+        {
+          type: 'p',
+          text: 'The bleed-off sits between the main-line check and the wellhead. The pump discharge check is before the missile. The relief valve is upstream of the main-line check. The main-line check is near the wellhead. Those positions matter when someone asks which gauge should fall. A new hand does not rearrange that lineup. You do call a gauge that does not fall when the bleeder is opened.',
+        },
+        {
+          type: 'p',
+          text: 'Do not hammer a live union. Do not loosen a fitting to “see if it bleeds.” If the gauge still shows 200 psi, the joint stays together. Zero means zero on the gauge that the procedure names, confirmed, not a guess from the sound of the line.',
+        },
+      ],
+    },
+    {
+      id: 'rj-green-location',
+      heading: 'Where you stand and what you call',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. Chemical tanks and acid tanks are round. Know which tanks feed the blender so you do not send a fluid question to the wrong tank. During the job, stay on the path the JSA names. Do not cut through the iron to save steps.',
+        },
+        {
+          type: 'p',
+          text: 'Radio calls from a new hand are short and specific. Name what you see, where you see it, and the gauge reading if you can read it safely. “Union weeping on the test, north line” is useful. “Something looks wrong” is not enough. If you cannot read a gauge without entering the exclusion zone, do not enter. Call the person who is assigned to that gauge.',
+        },
+        {
+          type: 'list',
+          items: [
+            'Call a leak, a moving joint, or a missing restraint as soon as you see it.',
+            'Keep outside the exclusion zone for the test and for the whole pressurized stage.',
+            'Do not reset a kickout or change a pop-off setting.',
+            'Do not break iron until the gauge is confirmed at zero.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rj-green-roles',
+      heading: 'Who does what during the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The pump operator watches the pumps, the kickouts, and the treating pressure. The blender operator watches rate, density, and the fluid leaving the tub. The treater watches the chart against the design. A new hand is often assigned a gauge, a tank strap, or a walk of the iron. Stay on that assignment. Do not leave a gauge unwatched to help with a task you were not given.',
+        },
+        {
+          type: 'p',
+          text: 'If your assignment is a tank strap, read it the way the chemical handbook teaches and report the strap with the tank number. Frac-tank trailers are square-cornered. Do not climb a trailer to read a hatch during the stage unless that climb is your assigned and protected task. A strap called from the ground is better than a fall from a trailer.',
+        },
+        {
+          type: 'p',
+          text: 'If your assignment is the iron walk, walk the path you were given and come back with what you saw. Look for weeps, moving joints, missing restraints, and hoses that are rubbing. Do not tighten a fitting on a pressurized line. Report the location by the joint or the pump number so the person who can bleed the line can find it.',
+        },
+        {
+          type: 'p',
+          text: 'Shift change during a stage needs a spoken handoff. Say the current rate, the current pressure, whether sand is in the well, and any leak or alarm that is still open. The next person cannot see what you saw an hour ago. A handoff that only says “it’s running fine” hides a kickout that was reset or a gauge that was drifting.',
+        },
+        {
+          type: 'p',
+          text: 'Weather and night work change what you can see, not what the rules are. A leak is harder to see in the dark. Use the light the JSA allows, and do not shine a light into a driver’s eyes on the lease road. Ice on iron makes footing poor. Do not step on frosted or icy iron to get a closer look at a weep.',
+        },
+        {
+          type: 'p',
+          text: 'Before the pressure test, the walk includes the wellhead, the missile if one is on location, and the lines back to the pumps. You are looking for obvious problems: a hammer union that is not made up, a restraint that is missing, a hose that is kinked, or a bleeder that is closed when the procedure says it should be open. Report each one. The test is not the first time those items should be noticed.',
+        },
+        {
+          type: 'p',
+          text: 'During the flush before the test, stay clear of the returns. The first fluid out of a line can carry air, sand, and whatever was left from the last job. Do not stand over an open-ended line to watch the returns. The person assigned to watch returns does that from the place the JSA names.',
+        },
+        {
+          type: 'p',
+          text: 'If the job is delayed after the iron is made up, the line may still be pressurized or may still hold fluid. Do not assume a quiet location is a dead line. Ask whether the line has been bled before you walk into an area that was an exclusion zone an hour earlier. A quiet gauge is the check, not the quiet sound of the location.',
+        },
+      ],
+    },
+    {
+      id: 'rj-green-limits',
+      heading: 'Limits a new hand does not cross',
+      blocks: [
+        {
+          type: 'p',
+          text: 'You do not set the test pressure, the kickout, or the pop-off. You do not decide that a failed test is close enough. You do not start rig-down because the stage volume is finished. Those decisions belong to the supervisor and the procedure.',
+        },
+        {
+          type: 'p',
+          text: 'Company procedure controls the exclusion zone, the radio order, and who may bleed a line. This handbook gives the order of the job and the stop-and-call points. It does not replace the SOP or the JSA. If an instruction on the radio disagrees with the procedure, stop and ask before you act.',
+        },
+      ],
+    },
   ],
   examples: [
     {
       id: 'rj-g-order',
       title: 'Put the job steps in order',
       scenario: 'A new hand is asked what comes first: pressure test, flush the lines, or pump the stage.',
-      formula: 'Rig up, then prime and flush, then pressure test, then pump.',
+      formula: 'Prime and flush, then pressure test, then pump.',
       steps: [
-        { label: 'Step 1 — Flush first', detail: 'Lines must be full and clean before the test, or the test can hide a problem.' },
-        { label: 'Step 2 — Test before the stage', detail: 'The stage starts only after the test holds and the supervisor clears the pumps.' }
+        { label: 'Flush first', detail: 'Fill and clean the lines before the test, or the test can hide a problem.' },
+        { label: 'Test before the stage', detail: 'The stage starts only after the test holds and the supervisor clears the pumps.' },
       ],
       answer: 'Flush, then pressure test, then pump the stage',
     },
     {
       id: 'rj-g-kickout',
       title: 'What a kickout trip means',
-      scenario: 'During a stage, a pump kicks out and treating pressure is still high. What do you do?',
+      scenario: 'During a stage, a pump shuts down on its kickout while treating pressure stays high. What do you do?',
       formula: 'Get clear, tell the supervisor, and do not reset the kickout until the procedure allows it.',
       steps: [
-        { label: 'Step 1 — Clear the area', detail: 'A kickout means pressure reached the shutdown setting. Stay out of the line of fire.' },
-        { label: 'Step 2 — Report', detail: 'Tell the pump operator or supervisor. Do not raise the setting to keep pumping.' }
+        { label: 'Clear the area', detail: 'A kickout means pressure reached the shutdown setting. Stay out of the line of fire.' },
+        { label: 'Report', detail: 'Tell the pump operator or supervisor. Do not raise the setting to keep pumping.' },
       ],
       answer: 'Clear the area and report the kickout. Do not raise the setting.',
     },
     {
-      id: "rj-g-bleed",
-      title: "Bleed before rig-down",
-      scenario: "The stage is over and a joint needs to come apart. The gauge still shows 200 psi. What has to happen first?",
-      formula: "Bleed off and confirm zero before breaking iron.",
+      id: 'rj-g-bleed',
+      title: 'Bleed before rig-down',
+      scenario: 'The stage is over and a joint needs to come apart. The gauge still shows 200 psi. What has to happen first?',
+      formula: 'Bleed off and confirm zero before breaking iron.',
       steps: [
-        { label: "Step 1 — Bleed", detail: "Open the bleeder and watch the gauge fall." },
-        { label: "Step 2 — Confirm", detail: "If pressure stays, stop and call the supervisor. Do not hammer a live union." }
+        { label: 'Bleed', detail: 'Open the bleeder and watch the gauge fall.' },
+        { label: 'Confirm', detail: 'If pressure stays, stop and call the supervisor. Do not hammer a live union.' },
       ],
-      answer: "Zero pressure, confirmed, before rig-down",
-    }
+      answer: 'Zero pressure, confirmed, before rig-down',
+    },
+    {
+      id: 'rj-g-test-fall',
+      title: 'The test gauge falls during the hold',
+      scenario: 'The pressure test reached 8,600 psi. Five minutes later the gauge reads 8,100 psi and is still falling. What do you do?',
+      formula: 'A falling gauge during the hold is a failed test.',
+      steps: [
+        { label: 'Read the trend', detail: 'The gauge is not holding. This is not a pass.' },
+        { label: 'Stay clear', detail: 'Remain outside the exclusion zone and call the supervisor.' },
+        { label: 'Do not bump', detail: 'Do not ask for more pressure to hide the fall. The line is bled before anyone looks for the leak.' },
+      ],
+      answer: 'Call the failed test and stay clear. Do not bump the pressure back up.',
+    },
   ],
   troubleshooting: [
     {
@@ -69,458 +298,46 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
     {
       see: 'Treating pressure jumps and rate falls',
       cause: 'Possible screen-out or packed perforations',
-      action: 'Call the supervisor. Do not chase rate into a rising pressure.',
+      action: 'Notify the supervisor. Do not raise rate against a climbing gauge.',
     },
     {
       see: 'Someone starts rig-down while a gauge still shows pressure',
       cause: 'The line was not bled, or a check valve trapped pressure',
       action: 'Stop the work. Bleed and confirm zero before iron is broken.',
-    }
-  ],
-  safety: [
-    {
-      tone: 'red',
-      title: 'Stay out during the test',
-      body: 'The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says otherwise.',
     },
     {
-      tone: 'amber',
-      title: 'Do not change a kickout or pop-off',
-      body: 'Those settings protect the weakest piece of iron, casing, or tree. Only the job procedure and the supervisor change them.',
-    }
-  ],
-  sections: [
-    {
-      "id": "running-job-green-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps."
-        }
-      ]
+      see: 'The test gauge falls during the hold',
+      cause: 'A leak, an open path, or a check that is passing',
+      action: 'Call the failed test. Do not bump the pressure and continue.',
     },
-    {
-      "id": "running-job-green-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve."
-        },
-        {
-          "type": "p",
-          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Put the job steps in order. A new hand is asked what comes first: pressure test, flush the lines, or pump the stage."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Rig up, then prime and flush, then pressure test, then pump."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Flush first: Lines must be full and clean before the test, or the test can hide a problem. Step 2 — Test before the stage: The stage starts only after the test holds and the supervisor clears the pumps."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Flush, then pressure test, then pump the stage. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest-rated component."
-        },
-        {
-          "type": "p",
-          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise."
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Trouble sign 1: A union weeps during the pressure test. A likely cause is loose iron, a cut seal, or a mismatched half. The action is stay clear. The line is bled before anyone hammers a union."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 2: Treating pressure jumps and rate falls. A likely cause is possible screen-out or packed perforations. The action is call the supervisor. Do not chase rate into a rising pressure."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 3: Someone starts rig-down while a gauge still shows pressure. A likely cause is the line was not bled, or a check valve trapped pressure. The action is stop the work. Bleed and confirm zero before iron is broken."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, the flush pushes the last slurry to the perforations. Then the well is shut in or handed to the next operation per the procedure."
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Worked example, What a kickout trip means. During a stage, a pump kicks out and treating pressure is still high. What do you do?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Get clear, tell the supervisor, and do not reset the kickout until the procedure allows it."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Clear the area: A kickout means pressure reached the shutdown setting. Stay out of the line of fire. Step 2 — Report: Tell the pump operator or supervisor. Do not raise the setting to keep pumping."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Clear the area and report the kickout. Do not raise the setting.. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Bleed before rig-down. The stage is over and a joint needs to come apart. The gauge still shows 200 psi. What has to happen first?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Bleed off and confirm zero before breaking iron."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Bleed: Open the bleeder and watch the gauge fall. Step 2 — Confirm: If pressure stays, stop and call the supervisor. Do not hammer a live union."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Zero pressure, confirmed, before rig-down. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Safety check, Stay out during the test: The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says otherwise."
-        },
-        {
-          "type": "p",
-          "text": "Safety check, Do not change a kickout or pop-off: Those settings protect the weakest piece of iron, casing, or tree. Only the job procedure and the supervisor change them."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "A job call names the step: flush, test, or pumping. On the handoff, the next hand hears test pressure, kickout, pop-off, and whether the iron is still live."
-        }
-      ]
-    },
-    {
-      "id": "running-job-green-s8",
-      "heading": "Common mistakes",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Rig-down starts only after lines are bled to zero and the supervisor releases the iron."
-        },
-        {
-          "type": "p",
-          "text": "Before the job, the crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps."
-        },
-        {
-          "type": "p",
-          "text": "Prime and flush means filling pumps and lines with clean fluid and pushing air and leftover sand out. Dirty lines can plug perforations or wash a valve."
-        },
-        {
-          "type": "p",
-          "text": "The pressure test proves the surface iron and wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system."
-        },
-        {
-          "type": "p",
-          "text": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both settings come from the job procedure and stay below the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "The kickout stays below the pop-off so the pumps stop before the relief valve opens, unless the procedure sets a different tested order."
-        },
-        {
-          "type": "p",
-          "text": "During pumping, watch rate, pressure, and density. A sudden pressure climb with falling rate is a screen-out until proven otherwise."
-        },
-        {
-          "type": "p",
-          "text": "Stay out during the test. The pressure test is when weak iron shows itself. Follow the exclusion zone until the test is over and the supervisor says otherwise."
-        },
-        {
-          "type": "p",
-          "text": "The job order is flush, then pressure test, then pump the stage. Skipping the flush leaves air and debris in the iron."
-        },
-        {
-          "type": "p",
-          "text": "A radio call names the step, the pressure, and the rate. “Looks good” is not a test result."
-        },
-        {
-          "type": "p",
-          "text": "If a leak shows up on the test, the line is bled under the procedure before anyone touches it. Do not tighten a live union."
-        },
-        {
-          "type": "p",
-          "text": "Sand starts only when the pad and the procedure say so. The pad carries no proppant."
-        },
-        {
-          "type": "p",
-          "text": "If pressure climbs fast, get out of the iron and call it. A screen-out is a pressure event."
-        },
-        {
-          "type": "p",
-          "text": "Know who is the treater, who is on the pumps, and who can stop the job. A green hand stops and calls. The shutdown steps belong to the procedure."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, the well and the iron stay under the procedure until they are bled. Rig-down does not start on a live gauge."
-        },
-        {
-          "type": "p",
-          "text": "Write the test pressure, the kickout, the pop-off, and any shutdown. The next stage starts from those numbers."
-        },
-        {
-          "type": "p",
-          "text": "Zipper and simul-frac pads have more than one well. Know which well is live before you walk the pad."
-        },
-        {
-          "type": "p",
-          "text": "The green-hand order is flush, then pressure test, then pump the stage."
-        },
-        {
-          "type": "p",
-          "text": "Missing restraints, mismatched unions, or a closed valve get fixed before anyone pumps."
-        },
-        {
-          "type": "p",
-          "text": "Dirty lines can plug perforations or wash a valve. Flush until the lines are clean."
-        },
-        {
-          "type": "p",
-          "text": "The test value comes from the job procedure and stays at or below the lowest-rated piece."
-        },
-        {
-          "type": "p",
-          "text": "A kickout stops the pumps. A pop-off opens and dumps pressure. The kickout stays below the pop-off."
-        },
-        {
-          "type": "p",
-          "text": "A sudden pressure climb with falling rate is a screen-out until proven otherwise."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of the exclusion zone during the test."
-        },
-        {
-          "type": "p",
-          "text": "Do not tighten a live union. Bleed the line under the procedure first."
-        },
-        {
-          "type": "p",
-          "text": "The pad carries no proppant."
-        },
-        {
-          "type": "p",
-          "text": "If pressure climbs fast, get out of the iron and call it."
-        },
-        {
-          "type": "p",
-          "text": "Rig-down does not start on a live gauge."
-        },
-        {
-          "type": "p",
-          "text": "Know which well is live before you walk a zipper or simul-frac pad."
-        },
-        {
-          "type": "p",
-          "text": "Walk the lines before the flush. Fix mismatches and missing restraints first."
-        },
-        {
-          "type": "p",
-          "text": "Flush before the test. Air and leftover sand do not belong in the test or the stage."
-        },
-        {
-          "type": "p",
-          "text": "Test only to the procedure pressure, and never above the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "Know the kickout and the pop-off. The kickout is set below the pop-off."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of the exclusion zone during the test."
-        },
-        {
-          "type": "p",
-          "text": "Call pressure, rate, and density with units during the stage."
-        },
-        {
-          "type": "p",
-          "text": "A fast pressure climb is a screen-out until proven otherwise. Get clear and call it."
-        },
-        {
-          "type": "p",
-          "text": "Do not start rig-down on a live gauge."
-        },
-        {
-          "type": "p",
-          "text": "Walk the lines before the flush."
-        },
-        {
-          "type": "p",
-          "text": "Flush before the pressure test."
-        },
-        {
-          "type": "p",
-          "text": "Test only to the procedure pressure."
-        },
-        {
-          "type": "p",
-          "text": "Keep the kickout below the pop-off."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of the exclusion zone during the test."
-        },
-        {
-          "type": "p",
-          "text": "Call pressure, rate, and density with units."
-        },
-        {
-          "type": "p",
-          "text": "Get clear and call a fast pressure climb."
-        },
-        {
-          "type": "p",
-          "text": "Do not rig down on a live gauge."
-        },
-        {
-          "type": "p",
-          "text": "Before the flush, walk the lines and fix mismatches, missing restraints, and closed valves. The job does not start on a line that failed the walk."
-        },
-        {
-          "type": "p",
-          "text": "Flush before the pressure test. Air and leftover sand do not belong in the test or in the perforations."
-        },
-        {
-          "type": "p",
-          "text": "Test only to the pressure in the procedure, and never above the lowest-rated piece in the system."
-        },
-        {
-          "type": "p",
-          "text": "Know the kickout and the pop-off before the stage. The kickout is set below the pop-off, and both stay below the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "During the stage, call pressure, rate, and density with units. A fast pressure climb is a screen-out until proven otherwise."
-        },
-        {
-          "type": "p",
-          "text": "Stay out of the exclusion zone during the test and during a rapid pressure climb."
-        },
-        {
-          "type": "p",
-          "text": "Do not start rig-down while a gauge still shows pressure. The procedure says when the iron is safe."
-        },
-        {
-          "type": "p",
-          "text": "Before the flush, finish the line walk and fix anything that failed it."
-        },
-        {
-          "type": "p",
-          "text": "Test only to the procedure pressure and stay out of the exclusion zone."
-        },
-        {
-          "type": "p",
-          "text": "During the stage, call a fast pressure climb and get clear of the iron."
-        },
-        {
-          "type": "p",
-          "text": "Do not rig down until the procedure says the line is bled."
-        },
-        {
-          "type": "p",
-          "text": "Finish the line walk and fix anything that failed it before the flush."
-        },
-        {
-          "type": "p",
-          "text": "Test only to the procedure pressure, and stay out of the exclusion zone during the test."
-        },
-        {
-          "type": "p",
-          "text": "Call a fast pressure climb and get clear of the iron."
-        },
-        {
-          "type": "p",
-          "text": "Do not rig down until the procedure says the line is bled."
-        },
-        {
-          "type": "p",
-          "text": "Finish the line walk before the flush, test only to the procedure pressure, and stay out of the exclusion zone while the iron is under test."
-        },
-        {
-          "type": "p",
-          "text": "A fast pressure climb is called immediately. Rig-down waits until the procedure says the line is bled."
-        }
-      ]
-    }
   ],
   selfCheck: [
     {
-      "question": "What gets fixed on the walk-around before anyone pumps?",
-      "answer": "Missing restraints, mismatched unions, or a closed valve. The crew spots equipment, connects iron and hoses, and walks the lines first."
+      question: 'What comes first: the pressure test or the flush of the lines?',
+      answer: 'The flush. Fill and clean the lines first.',
     },
     {
-      "question": "Why prime and flush before the pressure test and the stage?",
-      "answer": "To fill pumps and lines with clean fluid and push air and leftover sand out. Dirty lines can plug perforations or wash a valve."
+      question: 'Where do you stand during the pressure test?',
+      answer: 'Outside the exclusion zone, until the supervisor says the line is clear.',
     },
     {
-      "question": "Where does the pressure-test value come from, and what ceiling can it not exceed?",
-      "answer": "The job procedure. It stays at or below the lowest-rated piece in the system."
+      question: 'A pump kicks out. May you raise the kickout setting?',
+      answer: 'No. Get clear and report it. Only the procedure and the supervisor change that setting.',
     },
     {
-      "question": "What is the difference between a kickout and a pop-off?",
-      "answer": "A kickout is an automatic pump shutdown at a set pressure. A pop-off is a relief valve that opens at a set pressure. Both stay below the lowest rating, and the kickout stays below the pop-off."
+      question: 'The gauge still shows 200 psi. May the joint come apart?',
+      answer: 'No. Bleed and confirm zero first.',
     },
     {
-      "question": "Where do you stand during the pressure test?",
-      "answer": "Out of the exclusion zone until the test is over and the supervisor says otherwise. The test is when weak iron shows itself."
+      question: 'Treating pressure jumps and rate falls. What do you do?',
+      answer: 'Step back from the iron and report the climb. Do not raise rate.',
     },
     {
-      "question": "What order do flush, pressure test, and pumping the stage go in?",
-      "answer": "Flush, then pressure test, then pump the stage."
-    }
+      question: 'The test gauge falls during the hold. Is the test a pass?',
+      answer: 'No. Call the failed test and do not bump the pressure back up.',
+    },
   ],
-  calculatorLinks: [
-    { label: 'Open HP calculators', tab: 'hp' },
-    { label: 'Open Wellbore calculators', tab: 'wellbore' }
-  ],
+  calculatorLinks: JOB_LINKS,
   keywords: 'running job green hat rig up flush pressure test kickout pop-off screenout rig down',
 };
 
@@ -531,67 +348,344 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
   topic: 'running-job',
   sectionLabel: 'Running Job',
   title: 'Executing the Frac Job',
-  subtitle: 'Pre-job checks, prime and flush, pressure test, pumping, flush, and post-job review',
-  readMinutes: 6,
-  accent: '#1f2937',
-  accentSoft: '#e5e7eb',
+  subtitle: 'Pre-job checks, the pressure ceiling, flush volume, and horsepower before the stage',
+  readMinutes: 14,
+  accent: JOB,
+  accentSoft: JOB_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Set the pressure ceiling from the lowest-rated component and keep test and relief settings under it.',
+    'Calculate flush volume from casing capacity and surface iron.',
+    'Check hydraulic horsepower against the pumps on location before the stage starts.',
+  ],
   tldr: [
     'Walk the iron, confirm valve positions, and flush until returns are clean before the pressure test.',
-    'Test pressure, kickouts, and pop-offs all stay at or below the lowest-rated component. The job procedure sets the numbers.',
-    'A screen-out is a shutdown event. Stop sand and shut down in the order the job procedure gives.'
+    'Test pressure, kickouts, and pop-offs stay under the lowest rating on the procedure. The job procedure sets the numbers.',
+    'A screen-out is a shutdown event. Stop sand and follow the shutdown. Do not keep pumping into a packed well.',
   ],
   concepts: [
-    'Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends.',
-    'Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard.',
-    'Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log.',
-    'Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure.',
-    'Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating.',
-    'Pumping: follow the rate and sand schedule. Call out rate, pressure, and density changes. If pressure climbs and rate falls, stop the sand and follow the screen-out procedure.',
-    'Flush: pump the designed flush volume so sand does not sit in the casing. Then shut in or move to the next stage as directed.',
-    'Post-job: bleed off, rig down only after zero pressure, and review what the charts showed against the design.'
+    'The lowest rating among iron, wellhead, casing, and tree is the ceiling.',
+    'Flush volume is casing capacity plus surface iron, unless the procedure says otherwise.',
+    'HHP equals rate times pressure divided by 40.8.',
+    'A failed pressure test is bled and repaired before the stage.',
+    'The post-job review starts from the chart, not from memory.',
+  ],
+  safety: [
+    {
+      tone: 'red',
+      title: 'Test and relief settings stay under the ceiling',
+      body: 'Pressure test, kickout, and pop-off values stay under the lowest rating, including casing and tree limits. The job procedure sets the actual numbers.',
+    },
+    {
+      tone: 'amber',
+      title: 'Pickle and acid returns are live acid',
+      body: 'If the job includes a pickle or an acid spearhead, treat returns as live acid. Follow the SDS, the PPE, and the flush plan.',
+    },
+  ],
+  sections: [
+    {
+      id: 'rj-exp-prejob',
+      heading: 'Pre-job checks before the safety meeting ends',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Confirm the procedure, the fluid, the sand, and the chemicals on location match the design. Check radios, gauges, and the data van. A gauge that disagrees with the van is not ignored because the stage is about to start. Walk the iron. Confirm valve positions, restraints, and union matches. A closed valve on the treating path is a stop.',
+        },
+        {
+          type: 'p',
+          text: 'Frac tanks are square-cornered 500 barrel trailers. Confirm the tank numbers on the ticket against the trailers that are actually strapped. Chemical tanks are round. A chemical that is not on location cannot be promised to the stage. Write the shortage down and tell the supervisor before the pumps are primed.',
+        },
+        {
+          type: 'p',
+          text: 'Confirm the pressure ceiling from the procedure: the lowest rating among the treating line, the wellhead, the casing, and the tree. If the procedure is silent on one of those ratings, stop and get the missing rating. Do not assume the iron rating is the ceiling.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-ceiling',
+      heading: 'The lowest rating is the ceiling',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Test pressure, kickout settings, and pop-off settings all stay at or below the lowest-rated component. The procedure may set them lower. It may not set them higher. If the treating line is rated 9,200 psi, the wellhead 10,000 psi, and the casing 8,600 psi, the ceiling is 8,600 psi. A test at 9,000 psi would be above the casing limit even though the iron could hold it.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Example ratings and the ceiling they produce',
+            headers: ['Component', 'Rating, psi', 'What it means'],
+            rows: [
+              ['Treating line', '9,200', 'Not the ceiling if casing is lower'],
+              ['Wellhead', '10,000', 'Not the ceiling if casing is lower'],
+              ['Casing', '8,600', 'This is the ceiling in the example'],
+              ['Procedure test', 'At or below 8,600', 'The procedure may choose a lower test'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Kickout and pop-off are different devices. The kickout shuts the pump down. The pop-off opens and relieves. Both settings come from the procedure and stay under the ceiling. Do not raise either setting during the stage to finish a volume.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-flush-test',
+      heading: 'Prime, flush, and the pressure test',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Prime the pumps and flush the lines until returns are clean. Watch for air, leftover sand, and a valve that was left closed. Then bring the system to the test pressure in the procedure and hold it. Watch the gauge and the iron. If pressure will not hold, bleed the line, find why, and test again. A failed hold means the stage waits.',
+        },
+        {
+          type: 'p',
+          text: 'A weep, a valve left open, or a check that is passing can all make a test fail. Those causes look alike on the gauge: the pressure falls. Separate them after the line is bled. Do not send someone to a pressurized union to see which cause it is.',
+        },
+        {
+          type: 'p',
+          text: 'Record the test pressure, the hold time, and the result. A test that was bumped back up after a fall is not a clean hold. Write what the gauge actually did.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-hhp',
+      heading: 'Horsepower before the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Before the stage, check that the pumps on location can make the planned rate at the planned pressure. Hydraulic horsepower equals barrels per minute times psi, divided by 40.8. Compare that requirement with the horsepower the crew actually has available, including pumps that are down.',
+        },
+        { type: 'figure', figure: 'job-hhp-rate' },
+        {
+          type: 'p',
+          text: 'The chart is 8,900 psi. At 78 BPM the requirement is about 17,015 HHP. If available horsepower is short, the stage plan has to change before pumping. Do not start and hope a down pump comes back.',
+        },
+        {
+          type: 'formula',
+          expression: 'HHP = BPM × psi ÷ 40.8',
+          variables: [
+            { symbol: 'BPM', meaning: 'Planned pump rate in barrels per minute' },
+            { symbol: 'psi', meaning: 'Planned treating pressure' },
+          ],
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Horsepower at 8,900 psi for three planned rates',
+            headers: ['Rate, BPM', 'Pressure, psi', 'HHP'],
+            rows: [
+              ['60', '8,900', '13,088'],
+              ['78', '8,900', '17,015'],
+              ['90', '8,900', '19,632'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'On a mixed fleet, count diesel and electric pumps separately. A diesel pump can trim rate with throttle inside a gear. The transmission rated input is 1,900 rpm, and diesel units are seen running up to about 1,950 rpm. An electric pump motor stays at 1,800 rpm. Its rate steps come from gear changes. The gear rates are the High-Rate Gear Optimizer rates.',
+        },
+        {
+          type: 'p',
+          text: 'One electric motor is rated 3,000 hp. It has no parasitic loss, so available hydraulic horsepower is 3,000 HHP. Gear 6 is 9.2 BPM, and 3,000 × 40.8 ÷ 9.2 = 13,304 psi from horsepower. If the fluid end is rated lower, the fluid end governs.',
+        },
+        {
+          type: 'p',
+          text: 'A diesel pump loses 15 percent before the fluid end. The dyno chart runs to 1,950 rpm at 2,500 BHP, which is 2,125 HHP after that loss. At the 1,900 rpm rated input, gear 6 at 9.71 BPM supports 8,928 psi. At 1,950 rpm, gear 6 at 9.97 BPM supports 8,699 psi. The parasitic loss is the radiator fan, hydraulics, accessories, and transmission.',
+        },
+        {
+          type: 'p',
+          text: 'Electric pumps share the power generated on location. Before the stage, confirm the power plan can carry the electric pumps that will be on line. If available power is short, reduce the number of electric pumps on line or change the rate plan. Do not start and hope the generation holds.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-pump',
+      heading: 'Pumping, sand, and a screen-out',
+      blocks: [
+        {
+          type: 'p',
+          text: 'During the stage, watch rate, pressure, and density against the schedule. Call changes with units. If pressure climbs fast and rate falls, treat it as a screen-out until proven otherwise. Stop the sand and run the shutdown. Pumping into a packed well is not allowed. Flush only as the procedure directs after a screen-out. Do not invent an extra flush volume on the radio.',
+        },
+        {
+          type: 'p',
+          text: 'The designed flush pushes the last slurry to the perforations. Casing capacity to the top perforation plus surface iron is the flush when the procedure says to displace only to that perforation. If the ticket capacity and the tally disagree, use the tally and tell the treater. Do not invent a capacity.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Flush example when the procedure allows no overflush',
+            headers: ['Item', 'Volume, bbl'],
+            rows: [
+              ['Casing to the top perforation', '186'],
+              ['Surface iron', '8'],
+              ['Flush', '194'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If the flush ends and the densometer trend still shows sand, stop and call the treater. A short flush, a wrong capacity, or sand still sitting above the perfs can all look like that. Do not guess an extra flush.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-after',
+      heading: 'After the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Shut in or hand the well to the next operation as the procedure directs. Record the shut-in pressure. Bleed lines only when the procedure says to bleed, and confirm zero before rig-down. The bleed-off is between the main-line check and the wellhead. If a gauge upstream of a check stays high, the check may be holding pressure. Call that before iron is broken.',
+        },
+        {
+          type: 'p',
+          text: 'Review rate, pressure, sand, and flush against the design before the next stage. A missed sand cut or a short flush is easier to correct now than after flowback. Write the actual volumes, not the planned volumes, on the handoff.',
+        },
+        {
+          type: 'list',
+          items: [
+            'Confirm the ceiling before the test.',
+            'Retest after any failed hold.',
+            'Confirm horsepower against the pumps that are actually available.',
+            'Confirm flush volume against the tally.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-watch',
+      heading: 'Reading the stage while it is pumping',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The schedule names rate, density, and the sand steps. Your job is to compare the live numbers with that schedule and call a departure early. A rate that is 2 BPM low for a few seconds is different from a rate that stays low for a sand step. Write the time when the departure started. The treater needs the duration, not only the fact that it happened.',
+        },
+        {
+          type: 'p',
+          text: 'Density lag is real. The densometer shows what is passing the meter now, not what left the blender a few seconds ago and not what has reached the perforations. If sand starts late at the densometer, do not immediately add more sand to “catch up.” Call the lag and let the treater decide. Catch-up sand can stack a high concentration on top of a late start.',
+        },
+        {
+          type: 'p',
+          text: 'Treating pressure that trends up slowly through a stage can be normal as sand and rate change. Treating pressure that jumps while rate and density hold is not the same event. Say which one you see. “Pressure up 200 psi over ten minutes while sand stepped up” is a different call from “pressure up 800 psi in under a minute with rate and density steady.”',
+        },
+        {
+          type: 'p',
+          text: 'Chemical rates have to stay with the clean rate. If the clean rate changes and the chemical pumps stay at the old gallons per minute, the gallons-per-thousand setpoint is wrong. Check GPT when rate changes, using the chemical handbook. A foam or nitrogen stage adds gas rate to that watch. This handbook does not replace those checks.',
+        },
+        {
+          type: 'p',
+          text: 'If a pump drops offline, the remaining pumps have to carry the rate or the rate has to fall. Call the lost pump and the new rate. Do not quietly accept a lower rate and leave the sand schedule unchanged. Sand concentration depends on the clean rate that is actually being pumped.',
+        },
+        {
+          type: 'p',
+          text: 'Keep the flush plan in view before the last sand step. Know the flush volume, the fluid that will be used, and whether the well will be shut in or handed to flowback. A flush that starts with the wrong tank, or with a tank that cannot finish the volume, is a stop. Switch tanks only with a counted volume so the flush total stays known.',
+        },
+        {
+          type: 'p',
+          text: 'Surface iron volume is easy to undercount. Count the treating line from the pumps to the wellhead, including the missile and any spare joints that are in the flow path. A flush that uses only casing capacity leaves sand in the surface iron. The 8 bbl in the flush example is that surface volume. If the rig-up is longer than the ticket assumed, remeasure before the flush starts.',
+        },
+        {
+          type: 'p',
+          text: 'After the flush, compare pumped flush volume with the planned flush. A short flush is called before the well is handed off. Do not add the missing barrels later without a plan, and do not call the stage complete while sand is still in the casing. The next stage inherits whatever the flush left behind.',
+        },
+        {
+          type: 'p',
+          text: 'If the pressure test has to be repeated, the second test gets the same exclusion zone and the same hold. A repair that was made under pressure is not a repair. Bleed, repair, refill, and retest. Write both tests on the record, including the failed one.',
+        },
+        {
+          type: 'p',
+          text: 'Horsepower can fall during the stage if a pump overheats or a transmission drops out. Recheck available horsepower when that happens. The pre-job check does not cover a pump that fails in the middle of a sand step. Call the loss, then reset rate and sand to what the remaining pumps can carry.',
+        },
+        {
+          type: 'p',
+          text: 'Acid spearheads and pickles change the returns hazard. If acid is in the flush or the spearhead, the returns path is an acid path. Keep people out of the splash zone and follow the acid handbook for PPE and first aid. Do not treat those returns as ordinary frac water.',
+        },
+        {
+          type: 'p',
+          text: 'Radios fail. Agree on a hand signal or a runner before the stage if the radio check fails. A stage does not continue on shouted instructions across a noisy location. If you lose communication with the pump operator, the safe call is to hold rate and get the supervisor, not to guess the next sand step.',
+        },
+        {
+          type: 'p',
+          text: 'The data van chart and the local gauges should agree within the tolerance the procedure names. If they disagree, call it before the next rate change. Pumping on a gauge that nobody trusts is how a pressure limit gets crossed without a clear record.',
+        },
+        {
+          type: 'p',
+          text: 'Sand inventory is part of execution. Before the stage, confirm the sand on location covers the design plus the contingency the procedure names. A stage that runs out of sand mid-step is a shutdown and a flush decision, not a chance to substitute a different mesh without the treater. Count the sand boxes or the silo straps before the pumps start, and write the count.',
+        },
+        {
+          type: 'p',
+          text: 'Water inventory matters the same way. Count usable barrels in the square-cornered frac-tank trailers, not the nameplate volume if bottoms are unusable. A flush that depends on a tank that is already at the heel is not a finished plan. Name the flush tank and the usable barrels before the last sand step starts. If the usable barrels are short, stop and get more water before sand is finished. Do not start the flush on a short tank. Write the tank number and the usable barrels on the stage sheet before the pumps start.',
+        },
+        {
+          type: 'p',
+          text: 'Write the start time, the test result, the maximum pressure, the sand totals, and the flush volume before you leave the van. Those five items are the minimum handoff. A chart file with no written totals is not a complete handoff. If any of those five items is missing, the handoff is not finished. Stay at the van until the missing total is written, even if the next crew is waiting.',
+        },
+      ],
+    },
+    {
+      id: 'rj-exp-limits',
+      heading: 'Limits that still govern the stage',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The procedure sets test pressure, kickout, pop-off, flush, and shutdown steps. This handbook gives the checks and the arithmetic. It does not replace the procedure. If the calculated flush and the procedure flush disagree, stop and resolve it before the flush starts.',
+        },
+        {
+          type: 'p',
+          text: 'Iron velocity limits and hose limits still apply. A rate that the horsepower can make can still be too fast for the iron. Check those limits in the treating-iron and hose handbooks before the stage is called ready.',
+        },
+      ],
+    },
   ],
   examples: [
     {
       id: 'rj-e-limit',
       title: 'Lowest-rated component sets the ceiling',
-      scenario:
-        'The procedure lists a 9,200 psi treating line, a 10,000 psi wellhead, and a casing limit of 8,600 psi. What is the highest pressure any test, kickout, or pop-off may use?',
+      scenario: 'The procedure lists a 9,200 psi treating line, a 10,000 psi wellhead, and a casing limit of 8,600 psi. What is the highest pressure any test, kickout, or pop-off may use?',
       formula: 'Ceiling = the lowest rating among iron, wellhead, casing, and tree.',
       steps: [
-        { label: 'Step 1 — Compare', detail: '8,600 psi is lower than 9,200 and 10,000.' },
-        { label: 'Step 2 — Apply', detail: 'No test or relief setting may exceed 8,600 psi. The procedure may set a lower value.' }
+        { label: 'Compare', detail: '8,600 psi is lower than 9,200 and 10,000.' },
+        { label: 'Apply', detail: 'No test or relief setting may exceed 8,600 psi. The procedure may set a lower value.' },
       ],
       answer: '8,600 psi is the ceiling; the job procedure may set the working values lower',
     },
     {
       id: 'rj-e-flush',
       title: 'Flush volume from casing capacity',
-      scenario:
-        'Casing capacity to the top perforation is 186 bbl. Surface iron holds 8 bbl. The procedure calls for flush to the top perforation with no overflush. Find flush volume.',
-      formula: 'Flush = casing capacity + surface iron',
+      scenario: 'Casing capacity to the top perforation is 186 bbl. Surface iron holds 8 bbl. The procedure calls for flush to the top perforation with no overflush. Find flush volume.',
+      formula: 'Flush = casing capacity + surface iron.',
       steps: [
-        { label: 'Step 1 — Add', detail: '186 + 8 = 194 bbl.' },
-        { label: 'Step 2 — Confirm', detail: 'Use the tally if the ticket disagrees. Do not invent a capacity.' }
+        { label: 'Add', detail: '186 + 8 = 194 bbl.' },
+        { label: 'Confirm', detail: 'Use the tally if the ticket disagrees. Do not invent a capacity.' },
       ],
-      answer: '194 bbl flush',
+      answer: '194 barrels of flush',
     },
     {
       id: 'rj-e-hhp',
       title: 'HHP check before the stage',
       scenario: 'The stage plan is 78 BPM at 8,900 psi. Find required hydraulic horsepower with the app constant.',
-      formula: 'HHP = BPM × psi ÷ 40.8',
+      formula: 'HHP = BPM × psi ÷ 40.8.',
       steps: [
-        { label: 'Step 1 — Multiply', detail: '78 × 8,900 = 694,200.' },
-        { label: 'Step 2 — Divide', detail: '694,200 ÷ 40.8 = 17,014.7 HHP.' }
+        { label: 'Multiply', detail: '78 × 8,900 = 694,200.' },
+        { label: 'Divide', detail: '694,200 ÷ 40.8 = 17,014.7 HHP.' },
       ],
       answer: 'About 17,015 HHP',
-    }
+    },
+    {
+      id: 'rj-e-short-hhp',
+      title: 'Available horsepower is short of the plan',
+      scenario: 'The plan needs about 17,015 HHP. The pumps on location can deliver 15,200 HHP after one pump is down. What do you do?',
+      formula: 'Do not start a stage the available horsepower cannot make.',
+      steps: [
+        { label: 'Compare', detail: '15,200 HHP is short of 17,015 HHP.' },
+        { label: 'Decision', detail: 'Stop and tell the supervisor. Repair the down pump, add horsepower, or change the rate and pressure plan before the stage starts.' },
+      ],
+      answer: 'Do not start. The available 15,200 HHP cannot make the 17,015 HHP plan.',
+    },
   ],
   troubleshooting: [
     {
       see: 'Pressure will not hold on the test',
       cause: 'A leak, an open valve, or a check valve passing',
-      action: 'Bleed off, find the leak, and retest. Do not start the stage on a failed test.',
+      action: 'Bleed the line, find the cause, and retest. The stage waits on a failed hold.',
     },
     {
       see: 'Pop-off opens below the planned treating pressure',
@@ -599,465 +693,48 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       action: 'Shut down. Reset only to the procedure value, and only after the cause is known.',
     },
     {
-      see: 'Flush ends and casing still shows sand on the densometer trend',
+      see: 'Flush ends and the densometer still shows sand',
       cause: 'Short flush, wrong capacity, or sand left above the perforations',
       action: 'Stop and call the treater. Do not guess an extra flush.',
-    }
-  ],
-  safety: [
-    {
-      tone: 'red',
-      title: 'Test and relief settings',
-      body: 'Pressure test, kickout, and pop-off values all stay at or below the lowest-rated component, including casing and tree limits. The job procedure sets the actual numbers.',
     },
     {
-      tone: 'amber',
-      title: 'Pickle and acid returns',
-      body: 'If the job includes a pickle or acid spearhead, treat returns as live acid. Follow the SDS, PPE, and flush plan.',
-    }
-  ],
-  sections: [
-    {
-      "id": "running-job-experienced-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "A pressure change during the stage can come from rate, density, sand, or the fracture. Say which of those just changed when you call the pressure. A number with no context is hard to use."
-        }
-      ]
+      see: 'Treating pressure climbs and rate falls during sand',
+      cause: 'Possible screen-out',
+      action: 'Stop sand and shut down. Continued pumping packs the well further.',
     },
-    {
-      "id": "running-job-experienced-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard."
-        },
-        {
-          "type": "p",
-          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Lowest-rated component sets the ceiling. The procedure lists a 9,200 psi treating line, a 10,000 psi wellhead, and a casing limit of 8,600 psi. What is the highest pressure any test, kickout, or pop-off may use?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Ceiling = the lowest rating among iron, wellhead, casing, and tree."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Compare: 8,600 psi is lower than 9,200 and 10,000. Step 2 — Apply: No test or relief setting may exceed 8,600 psi. The procedure may set a lower value."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 8,600 psi is the ceiling; the job procedure may set the working values lower. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits named on the procedure."
-        },
-        {
-          "type": "p",
-          "text": "Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating."
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Trouble sign 1: Pressure will not hold on the test. A likely cause is a leak, an open valve, or a check valve passing. The action is bleed off, find the leak, and retest. Do not start the stage on a failed test."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 2: Pop-off opens below the planned treating pressure. A likely cause is setting too low, a weak spring, or treating pressure higher than planned. The action is shut down. Reset only to the procedure value, and only after the cause is known."
-        },
-        {
-          "type": "p",
-          "text": "Trouble sign 3: Flush ends and casing still shows sand on the densometer trend. A likely cause is short flush, wrong capacity, or sand left above the perforations. The action is stop and call the treater. Do not guess an extra flush."
-        },
-        {
-          "type": "p",
-          "text": "Pumping: follow the rate and sand schedule. Call out rate, pressure, and density changes. If pressure climbs and rate falls, stop the sand and follow the screen-out procedure."
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Worked example, Flush volume from casing capacity. Casing capacity to the top perforation is 186 bbl. Surface iron holds 8 bbl. The procedure calls for flush to the top perforation with no overflush. Find flush volume."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Flush = casing capacity + surface iron"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Add: 186 + 8 = 194 bbl. Step 2 — Confirm: Use the tally if the ticket disagrees. Do not invent a capacity."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 194 bbl flush. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, HHP check before the stage. The stage plan is 78 BPM at 8,900 psi. Find required hydraulic horsepower with the app constant."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: HHP = BPM × psi ÷ 40.8"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Multiply: 78 × 8,900 = 694,200. Step 2 — Divide: 694,200 ÷ 40.8 = 17,014.7 HHP."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 17,015 HHP. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Safety check, Test and relief settings: Pressure test, kickout, and pop-off values all stay at or below the lowest-rated component, including casing and tree limits. The job procedure sets the actual numbers."
-        },
-        {
-          "type": "p",
-          "text": "Safety check, Pickle and acid returns: If the job includes a pickle or acid spearhead, treat returns as live acid. Follow the SDS, PPE, and flush plan."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "An execution call names rate, pressure, density, and the lowest rating. On the handoff, the next hand hears any shutdown and whether sand was stopped."
-        }
-      ]
-    },
-    {
-      "id": "running-job-experienced-s8",
-      "heading": "Common mistakes",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Flush: pump the designed flush volume so sand does not sit in the casing. Then shut in or move to the next stage as directed."
-        },
-        {
-          "type": "p",
-          "text": "Post-job: bleed off, rig down only after zero pressure, and review what the charts showed against the design."
-        },
-        {
-          "type": "p",
-          "text": "Pre-job: confirm the procedure, fluid, sand, and chemical on location match the design. Check radios, gauges, and the data van before the safety meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "Rig-up: match union figures, restrain treating iron, and keep suction hoses short and flooded. A long unsupported span is a whip hazard."
-        },
-        {
-          "type": "p",
-          "text": "Prime and flush: fill the pumps, displace air, and flush treating lines until returns are free of sand and debris. Record the flush on the job log."
-        },
-        {
-          "type": "p",
-          "text": "Pressure test: bring the system to the test pressure in the procedure and hold it. Watch for leaks. Do not test above the lowest-rated component, including the casing and tree limits."
-        },
-        {
-          "type": "p",
-          "text": "Kickouts and pop-offs: set and function-test them before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "The kickout is set below the pop-off. If the relief valve opens first, stop and check the settings."
-        },
-        {
-          "type": "p",
-          "text": "If unions are rated 10,000 psi, the tree 9,200, and the casing 8,600, the ceiling is 8,600 psi. The procedure may set the working values lower."
-        },
-        {
-          "type": "p",
-          "text": "A screen-out shows up as rising pressure and falling rate after sand is in the formation. Stop sand and shut down per the procedure."
-        },
-        {
-          "type": "p",
-          "text": "Do not keep pumping into a packed fracture to “finish the sand.” That raises pressure and can pack the casing."
-        },
-        {
-          "type": "p",
-          "text": "On a zipper pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones cover both wells."
-        },
-        {
-          "type": "p",
-          "text": "Watch density when sand starts and when the ramp changes. A density miss is a sand or fluid problem, not a reason to ignore pressure."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, compare design rate, pressure, sand, and chemical with what was actually pumped. The review is part of the job, not paperwork for later."
-        },
-        {
-          "type": "p",
-          "text": "If unions are 10,000 psi, the tree is 9,200, and the casing is 8,600, the ceiling is 8,600 psi. The procedure may set working values lower."
-        },
-        {
-          "type": "p",
-          "text": "Confirm that fluid, sand, and chemical on location match the design before the safety meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "Match union figures, restrain treating iron, and keep suction hoses short and flooded."
-        },
-        {
-          "type": "p",
-          "text": "Do not test above the lowest-rated component, including casing and tree limits."
-        },
-        {
-          "type": "p",
-          "text": "Function-test kickouts and pop-offs before the stage. Both must trip below the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "If the relief valve opens before the kickout, stop and check the settings."
-        },
-        {
-          "type": "p",
-          "text": "Stop sand and shut down per the procedure on a screen-out. Do not keep pumping to finish the sand."
-        },
-        {
-          "type": "p",
-          "text": "On a zipper pad, exclusion zones cover both wells."
-        },
-        {
-          "type": "p",
-          "text": "Watch density when sand starts and when the ramp changes."
-        },
-        {
-          "type": "p",
-          "text": "Compare design rate, pressure, sand, and chemical with what was actually pumped."
-        },
-        {
-          "type": "p",
-          "text": "A long unsupported iron span is a whip hazard."
-        },
-        {
-          "type": "p",
-          "text": "Record the flush on the job log."
-        },
-        {
-          "type": "p",
-          "text": "Match the on-location fluid, sand, and chemical to the design before the meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "Restrain iron and keep suction flooded during rig-up."
-        },
-        {
-          "type": "p",
-          "text": "Hold the test pressure and watch for leaks. Do not exceed the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "Function-test the kickout and the pop-off before the stage."
-        },
-        {
-          "type": "p",
-          "text": "If the pop-off opens first, stop and check the settings."
-        },
-        {
-          "type": "p",
-          "text": "On a screen-out, stop sand and shut down per the procedure."
-        },
-        {
-          "type": "p",
-          "text": "Cover both wells with the exclusion zone on a zipper pad."
-        },
-        {
-          "type": "p",
-          "text": "Review actual rate, pressure, sand, and chemical against the design after the stage."
-        },
-        {
-          "type": "p",
-          "text": "The casing or tree can be the lowest rating even when the iron is stronger."
-        },
-        {
-          "type": "p",
-          "text": "Match fluid, sand, and chemical to the design before the meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "Restrain iron and keep suction flooded."
-        },
-        {
-          "type": "p",
-          "text": "Hold the test and watch for leaks."
-        },
-        {
-          "type": "p",
-          "text": "Function-test kickout and pop-off before the stage."
-        },
-        {
-          "type": "p",
-          "text": "Stop and check settings if the pop-off opens first."
-        },
-        {
-          "type": "p",
-          "text": "Stop sand and shut down on a screen-out."
-        },
-        {
-          "type": "p",
-          "text": "Cover both wells on a zipper pad."
-        },
-        {
-          "type": "p",
-          "text": "Review actual rate, pressure, sand, and chemical after the stage."
-        },
-        {
-          "type": "p",
-          "text": "Use the casing or tree limit if it is lower than the iron."
-        },
-        {
-          "type": "p",
-          "text": "Before the safety meeting ends, confirm fluid, sand, chemical, radios, and gauges match the design and the procedure."
-        },
-        {
-          "type": "p",
-          "text": "During rig-up, match union figures, restrain iron, and keep suction hoses short and flooded."
-        },
-        {
-          "type": "p",
-          "text": "Hold the test pressure and watch for leaks. Do not test above the lowest rating, including casing and tree limits."
-        },
-        {
-          "type": "p",
-          "text": "Function-test the kickout and the pop-off before the stage. If the pop-off opens first, stop and check the settings."
-        },
-        {
-          "type": "p",
-          "text": "On a screen-out, stop sand and shut down per the procedure. Do not keep pumping to finish the sand."
-        },
-        {
-          "type": "p",
-          "text": "On a zipper pad, keep the exclusion zone over both wells. One well can be pumping while the other is being worked."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, compare actual rate, pressure, sand, and chemical with the design while the log is still open."
-        },
-        {
-          "type": "p",
-          "text": "Before the meeting ends, confirm the design materials and the gauges are ready."
-        },
-        {
-          "type": "p",
-          "text": "Function-test kickout and pop-off before the stage starts."
-        },
-        {
-          "type": "p",
-          "text": "On a screen-out, stop sand and shut down per the procedure."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, compare actual rate, pressure, sand, and chemical with the design."
-        },
-        {
-          "type": "p",
-          "text": "On a zipper pad, keep both wells inside the exclusion-zone plan."
-        },
-        {
-          "type": "p",
-          "text": "Confirm design materials and gauges are ready before the meeting ends."
-        },
-        {
-          "type": "p",
-          "text": "Function-test the kickout and the pop-off before the stage starts."
-        },
-        {
-          "type": "p",
-          "text": "Stop sand and shut down per the procedure on a screen-out."
-        },
-        {
-          "type": "p",
-          "text": "Compare actual rate, pressure, sand, and chemical with the design after the stage."
-        },
-        {
-          "type": "p",
-          "text": "Keep both wells inside the exclusion-zone plan on a zipper pad."
-        },
-        {
-          "type": "p",
-          "text": "Function-test the kickout and the pop-off before the stage. On a screen-out, stop sand and shut down per the procedure."
-        },
-        {
-          "type": "p",
-          "text": "After the stage, compare actual rate, pressure, sand, and chemical with the design, and keep both wells inside the exclusion zone on a zipper pad."
-        }
-      ]
-    }
   ],
   selfCheck: [
     {
-      "question": "What has to match the design before the safety meeting ends?",
-      "answer": "The procedure, fluid, sand, and chemical on location. Check radios, gauges, and the data van as well."
+      question: 'Line 9,200 psi, wellhead 10,000 psi, casing 8,600 psi. What is the ceiling?',
+      answer: '8,600 psi.',
     },
     {
-      "question": "A treating-iron span is long and unsupported. What is the hazard?",
-      "answer": "Whip. Restrain treating iron, match union figures, and keep suction hoses short and flooded."
+      question: 'Casing holds 186 bbl and surface iron holds 8 bbl. What flush has no overflush?',
+      answer: '194 barrels.',
     },
     {
-      "question": "The procedure test pressure is above the casing or tree limit. Do you test to the procedure number anyway?",
-      "answer": "No. Do not test above the lowest-rated component, including the casing and tree limit."
+      question: 'What HHP does 78 BPM at 8,900 psi need?',
+      answer: 'About 17,015 HHP.',
     },
     {
-      "question": "When do kickouts and pop-offs get set and function-tested?",
-      "answer": "Before the stage. A kickout stops the pumps. A pop-off opens and dumps pressure. Both must trip below the lowest rating."
+      question: 'The test gauge will not hold. Do you start the stage?',
+      answer: 'No. Bleed, find the cause, and retest.',
     },
     {
-      "question": "Pressure climbs and rate falls after sand is in the formation. What is the first shutdown action?",
-      "answer": "Treat it as a screen-out. Stop sand and shut down per the procedure. Stay out of the iron."
+      question: 'Available horsepower is 15,200 and the plan needs 17,015. Do you start?',
+      answer: 'No. Change the plan or restore horsepower first.',
     },
     {
-      "question": "Unions are rated 10,000 psi, the tree 9,200, and the casing 8,600. What is the ceiling?",
-      "answer": "8,600 psi. The job procedure may set the working values lower."
-    }
+      question: 'May a kickout be raised during the stage to finish the volume?',
+      answer: 'No. The setting stays at the procedure value and under the ceiling.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Stage energy / HHP', tab: 'hp', toolId: 'hp__stage-energy-analysis' },
-    { label: 'Wellbore capacity', tab: 'wellbore', toolId: 'wellbore__wellbore-capacity-multi-section' },
-    { label: 'Open HP calculators', tab: 'hp' }
+    { label: 'HHP calculator', tab: 'hp', toolId: 'hp__stage-energy-analysis' },
+    { label: 'Open HP calculators', tab: 'hp' },
+    { label: 'Open Wellbore calculators', tab: 'wellbore' },
   ],
-  keywords: 'running job experienced pressure test kickout pop-off flush screenout rig up post job',
+  keywords: 'running job experienced pressure test kickout pop-off flush screenout rig up post job hhp',
 };
 
 export const RUNNING_JOB_SEASONED: FieldBulletin = {
@@ -1067,78 +744,27 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
   topic: 'running-job',
   sectionLabel: 'Running Job',
   title: 'Job Control, Shutdowns, and Review',
-  subtitle: 'Kickout and pop-off logic, screen-out response, zipper timing, and the post-job chart',
-  readMinutes: 7,
-  accent: '#1f2937',
-  accentSoft: '#e5e7eb',
+  subtitle: 'Relief order, surface and bottom-hole pressure, ISIP, and the decision to shut down',
+  readMinutes: 14,
+  accent: JOB,
+  accentSoft: JOB_SOFT,
+  presentation: 'manual',
+  outcomes: [
+    'Check that kickout, pop-off, and test pressure sit in the right order under the ceiling.',
+    'Convert between surface treating pressure and bottom-hole pressure with hydrostatic and friction.',
+    'Decide whether to continue, shut down, or hold the well from the chart and the pad conditions.',
+  ],
   tldr: [
     'Kickouts, pop-offs, and the pressure test share one ceiling: the lowest-rated component, including casing and tree limits.',
-    'A screen-out response is stop sand, follow the shutdown, and protect the well from a packed casing.',
-    'The post-job review compares rate, pressure, sand, and flush against the design before the next stage.'
+    'A screen-out response is stop sand, follow the shutdown, and protect the well from packed casing.',
+    'The post-job review compares rate, pressure, sand, and flush against the design before the next stage.',
   ],
   concepts: [
-    'The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The job procedure sets the exact value.',
-    'An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage.',
-    'If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check.',
-    'Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a rising pressure.',
-    'On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells.',
-    'A step-rate or mini-frac, when the procedure calls for one, is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly.',
-    'After the job, compare design versus actual sand, fluid, flush, and pressures. A short flush or a missed sand cut is easier to fix before the next stage than after the well is flowed back.'
-  ],
-  examples: [
-    {
-      id: 'rj-s-settings',
-      title: 'Order of test, kickout, and pop-off',
-      scenario:
-        'Lowest-rated component is 9,000 psi. The procedure sets kickouts at 8,300 psi, pop-offs at 8,600 psi, and the pressure test at 8,800 psi. Do these settings respect the ceiling?',
-      formula: 'Test, kickout, and pop-off must each be ≤ lowest-rated component.',
-      steps: [
-        { label: 'Step 1 — Compare each setting', detail: '8,300, 8,600, and 8,800 are all below 9,000, and each step is higher than the one before it.' },
-        { label: 'Step 2 — Check the order', detail: 'Kickout is below pop-off, so the pumps should shut down before the relief opens, if both are set and working.' }
-      ],
-      answer: 'Yes. Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000.',
-    },
-    {
-      id: 'rj-s-hydro',
-      title: 'Surface pressure versus bottom-hole pressure',
-      scenario:
-        'Bottom-hole treating pressure is 7,400 psi. Fluid density is 8.60 lb/gal at 8,400 ft TVD. Friction is 1,180 psi. Find hydrostatic head and expected surface treating pressure. Use the app constant 0.05195.',
-      formula: 'Hydrostatic = density × TVD × 0.05195. Surface = BHTP − hydrostatic + friction.',
-      steps: [
-        { label: 'Step 1 — Hydrostatic', detail: '8.60 × 8,400 × 0.05195 = 3,752.868 psi.' },
-        { label: 'Step 2 — Surface pressure', detail: '7,400 − 3,752.868 + 1,180 = 4,827.132 psi.' }
-      ],
-      answer: 'About 3,753 psi hydrostatic; about 4,827 psi surface treating pressure',
-    },
-    {
-      id: 'rj-s-isip',
-      title: 'ISIP right after shutdown',
-      scenario:
-        'Pumps stop at the end of the flush. Surface pressure falls quickly, then levels. The first stable reading after the pumps stop is 2,350 psi. What is that reading called, and what do you do with it?',
-      formula: 'ISIP is the surface pressure right after shut-in, after friction has died.',
-      steps: [
-        { label: 'Step 1 — Name it', detail: 'The 2,350 psi reading is the instantaneous shut-in pressure.' },
-        { label: 'Step 2 — Use it', detail: 'Record it. Do not bleed it off just to make the chart look quiet. The treater uses it with hydrostatic head.' }
-      ],
-      answer: 'ISIP is 2,350 psi; record it and leave the well as the procedure directs',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'Pop-off opens while pumps are still running',
-      cause: 'Kickout failed, kickout set too high, or pop-off set too low',
-      action: 'Shut down. Do not keep pumping against an open relief. Recheck settings against the procedure.',
-    },
-    {
-      see: 'Offset well pressure jumps during the stage',
-      cause: 'Possible frac hit or pressure communication',
-      action: 'Tell the treater. Follow the pad procedure for rate, diverter, or shutdown.',
-    },
-    {
-      see: 'Chart shows sand still rising when flush starts',
-      cause: 'Late sand cut or a blender lag',
-      action: 'Confirm the flush volume with the treater before calling the stage complete.',
-    }
+    'Kickout should shut the pumps down before the pop-off opens.',
+    'Surface pressure is not bottom-hole pressure.',
+    'ISIP is recorded. It is not bled off to quiet the chart.',
+    'An offset-well pressure jump can be communication.',
+    'Zipper and simul-frac pads have more than one live well.',
   ],
   safety: [
     {
@@ -1150,330 +776,336 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       tone: 'amber',
       title: 'Simultaneous operations',
       body: 'Zipper and simul-frac pads have more than one live well. Exclusion zones apply to every live line, not only the well being pumped.',
-    }
+    },
   ],
   sections: [
     {
-      "id": "running-job-seasoned-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'rj-seasoned-settings',
+      heading: 'Test, kickout, and pop-off in the right order',
+      blocks: [
         {
-          "type": "p",
-          "text": "The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The job procedure sets the exact value."
+          type: 'p',
+          text: 'The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component. The procedure sets the exact value. Kickout and pop-off also stay under that ceiling. The usual order is kickout below pop-off, so the pumps shut down before the relief opens, if both devices are set and working.',
         },
         {
-          "type": "p",
-          "text": "Surface pressure alone does not say what the fracture is doing. Density changes hydrostatic head, rate changes friction, and sand changes both. The useful comparison is the trend after those effects are accounted for. The crew calls the changes as they happen."
-        }
-      ]
+          type: 'table',
+          table: {
+            caption: 'Example settings under a 9,000 psi ceiling',
+            headers: ['Setting', 'Pressure, psi', 'Role'],
+            rows: [
+              ['Kickout', '8,300', 'Shut the pumps down'],
+              ['Pop-off', '8,600', 'Relieve if pressure keeps climbing'],
+              ['Pressure test', '8,800', 'Prove the iron before the stage'],
+              ['Lowest rating', '9,000', 'Ceiling for every setting above'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If a pop-off opens while the pumps are still running, the kickout failed, the kickout was set too high, or the pop-off was set too low. Shut the pumps down. Pumping against an open relief is not allowed. Recheck the settings against the procedure before the stage is restarted.',
+        },
+      ],
     },
     {
-      "id": "running-job-seasoned-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'rj-seasoned-bhp',
+      heading: 'Surface pressure is not bottom-hole pressure',
+      blocks: [
         {
-          "type": "p",
-          "text": "An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage."
+          type: 'p',
+          text: 'Bottom-hole treating pressure, hydrostatic head, and friction together set the surface treating pressure. Hydrostatic head equals density times true vertical depth times 0.05195. Surface treating pressure equals bottom-hole treating pressure minus hydrostatic plus friction. A surface gauge alone does not tell you the bottom-hole pressure.',
         },
         {
-          "type": "p",
-          "text": "If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check."
+          type: 'formula',
+          expression: 'Surface psi = BHTP − hydrostatic + friction',
+          variables: [
+            { symbol: 'BHTP', meaning: 'Bottom-hole treating pressure in psi' },
+            { symbol: 'hydrostatic', meaning: 'Density × TVD × 0.05195' },
+            { symbol: 'friction', meaning: 'Friction pressure in the well and the iron, in psi' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Worked example, Order of test, kickout, and pop-off. Lowest-rated component is 9,000 psi. The procedure sets kickouts at 8,300 psi, pop-offs at 8,600 psi, and the pressure test at 8,800 psi. Do these settings respect the ceiling?"
+          type: 'p',
+          text: 'In the worked example, 8.60 lb/gal fluid at 8,400 ft makes about 3,753 psi of hydrostatic head. With 7,400 psi bottom-hole treating pressure and 1,180 psi of friction, expected surface pressure is about 4,827 psi. If the gauge reads far from that expectation, check density, rate, and friction before calling a formation change.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Test, kickout, and pop-off must each be ≤ lowest-rated component."
+          type: 'table',
+          table: {
+            caption: 'Pressure pieces in the surface-pressure example',
+            headers: ['Piece', 'Value'],
+            rows: [
+              ['Bottom-hole treating pressure', '7,400 psi'],
+              ['Hydrostatic, 8.60 lb/gal at 8,400 ft', '3,753 psi'],
+              ['Friction', '1,180 psi'],
+              ['Expected surface treating pressure', '4,827 psi'],
+            ],
+          },
         },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Compare each setting: 8,300, 8,600, and 8,800 are all below 9,000, and each step is higher than the one before it. Step 2 — Check the order: Kickout is below pop-off, so the pumps should shut down before the relief opens, if both are set and working."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: Yes. Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000.. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "If net pressure is being watched and it flattens while rate and density are steady, say so. That can be height growth. If it turns up steeply while sand is in the fracture, say so. That can be packing. Do not wait for the kickout to make the call."
-        }
-      ]
+      ],
     },
     {
-      "id": "running-job-seasoned-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'rj-seasoned-isip',
+      heading: 'ISIP is the reading after friction dies',
+      blocks: [
         {
-          "type": "p",
-          "text": "Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a rising pressure."
+          type: 'p',
+          text: 'When the pumps stop, surface pressure falls quickly as friction dies, then levels. The first stable reading after the pumps stop is the instantaneous shut-in pressure. Record it. Do not bleed it off to make the chart look quiet. The treater uses ISIP with hydrostatic head.',
+        },
+        { type: 'figure', figure: 'job-isip-decline' },
+        {
+          type: 'p',
+          text: 'The chart is a teaching trace. It starts at the example pumping pressure of 4,827 psi and settles at the example ISIP of 2,350 psi. The shape between those points is not a recorded job. On a real chart, wait for the stable reading the procedure names, write the time, and leave the well as the procedure directs.',
         },
         {
-          "type": "p",
-          "text": "On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells."
+          type: 'p',
+          text: 'A step-rate test or a mini-frac, when the procedure calls for one, is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly.',
         },
-        {
-          "type": "p",
-          "text": "The pad, the sand ramp, and the flush are one schedule. Starting sand early, or cutting the flush short, changes propped width even if the total pounds match the design."
-        }
-      ]
+      ],
     },
     {
-      "id": "running-job-seasoned-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'rj-seasoned-screenout',
+      heading: 'Screen-out and the decision to shut down',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: Pop-off opens while pumps are still running. A likely cause is kickout failed, kickout set too high, or pop-off set too low. The action is shut down. Do not keep pumping against an open relief. Recheck settings against the procedure."
+          type: 'p',
+          text: 'A screen-out shows as a rapid pressure climb, often with falling rate, while sand is in the well. The decision is to stop sand and follow the shutdown. Continuing to pump packs the casing and the perforations and can leave the well unable to take the flush. People stay out of the iron. A packed line is not cleared by hammering a pressurized union.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Offset well pressure jumps during the stage. A likely cause is possible frac hit or pressure communication. The action is tell the treater. Follow the pad procedure for rate, diverter, or shutdown."
+          type: 'p',
+          text: 'Not every pressure rise is a screen-out. A rate increase, a density increase, or a friction change can raise surface pressure without packing the well. Separate those by the chart: rate, density, and pressure together. If rate and density are steady and pressure climbs fast, shut down. If pressure rose because rate rose and the schedule called for that rate, the rise may be expected. The seasoned call is to know which one you are seeing before the next sand step.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Chart shows sand still rising when flush starts. A likely cause is late sand cut or a blender lag. The action is confirm the flush volume with the treater before calling the stage complete."
+          type: 'p',
+          text: 'After a shutdown, the flush and the well state follow the procedure. Do not restart sand because the pressure fell a little. A packed well can show a brief fall and then climb again. The treater and the procedure decide the restart.',
         },
-        {
-          "type": "p",
-          "text": "A step-rate or mini-frac, when the procedure calls for one, is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly."
-        },
-        {
-          "type": "p",
-          "text": "Kickout stays below the pop-off, the pop-off stays below the tested pressure, and the tested pressure stays at or below the lowest-rated component. One example set is 8,300 psi kickout, 8,600 psi pop-off, 8,800 psi test, and 9,000 psi lowest rating. The job procedure sets the actual values."
-        }
-      ]
+      ],
     },
     {
-      "id": "running-job-seasoned-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'rj-seasoned-pad',
+      heading: 'Offset wells and simultaneous operations',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Surface pressure versus bottom-hole pressure. Bottom-hole treating pressure is 7,400 psi. Fluid density is 8.60 lb/gal at 8,400 ft TVD. Friction is 1,180 psi. Find hydrostatic head and expected surface treating pressure. Use the app constant 0.05195."
+          type: 'p',
+          text: 'On a pad, an offset well can show a pressure jump during the stage. That can be a frac hit or other pressure communication. Tell the treater. Use the pad plan for rate, diverter, or shutdown. Do not ignore the offset gauge because the treating well looks normal.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Hydrostatic = density × TVD × 0.05195. Surface = BHTP − hydrostatic + friction."
+          type: 'p',
+          text: 'Zipper and simul-frac work means more than one well can be live. Exclusion zones apply to every live line. A crew rigging down on one well does not walk through the exclusion zone of the well that is pumping. The seasoned hand on the pumping well still owns the chart, and the pad supervisor owns the simultaneous plan.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Hydrostatic: 8.60 × 8,400 × 0.05195 = 3,752.868 psi. Step 2 — Surface pressure: 7,400 − 3,752.868 + 1,180 = 4,827.132 psi."
+          type: 'p',
+          text: 'If the job is energized, the open-well decision waits for flowback readiness. Finishing the flush is not permission to open the well. That decision is covered with the nitrogen and foam review. On this handbook, the point is to keep the well shut until the returns path is ready.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 3,753 psi hydrostatic; about 4,827 psi surface treating pressure. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, ISIP right after shutdown. Pumps stop at the end of the flush. Surface pressure falls quickly, then levels. The first stable reading after the pumps stop is 2,350 psi. What is that reading called, and what do you do with it?"
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: ISIP is the surface pressure right after shut-in, after friction has died."
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Name it: The 2,350 psi reading is the instantaneous shut-in pressure. Step 2 — Use it: Record it. Do not bleed it off just to make the chart look quiet. The treater uses it with hydrostatic head."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: ISIP is 2,350 psi; record it and leave the well as the procedure directs. If your number disagrees, check the unit on each line before you change the job."
-        }
-      ]
+      ],
     },
     {
-      "id": "running-job-seasoned-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'rj-seasoned-review',
+      heading: 'The post-job chart review',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Screen-out shutdown: Stay out of the iron during a rapid pressure climb. Follow the shutdown steps. Do not hammer a pressurized union to clear a packed line."
+          type: 'p',
+          text: 'After the job, compare design versus actual sand, fluid, flush, and pressures. Note every shutdown, every kickout, and every interval where rate or density left the schedule. A short flush or a missed sand cut changes the next stage. Write the ISIP and the time it was read.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Simultaneous operations: Zipper and simul-frac pads have more than one live well. Exclusion zones apply to every live line, not only the well being pumped."
+          type: 'p',
+          text: 'Compare expected surface pressure with the gauge. A large gap can be density, friction, or a gauge error. Do not file the stage as on plan if the gauge and the calculation disagreed and nobody checked. The next design starts from what the well actually saw.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
-        }
-      ]
+          type: 'list',
+          items: [
+            'Confirm settings sat under the ceiling and in the right order.',
+            'Record ISIP before any bleed that the procedure allows.',
+            'Write actual sand, fluid, and flush, not the plan.',
+            'Note offset-well pressure changes.',
+          ],
+        },
+      ],
     },
     {
-      "id": "running-job-seasoned-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'rj-seasoned-calls',
+      heading: 'Decisions during a stage that is leaving the plan',
+      blocks: [
         {
-          "type": "p",
-          "text": "A seasoned job call names net pressure trend, offset-well pressure, and which well is live. On the handoff, the next hand hears kickout, pop-off, test, and any screen-out action."
-        }
-      ]
+          type: 'p',
+          text: 'A stage leaves the plan in a few common ways: rate cannot be held, density misses the step, pressure leaves the expected band, a pump or a line fails, or an offset well responds. Each one has a different first decision. A lost pump is a rate decision. A density miss is a sand decision. A fast pressure climb at steady rate and density is a shutdown decision. An offset-well jump is a pad decision. Do not treat all four as “watch it and see.”',
+        },
+        {
+          type: 'p',
+          text: 'If rate falls because horsepower is short, the decision is to cut rate to what the remaining pumps can hold, and to cut sand so concentration does not jump. Holding the sand pounds while rate falls raises PPA. That can pack the well even though the chart only shows a rate loss. Say the new rate and the new sand setting together.',
+        },
+        {
+          type: 'p',
+          text: 'On a diesel pump, a pressure rise can be met by dropping a gear or easing throttle, if the transmission input stays at or below 1,900 rpm. On an electric pump, the motor stays at 1,800 rpm, so the rate step is a gear change. If motor load or amps climb, or location power sags, take load off before the next gear. A slipping or overheating transmission shows heat, or input speed rising without rate rising. Do not keep that pump on the well.',
+        },
+        {
+          type: 'p',
+          text: 'Gear 6 is ratio 2.01, one of the ratios behind the gear optimizer rates. At 1,800 rpm the electric rate is 9.2 BPM. At the 1,900 rpm rated input the diesel rate is 9.71 BPM. At 1,950 rpm the diesel rate is 9.97 BPM. Gears 8 and 9 are extreme gears, used only for critical rate situations.',
+        },
+        {
+          type: 'p',
+          text: 'If density is high because the augers overran, stop the overrun and tell the treater how many extra pounds went away. Do not hide the overrun by cutting the next step without saying so. The fracture received the extra sand. The review needs that number.',
+        },
+        {
+          type: 'p',
+          text: 'If surface pressure is high because friction is high, check rate, fluid, and the iron before calling the formation hard. A partially closed valve or a restricted line raises friction and surface pressure without raising bottom-hole treating pressure the same way. Walk the lineup after the pressure is safe to investigate. Do not send a person to a pressurized restriction during the climb.',
+        },
+        {
+          type: 'p',
+          text: 'If the well is near the pressure ceiling, the decision is to hold the ceiling even if the volume is unfinished. Crossing the lowest rating to finish a stage is not a successful stage. Shut down, record the volumes, and let the design change before more fluid is pumped.',
+        },
+        {
+          type: 'p',
+          text: 'After any of these events, the next stage does not start on the old plan without a review. Write what happened, what was pumped, and what pressure did. The seasoned hand who takes the next stage needs that record more than a clean chart with the event cropped out.',
+        },
+        {
+          type: 'p',
+          text: 'A zipper delay is also a decision. If the next well is not ready, the pumped well stays in the state the procedure names. Do not open it, bleed it, or start rig-down because the pad is waiting. Write the shut-in time and the ISIP so the delay does not erase the stage record.',
+        },
+        {
+          type: 'p',
+          text: 'Compare the maximum treating pressure with the ceiling and with the kickout. A stage that ran close to the kickout without tripping still needs a note if the margin was thin. The next stage may need a lower rate or a design change. A thin margin that nobody wrote down gets repeated.',
+        },
+        {
+          type: 'p',
+          text: 'If ISIP is much higher or lower than the previous stage on the same well, do not average the two. Look at fluid density, shutdown rate, and whether the flush finished. Then hand both readings to the treater. A changed ISIP can be real, or it can be a reading taken before friction died.',
+        },
+        {
+          type: 'p',
+          text: 'The decision to call the stage complete belongs after sand, flush, and shut-in are all accounted for. Volume pumped is not enough. A stage that pumped the design barrels and left sand in the casing is not complete. Say what is unfinished before the crew moves to the next well.',
+        },
+        {
+          type: 'p',
+          text: 'If two causes can explain the same pressure rise, do not pick the convenient one. A screen-out and a closed valve can both raise surface pressure. The chart, the valve lineup, and the rate history separate them after the well is safe. The first decision is still to protect the pressure limit. The cause can be named after the climb is stopped.',
+        },
+        {
+          type: 'p',
+          text: 'A restart after a shutdown needs a stated condition: pressure stable, iron checked, sand setting agreed, and the procedure’s restart step complete. Restarting because the clock is late is not a condition. Write the restart time and the pressure at restart.',
+        },
+        {
+          type: 'p',
+          text: 'On a simul-frac pad, the two charts can move together. A pressure change on the offset well at the same time as a rate change on the treating well is a communication clue. Call both wells’ pressures in the same report so the treater can see the timing. A report that names only the treating well hides the offset response. Write both pressures with the same clock time. A later comparison needs that shared time.',
+        },
+      ],
     },
     {
-      "id": "running-job-seasoned-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'rj-seasoned-limits',
+      heading: 'Limits that still govern job control',
+      blocks: [
         {
-          "type": "p",
-          "text": "After the job, compare design versus actual sand, fluid, flush, and pressures. A short flush or a missed sand cut is easier to fix before the next stage than after the well is flowed back."
+          type: 'p',
+          text: 'Casing, tree, wellhead, and iron ratings still cap pressure. The procedure still controls shutdown, flush after a screen-out, and who may change a relief setting. This handbook gives the order, the pressure relationships, and the decision points. It does not replace the procedure or the treater’s design.',
         },
         {
-          "type": "p",
-          "text": "The pressure test proves the system before sand is in the line. The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component."
+          type: 'p',
+          text: 'If the chart, the procedure, and the offset-well reading disagree, stop and get the disagreement resolved. A stage finished against a rising offset pressure is not a clean stage, even if the treating well made volume.',
         },
-        {
-          "type": "p",
-          "text": "An electronic kickout shuts pumps down at a set surface pressure. A pop-off opens a relief path. Both are backups, not operating targets. Function-test them before the stage."
-        },
-        {
-          "type": "p",
-          "text": "Kickout stays below the pop-off, the pop-off stays below the tested pressure, and the tested pressure stays at or below the lowest-rated component. One accepted set is kickout 8,300, pop-off 8,600, test 8,800, and lowest rating 9,000 psi."
-        },
-        {
-          "type": "p",
-          "text": "If a pop-off is set above the kickout, the kickout should stop the pumps first. If the pop-off opens first, something is wrong with the shutdown or the setting. Stop and check."
-        },
-        {
-          "type": "p",
-          "text": "Screen-out signs: treating pressure rises while rate falls, sand reaches the perforations and bridges, or the well packs off. Stop sand, follow the SOP, and do not keep pumping into a packed fracture."
-        },
-        {
-          "type": "p",
-          "text": "If net pressure is being watched and it flattens while rate and density are steady, say so. That can be height growth. If it turns up steeply while sand is in the fracture, that can be packing."
-        },
-        {
-          "type": "p",
-          "text": "On a zipper or simul-frac pad, one well can be pumping while the other is being plugged or perforated. Exclusion zones and radio calls have to cover both wells."
-        },
-        {
-          "type": "p",
-          "text": "Simul-frac pumps two wells at the same time. Zipper alternates. A rate split, an iron layout, and a shutdown on one well have to be planned before the first stage."
-        },
-        {
-          "type": "p",
-          "text": "A frac hit is a pressure jump on an offset well. Tell the treater. The offset well can become live even if its own pumps are down."
-        },
-        {
-          "type": "p",
-          "text": "Do not hammer a pressurized union to clear a packed line. Stay out of the iron during a rapid pressure climb and follow the shutdown steps."
-        },
-        {
-          "type": "p",
-          "text": "Step-down and ISIP belong in the stage review with sand, rate, and any offset-well response. A chart with no notes cannot support the next stage’s design change."
-        },
-        {
-          "type": "p",
-          "text": "The app constants and the hose rates in this app still win when a remembered rule disagrees. Hydrostatic uses 0.05195. Hose rates stay at the rates on the hose-count card."
-        },
-        {
-          "type": "p",
-          "text": "The accepted order example is kickout 8,300, pop-off 8,600, test 8,800, and lowest rating 9,000 psi."
-        },
-        {
-          "type": "p",
-          "text": "The test pressure is at least the maximum expected treating pressure and never above the lowest-rated component."
-        },
-        {
-          "type": "p",
-          "text": "Kickout and pop-off are backups, not operating targets. Function-test them before the stage."
-        },
-        {
-          "type": "p",
-          "text": "If the pop-off opens first, stop and check the shutdown or the setting."
-        },
-        {
-          "type": "p",
-          "text": "Stop sand on a screen-out and follow the SOP. Do not keep pumping into a packed fracture."
-        },
-        {
-          "type": "p",
-          "text": "Flat net pressure at steady rate and density can be height growth. A steep rise with sand in the fracture can be packing."
-        },
-        {
-          "type": "p",
-          "text": "Simul-frac pumps two wells at the same time. Zipper alternates stages."
-        },
-        {
-          "type": "p",
-          "text": "A frac hit is a pressure jump on an offset well. Tell the treater."
-        },
-        {
-          "type": "p",
-          "text": "Do not hammer a pressurized union to clear a packed line."
-        },
-        {
-          "type": "p",
-          "text": "Hydrostatic uses 0.05195. Hose rates stay at the owner standards."
-        },
-        {
-          "type": "p",
-          "text": "Keep kickout below pop-off, pop-off below the test, and the test at or below the lowest rating."
-        },
-        {
-          "type": "p",
-          "text": "Call height growth or packing from the net-pressure trend before the kickout trips."
-        },
-        {
-          "type": "p",
-          "text": "On simul-frac, both wells are live at once. The shutdown plan has to cover both."
-        },
-        {
-          "type": "p",
-          "text": "Keep kickout, pop-off, test, and lowest rating in that order."
-        },
-        {
-          "type": "p",
-          "text": "Call the net-pressure trend before the kickout trips."
-        },
-        {
-          "type": "p",
-          "text": "Before the stage, write kickout, pop-off, test pressure, and the lowest rating in that order. If the order is wrong, the stage does not start."
-        },
-        {
-          "type": "p",
-          "text": "During the stage, call a flat or steep net-pressure trend while rate and density are steady. Do not wait for the kickout to name height growth or packing."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'rj-s-settings',
+      title: 'Order of test, kickout, and pop-off',
+      scenario: 'Lowest-rated component is 9,000 psi. The procedure sets kickouts at 8,300 psi, pop-offs at 8,600 psi, and the pressure test at 8,800 psi. Do these settings respect the ceiling, and what is the decision if they do?',
+      formula: 'Test, kickout, and pop-off must each be at or below the lowest-rated component. Kickout should sit below pop-off.',
+      steps: [
+        { label: 'Compare each setting', detail: '8,300, 8,600, and 8,800 are all below 9,000.' },
+        { label: 'Check the order', detail: 'Kickout is below pop-off, so the pumps should shut down before the relief opens.' },
+        { label: 'Decision', detail: 'The settings respect the ceiling and the order. Use them. Do not raise the kickout to the pop-off value.' },
+      ],
+      answer: 'Yes. Keep kickout 8,300, pop-off 8,600, and test 8,800 under the 9,000 psi ceiling.',
+    },
+    {
+      id: 'rj-s-hydro',
+      title: 'Surface pressure versus bottom-hole pressure',
+      scenario: 'Bottom-hole treating pressure is 7,400 psi. Fluid density is 8.60 lb/gal at 8,400 ft TVD. Friction is 1,180 psi. Find hydrostatic head and expected surface treating pressure.',
+      formula: 'Hydrostatic = density × TVD × 0.05195. Surface = BHTP − hydrostatic + friction.',
+      steps: [
+        { label: 'Hydrostatic', detail: '8.60 × 8,400 × 0.05195 = 3,752.868 psi.' },
+        { label: 'Surface pressure', detail: '7,400 − 3,752.868 + 1,180 = 4,827.132 psi.' },
+        { label: 'Decision', detail: 'Compare the gauge with about 4,827 psi. A large gap is checked before the formation is blamed.' },
+      ],
+      answer: 'About 3,753 psi hydrostatic and about 4,827 psi expected surface pressure',
+    },
+    {
+      id: 'rj-s-isip',
+      title: 'ISIP right after shutdown',
+      scenario: 'Pumps stop at the end of the flush. Surface pressure falls quickly, then levels. The first stable reading is 2,350 psi. What is that reading, and what do you do with it?',
+      formula: 'ISIP is the surface pressure right after shut-in, after friction has died.',
+      steps: [
+        { label: 'Name it', detail: 'The 2,350 psi reading is the instantaneous shut-in pressure.' },
+        { label: 'Decision', detail: 'Record it with the time. Do not bleed it off to quiet the chart. Leave the well as the procedure directs.' },
+      ],
+      answer: 'ISIP is 2,350 psi. Record it and leave the pressure on the well.',
+    },
+    {
+      id: 'rj-s-screenout',
+      title: 'Pressure climbs while sand is in the well',
+      scenario: 'During a sand step, rate is steady at 78 BPM, density is steady, and treating pressure climbs 800 psi in under a minute. What is the decision?',
+      formula: 'Steady rate and density with a fast pressure climb is a screen-out until proven otherwise.',
+      steps: [
+        { label: 'Read the chart', detail: 'Rate and density did not change, so the climb is not explained by the schedule.' },
+        { label: 'Decision', detail: 'Stop sand and follow the shutdown. Do not raise rate to push through the climb. Keep people off the iron.' },
+      ],
+      answer: 'Shut down. Stop sand and follow the screen-out procedure.',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'Pop-off opens while pumps are still running',
+      cause: 'Kickout failed, kickout set too high, or pop-off set too low',
+      action: 'Stop the pumps. Do not continue against an open relief. Recheck settings against the procedure.',
+    },
+    {
+      see: 'Offset well pressure jumps during the stage',
+      cause: 'Possible frac hit or pressure communication',
+      action: 'Notify the treater. Use the pad procedure for rate, diverter, or shutdown.',
+    },
+    {
+      see: 'Chart shows sand still rising when flush starts',
+      cause: 'Late sand cut or a blender lag',
+      action: 'Confirm the flush volume with the treater before calling the stage complete.',
+    },
+    {
+      see: 'Pressure climbs fast while rate and density stay steady',
+      cause: 'Possible screen-out',
+      action: 'Stop sand and shut down. Do not push rate through the climb.',
+    },
+    {
+      see: 'Pressure rises after a planned rate increase, then holds',
+      cause: 'Expected friction and rate effect, if the schedule called for the higher rate',
+      action: 'Confirm the schedule. Keep watching. This is not by itself a screen-out.',
+    },
   ],
   selfCheck: [
     {
-      "question": "The expected treating pressure is 8,500 psi and the lowest rating is 9,000 psi. Can the test be 9,200 psi?",
-      "answer": "No. The test is at least the maximum expected treating pressure and never above the lowest-rated component."
+      question: 'Kickout 8,300, pop-off 8,600, test 8,800, ceiling 9,000. Are the settings acceptable?',
+      answer: 'Yes. Each is under 9,000, and kickout is below pop-off.',
     },
     {
-      "question": "Kickout is 8,300, pop-off is 8,600, test is 8,800, and the lowest rating is 9,000. Is that order acceptable?",
-      "answer": "Yes. Kickout stays below the pop-off, the pop-off stays below the tested pressure, and the tested pressure stays at or below the lowest rating."
+      question: 'What hydrostatic does 8.60 lb/gal make at 8,400 ft?',
+      answer: 'About 3,753 psi.',
     },
     {
-      "question": "The pop-off opens before the kickout trips. What does that tell you?",
-      "answer": "Something is wrong with the shutdown or the setting. Stop and check. If the pop-off is set above the kickout, the kickout should stop the pumps first."
+      question: 'What surface pressure is expected at 7,400 psi bottom-hole, 3,753 psi hydrostatic, and 1,180 psi friction?',
+      answer: 'About 4,827 psi.',
     },
     {
-      "question": "Net pressure flattens while rate and density stay steady. What can that mean, and what do you do?",
-      "answer": "Height growth. Say so. If net pressure turns up steeply while sand is in the fracture, that can be packing. Do not wait for the kickout to make the call."
+      question: 'The first stable pressure after shutdown is 2,350 psi. What do you do?',
+      answer: 'Record it as ISIP. Do not bleed it off just to quiet the chart.',
     },
     {
-      "question": "A packed line needs clearing. Do you hammer a pressurized union?",
-      "answer": "No. Stay out of the iron during a rapid pressure climb and follow the shutdown steps."
+      question: 'Sand is steady and pressure jumps 800 psi very quickly. What is the decision?',
+      answer: 'Stop sand and shut down.',
     },
     {
-      "question": "What test, kickout, pop-off, and rating set does the seasoned order example accept?",
-      "answer": "Kickout 8,300, pop-off 8,600, test 8,800, lowest rating 9,000."
-    }
+      question: 'An offset well jumps in pressure during the stage. What do you do?',
+      answer: 'Tell the treater and follow the pad procedure.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Bottom hole pressure', tab: 'wellbore', toolId: 'wellbore__bottom-hole-pressure-bhp' },
-    { label: 'STP predictor', tab: 'wellbore', toolId: 'wellbore__surface-treating-pressure-stp-predictor' },
-    { label: 'Frac gradient', tab: 'wellbore', toolId: 'wellbore__frac-gradient-related' }
+    { label: 'Hydrostatic pressure', tab: 'wellbore' },
+    { label: 'HHP calculator', tab: 'hp', toolId: 'hp__stage-energy-analysis' },
+    { label: 'Open HP calculators', tab: 'hp' },
   ],
-  keywords:
-    'running job seasoned kickout pop-off screenout isip zipper simul-frac pressure test shutdown review',
-  relatedBulletinIds: ['frac-diagnostics-seasoned', 'field-calc-seasoned'],
+  keywords: 'running job seasoned kickout pop-off screenout isip zipper review shutdown bhp',
 };

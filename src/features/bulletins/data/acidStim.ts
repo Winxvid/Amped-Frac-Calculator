@@ -262,6 +262,52 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         },
       ],
     },
+    {
+      id: 'acid-green-volume',
+      heading: 'Reading an acid volume on the ticket',
+      blocks: [
+        {
+          type: 'p',
+          text: 'An acid ticket may list barrels or gallons. One barrel is 42 gallons. A call of 18 barrels is 18 × 42 = 756 gallons. A call of 756 gallons is 756 ÷ 42 = 18 barrels. Write the unit beside the number before the volume is repeated on the radio.',
+        },
+        {
+          type: 'p',
+          text: 'Tubing capacity tells you how much fluid the string holds. The worked tubing example is 2.441 inch inside diameter and 8,200 ft, which holds 47.46 barrels. An 18 barrel acid spot does not fill that string. The flush that follows is a separate volume on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'At 3.5 barrels per minute, 47.46 barrels takes 47.46 ÷ 3.5 = 13.6 minutes. That time is a check, not a replacement for the barrel counter. If the counter and the clock disagree, stop and call. Do not assume the clock is right.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Acid volume checks a new hand can repeat',
+            headers: ['Ticket number', 'Conversion', 'Result'],
+            rows: [
+              ['18 bbl', '18 × 42', '756 gal'],
+              ['756 gal', '756 ÷ 42', '18 bbl'],
+              ['47.46 bbl at 3.5 BPM', '47.46 ÷ 3.5', '13.6 min'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If the ticket says 18 barrels and the tank strap is in gallons, convert before anyone says the tank is short or long. A tank that holds 756 gallons holds 18 barrels. A tank that holds 756 barrels is a different job.',
+        },
+        {
+          type: 'p',
+          text: 'Do not add extra acid because the first number looks small. Pump the volume on the ticket. If the pumped volume and the ticket disagree, stop and call the supervisor. A new hand does not change an acid volume in the field.',
+        },
+        {
+          type: 'p',
+          text: 'A flush volume is not the acid volume. If the ticket lists 18 barrels of acid and 47.46 barrels of flush, those are two different calls. Pumping the acid volume and stopping leaves the acid in the tubing. The flush is what moves it to the planned place, and only the person running the job calls that flush complete.',
+        },
+        {
+          type: 'p',
+          text: 'If someone asks you to start the flush early, say what the ticket still shows as remaining acid. Do not start a flush because the clock looks long. The barrel counter and the ticket decide, and a disagreement is a call.',
+        },
+      ],
+    },
   ],
   examples: [
     {
@@ -578,6 +624,60 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
       ],
     },
+    {
+      id: 'acid-exp-numbers',
+      heading: 'Checking dilution, spot, and rate together',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The dilution example later cuts 750 gal of 28 percent acid down to 20 percent and needs 342.4 gal of water, finishing at 1,092.4 gal. The tank has to hold the final volume, not just the raw acid.',
+        },
+        {
+          type: 'p',
+          text: 'Always add the acid to the water. The water goes in the tank first. A titration that misses the target is a stop. Do not pump a mix that has not been checked, and do not “fix” a miss by adding a guessed splash of acid or water.',
+        },
+        {
+          type: 'p',
+          text: 'The spot example uses tubing that holds 47.46 bbl. A one-tubing-volume flush after the acid is that same 47.46 bbl. The acid volume and the flush volume are separate lines on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'Acid rate in gallons per minute is barrels per minute times 42. At 3.5 BPM, the rate is 3.5 × 42 = 147 GPM. At 2.0 BPM, the rate is 84 GPM. Write GPM only after the conversion. A pump display in GPM and a ticket in BPM will not match until one of them is converted.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Acid rate conversion',
+            headers: ['BPM', 'GPM'],
+            rows: [
+              ['2.0', '84'],
+              ['3.5', '147'],
+              ['5.0', '210'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If treating pressure rises above the matrix limit, stop the pumps and get the supervisor. Holding the limit matters more than keeping the planned rate. A matrix job that fractures is no longer the job on the ticket.',
+        },
+        {
+          type: 'p',
+          text: 'Write the raw strength, the water gallons, the final volume, the titration result, the acid barrels, and the flush barrels. A ticket that shows only “acid pumped” cannot be checked against the mix or the tubing capacity.',
+        },
+        {
+          type: 'p',
+          text: 'Check the mix-water volume against the tank before the acid is added. A tank that cannot hold 1,092.4 gal cannot take the 20 percent batch from the dilution example. Find a tank that can hold the final volume, or stop and call.',
+        },
+        {
+          type: 'p',
+          text: 'During the job, compare pumped acid barrels with the ticket at each stage of the spot. If the counter reaches the acid volume and the flush has not been called, stop and confirm. Starting the flush early leaves acid short of the planned place.',
+        },
+        {
+          type: 'p',
+          text: 'Keep the rate conversion on the ticket beside the BPM. A crew that hears 147 and a crew that hears 3.5 are talking about the same acid rate only if one number is GPM and the other is BPM. Say the unit with the number.',
+        },
+      ],
+    },
   ],
   examples: [
     {
@@ -686,14 +786,14 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
   tldr: [
     'Pick the acid system from mineralogy, temperature, and the damage, not from a product nickname.',
     'HF can drop sodium, potassium, calcium, and aluminum precipitates if the preflush, mix water, or flush is wrong.',
-    'A balanced spot needs equal fluid weights. An overflush pushes live acid and precipitates away from the wellbore.',
+    'A balanced spot needs equal hydrostatic pressure inside and outside the tubing at the bottom. Same-density fluids then stand level, and the acid stays put. An overflush pushes live acid and precipitates away from the wellbore.',
   ],
   concepts: [
     'Carbonate acid spends on limestone and dolomite.',
     'Sandstone acid needs a preflush, an HF stage, and a flush.',
     'Precipitation can plug more than the original damage.',
     'Diverters send acid to the tighter zone only if they actually divert.',
-    'A balanced spot uses matching hydrostatic weights.',
+    'Balance is a pressure match at the tubing shoe. When both sides hold the same fluid, those columns have the same height.',
   ],
   safety: [
     {
@@ -764,11 +864,15 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       id: 'acid-seasoned-balance',
-      heading: 'A balanced spot depends on fluid weight',
+      heading: 'A balanced spot matches pressure at the bottom of the tubing',
       blocks: [
         {
           type: 'p',
-          text: 'A balanced spot places acid across a zone with the hydrostatic weights matched so the acid does not U-tube out of place. If the acid is heavier than the fluid above or below it, the column moves. If the flush is lighter, it can swap places with the acid. Calculate hydrostatic pressure with density, true vertical depth, and 0.05195 before the spot is called balanced.',
+          text: 'Balance means the hydrostatic pressure inside the tubing equals the hydrostatic pressure in the annulus at the bottom of the string. With the same fluids on both sides, that normally means equal fluid heights in the tubing and in the annulus. The acid is spotted so the columns stand level and nothing U-tubes. Matching density alone does not balance the spot if one column is taller than the other.',
+        },
+        {
+          type: 'p',
+          text: 'If the fluids are not the same density, equal heights do not give equal pressure. Then each column is checked with density, true vertical depth of that column, and 0.05195, and the heights are adjusted until the pressures at the bottom of the tubing match. After the pumps stop, a taller or heavier column will U-tube into the other side and move the acid off the zone.',
         },
         {
           type: 'formula',
@@ -785,7 +889,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
         { type: 'figure', figure: 'acid-dilution-water' },
         {
           type: 'p',
-          text: 'The dilution chart is the mix check before the spot. A 20 percent target from 750 gallons of 28 percent acid needs 342.4 gallons of water. If the mixed acid density is not what the balance calculation used, the spot is no longer balanced. Recheck density after the mix, not only the titration.',
+          text: 'The dilution chart is the mix check before the spot. A 20 percent target from 750 gallons of 28 percent acid needs 342.4 gallons of water. If the mixed acid density differs from the fluid in the annulus, equal heights no longer give equal pressure. Recheck density after the mix, not only the titration, and reset the column heights if the densities do not match.',
         },
       ],
     },
@@ -882,7 +986,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
           items: [
             'Confirm mineralogy and damage before the acid system is locked.',
             'Confirm mix water, preflush, and flush against the HF design.',
-            'Confirm fluid densities before a balanced spot.',
+            'Confirm tubing and annulus capacities, fluid heights, and densities before a balanced spot.',
             'Confirm iron, elastomer, and inhibitor limits against temperature and acid.',
           ],
         },
@@ -914,15 +1018,29 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       id: 'acid-s-balance',
-      title: 'Compare two fluid columns at the same depth',
-      scenario: 'Compare a 9.80 lb/gal acid column with an 8.60 lb/gal fluid column at 7,400 ft true vertical depth. Find both hydrostatic pressures and the difference.',
-      formula: 'Hydrostatic psi = density × TVD × 0.05195',
+      title: 'Equal heights do not balance unequal densities',
+      scenario: 'A 9.80 lb/gal acid column and an 8.60 lb/gal fluid column both stand 7,400 ft. Find both hydrostatic pressures and decide whether the spot is balanced.',
+      formula: 'Hydrostatic psi = density × TVD × 0.05195. A balanced spot needs those pressures equal at the bottom of the tubing.',
       steps: [
-        { label: 'Heavier fluid', detail: '9.80 × 7,400 × 0.05195 = 3,767.414 psi.' },
-        { label: 'Lighter fluid', detail: '8.60 × 7,400 × 0.05195 = 3,306.138 psi.' },
-        { label: 'Difference', detail: '3,767.414 − 3,306.138 = 461.276 psi.' },
+        { label: 'Acid column', detail: '9.80 × 7,400 × 0.05195 = 3,767.414 psi.' },
+        { label: 'Lighter column', detail: '8.60 × 7,400 × 0.05195 = 3,306.138 psi.' },
+        { label: 'Difference', detail: '3,767.414 − 3,306.138 = 461.276 psi. Equal heights did not balance the spot.' },
       ],
-      answer: '3,767 psi versus 3,306 psi; difference about 461 psi',
+      answer: 'Not balanced: 3,767 psi versus 3,306 psi, about 461 psi apart, so the columns will U-tube',
+    },
+    {
+      id: 'acid-s-level-spot',
+      title: 'Spot acid so the tubing and annulus columns stand level',
+      scenario: 'Tubing ID is 2.441 in. Casing ID is 4.892 in and tubing OD is 2.875 in. Tubing is at 8,200 ft. The same fluid fills both sides. Spot enough acid to stand 800 ft in the tubing and 800 ft in the annulus. Find both capacities, the acid volume, the height of that acid if it were all in one side, and the displacement that leaves the columns level.',
+      formula: 'Capacity bbl/ft = ID² × 0.0009714 for tubing. Annulus bbl/ft = (casing ID² − tubing OD²) × 0.0009714. Height = volume ÷ capacity. Displacement = tubing capacity × (tubing length − acid height).',
+      steps: [
+        { label: 'Tubing capacity', detail: '2.441² × 0.0009714 = 0.005788 bbl/ft.' },
+        { label: 'Annulus capacity', detail: '(4.892² − 2.875²) × 0.0009714 = 0.015218 bbl/ft.' },
+        { label: 'Acid volume', detail: '800 × 0.005788 = 4.630 bbl in the tubing. 800 × 0.015218 = 12.174 bbl in the annulus. Total acid = 16.804 bbl.' },
+        { label: 'Height if unsplit', detail: '16.804 ÷ 0.005788 = 2,903 ft if all the acid stayed in the tubing. 16.804 ÷ 0.015218 = 1,104 ft if all of it stood in the annulus.' },
+        { label: 'Displacement', detail: 'Leave 800 ft of acid in the tubing. Displacement = (8,200 − 800) × 0.005788 = 42.83 bbl. The annulus then holds the other 800 ft, the columns stand level, and the spot does not U-tube.' },
+      ],
+      answer: '16.80 bbl of acid, 800 ft in each column, displaced with 42.83 bbl so the spot stays balanced',
     },
   ],
   troubleshooting: [
@@ -938,8 +1056,8 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       see: 'Acid moves after the pumps stop on a spot',
-      cause: 'Fluid weights were not balanced',
-      action: 'Recalculate hydrostatic pressure with the measured densities and true vertical depth.',
+      cause: 'Hydrostatic pressure inside the tubing did not match the annulus at the bottom of the tubing, so the columns U-tubed',
+      action: 'Recalculate both columns from capacities, fluid heights, and measured densities. Spot again so the pressures match. With the same fluids, that means equal heights.',
     },
   ],
   selfCheck: [
@@ -953,7 +1071,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
     },
     {
       question: 'What makes a spot balanced?',
-      answer: 'The fluid weights match so the acid column does not move out of place.',
+      answer: 'Tubing-side hydrostatic pressure equals the outside pressure at the shoe. Same-density fluids then stand level, so the acid does not move.',
     },
     {
       question: 'What hydrostatic pressure does 9.80 lb/gal acid make at 7,400 ft?',

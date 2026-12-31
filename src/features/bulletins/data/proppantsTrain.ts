@@ -282,6 +282,56 @@ export const PROPPANTS_GREEN: FieldBulletin = {
         },
       ],
     },
+    {
+      id: 'prop-green-numbers',
+      heading: 'Sand pounds and slurry yield on the ticket',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Sand pounds = clean barrels × 42 × pounds per clean gallon. The worked stage uses 1,840 clean barrels at 1.75 pounds per gallon. Clean gallons = 1,840 × 42 = 77,280. Sand = 77,280 × 1.75 = 135,240 lb. Using slurry barrels in that formula overstates the sand.',
+        },
+        {
+          type: 'p',
+          text: 'Slurry yield compares slurry volume with clean volume. For sand with specific gravity 2.65, the absolute volume factor is 1 ÷ (2.65 × 8.33) = 0.0453 gal/lb. At 2.5 pounds per gallon, yield = 1 + 2.5 × 0.0453 = 1.113. One clean gallon becomes 1.113 gallons of slurry.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Sand checks from the new-hand examples',
+            headers: ['Check', 'Inputs', 'Result'],
+            rows: [
+              ['Sand pounds', '1,840 bbl × 42 × 1.75', '135,240 lb'],
+              ['Yield at 2.5 lb/gal', '1 + 2.5 × 0.0453', '1.113'],
+              ['Order', 'Pad, then 100 mesh, then 40/70', 'Pad has no designed sand'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'The pad carries no designed proppant. If the ticket lists both fine meshes, 100 mesh is pumped before 40/70. Early sand during the pad is a call to the supervisor.',
+        },
+        {
+          type: 'p',
+          text: 'Write clean or slurry beside every volume. A ticket that says 1,840 barrels and a screw calculation that uses a different volume will not match. A new hand does not change the sand concentration. If the delivered sand is a different mesh from the ticket, stop and call.',
+        },
+        {
+          type: 'p',
+          text: 'Silica dust is a health hazard. Stay upwind of a dust cloud, keep others out, and report it. Do not open a dust skirt or clear a jam while the equipment can still move.',
+        },
+        {
+          type: 'p',
+          text: 'At 40 BPM clean, the 2.5 pound cut makes slurry rate 40 × 1.113 = 44.5 BPM. The dirty side runs faster than the clean side once sand is in the fluid. A new hand does not change rate to make those two meters match. The difference is the sand volume.',
+        },
+        {
+          type: 'p',
+          text: 'Sand for 1,000 clean barrels at 1.75 pounds per gallon is 1,000 × 42 × 1.75 = 73,500 lb. The worked stage is larger than that, which is why the sand total is 135,240 lb. If a calculated sand total is smaller than the clean-barrel estimate, a unit was skipped.',
+        },
+        {
+          type: 'p',
+          text: 'If the ticket concentration changes from 1.75 to 2.5 pounds per gallon, the sand pounds change even if the clean barrels stay the same. Do not keep the old sand total after a concentration change. Ask for the new pounds before the cut starts.',
+        },
+      ],
+    },
   ],
   examples: [
     {
@@ -357,7 +407,7 @@ export const PROPPANTS_GREEN: FieldBulletin = {
       answer: 'Stay upwind, follow the silica plan, and report it.',
     },
     {
-      question: 'How many pounds of sand are in 1,840 clean barrels at 1.75 pounds per gallon?',
+      question: 'How many pounds of sand does the worked clean-volume example require?',
       answer: '135,240 pounds.',
     },
   ],
@@ -624,6 +674,56 @@ export const PROPPANTS_EXPERIENCED: FieldBulletin = {
         {
           type: 'p',
           text: 'During the stage, watch delivery against the densometer and the screw speed. A sudden density drop with screws still turning can be a bridge, a wet slug, or an empty box. Call it. Do not hide it by raising RPM without knowing the cause.',
+        },
+      ],
+    },
+    {
+      id: 'prop-exp-numbers',
+      heading: 'Yield, screw speed, and a calibration miss',
+      blocks: [
+        {
+          type: 'p',
+          text: 'At 40 BPM clean and 2.5 PPA on SG 2.65 sand, yield is 1.113 and slurry rate is 40 × 1.113 = 44.5 BPM. The dirty meter should read near 44.5 BPM if the clean meter and the sand cut are right. A dirty meter that stays at 40 BPM while sand is entering is not seeing the slurry volume.',
+        },
+        {
+          type: 'p',
+          text: 'Screw speed uses clean rate, not slurry rate. The worked screw example later uses 48 BPM clean, 1.8 PPA, and 40 lb/rev, and it lands on 90.7 RPM. Putting the slurry rate into that formula overspeeds the screws.',
+        },
+        {
+          type: 'p',
+          text: 'If design sand was 120,000 lb and actual sand was 114,000 lb, the ratio is 114,000 ÷ 120,000 = 0.95. With an old calibration of 40 lb/rev, the new calibration is 40 × 0.95 = 38 lb/rev, and only if the miss was calibration. A missed cut or a plug does not justify that change.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Delivery checks from the experienced examples',
+            headers: ['Check', 'Inputs', 'Result'],
+            rows: [
+              ['Slurry rate', '40 BPM clean × 1.113', '44.5 BPM'],
+              ['Screw speed', '3,628.8 lb/min ÷ 40 lb/rev', '90.7 RPM'],
+              ['Calibration', '40 × 114,000 ÷ 120,000', '38 lb/rev'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'If the field sieve disagrees with the ticket, do not load that sand. Confirm the sample, the mesh, and the ticket before the stage starts. A wrong mesh in the fracture is not corrected by changing screw speed.',
+        },
+        {
+          type: 'p',
+          text: 'Write design pounds, actual pounds, the calibration left on the screws, and whether the densometer tracked the cuts. The next stage starts from the calibration actually left in the blender.',
+        },
+        {
+          type: 'p',
+          text: 'If clean rate drops from 48 BPM to 36 BPM at the same 1.8 PPA and 40 lb/rev, sand rate drops from 3,628.8 lb/min to 36 × 42 × 1.8 = 2,721.6 lb/min. Total RPM drops from 90.7 to 2,721.6 ÷ 40 = 68.0. Leaving 90.7 RPM after the rate cut over-sands the fluid.',
+        },
+        {
+          type: 'p',
+          text: 'Change rate and screw speed together, then watch the densometer until the cut is steady. A screw speed that stays at the old RPM after a rate change is a call, even if the densometer has not moved yet.',
+        },
+        {
+          type: 'p',
+          text: 'Write the clean rate, the PPA, and the total screw RPM on the same line after every rate change. The next hand can then see whether the screws followed the rate. A note that says only “rate changed” does not show the sand delivery.',
         },
       ],
     },
@@ -959,6 +1059,60 @@ export const PROPPANTS_SEASONED: FieldBulletin = {
         {
           type: 'p',
           text: 'Company procedure controls proppant substitution, screen-out response, and who may change the sand schedule. Lab data and the design control conductivity claims. This bulletin gives the relationships. It does not replace those documents.',
+        },
+      ],
+    },
+    {
+      id: 'prop-seasoned-numbers',
+      heading: 'Yield, density, and flow capacity',
+      blocks: [
+        {
+          type: 'p',
+          text: 'At 6.0 pounds per clean gallon on SG 2.65 sand, yield = 1 + 6.0 × 0.0453 = 1.272. The slurry volume is 27 percent larger than the clean volume. A rate plan written only in clean barrels will understate the dirty-side rate at that cut.',
+        },
+        {
+          type: 'p',
+          text: 'Slurry density = (clean density + PPA) ÷ yield. With clean fluid at 8.40 lb/gal and 2.5 PPA, yield = 1.11325 and density = (8.40 + 2.5) ÷ 1.11325 = 9.791 lb/gal. A densometer far from that number at a steady cut is a concentration or meter check.',
+        },
+        {
+          type: 'p',
+          text: 'Fracture flow capacity in this teaching example is permeability times propped width. 120 darcies × 0.15 inch = 18 darcy-inches. Flow capacity is not permeability alone. A wide pack with damaged permeability can have less flow capacity than a narrower pack that stayed open.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Seasoned proppant checks',
+            headers: ['Check', 'Inputs', 'Result'],
+            rows: [
+              ['Yield at 6.0 lb/gal', '1 + 6.0 × 0.0453', '1.272'],
+              ['Slurry density', '(8.40 + 2.5) ÷ 1.11325', '9.79 lb/gal'],
+              ['Flow capacity', '120 darcies × 0.15 in', '18 darcy-inches'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Crush, embedment, fines, and gel residue all reduce the flow capacity the design assumed. A full sand volume that later produces poorly is a pack-damage review, not an automatic call for a larger mesh.',
+        },
+        {
+          type: 'p',
+          text: 'Compare placed sand with design sand on each stage. An early screen-out leaves less pack than the design assumed. Carry that fact into the next stage. An incomplete pack should not be judged as if the designed conductivity were already in the fracture.',
+        },
+        {
+          type: 'p',
+          text: 'If pack permeability falls from 120 darcies to 60 darcies and width stays 0.15 inch, flow capacity falls from 18 darcy-inches to 9 darcy-inches. Half the permeability is half the flow capacity when width does not change. Width alone does not describe the pack.',
+        },
+        {
+          type: 'p',
+          text: 'A higher sand concentration raises slurry density and slurry rate, and it can also change how the pack is placed. The 6.0 pound yield of 1.272 is a hydraulics number. It is not a conductivity number. Conductivity still depends on the pack that remains after stress, crush, and residue.',
+        },
+        {
+          type: 'p',
+          text: 'Write placed pounds, the flow-capacity inputs if they were reviewed, and any screen-out that cut a stage short. The next design needs those three facts. A production miss with no sand total and no screen-out note cannot be reviewed.',
+        },
+        {
+          type: 'p',
+          text: 'If width falls from 0.15 inch to 0.10 inch and permeability stays 120 darcies, flow capacity falls from 18 darcy-inches to 12 darcy-inches. A narrower pack and a damaged pack are different losses, and the review should say which one the evidence supports.',
         },
       ],
     },

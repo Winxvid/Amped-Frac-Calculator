@@ -7,354 +7,404 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
   topic: 'frac-diagnostics',
   sectionLabel: 'Frac Diagnostics',
   title: 'Fracture Mechanics and Pressure Diagnostics',
-  subtitle: 'What the pressure chart is saying: closure, net pressure, ISIP, step-down, DFIT, and screen-out',
-  readMinutes: 8,
+  subtitle: 'Closure, net pressure, ISIP, step-down, DFIT, and the decision a chart supports',
+  readMinutes: 14,
   accent: '#1e3a5f',
   accentSoft: '#dbeafe',
+  presentation: 'manual',
+  outcomes: [
+    'Calculate hydrostatic head, net pressure, and the app fracture-gradient shortcut from ISIP.',
+    'Separate perforation friction from a formation response by how pressure changes with rate.',
+    'Decide whether a pressure climb, an ISIP jump, or an offset-well rise is a shutdown, a review, or a pad call.',
+  ],
   tldr: [
-    'Net pressure is bottom-hole pressure minus closure stress. Rising net pressure at a steady rate generally means contained height and fracture extension. A steep rise can mean packing or screen-out. Flat or falling net pressure can mean height growth.',
-    'ISIP is the surface pressure right after the pumps stop. Correct it for hydrostatic head before you compare stages.',
-    'A step-down test separates perforation friction from near-wellbore friction. A DFIT or mini-frac is a diagnostic pump, not the main stage.'
+    'Net pressure is bottom-hole pressure minus closure stress. A steady rise at constant rate usually means the fracture is extending with height contained. A steep rise can mean packing. A flat or falling trend can mean height growth.',
+    'Read ISIP only after friction has died. Correct that surface reading for hydrostatic head before you compare stages.',
+    'A step-down test separates perforation friction from near-wellbore friction. Treat a DFIT or mini-frac as a diagnostic pump, separate from the main stage.',
   ],
   concepts: [
-    'The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture.',
-    'Closure stress is the pressure where the fracture faces come back together. It is not the same as breakdown pressure. Breakdown is the peak when the rock first splits. Closure is read later, from a shut-in falloff.',
-    'Fracture gradient on this app is ISIP ÷ TVD + 0.433 psi/ft. That shortcut assumes about 8.33 lb/gal fluid. If the well is full of a different density, use the density that is actually in the hole.',
-    'Net pressure = ISIP + hydrostatic − closure, using the same 0.05195 constant as the Wellbore calculators. Net pressure makes width. If net pressure climbs steadily while rate is steady, height is usually contained and the fracture is extending. A steep climb can mean packing or screen-out. Flat or falling net pressure can mean height growth.',
-    'Near-wellbore friction is extra pressure lost getting from the casing into the fracture: perforation friction plus tortuosity. A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly. The treater uses that split.',
-    'A mini-frac or DFIT pumps a small volume, then shuts in and watches the falloff. Instantaneous shut-in pressure is picked after friction dies, not at the last pumping spike. Closure in tight rock can take hours. Do not call closure from the first bend in the chart.',
-    'Screen-out: treating pressure climbs fast and rate falls because sand has bridged in the fracture or at the perforations. Stop sand and follow the shutdown. Do not chase rate.',
-    'Height growth shows up when net pressure stops climbing and the fracture breaks into a lower-stress layer. On a multi-well pad, a frac hit is a pressure jump on an offset well. Tell the treater. Do not ignore an offset gauge.'
-  ],
-  examples: [
-    {
-      id: 'fd-s-net',
-      title: 'Net pressure from ISIP, density, and closure',
-      scenario:
-        'ISIP is 2,180 psi. The well is full of 8.50 lb/gal fluid at 7,900 ft TVD. Closure stress from the DFIT is 4,650 psi. Find hydrostatic head and net pressure with the app constants.',
-      formula: 'Hydrostatic = density × TVD × 0.05195. Net pressure = ISIP + hydrostatic − closure.',
-      steps: [
-        { label: 'Step 1 — Hydrostatic', detail: '8.50 × 7,900 × 0.05195 = 3,488.4425 psi.' },
-        { label: 'Step 2 — Net pressure', detail: '2,180 + 3,488.4425 − 4,650 = 1,018.4425 psi.' }
-      ],
-      answer: 'About 3,488 psi hydrostatic; about 1,018 psi net pressure',
-    },
-    {
-      id: 'fd-s-gradient',
-      title: 'Fracture gradient from ISIP',
-      scenario: 'ISIP is 2,180 psi at 7,900 ft TVD. Find fracture gradient with the app shortcut.',
-      formula: 'Frac gradient = ISIP ÷ TVD + 0.433',
-      steps: [
-        { label: 'Step 1 — Divide', detail: '2,180 ÷ 7,900 = 0.2759 psi/ft.' },
-        { label: 'Step 2 — Add the water gradient', detail: '0.2759 + 0.433 = 0.7089 psi/ft.' }
-      ],
-      answer: 'About 0.709 psi/ft',
-    },
-    {
-      id: 'fd-s-stepdown',
-      title: 'Perforation friction at two rates',
-      scenario:
-        'The Wellbore friction card uses perforation friction = f_perf × rate². If f_perf is 0.075 and rate drops from 80 BPM to 40 BPM, how does perforation friction change?',
-      formula: 'Perf friction = f_perf × BPM²',
-      steps: [
-        { label: 'Step 1 — At 80 BPM', detail: '0.075 × 80² = 0.075 × 6,400 = 480 psi.' },
-        { label: 'Step 2 — At 40 BPM', detail: '0.075 × 40² = 0.075 × 1,600 = 120 psi.' },
-        { label: 'Step 3 — Compare', detail: 'Halving the rate cuts this perforation term to one-fourth, from 480 psi to 120 psi.' }
-      ],
-      answer: '480 psi at 80 BPM; 120 psi at 40 BPM',
-    }
-  ],
-  troubleshooting: [
-    {
-      see: 'ISIP jumps from one stage to the next',
-      cause: 'Fluid density changed, near-wellbore friction changed, or the fracture is packing',
-      action: 'Correct for density, then compare. Hand the chart to the treater before changing the next stage.',
-    },
-    {
-      see: 'Treating pressure climbs while rate is held and sand is on',
-      cause: 'Screen-out, packing, or rising near-wellbore friction',
-      action: 'Call the treater. If pressure is climbing fast, stop sand and follow the shutdown.',
-    },
-    {
-      see: 'Offset wellhead pressure rises during the stage',
-      cause: 'Frac hit or pressure communication on the pad',
-      action: 'Report it. Follow the pad procedure for rate, diverter, or shutdown.',
-    }
+    'A hydraulic fracture opens against the smallest stress and grows perpendicular to it.',
+    'Closure is not breakdown.',
+    'Net pressure uses ISIP, hydrostatic head, and closure.',
+    'Perforation friction falls with the square of rate.',
+    'Do not call closure from the first bend in a falloff.',
   ],
   safety: [
     {
       tone: 'red',
-      title: 'Screen-out and frac hit',
-      body: 'A rapid pressure climb is a pressure event. Stay out of the iron. An offset well that takes a hit can also become live. Follow the pad SOP.',
+      title: 'A rapid pressure climb is a pressure event',
+      body: 'Stay out of the iron. A hit well on the pad can also become live. Follow the pad procedure.',
     },
     {
       tone: 'amber',
       title: 'Do not pick closure from the first pressure drop',
       body: 'Near-wellbore friction and a slow falloff can fake a closure pick. The DFIT interpretation belongs to the person assigned to read it.',
-    }
+    },
   ],
   sections: [
     {
-      "id": "frac-diagnostics-seasoned-s1",
-      "heading": "Why this matters on location",
-      "blocks": [
+      id: 'fd-seasoned-stress',
+      heading: 'Stress, breakdown, and closure',
+      blocks: [
         {
-          "type": "p",
-          "text": "The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture."
+          type: 'p',
+          text: 'The rock is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells that means a vertical fracture. The pump chart does not show the stress directions. It shows the pressure needed to open and extend the fracture, plus friction, minus hydrostatic head.',
         },
         {
-          "type": "p",
-          "text": "The rock around a well is squeezed from three directions. A hydraulic fracture opens against the smallest of those stresses and grows in the plane perpendicular to it. On most land wells the smallest stress is horizontal, so the fracture is vertical. The chart does not show that plane. It shows whether the job is staying inside the design that assumed it."
-        }
-      ]
+          type: 'p',
+          text: 'Breakdown pressure is the peak when the rock first splits. Closure stress is the pressure where the fracture faces come back together. Those are different numbers, read at different times. Breakdown is a pumping event. Closure is read later, from a shut-in falloff. Do not use a breakdown peak as the closure stress in a net-pressure calculation.',
+        },
+        {
+          type: 'p',
+          text: 'Closure in tight rock can take hours. The first bend in a falloff can be near-wellbore friction dying, or a change in leakoff, not closure. The person assigned to read the DFIT makes that pick. A seasoned hand on location records the falloff and does not announce closure from the first bend.',
+        },
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s2",
-      "heading": "How the work goes, step by step",
-      "blocks": [
+      id: 'fd-seasoned-net',
+      heading: 'Net pressure from ISIP, density, and closure',
+      blocks: [
         {
-          "type": "p",
-          "text": "Closure stress is the pressure where the fracture faces come back together. It is not the same as breakdown pressure. Breakdown is the peak when the rock first splits. Closure is read later, from a shut-in falloff."
+          type: 'p',
+          text: 'ISIP is the surface pressure right after the pumps stop, after friction has died. Bottom-hole pressure at that moment is ISIP plus hydrostatic head. Net pressure is that bottom-hole pressure minus closure stress. Hydrostatic head uses density, true vertical depth, and 0.05195.',
+        },
+        { type: 'figure', figure: 'diag-net-pressure' },
+        {
+          type: 'p',
+          text: 'The chart holds density at 8.50 lb/gal, depth at 7,900 ft, and closure at 4,650 psi. Hydrostatic head is about 3,488 psi. At 2,180 psi ISIP, net pressure is about 1,018 psi. If ISIP rises and density, depth, and closure stay the same, net pressure rises by the same amount. A higher ISIP is not automatically higher net pressure if the fluid in the hole is lighter.',
         },
         {
-          "type": "p",
-          "text": "Fracture gradient on this app is ISIP ÷ TVD + 0.433 psi/ft. That shortcut assumes about 8.33 lb/gal fluid. If the well is full of a different density, use the density that is actually in the hole."
+          type: 'formula',
+          expression: 'Net pressure = ISIP + density × TVD × 0.05195 − closure',
+          variables: [
+            { symbol: 'ISIP', meaning: 'Instantaneous shut-in pressure at surface, in psi' },
+            { symbol: 'density', meaning: 'Fluid density in the well, in pounds per gallon' },
+            { symbol: 'TVD', meaning: 'True vertical depth in feet' },
+            { symbol: 'closure', meaning: 'Closure stress in psi' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Worked example, Net pressure from ISIP, density, and closure. ISIP is 2,180 psi. The well is full of 8.50 lb/gal fluid at 7,900 ft TVD. Closure stress from the DFIT is 4,650 psi. Find hydrostatic head and net pressure with the app constants."
+          type: 'table',
+          table: {
+            caption: 'Net pressure at three ISIP values, with 8.50 lb/gal fluid, 7,900 ft, and 4,650 psi closure',
+            headers: ['ISIP, psi', 'Hydrostatic, psi', 'Net pressure, psi'],
+            rows: [
+              ['1,800', '3,488', '638'],
+              ['2,180', '3,488', '1,018'],
+              ['2,600', '3,488', '1,438'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Hydrostatic = density × TVD × 0.05195. Net pressure = ISIP + hydrostatic − closure."
+          type: 'p',
+          text: 'Net pressure makes width. If net pressure climbs steadily while rate is steady, height is usually contained and the fracture is extending. A steep climb can mean packing or screen-out. Flat or falling net pressure can mean height growth into a lower-stress layer. Those readings are trends, not single points. One ISIP does not prove height growth.',
         },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Hydrostatic: 8.50 × 7,900 × 0.05195 = 3,488.4425 psi. Step 2 — Net pressure: 2,180 + 3,488.4425 − 4,650 = 1,018.4425 psi."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 3,488 psi hydrostatic; about 1,018 psi net pressure. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Breakdown is the peak when the rock first opens. Closure is the later pressure where the faces come back together. They are not the same number. Treating breakdown as if it were closure makes net pressure look smaller than it is."
-        }
-      ]
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s3",
-      "heading": "What normal looks and reads like",
-      "blocks": [
+      id: 'fd-seasoned-gradient',
+      heading: 'The fracture-gradient shortcut and when not to use it',
+      blocks: [
         {
-          "type": "p",
-          "text": "Net pressure = ISIP + hydrostatic − closure, using the same 0.05195 constant as the Wellbore calculators. Net pressure makes width. If net pressure climbs steadily while rate is steady, height is usually contained and the fracture is extending. A steep climb can mean packing or screen-out. Flat or falling net pressure can mean height growth."
+          type: 'p',
+          text: 'The app fracture-gradient shortcut is ISIP divided by true vertical depth, plus 0.433 psi/ft. That shortcut assumes the well is full of about 8.33 lb/gal fluid. If the well is full of a different density, use the density that is actually in the hole. A shortcut gradient from the wrong density will mis-rank stages.',
         },
         {
-          "type": "p",
-          "text": "Near-wellbore friction is extra pressure lost getting from the casing into the fracture: perforation friction plus tortuosity. A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly. The treater uses that split."
+          type: 'formula',
+          expression: 'Frac gradient ≈ ISIP ÷ TVD + 0.433',
+          variables: [
+            { symbol: 'ISIP', meaning: 'Surface shut-in pressure in psi' },
+            { symbol: 'TVD', meaning: 'True vertical depth in feet' },
+            { symbol: '0.433', meaning: 'Approximate freshwater gradient in psi/ft' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Net pressure is the pressure inside the fracture minus the stress trying to close it. Width comes from net pressure. While height stays in the target zone and rate is steady, net pressure usually climbs slowly as the fracture extends. A steep climb can mean the fracture is packing or screening out. A flat or falling net pressure can mean the fracture has grown out of zone into a lower-stress layer."
-        }
-      ]
+          type: 'p',
+          text: 'For 2,180 psi ISIP at 7,900 ft, the shortcut gives about 0.709 psi/ft. Write the density beside that gradient. If the next stage uses 9.2 lb/gal fluid, do not compare the two gradients as if both wells held fresh water.',
+        },
+        {
+          type: 'p',
+          text: 'Compare stages only after correcting for density and for true vertical depth. Two stages with different fluid weights can show different surface shut-in pressures and the same bottom-hole pressure. The seasoned review writes density, TVD, ISIP, and the corrected bottom-hole number together.',
+        },
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s4",
-      "heading": "First signs of trouble",
-      "blocks": [
+      id: 'fd-seasoned-stepdown',
+      heading: 'Step-down tests and perforation friction',
+      blocks: [
         {
-          "type": "p",
-          "text": "Trouble sign 1: ISIP jumps from one stage to the next. A likely cause is fluid density changed, near-wellbore friction changed, or the fracture is packing. The action is correct for density, then compare. Hand the chart to the treater before changing the next stage."
+          type: 'p',
+          text: 'Near-wellbore friction is extra pressure lost getting from the casing into the fracture. It includes perforation friction and tortuosity. A step-down test drops rate in steps and watches how pressure falls. Perforation friction in this app is the coefficient f_perf times rate squared. Tortuosity usually falls more slowly than the square of rate. The treater uses that split.',
         },
         {
-          "type": "p",
-          "text": "Trouble sign 2: Treating pressure climbs while rate is held and sand is on. A likely cause is screen-out, packing, or rising near-wellbore friction. The action is call the treater. If pressure is climbing fast, stop sand and follow the shutdown."
+          type: 'formula',
+          expression: 'Perforation friction = f_perf × BPM²',
+          variables: [
+            { symbol: 'f_perf', meaning: 'Perforation friction coefficient from the design or the Wellbore card' },
+            { symbol: 'BPM', meaning: 'Pump rate in barrels per minute' },
+          ],
         },
         {
-          "type": "p",
-          "text": "Trouble sign 3: Offset wellhead pressure rises during the stage. A likely cause is frac hit or pressure communication on the pad. The action is report it. Follow the pad procedure for rate, diverter, or shutdown."
+          type: 'table',
+          table: {
+            caption: 'Perforation friction at f_perf 0.075 for three rates',
+            headers: ['Rate, BPM', 'Rate squared', 'Perforation friction, psi'],
+            rows: [
+              ['40', '1,600', '120'],
+              ['60', '3,600', '270'],
+              ['80', '6,400', '480'],
+            ],
+          },
         },
         {
-          "type": "p",
-          "text": "A mini-frac or DFIT pumps a small volume, then shuts in and watches the falloff. Instantaneous shut-in pressure is picked after friction dies, not at the last pumping spike. Closure in tight rock can take hours. Do not call closure from the first bend in the chart."
+          type: 'p',
+          text: 'Halving the rate from 80 BPM to 40 BPM cuts this perforation term from 480 psi to 120 psi. If the measured pressure drop is much smaller than that square-law drop, tortuosity or the formation is carrying more of the near-wellbore pressure. Do not change the perforation design from one step. Hand the step-down chart to the treater.',
         },
         {
-          "type": "p",
-          "text": "Height growth is costly even when surface pressure looks easier. Once the fracture leaves the target, added length in the pay can stall, the fracture can get narrower, and sand can be left where it does not help production. Call a flattening net-pressure trend. Do not treat it as the well getting easier."
-        }
-      ]
+          type: 'p',
+          text: 'A step-rate test or a mini-frac is a diagnostic pump, not the main stage. Watch the chart and hand the numbers to the treater. Do not reinterpret closure on the fly, and do not fold a diagnostic pump into the main-stage sand totals.',
+        },
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s5",
-      "heading": "Job walk-through and decision points",
-      "blocks": [
+      id: 'fd-seasoned-dfit',
+      heading: 'DFIT, mini-frac, and the falloff',
+      blocks: [
         {
-          "type": "p",
-          "text": "Worked example, Fracture gradient from ISIP. ISIP is 2,180 psi at 7,900 ft TVD. Find fracture gradient with the app shortcut."
+          type: 'p',
+          text: 'A mini-frac or DFIT pumps a small volume, then shuts in and watches the falloff. Instantaneous shut-in pressure is picked after friction dies, not at the last pumping spike. The falloff then carries the information used for closure, leakoff, and sometimes stress. A short shut-in that is cut off to start the main stage can throw that information away.',
         },
         {
-          "type": "p",
-          "text": "The relationship used is: Frac gradient = ISIP ÷ TVD + 0.433"
+          type: 'p',
+          text: 'During the falloff, the well stays shut in as the procedure directs. Do not bleed the well to make the chart fall faster. Do not open a valve because the pressure “looks stable” after two minutes if the procedure calls for a longer falloff. Write the shut-in time and the ISIP.',
         },
         {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — Divide: 2,180 ÷ 7,900 = 0.2759 psi/ft. Step 2 — Add the water gradient: 0.2759 + 0.433 = 0.7089 psi/ft."
+          type: 'p',
+          text: 'If the falloff is interrupted by a leak, a failed gauge, or an offset-well operation, mark the interruption on the chart. A falloff with a gap is not the same as a clean falloff. The interpretation has to know about the gap.',
         },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: About 0.709 psi/ft. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "Worked example, Perforation friction at two rates. The Wellbore friction card uses perforation friction = f_perf × rate². If f_perf is 0.075 and rate drops from 80 BPM to 40 BPM, how does perforation friction change?."
-        },
-        {
-          "type": "p",
-          "text": "The relationship used is: Perf friction = f_perf × BPM²"
-        },
-        {
-          "type": "p",
-          "text": "Walk the arithmetic in order. Step 1 — At 80 BPM: 0.075 × 80² = 0.075 × 6,400 = 480 psi. Step 2 — At 40 BPM: 0.075 × 40² = 0.075 × 1,600 = 120 psi. Step 3 — Compare: Halving the rate cuts this perforation term to one-fourth, from 480 psi to 120 psi."
-        },
-        {
-          "type": "p",
-          "text": "The result to carry back to the ticket is: 480 psi at 80 BPM; 120 psi at 40 BPM. If your number disagrees, check the unit on each line before you change the job."
-        },
-        {
-          "type": "p",
-          "text": "If net pressure plus the minimum stress exceeds the overburden, a fracture that started vertical can turn and run horizontally. That horizontal branch is narrow. Leakoff rises, slurry can dehydrate, and a screen-out becomes more likely. The useful field clue is a pressure that stops climbing and then turns up hard when sand arrives."
-        },
-        {
-          "type": "p",
-          "text": "Pad is the proppant-free fluid pumped first. It creates width and length before sand arrives. High leakoff means more of that fluid leaves the fracture and less remains to carry sand. The pad fraction is a design number. The crew watches whether the first sand reaches the perforations while pressure is still stable."
-        },
-        {
-          "type": "p",
-          "text": "A choked fracture is a restriction near the well, often a poor connection between the perforations and the fracture. Surface pressure can look high while the fracture is not taking the rate the design assumed. A step-down test helps separate that near-wellbore loss from pipe friction."
-        }
-      ]
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s6",
-      "heading": "Checks before, during, and after",
-      "blocks": [
+      id: 'fd-seasoned-screenout',
+      heading: 'Screen-out, packing, and height growth',
+      blocks: [
         {
-          "type": "p",
-          "text": "Safety check, Screen-out and frac hit: A rapid pressure climb is a pressure event. Stay out of the iron. An offset well that takes a hit can also become live. Follow the pad SOP."
+          type: 'p',
+          text: 'A screen-out shows as treating pressure climbing fast while rate falls, because sand has bridged in the fracture or at the perforations. Stop the sand and run the shutdown. Do not chase rate. People stay out of the iron. A packed line is not cleared by hammering a pressurized union.',
         },
         {
-          "type": "p",
-          "text": "Safety check, Do not pick closure from the first pressure drop: Near-wellbore friction and a slow falloff can fake a closure pick. The DFIT interpretation belongs to the person assigned to read it."
+          type: 'p',
+          text: 'Packing can also show as net pressure rising through the stage while rate is steady. That rise can mean the fracture is still extending with contained height, or it can mean sand is bridging. The difference is the speed and the rate response. A slow steady rise with rate held is not the same event as a fast climb with falling rate. The fast climb is the shutdown. The slow rise is a treater call.',
         },
         {
-          "type": "list",
-          "items": [
-            "Before the step, confirm the lineup, the vents, and who is clear of the iron.",
-            "During the step, call rate and pressure with the units attached.",
-            "After the step, write what actually happened, including any reading that did not match the ticket."
-          ]
+          type: 'p',
+          text: 'Height growth shows up when net pressure stops climbing and the fracture breaks into a lower-stress layer. Surface pressure may flatten or fall while rate holds. Do not answer a flattening pressure by adding sand without the treater. Extra sand in a fracture that has grown out of zone does not put the sand back in zone.',
         },
         {
-          "type": "p",
-          "text": "Face damage is residue or crushed rock on the fracture face. It slows flow from the reservoir into the pack. A long fracture can still produce poorly if the face is plugged. That shows up in cleanup and early production, not as a treating-pressure alarm during the stage."
+          type: 'table',
+          table: {
+            caption: 'Look-alike pressure trends and the first decision',
+            headers: ['What the chart shows', 'Likely reading', 'First decision'],
+            rows: [
+              ['Pressure climbs fast, rate falls, sand is on', 'Screen-out or packing', 'Shut down and stop the sand'],
+              ['Pressure rises slowly, rate and density steady', 'Extension, packing, or friction', 'Ask the treater before any sand change'],
+              ['Pressure flattens or falls, rate steady', 'Possible height growth or a cluster opening', 'Hold the schedule and call the treater'],
+              ['ISIP jumps from the previous stage', 'Density, friction, or packing', 'Correct for density before comparing'],
+              ['Offset well pressure jumps', 'Possible frac hit', 'Call the treater and follow the pad procedure'],
+            ],
+          },
         },
-        {
-          "type": "p",
-          "text": "Worked check with new numbers: closure is 5,400 psi and bottom-hole treating pressure is 6,050 psi, so net pressure is 650 psi. If the next comparison, at the same rate and density, shows bottom-hole pressure of 5,750 psi, net pressure has fallen to 350 psi. Call that drop and ask whether height grew. Do not wait for the kickout."
-        }
-      ]
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s7",
-      "heading": "Radio calls and handoffs",
-      "blocks": [
+      id: 'fd-seasoned-pad',
+      heading: 'Frac hits and offset wells',
+      blocks: [
         {
-          "type": "p",
-          "text": "A diagnostics call names ISIP, net-pressure trend, and any offset-well jump. On the handoff, the next hand hears closure assumption, density, and whether the chart looks like extension, height growth, or packing."
-        }
-      ]
+          type: 'p',
+          text: 'On a multi-well pad, a frac hit is a pressure jump on an offset well during the stage. Tell the treater. Use the pad plan for rate, diverter, or shutdown. An offset well that takes a hit can become live. The exclusion zone applies to that well too.',
+        },
+        {
+          type: 'p',
+          text: 'Record the time of the offset jump and the treating-well rate and pressure at that time. A hit that happens at the start of sand is a different note from a hit that happens during flush. The next stage design uses that timing.',
+        },
+        {
+          type: 'p',
+          text: 'Do not shut down the treating well on an offset jump unless the pad procedure says to, and do not ignore the jump because the treating chart looks normal. The decision belongs to the pad procedure and the treater, and the first action is to report it.',
+        },
+      ],
     },
     {
-      "id": "frac-diagnostics-seasoned-s8",
-      "heading": "Common mistakes",
-      "blocks": [
+      id: 'fd-seasoned-review',
+      heading: 'What the post-stage diagnostic review needs',
+      blocks: [
         {
-          "type": "p",
-          "text": "Screen-out: treating pressure climbs fast and rate falls because sand has bridged in the fracture or at the perforations. Stop sand and follow the shutdown. Do not chase rate."
+          type: 'p',
+          text: 'After the stage, write ISIP, the time it was read, fluid density, TVD, and the calculated net pressure if closure is known. If closure is not known, write ISIP and density and leave net pressure blank. Do not invent a closure stress to fill the blank.',
         },
         {
-          "type": "p",
-          "text": "Height growth shows up when net pressure stops climbing and the fracture breaks into a lower-stress layer. On a multi-well pad, a frac hit is a pressure jump on an offset well. Tell the treater. Do not ignore an offset gauge."
+          type: 'p',
+          text: 'Compare this stage with the previous stage only after the density correction. Note screen-outs, rate losses, and offset hits. A stage that made volume after a pressure climb is not the same as a stage that held pressure on plan.',
         },
         {
-          "type": "p",
-          "text": "A T-shaped fracture can form if net pressure plus the minimum stress exceeds the overburden and a vertical fracture turns into a horizontal branch. That branch is narrow. Leakoff rises, slurry can dehydrate, and a screen-out becomes more likely."
+          type: 'p',
+          text: 'If the DFIT falloff was recorded, keep the full falloff with the stage record. A cropped chart that starts after the interesting bend cannot be reread later. The seasoned hand protects the record even when the interpretation belongs to someone else.',
         },
         {
-          "type": "p",
-          "text": "Pad leakoff is why the first sand must not arrive before the fracture has width. If the pad is short, the slurry dehydrates near the well and the chart turns up hard."
+          type: 'list',
+          items: [
+            'Record ISIP after friction dies, with the time.',
+            'Write density and TVD beside every shut-in comparison.',
+            'Do not call closure from the first bend.',
+            'Report offset-well pressure jumps immediately.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fd-seasoned-density',
+      heading: 'A density change can fake an ISIP jump',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Suppose the previous stage shut in at 2,180 psi with 8.50 lb/gal fluid, and the next stage shuts in at 1,900 psi with a lighter fluid. The surface drop does not mean the fracture closed at a lower stress. Hydrostatic head fell with the density, so surface ISIP can fall even if bottom-hole pressure stayed the same. Convert both readings to bottom-hole pressure before the comparison.',
         },
         {
-          "type": "p",
-          "text": "A choked fracture is a restriction near the well, often a poor connection between the perforations and the fracture. Surface pressure can look high while the fracture is not taking the design rate."
+          type: 'p',
+          text: 'The reverse also happens. A heavier fluid raises hydrostatic head and can lower surface ISIP for the same bottom-hole pressure. If someone compares only the surface numbers, the heavier-fluid stage looks weaker. Write density, TVD, surface ISIP, and bottom-hole pressure on the same line. The decision to change the next stage waits for that corrected comparison.',
         },
         {
-          "type": "p",
-          "text": "Face damage is residue or crushed rock on the fracture face that adds a pressure drop after the job. A long fracture can still produce poorly if the face is plugged."
+          type: 'p',
+          text: 'If density was not measured, say so. An assumed 8.40 lb/gal written as if it were measured will mislead the next review. Mark the assumption. The treater can still use the chart, but the net-pressure number stays provisional until the density is known.',
         },
         {
-          "type": "p",
-          "text": "Older vertical-well net-pressure plots still teach the physics. Multi-stage horizontals add cluster efficiency, frac hits, and zipper or simul-frac timing on top of that physics."
+          type: 'p',
+          text: 'Gauge error belongs in the same review. Two gauges that disagree by more than the procedure allows are not averaged into one ISIP. Record both readings, name the gauge that the procedure trusts, and get the disagreement resolved before the next stage uses that ISIP.',
+        },
+      ],
+    },
+    {
+      id: 'fd-seasoned-limits',
+      heading: 'Limits on what the chart can decide',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The chart supports a decision. It does not replace the treater, the DFIT reader, or the pad procedure. Pressure ratings still cap the well. A diagnostic reading never authorizes treating pressure above the lowest-rated component.',
         },
         {
-          "type": "p",
-          "text": "The net-pressure example uses 8.50 lb/gal fluid at 7,900 feet, ISIP 2,180 psi, and closure 4,650 psi. Hydrostatic is about 3,488 psi and net pressure is about 1,018 psi."
+          type: 'p',
+          text: 'This handbook gives the pressure relationships and the first decisions. It does not give a closure pick, a stress profile, or a redesign. If the chart and the design disagree, stop and settle that disagreement before the next stage is pumped the same way.',
         },
-        {
-          "type": "p",
-          "text": "Breakdown is the peak when the rock first splits. Closure is read later from a shut-in falloff. They are not the same number."
-        },
-        {
-          "type": "p",
-          "text": "A step-down test drops rate in steps. Perforation friction falls with the square of rate. Tortuosity usually falls more slowly."
-        }
-      ]
-    }
+      ],
+    },
+  ],
+  examples: [
+    {
+      id: 'fd-s-net',
+      title: 'Find net pressure for this shut-in',
+      scenario: 'ISIP is 2,180 psi. The well is full of 8.50 lb/gal fluid at 7,900 ft TVD. Closure stress from the DFIT is 4,650 psi. Find hydrostatic head and net pressure, and say whether this single net pressure proves height growth.',
+      formula: 'Hydrostatic = density × TVD × 0.05195. Net pressure = ISIP + hydrostatic − closure.',
+      steps: [
+        { label: 'Hydrostatic', detail: '8.50 × 7,900 × 0.05195 = 3,488.4425 psi.' },
+        { label: 'Net pressure', detail: '2,180 + 3,488.4425 − 4,650 = 1,018.4425 psi.' },
+        { label: 'Decision', detail: 'Record about 1,018 psi. One net-pressure point does not prove height growth. Compare the trend with rate held steady.' },
+      ],
+      answer: 'About 3,488 psi hydrostatic and about 1,018 psi net pressure. One point does not prove height growth.',
+    },
+    {
+      id: 'fd-s-gradient',
+      title: 'Fracture gradient from ISIP',
+      scenario: 'ISIP is 2,180 psi at 7,900 ft TVD. Find fracture gradient with the app shortcut, and say what must be written beside it.',
+      formula: 'Frac gradient = ISIP ÷ TVD + 0.433.',
+      steps: [
+        { label: 'Divide', detail: '2,180 ÷ 7,900 = 0.2759 psi/ft.' },
+        { label: 'Add the water gradient', detail: '0.2759 + 0.433 = 0.7089 psi/ft.' },
+        { label: 'Decision', detail: 'Write about 0.709 psi/ft and the fluid density. Do not compare it with a stage that used a different density as if both were fresh water.' },
+      ],
+      answer: 'About 0.709 psi/ft, written with the fluid density',
+    },
+    {
+      id: 'fd-s-stepdown',
+      title: 'Perforation friction at two rates',
+      scenario: 'The Wellbore friction card uses perforation friction = f_perf × rate². If f_perf is 0.075 and rate drops from 80 BPM to 40 BPM, how does perforation friction change, and what do you do with the step-down chart?',
+      formula: 'Perf friction = f_perf × BPM².',
+      steps: [
+        { label: 'At 80 BPM', detail: '0.075 × 80² = 480 psi.' },
+        { label: 'At 40 BPM', detail: '0.075 × 40² = 120 psi.' },
+        { label: 'Decision', detail: 'Halving the rate cuts this term to one-fourth. Hand the measured step-down chart to the treater. Do not redesign the perforations from one step.' },
+      ],
+      answer: '480 psi at 80 BPM and 120 psi at 40 BPM. Hand the chart to the treater.',
+    },
+    {
+      id: 'fd-s-climb',
+      title: 'Fast pressure climb with sand on',
+      scenario: 'Sand is on, rate falls from 78 BPM to 62 BPM, and treating pressure climbs 900 psi in under a minute. What is the decision?',
+      formula: 'A fast pressure climb with falling rate and sand on is a screen-out until proven otherwise.',
+      steps: [
+        { label: 'Read the chart', detail: 'Rate fell and pressure climbed fast while sand was on.' },
+        { label: 'Decision', detail: 'Stop sand and follow the shutdown. Do not chase rate. Keep people off the iron. Call the treater.' },
+      ],
+      answer: 'Stop sand and shut down. Do not chase rate into the climb.',
+    },
+  ],
+  troubleshooting: [
+    {
+      see: 'ISIP jumps from one stage to the next, and fluid density also changed',
+      cause: 'The surface shut-in changed because the hydrostatic head changed',
+      action: 'Correct both stages for density and TVD before comparing. Do not call the jump a packing event yet.',
+    },
+    {
+      see: 'ISIP jumps and density, rate, and flush all match the previous stage',
+      cause: 'Near-wellbore friction changed, or the fracture is packing',
+      action: 'Hand the chart to the treater before changing the next stage.',
+    },
+    {
+      see: 'Treating pressure climbs fast while rate falls and sand is on',
+      cause: 'Screen-out or packing',
+      action: 'Cut sand and shut down. Do not chase rate.',
+    },
+    {
+      see: 'Treating pressure rises slowly while rate and density hold',
+      cause: 'Fracture extension, gradual packing, or rising friction',
+      action: 'Call the treater. Do not add sand or raise rate on a guess.',
+    },
+    {
+      see: 'Offset wellhead pressure rises during the stage',
+      cause: 'Frac hit or pressure communication on the pad',
+      action: 'Report it. Apply the pad rules for rate, diverter, or shutdown.',
+    },
   ],
   selfCheck: [
     {
-      "question": "Which stress does a hydraulic fracture open against, and what fracture direction does that usually make on land wells?",
-      "answer": "The smallest of the three stresses. The fracture grows in the plane perpendicular to that stress, which on most land wells is a vertical fracture."
+      question: 'What is net pressure?',
+      answer: 'ISIP plus hydrostatic head, minus closure stress.',
     },
     {
-      "question": "Is breakdown pressure the same as closure stress?",
-      "answer": "No. Breakdown is the peak when the rock first splits. Closure is the later pressure where the faces come back together, read from a shut-in falloff."
+      question: 'ISIP 2,180 psi, 8.50 lb/gal, 7,900 ft, closure 4,650 psi. About what net pressure?',
+      answer: 'About 1,018 psi.',
     },
     {
-      "question": "Net pressure is climbing slowly at a steady rate. What does that usually mean, and what does a flat or falling net pressure suggest?",
-      "answer": "A slow climb usually means contained height and fracture extension. Flat or falling net pressure can mean height growth. A steep climb can mean packing or screen-out."
+      question: 'What fracture gradient does the shortcut give for 2,180 psi at 7,900 ft?',
+      answer: 'About 0.709 psi/ft.',
     },
     {
-      "question": "Surface pressure is high, but the fracture is not taking the design rate. What near-well problem can do that?",
-      "answer": "A choked fracture, often a poor connection between the perforations and the fracture. A step-down test helps separate that loss from pipe friction. Face damage can also leave a long fracture producing poorly."
+      question: 'f_perf is 0.075. What perforation friction does the app formula give at 80 BPM?',
+      answer: '480 psi.',
     },
     {
-      "question": "An offset well takes a pressure jump during the stage. What do you do?",
-      "answer": "Tell the treater. An offset well that takes a hit can become live. Follow the pad SOP and stay out of the iron if pressure climbs on the treating well."
+      question: 'May closure be called from the first bend in a falloff?',
+      answer: 'No. The first bend can be friction or leakoff, not closure.',
     },
     {
-      "question": "What hydrostatic and net pressure does the ISIP example produce?",
-      "answer": "About 3,488 psi hydrostatic and about 1,018 psi net pressure."
-    }
+      question: 'Sand is on, rate falls, and pressure climbs fast. What is the decision?',
+      answer: 'Shut the stage down and stop sand. Do not chase rate.',
+    },
   ],
   calculatorLinks: [
-    { label: 'Frac gradient', tab: 'wellbore', toolId: 'wellbore__frac-gradient-related' },
-    { label: 'Bottom hole pressure', tab: 'wellbore', toolId: 'wellbore__bottom-hole-pressure-bhp' },
-    { label: 'Friction breakdown', tab: 'wellbore', toolId: 'wellbore__friction-loss-breakdown-pipe-friction-solver' }
+    { label: 'Hydrostatic pressure', tab: 'wellbore' },
+    { label: 'Open Wellbore calculators', tab: 'wellbore' },
+    { label: 'Open HP calculators', tab: 'hp' },
   ],
-  keywords:
-    'frac diagnostics seasoned net pressure closure isip dfit mini-frac step-down screenout frac hit height growth',
+  keywords: 'frac diagnostics seasoned net pressure isip closure dfit step-down screenout frac hit gradient',
   relatedBulletinIds: ['field-calc-seasoned', 'running-job-seasoned', 'wellbore'],
 };

@@ -4,21 +4,21 @@
  * The connecting-rod ratio is a stated figure assumption, not an OEM dimension.
  */
 import { F } from '../../../lib/formulas';
+import { bblPerRev, FLUID_ENDS } from '../../hp/pumps';
 import {
-  bblPerRev,
-  DEFAULT_LOCKUP_RPM,
-  DEFAULT_PUMP_EFFICIENCY,
-  FLUID_ENDS,
-  TRANSMISSION_GEARS,
-  type TransmissionId,
-} from '../../hp/pumps';
+  ELECTRIC_MOTOR_RPM,
+  OPTIMIZER_GEAR_RATES,
+  PINION_RATIO,
+  POWERSHIFT_RATIOS,
+  PUMP_EFFICIENCY,
+} from '../data/driveExamples';
 import { hhpPerPump, maxSafePsi, plungerAreaIn2, rodLoadLbf } from '../../hp/rodLoad';
 
 /** Rod length divided by crank radius. Used only for the flow-ripple figure. */
 export const FIGURE_ROD_RATIO = 4;
 
 export const FIGURE_QUINT = FLUID_ENDS.CAT_WS255;
-export const FIGURE_EFFICIENCY = DEFAULT_PUMP_EFFICIENCY;
+export const FIGURE_EFFICIENCY = PUMP_EFFICIENCY;
 
 export function bulletinHhp(bpm: number, psi: number): number {
   return F.hhp(bpm, psi);
@@ -152,13 +152,8 @@ export const FIGURE_ROD_PSI_MAX = 16000;
 
 export const FIGURE_PLUNGER_BORES = [4, 4.5, 5] as const;
 
-/**
- * Eight-speed ratio set from the Rate-Pressure calculator.
- * Reader text names the ratios, not a transmission model.
- */
-export const FIGURE_TRANSMISSION: TransmissionId = 'CX48-P2300/TH48';
-
-export const FIGURE_LOCKUP_RPM = DEFAULT_LOCKUP_RPM;
+/** Input speed that produces the gear optimizer rates. */
+export const FIGURE_LOCKUP_RPM = ELECTRIC_MOTOR_RPM;
 
 export type GearRateRow = {
   gear: number;
@@ -167,23 +162,18 @@ export type GearRateRow = {
   bpm: number;
 };
 
-/** Crank speed and rate at the calculator lockup speed for each available gear. */
-export function gearRateRows(
-  transmission: TransmissionId = FIGURE_TRANSMISSION,
-  engineRpm = FIGURE_LOCKUP_RPM,
-): GearRateRow[] {
-  const rows: GearRateRow[] = [];
-  TRANSMISSION_GEARS[transmission].forEach((ratio, index) => {
-    if (ratio == null) return;
-    const crankRpm = engineRpm / (ratio * FIGURE_QUINT.pinionRatio);
-    rows.push({
-      gear: index + 1,
+/** Gear optimizer rates at 1,800 rpm, scaled when another input speed is stated. */
+export function gearRateRows(engineRpm = FIGURE_LOCKUP_RPM): GearRateRow[] {
+  return OPTIMIZER_GEAR_RATES.map(([gear, bpm]) => {
+    const ratio = POWERSHIFT_RATIOS[gear - 1] ?? 0;
+    const crankRpm = ratio > 0 ? engineRpm / (ratio * PINION_RATIO) : 0;
+    return {
+      gear,
       ratio,
       crankRpm,
-      bpm: rateAtCrankRpm(crankRpm, FIGURE_QUINT.plungers, FIGURE_QUINT.bore, FIGURE_QUINT.stroke),
-    });
+      bpm: bpm * (engineRpm / ELECTRIC_MOTOR_RPM),
+    };
   });
-  return rows;
 }
 
 export type PlungerLimitRow = {

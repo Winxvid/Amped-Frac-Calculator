@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 254" role="img" aria-labelledby="bt-title bt-desc">
+<title id="bt-title">Blender trailer</title>
+<desc id="bt-desc">Side view of the blender trailer. Engine and hydraulics are at the front, followed by the discharge motor and clutch, discharge pump, operator cab and tub. Sand screws rise from the rear sand hopper toward the tub. The tub and the functions of the suction and discharge manifolds are inferred from the reference view.</desc>
+<style>
+  .bt-bg { fill: var(--card, #ffffff); }
+  .bt-out { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .bt-det { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+  .bt-thin { fill: none; stroke: var(--fig-muted, #5c5c62); stroke-width: 0.7; }
+  .bt-ctr { fill: none; stroke: var(--fig-muted, #5c5c62); stroke-width: 0.6; stroke-dasharray: 12 3 2 3; }
+  .bt-metal { fill: var(--surface2, #ebebF0); }
+  .bt-part { fill: color-mix(in srgb, var(--fig-muted, #5c5c62) 22%, var(--card, #ffffff)); }
+  .bt-void { fill: var(--card, #ffffff); }
+  .bt-h { fill: url(#bt-hatch); }
+  .bt-hs { fill: url(#bt-hatch2); }
+  .bt-fl { fill: color-mix(in srgb, var(--fig-purple, #4c3d6b) 16%, var(--card, #ffffff)); }
+  .bt-fh { fill: color-mix(in srgb, var(--fig-purple, #4c3d6b) 34%, var(--card, #ffffff)); }
+  .bt-flw { fill: none; stroke: var(--fig-purple, #4c3d6b); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .bt-head { fill: var(--fig-purple, #4c3d6b); }
+  .bt-pur { fill: var(--fig-purple, #4c3d6b); }
+  .bt-lead { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 0.8; }
+  .bt-dot { fill: var(--fig-ink, #1c1c1e); }
+  .bt-bub { fill: var(--fig-purple, #4c3d6b); }
+  .bt-num { fill: var(--card, #ffffff); font: 700 12.5px Inter, "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+  .bt-lab { fill: var(--fig-ink, #1c1c1e); font: 600 12.5px Inter, "Helvetica Neue", Arial, sans-serif; }
+  .bt-ttl { fill: var(--fig-ink, #1c1c1e); font: 700 14px Inter, "Helvetica Neue", Arial, sans-serif; }
+  .bt-warn { fill: none; stroke: var(--fig-warn, #8f1d1d); stroke-width: 2; }
+  .bt-warnf { fill: var(--fig-warn, #8f1d1d); }
+  .bt-red { fill: var(--fig-warn, #8f1d1d); font: 700 12.5px Inter, "Helvetica Neue", Arial, sans-serif; }
+</style>
+<style>
+  .bt-lp { fill: none; stroke: var(--fig-purple, #4c3d6b); stroke-width: 2.2; stroke-dasharray: 7 4; stroke-linecap: butt; stroke-linejoin: round; }
+  .bt-hp { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 4; stroke-linecap: butt; stroke-linejoin: round; }
+  .bt-rl { fill: none; stroke: var(--fig-warn, #8f1d1d); stroke-width: 2.4; stroke-linejoin: round; }
+  .bt-eq { fill: color-mix(in srgb, var(--fig-muted, #5c5c62) 14%, var(--card, #ffffff)); stroke: var(--fig-ink, #1c1c1e); stroke-width: 1.8; stroke-linejoin: round; }
+  .bt-eq2 { fill: color-mix(in srgb, var(--fig-muted, #5c5c62) 30%, var(--card, #ffffff)); stroke: var(--fig-ink, #1c1c1e); stroke-width: 1.2; stroke-linejoin: round; }
+  .bt-dk { fill: var(--fig-ink, #1c1c1e); stroke: none; }
+  .bt-ln { fill: none; stroke: var(--fig-ink, #1c1c1e); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+  .bt-wh { fill: var(--card, #ffffff); stroke: var(--fig-ink, #1c1c1e); stroke-width: 1.2; }
+  .bt-fl { fill: color-mix(in srgb, var(--fig-purple, #4c3d6b) 18%, var(--card, #ffffff)); }
+  .bt-t { fill: var(--fig-ink, #1c1c1e); font: 600 12.5px Inter, "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+  .bt-tl { fill: var(--fig-ink, #1c1c1e); font: 600 12.5px Inter, "Helvetica Neue", Arial, sans-serif; }
+  .bt-rt { fill: var(--fig-warn, #8f1d1d); font: 700 12.5px Inter, "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+</style>
+<rect width="440" height="254" class="bt-bg"/>
+<g id="bt-blender-trailer">
+<rect x="114.3" y="188.4" width="7.8" height="18.3" class="bt-eq2"/>
+<rect x="110.6" y="206.3" width="15.6" height="2.3" rx="0.9" class="bt-eq2"/>
+<path d="M22.5 145.8 L22.5 116.9 Q22.5 105 31.3 101.8 Q42.7 99.5 48.7 107.3 Q57.9 105 61.1 112.8 L68.4 112.8 Q75.3 108.2 81.7 110.5 Q87.7 106.3 93.2 109.6 Q99.1 112.8 97.3 118.3 L94.6 123.3 L90.9 135.7 L99.6 138 L99.6 164.1 L22.5 164.1 Z" class="bt-eq"/>
+<path d="M51.4 108.6 L52.4 100.4 L50.5 99 Q50.5 97.2 52.8 97.2 L58.8 97.2 Q61.1 97.2 60.6 99 L58.8 100.4 L59.2 105 Q64.7 107.3 63.4 113.2 Q62 118.3 56.5 118.3 Q50.1 117.8 49.6 112.8 Q49.6 110 51.4 108.6 Z" class="bt-eq2"/>
+<circle cx="87.7" cy="116.9" r="6" class="bt-wh"/>
+<circle cx="87.7" cy="116.9" r="2.3" class="bt-eq2"/>
+<rect x="27.6" y="146.2" width="67.9" height="18.8" rx="1.4" class="bt-eq2"/>
+<path d="M46.4 118.3 L46.4 145.8" class="bt-thin"/>
+<rect x="51.4" y="123.3" width="23.4" height="10.5" rx="1.4" class="bt-eq2"/>
+<path d="M85.8 122.9 L85.8 144.4" class="bt-ln"/>
+<path d="M106.9 95.8 L134 95.8 Q136.8 95.8 138.6 99 L141.8 103.6 L140.9 150.4 L105.1 150.4 L106.5 100.4 L104.6 98.5 Z" class="bt-eq"/>
+<path d="M135.4 96.7 L134.9 121.9 L133.1 149.5" class="bt-thin"/>
+<rect x="109.7" y="130.7" width="7.8" height="16.5" rx="0.5" class="bt-wh"/>
+<rect x="121.6" y="130.7" width="9.2" height="16.5" rx="0.5" class="bt-wh"/>
+<path d="M13.4 164.6 L96.9 164.6 L101.4 155 L97.8 152.2 L97.8 149.5 L327.1 149.5 L348.2 171.9 L382.6 171.9 L398.6 182.9 L406 188.9 L404.1 192.1 L123 192.1 L117.5 192.1 L110.6 188 L94.6 168.7 L13.4 168.7 Q12 168.7 12 166.9 Q12 164.6 13.4 164.6 Z" class="bt-eq2"/>
+<rect x="146.4" y="150.8" width="180.3" height="39.4" class="bt-wh"/>
+<rect x="141.8" y="149" width="184.4" height="6.9" rx="0.9" class="bt-eq2"/>
+<rect x="123.5" y="186.6" width="278.4" height="5" rx="0.9" class="bt-eq2"/>
+<rect x="178.5" y="138" width="10.5" height="9.2" rx="0.9" class="bt-eq2"/>
+<rect x="153.3" y="121.5" width="27.1" height="51.4" rx="4.6" class="bt-eq"/>
+<rect x="186.7" y="121.5" width="26.1" height="46.3" rx="2.3" class="bt-eq"/>
+<polygon points="184,121.5 184.5,112.8 182.2,111.4 185.4,110.9 190.4,115.1 204.6,115.1 212.9,121.5" class="bt-eq2"/>
+<path d="M159.2 140.7 L159.2 166.4" class="bt-thin"/>
+<path d="M164.7 140.7 L164.7 166.4" class="bt-thin"/>
+<path d="M170.2 140.7 L170.2 166.4" class="bt-thin"/>
+<path d="M175.7 140.7 L175.7 166.4" class="bt-thin"/>
+<rect x="191.8" y="140.7" width="16.1" height="4.6" rx="0.9" class="bt-eq2"/>
+<rect x="191.8" y="155" width="16.1" height="4.6" rx="0.9" class="bt-eq2"/>
+<path d="M199.6 126.1 L199.6 168.7" class="bt-thin"/>
+<rect x="214.7" y="95.3" width="47.2" height="54.1" rx="1.4" class="bt-eq"/>
+<rect x="223.4" y="105" width="12.4" height="14.7" rx="0.5" class="bt-eq2"/>
+<rect x="244.1" y="105" width="12.4" height="14.7" rx="0.5" class="bt-eq2"/>
+<path d="M239.5 95.8 L239.5 149" class="bt-thin"/>
+<path d="M280.3 126.1 L320.2 126.1 L317.5 149.5 L284 149.5 Z" class="bt-eq"/>
+<rect x="278.5" y="123.3" width="43.6" height="3.7" rx="0.9" class="bt-eq2"/>
+<rect x="264.3" y="122.4" width="11.5" height="26.6" rx="0.9" class="bt-eq2"/>
+<rect x="146.4" y="174.2" width="6.9" height="12.4" class="bt-eq2"/>
+<rect x="182.2" y="155.4" width="4.1" height="32.1" class="bt-eq2"/>
+<rect x="228" y="155.4" width="4.1" height="32.1" class="bt-eq2"/>
+<polygon points="97.8,149.9 145.9,149.9 145.9,189.4 123.5,189.4 97.8,164.6" class="bt-eq2"/>
+<path d="M134 155 Q130.3 171 145.9 181.1 L145.9 155 Z" class="bt-wh"/>
+<rect x="97.8" y="148.1" width="48.6" height="6.4" rx="0.9" class="bt-eq2"/>
+<polygon points="90.9,184.3 160.6,184.3 160.6,177 90.9,177" class="bt-eq2"/>
+<rect x="87.7" y="175.1" width="4.1" height="11" rx="0.5" class="bt-eq"/>
+<rect x="157.4" y="178.4" width="22.5" height="7.3" rx="1.8" class="bt-eq2 bt-fl"/>
+<rect x="167.5" y="177" width="5.5" height="9.6" rx="0.9" class="bt-eq2"/>
+<polygon points="209.7,173.3 209.7,161.8 238.6,161.8 238.6,154.5 202.3,154.5 202.3,173.3" class="bt-eq2"/>
+<path d="M280.8 154.5 L245 154.5 Q232.2 154.5 232.2 166.4 L232.2 174.7 Q232.2 186.1 244.1 186.1 L284 186.1 L284 179.7 L244.5 179.7 Q239.5 179.7 239.5 174.2 L239.5 166.9 Q239.5 161.4 245 161.4 L280.8 161.4 Z" class="bt-eq2 bt-fl"/>
+<circle cx="206" cy="174.2" r="11" class="bt-eq"/>
+<circle cx="206" cy="174.2" r="4.6" class="bt-wh"/>
+<circle cx="292.7" cy="179.3" r="1.8" class="bt-eq2"/>
+<polygon points="295,176.1 297.7,171.9 300.5,176.1 299.6,176.1 299.6,183.9 295.9,183.9 295.9,176.1" class="bt-eq2"/>
+<rect x="296.8" y="149.5" width="3.7" height="37.6" class="bt-eq2"/>
+<rect x="305.1" y="157.7" width="12.8" height="10.5" rx="0.9" class="bt-eq2"/>
+<rect x="277.1" y="181.6" width="7.3" height="17.4" class="bt-eq2"/>
+<rect x="275.3" y="196.7" width="11" height="3.7" rx="0.5" class="bt-eq"/>
+<polygon points="306.9,110.9 322.1,121.5 317.9,127 309.7,127" class="bt-eq2"/>
+<polygon points="400.2,180.5 314.9,103 307.2,111.5 392.5,189" class="bt-eq2"/>
+<polygon points="410.3,171.7 325,94.6 315.5,105.2 400.8,182.3" class="bt-eq"/>
+<polygon points="316.3,112.1 327.3,101.1 325,98.8 314,109.8" class="bt-eq2"/>
+<polygon points="369.9,160.7 381.4,149.7 379.2,147.4 367.7,158.4" class="bt-eq2"/>
+<path d="M379.8 154.5 L426.2 154.5 Q428 154.5 428 156.8 L428 161.8 L400 187.5 L394.1 187.5 L382.6 166.9 Q379.4 162.8 379.8 159.5 Z" class="bt-eq"/>
+<path d="M380.3 161.4 L427.5 161.4" class="bt-ln"/>
+<polygon points="393.1,172.1 379.8,159.7 370.7,169.5 384,181.8" class="bt-eq2"/>
+<polygon points="313.8,188.9 324.8,177 381.2,177 391.3,188.9 387.2,189.8 378.9,181.1 327.1,181.1 318.8,189.8" class="bt-eq2"/>
+<circle cx="333.5" cy="193.9" r="15.6" class="bt-eq2"/>
+<circle cx="333.5" cy="193.9" r="8.1" class="bt-wh"/>
+<circle cx="333.5" cy="193.9" r="3.3" class="bt-dk"/>
+<circle cx="368.8" cy="193.9" r="15.6" class="bt-eq2"/>
+<circle cx="368.8" cy="193.9" r="8.1" class="bt-wh"/>
+<circle cx="368.8" cy="193.9" r="3.3" class="bt-dk"/>
+<polygon points="324.3,150.8 328.5,150.8 347.7,175.1 341.8,175.1" class="bt-eq"/>
+<path d="M327.1 158.2 L333.1 158.2" class="bt-ln"/>
+<path d="M332.1 164.1 L338.1 164.1" class="bt-ln"/>
+<path d="M337.2 170.1 L343.1 170.1" class="bt-ln"/>
+<path d="M327.1 150.4 L327.1 129.7 L330.3 127.4 L344.1 142.6 L344.1 175.1" class="bt-ln"/>
+<path d="M327.1 137.5 L344.1 152.7" class="bt-ln"/>
+<path d="M351.4 141.7 L351.4 176.1 L362.9 176.1 L362.9 141.7" class="bt-ln"/>
+<path d="M351.4 156.3 L362.9 156.3" class="bt-ln"/>
+<path d="M351.4 165.5 L362.9 165.5" class="bt-ln"/>
+<path d="M351.4 171.9 L362.9 171.9" class="bt-ln"/>
+<path d="M17.5 163.7 L17.5 118.3 L74.8 118.3 L85.8 124.7 L85.8 164.1" class="bt-ln"/>
+<path d="M17.5 134.3 L74.8 134.3 L85.8 138" class="bt-ln"/>
+<path d="M46.4 118.3 L46.4 164.1" class="bt-ln"/>
+<path d="M74.8 118.3 L74.8 164.1" class="bt-ln"/>
+<path d="M85.8 129.7 L102.8 129.7 L104.6 122.9 L214.7 122.9" class="bt-ln"/>
+<path d="M102.8 129.7 L103.3 149.5" class="bt-ln"/>
+<path d="M104.6 135.7 L214.7 135.7" class="bt-ln"/>
+<path d="M144.1 122.9 L144.1 149" class="bt-ln"/>
+<path d="M183.5 122.9 L183.5 149" class="bt-ln"/>
+<path d="M217 119.2 L322.1 119.2 L324.3 121.5 L324.3 149" class="bt-ln"/>
+<path d="M217 132.9 L324.3 132.9" class="bt-ln"/>
+<path d="M217 119.2 L217 149" class="bt-ln"/>
+<path d="M264.7 119.2 L264.7 149" class="bt-ln"/>
+<path d="M288.1 119.2 L288.1 149" class="bt-ln"/>
+</g>
+<text x="65" y="23" class="bt-tl" text-anchor="middle">Engine/hydraulics</text>
+<path d="M65 28 L32.2 141.7" class="bt-lead"/>
+<circle cx="32.2" cy="141.7" r="1.7" class="bt-dk"/>
+<text x="164" y="50" class="bt-tl" text-anchor="middle"><tspan x="164" y="50">Discharge motor</tspan><tspan x="164" y="65">and clutch</tspan></text>
+<path d="M164 70 L166.6 141.7" class="bt-lead"/>
+<circle cx="166.6" cy="141.7" r="1.7" class="bt-dk"/>
+<text x="238" y="23" class="bt-tl" text-anchor="middle">Cab/controls</text>
+<path d="M238 28 L228.9 140.7" class="bt-lead"/>
+<circle cx="228.9" cy="140.7" r="1.7" class="bt-dk"/>
+<text x="307" y="53" class="bt-tl" text-anchor="middle">Tub</text>
+<path d="M307 58 L302.3 140.7" class="bt-lead"/>
+<circle cx="302.3" cy="140.7" r="1.7" class="bt-dk"/>
+<text x="382" y="23" class="bt-tl" text-anchor="middle">Sand screws</text>
+<path d="M382 28 L359.7 135.7" class="bt-lead"/>
+<circle cx="359.7" cy="135.7" r="1.7" class="bt-dk"/>
+<text x="112" y="239" class="bt-tl" text-anchor="middle">Suction manifold</text>
+<path d="M145 224 L162 182.5" class="bt-lead"/>
+<circle cx="162" cy="182.5" r="1.7" class="bt-dk"/>
+<text x="250" y="239" class="bt-tl" text-anchor="middle">Discharge manifold</text>
+<path d="M258.8 224 L258.8 182.9" class="bt-lead"/>
+<circle cx="258.8" cy="182.9" r="1.7" class="bt-dk"/>
+<text x="389" y="239" class="bt-tl" text-anchor="middle">Sand hopper</text>
+<path d="M389 224 L410.1 165.5" class="bt-lead"/>
+<circle cx="410.1" cy="165.5" r="1.7" class="bt-dk"/>
+</svg>

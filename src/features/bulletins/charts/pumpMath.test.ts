@@ -99,16 +99,15 @@ describe('pump bulletin chart math', () => {
 
   it('calculates gear rates from lockup speed, ratio, pinion, and displacement', () => {
     const rows = gearRateRows();
-    expect(rows).toHaveLength(8);
-    expect(FIGURE_LOCKUP_RPM).toBe(1400);
+    expect(rows).toHaveLength(9);
+    expect(FIGURE_LOCKUP_RPM).toBe(1800);
     const sixth = rows[5];
-    expect(sixth?.ratio).toBe(1.36);
-    expect(sixth?.crankRpm).toBeCloseTo(1400 / (1.36 * FIGURE_QUINT.pinionRatio), 6);
-    expect(sixth?.bpm).toBeCloseTo(
-      rateAtCrankRpm(sixth?.crankRpm ?? 0, 5, 4.5, 8),
-      8,
-    );
-    expect(rows[0]?.bpm).toBeLessThan(rows[7]?.bpm ?? 0);
+    expect(sixth?.ratio).toBe(2.01);
+    expect(sixth?.bpm).toBe(9.2);
+    expect(sixth?.crankRpm).toBeCloseTo(1800 / (2.01 * 6.353), 6);
+    expect(rows[0]?.bpm).toBe(4.2);
+    expect(rows[8]?.bpm).toBe(14.6);
+    expect(rows[0]?.bpm).toBeLessThan(rows[8]?.bpm ?? 0);
   });
 
   it('moves the governing limit from the fluid end to rod load as the plunger grows', () => {

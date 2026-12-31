@@ -506,7 +506,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. Engine horsepower is higher because the driveline loses some of the engine output. Use the pump checker for the unit on location when you need that loss.',
+          text: 'Hydraulic horsepower is the power delivered to the fluid. The app divides barrels per minute times psi by 40.8. An electric pump has no parasitic loss, so a 3,000 hp motor is 3,000 HHP. A diesel pump loses 15 percent to the radiator fan, hydraulics, accessories, and transmission, so 2,500 brake horsepower is 2,125 HHP.',
         },
         {
           type: 'formula',

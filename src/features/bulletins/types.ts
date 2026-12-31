@@ -188,6 +188,8 @@ export const BULLETIN_FIGURE_IDS = [
   'capacity-length',
   'hhp-versus-rate',
   'blender-flow',
+  'frac-pump-trailer',
+  'blender-trailer',
   'hose-velocity',
   'head-to-psi',
   'parallel-series',
@@ -201,6 +203,14 @@ export const BULLETIN_FIGURE_IDS = [
   'fluid-fr-gallons',
   'fluid-viscosity-time',
   'fluid-efficiency-leakoff',
+  'foam-liquid-fraction',
+  'foam-rate-quality',
+  'foam-hydrostatic-quality',
+  'job-test-hold',
+  'job-hhp-rate',
+  'job-isip-decline',
+  'diag-net-pressure',
+  'comp-perf-friction',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

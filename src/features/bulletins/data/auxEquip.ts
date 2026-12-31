@@ -61,6 +61,11 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         { type: 'figure', figure: 'blender-flow' },
         {
           type: 'p',
+          text: 'The blender trailer, from the front, is the engine/hydraulics, the discharge motor and clutch, the cab/controls, the tub, the sand screws, and the sand hopper. The suction manifold takes clean fluid in. The discharge manifold sends slurry to the pumps.',
+        },
+        { type: 'figure', figure: 'blender-trailer' },
+        {
+          type: 'p',
           text: 'Walk the path before the job if you are assigned to it. Frac tanks, suction hoses, the suction manifold, and the suction pump feed the tub. Sand screws lift proppant into the tub. Dry additive drops in from above, and liquid additive comes from the round chemical tank. The discharge pump sends slurry through the densometer and flow meter to the hoses that feed the frac pumps.',
         },
         {

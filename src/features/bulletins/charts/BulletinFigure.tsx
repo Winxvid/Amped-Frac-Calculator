@@ -6,6 +6,8 @@ import pumpCutawaySvg from './pump-cutaway.svg?raw';
 import pumpFailureMapSvg from './pump-failure-map.svg?raw';
 import pumpFluidPathSvg from './pump-fluid-path.svg?raw';
 import blenderFlowSvg from './blender-flow.svg?raw';
+import fracPumpTrailerSvg from './frac-pump-trailer.svg?raw';
+import blenderTrailerSvg from './blender-trailer.svg?raw';
 import {
   bulletinRodLoadLbf,
   FIGURE_EFFICIENCY,
@@ -75,7 +77,7 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     title: 'The frac pump can only move what the suction side delivers',
     caption: 'Low-pressure flow is the dashed line. High-pressure flow is the solid line. Relief and bleed-off are the marked branches.',
     description: 'Process path from the frac tanks to the wellhead.',
-    assumptions: 'Owner layout drawing. Pump discharge check sits before the missile. Relief valve is upstream of the main-line check. Main-line check is near the wellhead. Bleed-off sits between that check and the wellhead.',
+    assumptions: 'Owner layout drawing. The blender and the frac pump are the owner trailer drawings. Pump discharge check sits before the missile. Relief valve is upstream of the main-line check. Main-line check is near the wellhead. Bleed-off sits between that check and the wellhead.',
   },
   'pressure-traces': {
     title: 'A washed valve and a lost prime do not draw the same pressure trace',
@@ -105,7 +107,7 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     title: 'At the same crank speed, a larger plunger moves more rate',
     caption: `The marked point is the worked example: 4.5 inch plunger, 180 rpm, ${RATE_180.toFixed(1)} BPM.`,
     description: 'Rate versus crank speed for three plunger sizes.',
-    assumptions: `Five plungers, 8 inch stroke, volumetric efficiency ${FIGURE_EFFICIENCY}. Displacement uses the Rod Load calculator formula.`,
+    assumptions: `Five plungers, 8 inch stroke, efficiency ${FIGURE_EFFICIENCY * 100} percent. Displacement uses the Rod Load calculator formula.`,
   },
   'failure-map': {
     title: 'Read the failure from where the part is damaged',
@@ -121,9 +123,9 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
   },
   'gear-choice': {
     title: 'Gear choice sets crank speed, and crank speed sets rate',
-    caption: `Bars are calculated rate at ${formatTick(FIGURE_LOCKUP_RPM)} rpm lockup, 4.5 inch plunger, five plungers, 8 inch stroke, efficiency ${FIGURE_EFFICIENCY}.`,
-    description: 'Calculated rate in each gear at lockup speed.',
-    assumptions: `Crank speed equals lockup rpm divided by gear ratio and pinion ratio ${FIGURE_QUINT.pinionRatio}. Rate uses barrels per revolution and efficiency. These rates are examples at one engine speed, not a job plan.`,
+    caption: `Bars are the gear optimizer rates at ${formatTick(FIGURE_LOCKUP_RPM)} rpm. Gears 8 and 9 are extreme gears.`,
+    description: 'Gear optimizer rate in each of the nine gears at 1,800 rpm.',
+    assumptions: 'Bars use optimizer rates at the constant electric input. The pinion is 6.353. Efficiency is full. The top two gears are extreme.',
   },
   'hydrostatic-depth': {
     title: 'Hydrostatic pressure rises with depth and with density',
@@ -148,6 +150,18 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     caption: 'Suction is the dashed path. Discharge slurry is the solid path. Sand and chemical join the fluid in the tub.',
     description: 'Process path through a blender, from the frac tanks to the frac pumps.',
     assumptions: 'Owner layout drawing. Frac tanks are square-cornered trailers. The chemical tank is round. Densometer and flow meter sit on the discharge side.',
+  },
+  'frac-pump-trailer': {
+    title: 'The electric trailer carries the motor, the transmission, and the pump',
+    caption: 'Electric frac pump: constant-speed motor driving the pump through a powershift transmission.',
+    description: 'Side view of the electric frac pump trailer.',
+    assumptions: 'Owner drawing of the electric frac pump trailer. The motor runs at a constant speed. Rate changes by shifting the powershift transmission.',
+  },
+  'blender-trailer': {
+    title: 'The blender trailer mixes the job between the tanks and the pumps',
+    caption: 'Side view of the blender trailer. The callouts run from the engine and hydraulics to the sand hopper and the two manifolds.',
+    description: 'Side view of the blender trailer.',
+    assumptions: 'Owner drawing of the blender trailer. The tub and the suction and discharge manifold functions follow the reference view.',
   },
   'hose-velocity': {
     title: 'The same rate moves faster in a smaller hose',
@@ -214,6 +228,54 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     caption: 'The marked point is 30 minutes, 270 cp at 170 reciprocal seconds.',
     description: 'Lab apparent viscosity versus time at 170 reciprocal seconds.',
     assumptions: 'Points are the lab sheet values at 170 sec⁻¹: 297, 299, 302, 270, 167, 37, and 0 cp at 0, 10, 20, 30, 40, 50, and 60 minutes. This is one fluid at 165 °F, not a universal curve.',
+  },
+  'foam-liquid-fraction': {
+    title: 'Higher foam quality leaves less liquid in the same foam volume',
+    caption: 'The marked point is 70 quality, 30 percent liquid.',
+    description: 'Liquid fraction versus foam quality.',
+    assumptions: 'Liquid fraction = 1 − quality. Quality is gas volume divided by foam volume at the stated pressure and temperature. The marked point is 70 quality.',
+  },
+  'foam-rate-quality': {
+    title: 'Foam rate climbs as quality rises at a fixed liquid rate',
+    caption: 'The marked point is 12 BPM of liquid at 80 quality, 60 BPM of foam.',
+    description: 'Foam rate versus quality for 12 barrels per minute of liquid.',
+    assumptions: 'Foam rate = liquid rate ÷ (1 − quality). The curve is 12 BPM of liquid. Quality is a fraction, so 80 quality is 0.80. Rates are at the stated pressure and temperature.',
+  },
+  'foam-hydrostatic-quality': {
+    title: 'Foam hydrostatic falls as quality rises',
+    caption: 'The marked point is 70 quality foam from 8.40 lb/gal liquid at 6,000 ft, about 786 psi.',
+    description: 'Approximate foam hydrostatic versus quality.',
+    assumptions: 'Foam density ≈ liquid density × (1 − quality), ignoring the weight of the gas. Hydrostatic psi = density × TVD × 0.05195. Liquid is 8.40 lb/gal. True vertical depth is 6,000 ft. This is a teaching approximation, not a gas-table calculation.',
+  },
+  'job-test-hold': {
+    title: 'A passing pressure test holds; a leak lets the gauge fall',
+    caption: 'The marked point is 5 minutes into an 8,600 psi test that is still holding.',
+    description: 'Teaching traces of a holding pressure test and a leaking pressure test.',
+    assumptions: 'The hold trace stays at 8,600 psi, the casing ceiling from the worked example. The leak trace falls from 8,600 psi to 7,900 psi over 8 minutes. These are teaching traces, not a recorded job.',
+  },
+  'job-hhp-rate': {
+    title: 'Hydraulic horsepower rises with rate at a fixed pressure',
+    caption: 'The marked point is 78 BPM at 8,900 psi, about 17,015 HHP.',
+    description: 'Hydraulic horsepower versus rate at 8,900 psi.',
+    assumptions: 'HHP = BPM × psi ÷ 40.8. The line is 8,900 psi. A different treating pressure moves the line.',
+  },
+  'job-isip-decline': {
+    title: 'After the pumps stop, friction dies and pressure settles at ISIP',
+    caption: 'The marked point is the first stable reading, 2,350 psi.',
+    description: 'Teaching trace of surface pressure after a flush shutdown.',
+    assumptions: 'The trace falls from a last pumping pressure of 4,827 psi to a stable 2,350 psi. Those two pressures are the worked-example values. The shape between them is a teaching trace, not a recorded job.',
+  },
+  'diag-net-pressure': {
+    title: 'Net pressure rises with ISIP when density, depth, and closure stay fixed',
+    caption: 'The marked point is 2,180 psi ISIP, about 1,018 psi net pressure.',
+    description: 'Net pressure versus ISIP for 8.50 lb/gal fluid at 7,900 ft and 4,650 psi closure.',
+    assumptions: 'Hydrostatic = 8.50 × 7,900 × 0.05195 = 3,488 psi. Net pressure = ISIP + hydrostatic − 4,650 psi closure. The line moves if density, depth, or closure changes.',
+  },
+  'comp-perf-friction': {
+    title: 'Perforation friction rises with the square of rate',
+    caption: 'The marked point is 70 BPM at f_perf 0.090, 441 psi.',
+    description: 'Perforation friction versus rate for f_perf 0.090.',
+    assumptions: 'Perforation friction = f_perf × BPM². The curve uses f_perf 0.090 from the worked example. A different coefficient moves the curve. Hole erosion lowers the real friction even if the ticket coefficient stays the same.',
   },
   'fluid-efficiency-leakoff': {
     title: 'Lower efficiency means more of the pumped fluid has leaked off',
@@ -772,7 +834,7 @@ function GearChart() {
   const left = 48;
   const top = 18;
   const height = 168;
-  const barW = 28;
+  const barW = 24;
   return (
     <svg viewBox="0 0 400 250" role="img" aria-label={COPY['gear-choice'].description}>
       {axisTicks(0, 16, 4).map((tick) => {
@@ -789,12 +851,12 @@ function GearChart() {
       <line x1={left} y1={top} x2={left} y2={top + height} className="fig-axis" />
       <line x1={left} y1={top + height} x2="380" y2={top + height} className="fig-axis" />
       {GEAR_ROWS.map((row, index) => {
-        const x = left + 16 + index * 40;
+        const x = left + 10 + index * 36;
         const h = (row.bpm / bpmMax) * height;
         const y = top + height - h;
         return (
           <g key={row.gear}>
-            <rect x={x} y={y} width={barW} height={h} className={index === 5 ? 'fig-bar-on' : 'fig-bar'} />
+            <rect x={x} y={y} width={barW} height={h} className={index >= 7 ? 'fig-bar' : index === 5 ? 'fig-bar-on' : 'fig-bar'} />
             <text x={x + barW / 2} y={y - 4} textAnchor="middle" className="fig-tick">
               {row.bpm.toFixed(1)}
             </text>
@@ -811,7 +873,7 @@ function GearChart() {
         Rate, BPM
       </text>
       <text x="214" y="244" textAnchor="middle" className="fig-small">
-        Gear 6 example: ratio 1.36, about {GEAR_ROWS[5]?.bpm.toFixed(2)} BPM
+        Gear 6: ratio 2.01, {GEAR_ROWS[5]?.bpm.toFixed(1)} BPM. Gears 8–9 extreme.
       </text>
     </svg>
   );
@@ -922,6 +984,14 @@ function HhpRateChart() {
 
 function BlenderFlow() {
   return <OwnerDrawing markup={blenderFlowSvg} label={COPY['blender-flow'].description} />;
+}
+
+function FracPumpTrailer() {
+  return <OwnerDrawing markup={fracPumpTrailerSvg} label={COPY['frac-pump-trailer'].description} />;
+}
+
+function BlenderTrailer() {
+  return <OwnerDrawing markup={blenderTrailerSvg} label={COPY['blender-trailer'].description} />;
 }
 
 function HoseVelocityChart() {
@@ -1160,6 +1230,240 @@ function AcidSpotChart() {
         text={`8,200 ft, ${example.toFixed(2)} bbl`}
         side="left"
       />
+    </ChartFrame>
+  );
+}
+
+function FoamLiquidChart() {
+  const qMax = 90;
+  const liqMax = 100;
+  const series = axisTicks(0, qMax, 5).map((quality) => ({
+    x: plotX(quality, 0, qMax),
+    y: plotY(100 - quality, 0, liqMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['foam-liquid-fraction'].description}
+      xTicks={axisTicks(0, qMax, 15)}
+      yTicks={axisTicks(0, liqMax, 20)}
+      xMax={qMax}
+      yMax={liqMax}
+      xTitle="Foam quality, percent"
+      yTitle="Liquid in the foam, percent"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(10, 0, liqMax)} text="liquid %" />
+      <circle cx={plotX(70, 0, qMax)} cy={plotY(30, 0, liqMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, qMax)} py={plotY(30, 0, liqMax)} text="70 quality, 30% liquid" side="left" />
+    </ChartFrame>
+  );
+}
+
+function FoamRateChart() {
+  const qMin = 50;
+  const qMax = 85;
+  const rateMax = 90;
+  const liquid = 12;
+  const rateAt = (quality: number) => liquid / (1 - quality / 100);
+  const series = axisTicks(50, 85, 1).map((quality) => ({
+    x: plotX(quality, qMin, qMax),
+    y: plotY(rateAt(quality), 0, rateMax),
+  }));
+  const example = rateAt(80);
+  return (
+    <ChartFrame
+      label={COPY['foam-rate-quality'].description}
+      xTicks={axisTicks(50, 85, 5)}
+      yTicks={axisTicks(0, rateMax, 15)}
+      xMin={qMin}
+      xMax={qMax}
+      yMax={rateMax}
+      xTitle="Foam quality, percent"
+      yTitle="Foam rate, BPM"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(rateAt(85), 0, rateMax)} text="12 BPM liquid" />
+      <circle cx={plotX(80, qMin, qMax)} cy={plotY(example, 0, rateMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(80, qMin, qMax)} py={plotY(example, 0, rateMax)} text={`80 quality, ${example.toFixed(0)} BPM`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function FoamHydroChart() {
+  const qMax = 85;
+  const psiMax = 2800;
+  const dens = 8.4;
+  const tvd = 6000;
+  const psiAt = (quality: number) => dens * (1 - quality / 100) * tvd * 0.05195;
+  const series = axisTicks(0, qMax, 5).map((quality) => ({
+    x: plotX(quality, 0, qMax),
+    y: plotY(psiAt(quality), 0, psiMax),
+  }));
+  const example = psiAt(70);
+  return (
+    <ChartFrame
+      label={COPY['foam-hydrostatic-quality'].description}
+      xTicks={axisTicks(0, qMax, 17)}
+      yTicks={axisTicks(0, psiMax, 700)}
+      xMax={qMax}
+      yMax={psiMax}
+      xTitle="Foam quality, percent"
+      yTitle="Approx. hydrostatic, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(psiAt(85), 0, psiMax)} text="8.40 lb/gal" />
+      <circle cx={plotX(70, 0, qMax)} cy={plotY(example, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, qMax)} py={plotY(example, 0, psiMax)} text={`70 quality, ${Math.round(example)} psi`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function JobTestChart() {
+  const minMax = 8;
+  const psiMax = 10000;
+  const hold = axisTicks(0, minMax, 1).map((minute) => ({
+    x: plotX(minute, 0, minMax),
+    y: plotY(8600, 0, psiMax),
+  }));
+  const leak = axisTicks(0, minMax, 1).map((minute) => ({
+    x: plotX(minute, 0, minMax),
+    y: plotY(8600 - minute * 87.5, 0, psiMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['job-test-hold'].description}
+      xTicks={axisTicks(0, minMax, 2)}
+      yTicks={axisTicks(0, psiMax, 2000)}
+      xMax={minMax}
+      yMax={psiMax}
+      xTitle="Test time, minutes"
+      yTitle="Surface pressure, psi"
+    >
+      <path d={linePath(hold)} className="fig-line-a" />
+      <path d={linePath(leak)} className="fig-line-b" />
+      <CurveEnd y={plotY(8600, 0, psiMax)} text="holds" />
+      <CurveEnd y={plotY(7900, 0, psiMax)} text="leaks" />
+      <circle cx={plotX(5, 0, minMax)} cy={plotY(8600, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(5, 0, minMax)} py={plotY(8600, 0, psiMax)} text="5 min, 8,600 psi" side="left" below />
+    </ChartFrame>
+  );
+}
+
+function JobHhpChart() {
+  const bpmMax = 100;
+  const hhpMax = 24000;
+  const psi = 8900;
+  const series = axisTicks(0, bpmMax, 5).map((bpm) => ({
+    x: plotX(bpm, 0, bpmMax),
+    y: plotY((bpm * psi) / 40.8, 0, hhpMax),
+  }));
+  const example = (78 * psi) / 40.8;
+  return (
+    <ChartFrame
+      label={COPY['job-hhp-rate'].description}
+      xTicks={axisTicks(0, bpmMax, 20)}
+      yTicks={axisTicks(0, hhpMax, 6000)}
+      xMax={bpmMax}
+      yMax={hhpMax}
+      xTitle="Rate, BPM"
+      yTitle="Hydraulic horsepower"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY((bpmMax * psi) / 40.8, 0, hhpMax)} text="8,900 psi" />
+      <circle cx={plotX(78, 0, bpmMax)} cy={plotY(example, 0, hhpMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(78, 0, bpmMax)} py={plotY(example, 0, hhpMax)} text={`78 BPM, ${Math.round(example).toLocaleString()} HHP`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function JobIsipChart() {
+  const minMax = 6;
+  const psiMax = 6000;
+  const points = [
+    [0, 4827],
+    [1, 3600],
+    [2, 2800],
+    [3, 2450],
+    [4, 2350],
+    [5, 2350],
+    [6, 2350],
+  ] as const;
+  const series = points.map(([minute, psi]) => ({
+    x: plotX(minute, 0, minMax),
+    y: plotY(psi, 0, psiMax),
+  }));
+  return (
+    <ChartFrame
+      label={COPY['job-isip-decline'].description}
+      xTicks={axisTicks(0, minMax, 1)}
+      yTicks={axisTicks(0, psiMax, 1000)}
+      xMax={minMax}
+      yMax={psiMax}
+      xTitle="Minutes after pumps stop"
+      yTitle="Surface pressure, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(2350, 0, psiMax)} text="ISIP" />
+      <circle cx={plotX(4, 0, minMax)} cy={plotY(2350, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(4, 0, minMax)} py={plotY(2350, 0, psiMax)} text="2,350 psi" side="left" />
+    </ChartFrame>
+  );
+}
+
+function DiagNetChart() {
+  const isipMin = 1200;
+  const isipMax = 3200;
+  const netMax = 2200;
+  const hydro = 8.5 * 7900 * 0.05195;
+  const closure = 4650;
+  const netAt = (isip: number) => isip + hydro - closure;
+  const series = axisTicks(isipMin, isipMax, 100).map((isip) => ({
+    x: plotX(isip, isipMin, isipMax),
+    y: plotY(netAt(isip), 0, netMax),
+  }));
+  const example = netAt(2180);
+  return (
+    <ChartFrame
+      label={COPY['diag-net-pressure'].description}
+      xTicks={axisTicks(isipMin, isipMax, 400)}
+      yTicks={axisTicks(0, netMax, 400)}
+      xMin={isipMin}
+      xMax={isipMax}
+      yMax={netMax}
+      xTitle="ISIP, psi"
+      yTitle="Net pressure, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(netAt(isipMax), 0, netMax)} text="8.50 lb/gal" />
+      <circle cx={plotX(2180, isipMin, isipMax)} cy={plotY(example, 0, netMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(2180, isipMin, isipMax)} py={plotY(example, 0, netMax)} text={`2,180 psi, ${Math.round(example).toLocaleString()} psi`} side="left" />
+    </ChartFrame>
+  );
+}
+
+function CompPerfChart() {
+  const bpmMax = 100;
+  const psiMax = 1000;
+  const coeff = 0.09;
+  const series = axisTicks(0, bpmMax, 5).map((bpm) => ({
+    x: plotX(bpm, 0, bpmMax),
+    y: plotY(coeff * bpm * bpm, 0, psiMax),
+  }));
+  const example = coeff * 70 * 70;
+  return (
+    <ChartFrame
+      label={COPY['comp-perf-friction'].description}
+      xTicks={axisTicks(0, bpmMax, 20)}
+      yTicks={axisTicks(0, psiMax, 200)}
+      xMax={bpmMax}
+      yMax={psiMax}
+      xTitle="Rate, BPM"
+      yTitle="Perforation friction, psi"
+    >
+      <path d={linePath(series)} className="fig-line-a" />
+      <CurveEnd y={plotY(coeff * bpmMax * bpmMax, 0, psiMax)} text="f_perf 0.090" />
+      <circle cx={plotX(70, 0, bpmMax)} cy={plotY(example, 0, psiMax)} r="4" className="fig-point" />
+      <PointLabel px={plotX(70, 0, bpmMax)} py={plotY(example, 0, psiMax)} text={`70 BPM, ${example.toFixed(0)} psi`} side="left" />
     </ChartFrame>
   );
 }
@@ -1524,6 +1828,8 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'capacity-length') return <FigureShell id={id} number={number}><CapacityChart /></FigureShell>;
   if (id === 'hhp-versus-rate') return <FigureShell id={id} number={number}><HhpRateChart /></FigureShell>;
   if (id === 'blender-flow') return <FigureShell id={id} number={number}><BlenderFlow /></FigureShell>;
+  if (id === 'frac-pump-trailer') return <FigureShell id={id} number={number}><FracPumpTrailer /></FigureShell>;
+  if (id === 'blender-trailer') return <FigureShell id={id} number={number}><BlenderTrailer /></FigureShell>;
   if (id === 'hose-velocity') return <FigureShell id={id} number={number}><HoseVelocityChart /></FigureShell>;
   if (id === 'head-to-psi') return <FigureShell id={id} number={number}><HeadToPsiChart /></FigureShell>;
   if (id === 'parallel-series') return <FigureShell id={id} number={number}><ParallelSeries /></FigureShell>;
@@ -1537,5 +1843,13 @@ export function BulletinFigure({ id, number = 1 }: { id: BulletinFigureId; numbe
   if (id === 'fluid-fr-gallons') return <FigureShell id={id} number={number}><FluidFrChart /></FigureShell>;
   if (id === 'fluid-viscosity-time') return <FigureShell id={id} number={number}><FluidViscosityChart /></FigureShell>;
   if (id === 'fluid-efficiency-leakoff') return <FigureShell id={id} number={number}><FluidEfficiencyChart /></FigureShell>;
+  if (id === 'foam-liquid-fraction') return <FigureShell id={id} number={number}><FoamLiquidChart /></FigureShell>;
+  if (id === 'foam-rate-quality') return <FigureShell id={id} number={number}><FoamRateChart /></FigureShell>;
+  if (id === 'foam-hydrostatic-quality') return <FigureShell id={id} number={number}><FoamHydroChart /></FigureShell>;
+  if (id === 'job-test-hold') return <FigureShell id={id} number={number}><JobTestChart /></FigureShell>;
+  if (id === 'job-hhp-rate') return <FigureShell id={id} number={number}><JobHhpChart /></FigureShell>;
+  if (id === 'job-isip-decline') return <FigureShell id={id} number={number}><JobIsipChart /></FigureShell>;
+  if (id === 'diag-net-pressure') return <FigureShell id={id} number={number}><DiagNetChart /></FigureShell>;
+  if (id === 'comp-perf-friction') return <FigureShell id={id} number={number}><CompPerfChart /></FigureShell>;
   return <FigureShell id={id} number={number}><GearChart /></FigureShell>;
 }

@@ -276,6 +276,22 @@ describe('worked-example math checks', () => {
       'frac-fluids-green',
       'frac-fluids-experienced',
       'frac-fluids-seasoned',
+      'n2-foam-green',
+      'n2-foam-experienced',
+      'n2-foam-seasoned',
+      'running-job-green',
+      'running-job-experienced',
+      'running-job-seasoned',
+      'frac-diagnostics-seasoned',
+      'completions-seasoned',
+      'hp',
+      'math',
+      'sand',
+      'chem',
+      'hydration',
+      'lime',
+      'wellbore',
+      'hoses',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
