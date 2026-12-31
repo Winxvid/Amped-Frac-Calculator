@@ -156,7 +156,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Hoses',
     title: 'Suction & Discharge Hoses: 4", 6", and 8" Sizing',
     subtitle: 'Fluid velocity, D² area scaling, safe BPM standards, and high-rate rig-up checks',
-    readMinutes: 16,
+    readMinutes: 14,
     accent: '#0f4c5c',
     accentSoft: '#cffafe',
     tldr: [
