@@ -284,6 +284,7 @@ describe('worked-example math checks', () => {
       'running-job-seasoned',
       'frac-diagnostics-seasoned',
       'completions-seasoned',
+      'hp',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;

@@ -137,8 +137,8 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     topic: 'hp',
     sectionLabel: 'HP',
     title: 'Frac Pump Ops, Rod Loads, Fluid Ends & Gear Selection',
-    subtitle: 'HHP, plunger area, max PSI, gears, and deck watch-outs',
-    readMinutes: 15,
+    subtitle: 'Horsepower, rod load, gear choice, and diesel versus electric drive',
+    readMinutes: 14,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
