@@ -204,6 +204,9 @@ export const BULLETIN_FIGURE_IDS = [
   'foam-liquid-fraction',
   'foam-rate-quality',
   'foam-hydrostatic-quality',
+  'job-test-hold',
+  'job-hhp-rate',
+  'job-isip-decline',
 ] as const;
 
 export type BulletinFigureId = (typeof BULLETIN_FIGURE_IDS)[number];

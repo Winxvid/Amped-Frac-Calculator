@@ -279,6 +279,9 @@ describe('worked-example math checks', () => {
       'n2-foam-green',
       'n2-foam-experienced',
       'n2-foam-seasoned',
+      'running-job-green',
+      'running-job-experienced',
+      'running-job-seasoned',
     ]);
     for (const bulletin of FIELD_BULLETINS) {
       if (!strictIds.has(bulletin.id)) continue;
