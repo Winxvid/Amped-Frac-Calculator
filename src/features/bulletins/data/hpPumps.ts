@@ -13,7 +13,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
   sectionLabel: 'HP Pumps',
   title: 'High-Pressure Pumps for New Hands',
   subtitle: 'What the pump is, what you do around it, and who to call',
-  readMinutes: 15,
+  readMinutes: 16,
   accent: '#065f46',
   accentSoft: '#d1fae5',
   presentation: 'manual',
@@ -206,7 +206,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. The engine has to supply more than that, because the driveline uses some of the engine power.',
+          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. The prime mover has to supply more than that, because the driveline uses some of the input power.',
         },
         {
           type: 'p',
@@ -237,6 +237,35 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         {
           type: 'p',
           text: 'Who to tell depends on the hazard. A person in the exclusion zone, a leak that is spraying, or a hose that has come loose is an immediate stop call. A reading that is drifting, such as oil pressure moving toward the edge of the marked range, is still a call, made before the pump is damaged.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-green-drive',
+      heading: 'Diesel pumps and electric pumps',
+      blocks: [
+        {
+          type: 'p',
+          text: 'The fleet is mixed. A diesel pump is driven by a diesel engine and a powershift transmission. The operator changes rate with engine throttle and with gear selection. A higher gear turns the crank faster. A lower gear turns it slower and leaves more room when pressure rises.',
+        },
+        {
+          type: 'p',
+          text: 'An electric pump is driven by an electric motor that runs at a constant 1,800 rpm, plus the same kind of powershift transmission. Rate is not set by speeding the motor up or down. The operator changes rate by shifting gears. Inside one gear, the electric unit cannot throttle down the way a diesel can.',
+        },
+        {
+          type: 'p',
+          text: 'Electric pumps take power from the generation on location. A new hand does not decide how many electric pumps can run. You do call a power alarm, a pump that drops offline, or a motor that the operator says is overloaded. Stay clear of electrical cabinets. The exclusion zone still applies.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'How rate is changed on the two drives',
+            headers: ['Drive', 'What sets crank speed', 'What a new hand watches'],
+            rows: [
+              ['Diesel', 'Engine throttle and the selected gear', 'Lugging, a missed shift, heat, or a rate that does not match crank speed'],
+              ['Electric', 'Constant 1,800 rpm motor and the selected gear', 'Gear changes, motor load, and whether location power is holding'],
+            ],
+          },
         },
       ],
     },
@@ -343,6 +372,10 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       question: 'The stage is in the pressure test. Where do you stand?',
       answer: 'Clear of the iron, outside the exclusion zone, until the supervisor releases the area.',
     },
+    {
+      question: 'On an electric pump, how does the operator change rate?',
+      answer: 'By shifting the transmission. The motor stays at 1,800 rpm.',
+    },
   ],
   calculatorLinks: PUMP_LINKS,
   keywords: 'hp pumps green power end fluid end stroke suction discharge hhp packing knock exclusion glossary',
@@ -356,7 +389,7 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
   sectionLabel: 'HP Pumps',
   title: 'Running High-Pressure Pumps',
   subtitle: 'Suction, rod load, valves, and how to confirm a pump problem',
-  readMinutes: 15,
+  readMinutes: 16,
   accent: '#065f46',
   accentSoft: '#d1fae5',
   presentation: 'manual',
@@ -482,15 +515,15 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         { type: 'figure', figure: 'failure-map' },
         {
           type: 'p',
-          text: 'Seat wash has more than one look. A wash on the seat taper often starts with a dirty deck. A wash between valve and seat follows a failed insert that was left running. Small washes around the seat can mean the valve is not lifting enough. Pounding and heavy metal wear go with too much lift or a bore that is not filling. Dents like bearing marks can come from air trapped as the valve closes. A seat that jumps out of the deck points to a deck that was not cleaned.',
+          text: 'Seat wash has more than one look. A dirty deck, a failed insert, low lift, excess lift, trapped air, or a seat that jumped out of the deck each leave a different mark. Read the seat before naming the cause.',
         },
         {
           type: 'p',
-          text: 'Packing heat has a clock. Hot immediately at startup, with a scorched look, points to a cylinder that was not filled or a pump that was not primed. Hot only after the pump reaches pressure points to short plunger lube, a discharge valve stuck open or washed so pressure never leaves the packing, or misalignment at the pony-rod joint. Hot after an hour or two can be a corrosive fluid, a lube reservoir that ran dry, a tank changeover that let the pump run short, or abrasives scoring the plunger.',
+          text: 'Packing heat has a clock. Hot at startup points to a dry or unprimed cylinder. Hot only after pressure points to lube, a stuck discharge valve, or misalignment. Hot later can be corrosion, dry lube, a short feed, or a scored plunger.',
         },
         {
           type: 'p',
-          text: 'A plunger that is scored, tapered, or out of round wears the packing brass on one side and lets packing extrude. A loose gland lets the packing move. Confirm with the leak, the plunger surface, and the gland after shutdown. Replace packing, and the plunger if the surface is cut. A cracked fluid end is a shutdown, not a rate adjustment.',
+          text: 'A scored or tapered plunger wears packing on one side. Confirm the leak, the plunger, and the gland after shutdown. A cracked fluid end is a shutdown, not a rate adjustment.',
         },
       ],
     },
@@ -566,11 +599,30 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Before the stage, write plunger size, fluid-end rating, rod-load rating, and the governing pressure on the pump sheet. During the stage, log crank speed, rate, pressure, boost, oil pressure, and any knock, leak, or hot cover. After the stage, write which pump fell off and what was found. The next crew uses that note to decide which pump to inspect first.',
+          text: 'Write plunger size, ratings, and the governing pressure before the stage. Log crank speed, rate, pressure, boost, and oil readings during the stage. Afterward, write which pump fell off and what was found.',
         },
         {
           type: 'p',
-          text: 'Gear choice belongs with rate and pressure. If the engine is near the top of the gear and pressure is still climbing, the next move is a lower gear or a lower rate, called with the treater. Raising engine speed past the rated range is not a substitute for the gear the transmission actually has.',
+          text: 'On a diesel pump, throttle and gear both change rate. If pressure climbs and the engine is near the top of the gear, drop a gear or drop rate. The example diesel input limit is 1,900 rpm.',
+        },
+        {
+          type: 'p',
+          text: 'On an electric pump the motor stays at 1,800 rpm. Rate changes by shifting, not by motor speed. Watch motor load and location power before a shift up.',
+        },
+        {
+          type: 'p',
+          text: 'Both drives use a powershift transmission and can shift under load. Lockup ties the input to the selected ratio. Slipping shows as input speed rising without rate rising, or as heat. Stop and call.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Example rates at gear 6. Ratios are examples, not confirmed owner ratios. Pinion ratio 6.353, efficiency 0.95.',
+            headers: ['Drive', 'Input speed', 'Example gear 6 ratio', 'Example rate'],
+            rows: [
+              ['Electric', '1,800 rpm constant', '1.85', 'About 9.54 BPM'],
+              ['Diesel at the input limit', '1,900 rpm', '1.85', 'About 10.07 BPM'],
+            ],
+          },
         },
         {
           type: 'table',
@@ -771,11 +823,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         { type: 'figure', figure: 'hhp-rate-limit' },
         {
           type: 'p',
-          text: 'The chart curves are example horsepower values, not fleet ratings. The shaded band above the lowest curve is rate that horsepower cannot reach. The shaded band past 12,100 psi is pressure the named fluid end cannot take. The rod-load ceiling for the 4.5 inch plunger is about 14,964 psi, so the fluid end governs.',
+          text: 'The chart curves are example horsepower values, not fleet ratings. Past 12,100 psi the named fluid end governs, because rod load on the 4.5 inch plunger allows about 14,964 psi.',
         },
         {
           type: 'p',
-          text: 'The marked point is 8.16 barrels per minute at 9,000 psi, which is 1,800 hydraulic horsepower and inside the fluid-end ceiling. If the well needs more pressure than that ceiling, the pump cannot give it, no matter how much horsepower is parked on location. If the well needs more rate than horsepower can support at the current pressure, the fleet is horsepower-limited. Those are different calls.',
+          text: 'The marked point is 8.16 BPM at 9,000 psi, inside the fluid-end ceiling. Extra horsepower does not raise that ceiling. Extra rate the horsepower cannot support is a different limit.',
         },
         {
           type: 'formula',
@@ -808,15 +860,56 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Worked gear example, using the eight-speed ratio set in the calculator and the quintuplex entry with pinion ratio 6.353. At 1,400 rpm lockup in gear 6, ratio 1.36, crank speed is 1,400 ÷ (1.36 × 6.353) = 162.0 rpm. With five plungers, a 4.5 inch bore, an 8 inch stroke, and efficiency 0.95, rate is about 10.09 barrels per minute. Gear 1 at the same engine speed is about 4.11 barrels per minute. Gear 8 is about 13.73. The bars are calculated at that single lockup speed. They are not a stage plan.',
+          text: 'At 1,400 rpm lockup in gear 6, example ratio 1.36, crank speed is about 162 rpm and rate is about 10.09 BPM on the example quintuplex. The chart is that single lockup speed, not a stage plan.',
         },
         {
           type: 'p',
-          text: 'Start the stage in a gear that still has a gear above and a gear below. If the well pressures up, the operator can drop a gear instead of lugging the engine. If the well breaks down and pressure falls, there is still a gear left for rate. A pump that starts on the top gear has no trim when the treating pressure changes.',
+          text: 'Start in a gear that still has a gear above and a gear below, so pressure changes can be trimmed.',
         },
         {
           type: 'p',
-          text: 'A lugged engine is no longer making its rated horsepower, and pump rate falls with crank speed. Drop a gear or drop rate. On the calculator’s 2,500 horsepower curve, brake horsepower at 1,400 rpm is about 1,953. After the 15 percent driveline loss, available hydraulic horsepower is about 1,660.',
+          text: 'A lugged engine loses horsepower and rate. Drop a gear or drop rate. On the calculator 2,500 horsepower curve, 1,400 rpm is about 1,953 brake horsepower, or about 1,660 HHP after the 15 percent loss.',
+        },
+      ],
+    },
+    {
+      id: 'hp-pumps-seasoned-mixed-drive',
+      heading: 'Diesel throttle and electric constant-speed drive',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A diesel pump changes rate with throttle and with the powershift gear. The input limit used here is 1,900 rpm. Pick a gear whose rate and pressure window fits the well, then trim with throttle. A powershift can shift under load. Lockup removes converter slip so the ratio sets crank speed.',
+        },
+        {
+          type: 'p',
+          text: 'An electric pump uses a 3,000 hp motor at a constant 1,800 rpm and a 9-speed powershift transmission. Gear selection sets rate. The motor cannot be throttled down inside a gear. Watch motor load, amps, and the power available on location, including load sharing.',
+        },
+        {
+          type: 'p',
+          text: 'Example ratios are for teaching only. They are not confirmed owner ratios. Crank rpm is input rpm divided by gear ratio times pinion ratio.',
+        },
+        {
+          type: 'table',
+          table: {
+            caption: 'Example gear 6 at the two input speeds. Example ratio 1.85. Not a confirmed owner ratio.',
+            headers: ['Drive', 'Input', 'Example crank speed', 'Example rate'],
+            rows: [
+              ['Electric, 3,000 hp motor', '1,800 rpm', 'About 153 rpm', 'About 9.54 BPM'],
+              ['Diesel at the input limit', '1,900 rpm', 'About 162 rpm', 'About 10.07 BPM'],
+            ],
+          },
+        },
+        {
+          type: 'p',
+          text: 'Assume the calculator driveline loss of 15 percent. That is not a measured fleet efficiency. A 3,000 hp electric input then has 2,550 HHP available. At 9.54 BPM, 2,550 × 40.8 ÷ 9.54 is about 10,906 psi. A lower fluid-end rating governs.',
+        },
+        {
+          type: 'p',
+          text: 'The calculator diesel curve lists 2,500 brake horsepower at 1,900 rpm. After the same 15 percent assumption, available hydraulic horsepower is 2,125. At 10.07 BPM that supports about 8,610 psi. Fluid-end and rod-load ceilings still apply.',
+        },
+        {
+          type: 'p',
+          text: 'Slipping or overheating shows as rising transmission temperature, or input speed rising without rate rising. On the electric unit, also watch motor load at constant speed. Drop load or take the pump off line. Do not hold a slipping transmission on the well.',
         },
       ],
     },
@@ -891,11 +984,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         { type: 'figure', figure: 'failure-map' },
         {
           type: 'p',
-          text: 'Read the failure from the part. Packing burned at the first strokes says the bore ran dry. Packing that failed only after pressure came up says lube, a discharge valve that stayed open, or a plunger out of line. A wash on the seat taper says the seat did not land clean. A wash that ate the valve leg says the insert failed and the pump kept running. Dents on the seat say air was trapped at closure. A dull gray plunger says chemical attack. Streaks and score say abrasives or a packing failure. A crack at a bore intersection says fatigue or a pressure past the rating.',
+          text: 'Read the failure from the part. Dry-start packing, late packing heat, a washed seat, a failed insert, trapped air, chemical attack, scoring, and a bore crack each point to a different cause.',
         },
         {
           type: 'p',
-          text: 'Wash is the other life limit. Sand, a leaking valve, or packing that has scored the plunger cuts metal where velocity is high. A washed seat then leaks, efficiency falls, and the crew raises speed to hold rate. That speed increase adds cycles and can add cavitation if suction was already tight.',
+          text: 'Wash is the other life limit. A washed seat leaks, efficiency falls, and raising speed to hold rate adds cycles.',
         },
         {
           type: 'p',
@@ -903,7 +996,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Stay rods that are loose let the fluid end breathe against the power end. That motion loads the remaining rods and can crack a rod or start a fatigue failure. Cover nuts and fluid-end mounting nuts that are not at the OEM torque do the same kind of damage. Check them on a locked-out pump, to the current manual.',
+          text: 'Loose stay rods or mounting nuts let the fluid end move and can crack a rod. Check them on a locked-out pump.',
         },
       ],
     },
@@ -913,11 +1006,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'On a zipper pad, pumps may stay on one well while the other well is worked. On a simul-frac pad, the fleet is split and both wells are live. Write which pumps belong to which well before the stage. A rate change on one well must not silently overload the pumps left on that well.',
+          text: 'On a zipper pad, pumps may stay on one well while the other is worked. On a simul-frac pad, both wells are live. Write which pumps belong to which well before the stage.',
         },
         {
           type: 'p',
-          text: 'Spare pumps are part of the rate plan. If the design rate needs every pump at a high crank speed, there is no spare when one pump washes a valve. A plan that holds design rate with one pump down is a different plan from a plan that needs every pump.',
+          text: 'Spare pumps are part of the rate plan. A plan that needs every pump has no spare when one pump washes a valve.',
         },
         {
           type: 'p',
@@ -925,11 +1018,11 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A mixed fleet is more than one pump rating or more than one plunger size on the same missile. The governing pressure for that well is the lowest ceiling among the pumps that are on line. A larger plunger on one pump does not raise the fluid-end rating of the pump beside it. Write each pump’s plunger, rating, and governing pressure before the stage.',
+          text: 'On a mixed fleet, the governing pressure is the lowest ceiling among the pumps on line. Write each pump’s plunger, rating, and governing pressure before the stage.',
         },
         {
           type: 'p',
-          text: 'Simul-frac allocation starts from hydraulic horsepower and from the ceiling of each group. If one well needs 40 barrels per minute at 8,400 psi, that well needs 40 × 8,400 ÷ 40.8 = 8,235 hydraulic horsepower, and the pumps on that well must also stay inside their own pressure ceilings. Splitting pumps by count alone can leave one well short of horsepower and the other well short of a spare.',
+          text: 'Simul-frac allocation starts from hydraulic horsepower and from each group’s ceiling. Splitting pumps by count alone can leave one well short of horsepower.',
         },
         {
           type: 'p',
@@ -963,19 +1056,19 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A quintuplex held design rate for most of the stage. Late, one discharge valve washed, efficiency fell, and the operator raised crank speed to hold rate. Suction boost was already modest. The pump began to knock. The stage finished. After shutdown, a weep showed at a fluid-end bore.',
+          text: 'A quintuplex held rate until a discharge valve washed. The operator raised crank speed. Boost was already modest, and the pump knocked. After shutdown, a bore weep showed.',
         },
         {
           type: 'p',
-          text: 'The washed valve explains the lost efficiency. The speed increase explains the knock, because fill time got shorter while boost did not rise. The crack is a separate finding: the block had already taken the cycles, and the late high-speed running added more. Replacing only the valve and sending the same fluid end back out ignores the crack.',
+          text: 'The washed valve explains the lost rate. The speed increase explains the knock. The crack is a separate finding. Replacing only the valve ignores the crack.',
         },
         {
           type: 'p',
-          text: 'The coaching point is the order of decisions. When efficiency falls, take the pump off and inspect the valve. Do not buy the rate back with crank speed until suction margin is confirmed. After the job, the cracked block comes out of service. The valve failure and the crack are both written up.',
+          text: 'When efficiency falls, take the pump off and inspect the valve. Do not buy rate back with crank speed until suction margin is confirmed. A cracked block comes out of service.',
         },
         {
           type: 'p',
-          text: 'Pressure-signature reading is a comparison, not a diagnosis by itself. A normal trace holds a band. A suction loss wanders and falls. A washed valve repeats a dip with the crank. Confirm with rate, temperature, and which pumps share the symptom. Then open the pump only after it is isolated, bled, and locked out.',
+          text: 'A pressure trace is a comparison, not a diagnosis. Confirm with rate and temperature, then open the pump only after isolation, bleed, and lockout.',
         },
       ],
     },
@@ -1037,12 +1130,36 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
       ],
       answer: 'Nine pumps make 72 BPM. With one down, eight pumps make 64 BPM, so a spare or a lower design rate is required to hold 72.',
     },
+    {
+      id: 'hpp-s-electric-limit',
+      title: 'Electric gear rate and the 3,000 hp pressure limit',
+      scenario: 'A 3,000 hp electric motor runs at 1,800 rpm in example gear 6, ratio 1.85. Find example rate and the pressure limit after an assumed 15 percent driveline loss. May 10,906 psi be run on a 10,000 psi fluid end?',
+      formula: 'Crank rpm = input rpm ÷ (gear ratio × pinion ratio). Rate = crank rpm × bbl/rev × efficiency. Available HHP = input hp × (1 − assumed loss). Psi limit = HHP × 40.8 ÷ rate.',
+      steps: [
+        { label: 'Crank speed', detail: '1,800 ÷ (1.85 × 6.353) = 153.2 rpm.' },
+        { label: 'Rate', detail: '153.2 × 0.06557 × 0.95 = about 9.54 BPM.' },
+        { label: 'Available horsepower', detail: '3,000 × 0.85 = 2,550 HHP, using the assumed 15 percent loss.' },
+        { label: 'Pressure limit', detail: '2,550 × 40.8 ÷ 9.54 = about 10,906 psi from horsepower.' },
+        { label: 'Decision', detail: 'Do not run 10,906 psi on a 10,000 psi fluid end. The fluid end governs. On this electric pump, a lower rate needs a lower gear, not a lower motor speed.' },
+      ],
+      answer: 'About 9.54 BPM and about 10,906 psi from horsepower. Hold the 10,000 psi fluid-end limit.',
+    },
   ],
   troubleshooting: [
     {
       see: 'Pressure rises and the engine lugs. Rate falls.',
       cause: 'The gear is too high for the pressure, or the well is taking less rate than the plan.',
       action: 'Drop a gear or drop rate. Do not hold a lugged engine on the well.',
+    },
+    {
+      see: 'Electric pump rate will not trim while the motor stays at 1,800 rpm.',
+      cause: 'The motor speed is constant. Rate changes only when the gear changes.',
+      action: 'Shift to the gear that fits the rate and pressure window. Do not look for a motor-speed trim.',
+    },
+    {
+      see: 'Transmission temperature climbs and rate does not follow input speed.',
+      cause: 'The transmission may be slipping or overheating.',
+      action: 'Reduce load or take the pump off line under the procedure. Do not keep shifting.',
     },
     {
       see: 'The planned pressure is above the fluid-end rating, and rod load still has margin.',

@@ -282,7 +282,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'HP Pumps',
     title: 'High-Pressure Pumps for New Hands',
     subtitle: 'Power end, fluid end, what HHP means, and when to stay clear',
-    readMinutes: 15,
+    readMinutes: 16,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
