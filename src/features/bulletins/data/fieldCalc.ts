@@ -16,7 +16,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
   accentSoft: PURPLE_SOFT,
   presentation: 'manual',
   outcomes: [
-    'Convert a tank ticket between gallons and barrels without dropping the unit.',
+    'Change tank straps from gallons to barrels, and keep the unit on the number.',
     'Find hydrostatic pressure from density and true vertical depth.',
     'Turn a chemical setpoint into gallons per minute, and stop when a number has no unit.',
   ],
@@ -26,17 +26,17 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
     'A chemical pump rate is clean barrels per minute times 0.042 times the gallons-per-thousand setpoint.',
   ],
   concepts: [
-    'A barrel is 42 gallons.',
     'Hydrostatic pressure depends on density and true vertical depth.',
     'Chemical gallons per minute follow the clean rate and the setpoint.',
     'A frac tank is a square-cornered trailer. A round tank is a chemical or acid tank.',
     'Capacity, fill-up, and annular volume answer different questions.',
+    'A number with no unit is not ready to use.',
   ],
   safety: [
     {
       tone: 'amber',
       title: 'A wrong flush is a well problem',
-      body: 'If the flush volume does not match the tally, stop and call the supervisor. Do not guess a capacity to make the ticket agree.',
+      body: 'If the flush volume does not match the tally, stop and call the supervisor. Do not guess a capacity to make the job design agree.',
     },
     {
       tone: 'red',
@@ -47,15 +47,15 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
   sections: [
     {
       id: 'field-calc-green-units',
-      heading: 'Units you will use on every ticket',
+      heading: 'Units you will use on every job',
       blocks: [
         {
           type: 'p',
-          text: 'Field math fails most often on the unit, not on the division. A tank strap in gallons, a design in barrels, and a pump rate in barrels per minute only agree after you convert. One barrel is 42 gallons. One cubic foot is 7.48 gallons. Write the unit beside every number you copy from a ticket.',
+          text: 'Field math fails most often on the unit, not on the divide. Tank straps may be in gallons. The job design may be in barrels. A pump rate may be in barrels per minute. Those numbers agree only after you convert. One cubic foot is 7.48 gallons. Write the unit beside every number you copy from the job design.',
         },
         {
           type: 'p',
-          text: 'A box tank is length times width times height. Keep every side in feet. Multiply the cubic feet by 7.48 to get gallons, then divide gallons by 42 to get barrels. If one side was measured in inches, convert that side to feet before you multiply.',
+          text: 'A box tank is length times width times height. Keep every side in feet. Multiply the cubic feet by 7.48 to get gallons. Then divide gallons by 42 to get barrels. If one side was measured in inches, change that side to feet before you multiply.',
         },
         {
           type: 'list',
@@ -74,7 +74,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Hydrostatic pressure is the pressure from the fluid standing in the well. It depends on fluid density and on true vertical depth. A larger casing does not raise it. A longer measured depth on a horizontal well does not raise it either, unless the true vertical depth also increases.',
+          text: 'Hydrostatic pressure is the push from fluid standing in the well. It depends on how heavy the fluid is. Density is that heaviness, in pounds per gallon. It also depends on true vertical depth. True vertical depth is how far straight down the well goes. A larger casing does not raise hydrostatic pressure. A longer measured depth on a sideways well does not raise it either, unless the true vertical depth also grows. Measured depth is the length along the hole.',
         },
         {
           type: 'formula',
@@ -102,7 +102,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Pump rate on a frac job is usually barrels per minute. One barrel per minute is 42 gallons per minute. If a tank drops 84 gallons in one minute, the rate is 2 barrels per minute, provided the tank factor is honest and nothing else is filling or emptying that tank.',
+          text: 'Pump rate on a frac job is usually barrels per minute. If a tank drops 84 gallons in one minute, the rate is 2 barrels per minute. That is true only if the tank factor is honest. It is also true only if nothing else is filling or emptying that tank.',
         },
         {
           type: 'formula',
@@ -115,11 +115,11 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Gallons per thousand means gallons of additive for each 1,000 gallons of clean fluid. At 36 barrels per minute and 2.5 gallons per thousand, the chemical pump should deliver 36 × 0.042 × 2.5 = 3.78 gallons per minute. If the meter shows a different rate while clean rate holds steady, tell the chemical hand and the supervisor. Leave the setpoint alone.',
+          text: 'Gallons per thousand means gallons of additive for each 1,000 gallons of clean fluid. Clean fluid is the treating fluid before sand volume is counted. At 36 barrels per minute and 2.5 gallons per thousand, the chemical pump should deliver 36 × 0.042 × 2.5 = 3.78 gallons per minute. If the meter shows a different rate while clean rate holds steady, tell the chemical hand and the supervisor. Leave the setpoint alone.',
         },
         {
           type: 'p',
-          text: 'Time to pump a volume is volume divided by rate, with both in the same unit. 120 barrels at 40 barrels per minute takes 3 minutes. If the rate changes, the time changes. A plan that ignores a rate drop will miss the flush.',
+          text: 'Time to pump a volume is volume divided by rate. Both numbers must use the same unit. 120 barrels at 40 barrels per minute takes 3 minutes. If the rate changes, the time changes. A plan that ignores a rate drop will miss the flush. A flush is the fluid that pushes the last sand to the holes in the pipe.',
         },
       ],
     },
@@ -129,7 +129,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Before the stage, match the tank ticket to the design volume. During the stage, watch that the chemical rate moves with the clean rate. After a stop, do not assume the flush is finished because the clock says so. The supervisor compares pumped volume with the tally.',
+          text: 'Before the stage, match the total strap of tanks to the job design volume. During the stage, watch that the chemical rate moves with the clean rate. After a stop, do not assume the flush is finished because the clock says so. The supervisor compares pumped volume with the tally. A tally is the list of pipe lengths and sizes.',
         },
         {
           type: 'list',
@@ -144,7 +144,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
           type: 'callout',
           tone: 'amber',
           title: 'Do not invent a capacity',
-          body: 'If a strap, a flush, or a chemical rate disagrees with the design, stop and call the supervisor. A made-up capacity factor hides the error until the sand is in the wrong place.',
+          body: 'If a strap, a flush, or a chemical rate disagrees with the job design, stop and call the supervisor. A made-up capacity factor hides the error until the sand is in the wrong place.',
         },
       ],
     },
@@ -158,7 +158,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If two people get different answers, both stop and rebuild the line from the ticket. Do not average the two answers. One of them used the wrong unit, the wrong depth, or the wrong density.',
+          text: 'If two people get different answers, both stop. Rebuild the line from the job design. Do not average the two answers. One of them used the wrong unit, the wrong depth, or the wrong density.',
         },
       ],
     },
@@ -168,19 +168,19 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A frac tank is a square-cornered 500 barrel trailer. It has a box shape, vertical ribs, wheels at the rear, a front skid, a top hatch, and a valve manifold low at the rear. Strap it as a box, or use that trailer’s own strap chart. Do not treat a frac tank as a round tank.',
+          text: 'A frac tank is a square-cornered 500 barrel trailer. It has a box shape, vertical ribs, wheels at the rear, a front skid, a top hatch, and a valve manifold low at the rear. Strap it as a box, or use that trailer’s own strap chart. A strap chart is a table that turns fluid height into volume. Do not treat a frac tank as a round tank.',
         },
         {
           type: 'p',
-          text: 'Chemical tanks and acid tanks are the round ones. A vertical round tank is a cylinder. The floor area is 0.7854 times diameter times diameter, with the diameter in feet. Multiply that area by the fluid height in feet to get cubic feet, then convert to gallons or barrels. A horizontal tank does not have the same barrels for every inch of depth, so use its gauge table or strap chart. Do not use a single barrels-per-inch factor on a horizontal tank.',
+          text: 'Chemical tanks and acid tanks are the round ones. A vertical round tank is a cylinder. The floor area is 0.7854 times diameter times diameter, with the diameter in feet. Multiply that area by the fluid height in feet to get cubic feet. Then convert to gallons or barrels. A horizontal tank does not hold the same barrels for every inch of depth. Use its gauge table or strap chart. Do not use a single barrels-per-inch factor on a horizontal tank.',
         },
         {
           type: 'p',
-          text: 'A strap chart gives volume at a measured fluid height. If the chart is in barrels per inch, multiply the inches of fluid by that factor. If the chart is in barrels per foot, use feet. Write which factor you used. A factor from the wrong tank is a common ticket error.',
+          text: 'If the chart is in barrels per inch, multiply the inches of fluid by that factor. If the chart is in barrels per foot, use feet. Write which factor you used. A factor from the wrong tank is a common strap error.',
         },
         {
           type: 'p',
-          text: 'Pump rate can be checked from a tank drop when the tank is the only source. Time how long the fluid falls a known height. Convert that height to barrels with the tank factor, then divide barrels by minutes. If two tanks are feeding, or a transfer pump is filling the tank, the drop is not the pump rate.',
+          text: 'Pump rate can be checked from a tank drop when the tank is the only source. Time how long the fluid falls a known height. Convert that height to barrels with the tank factor. Then divide barrels by minutes. If two tanks are feeding, or a transfer pump is filling the tank, the drop is not the pump rate.',
         },
         {
           type: 'p',
@@ -198,7 +198,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The experienced handbook shows the capacity formula. At this level, know what the number is for. Flush volume, displacement, and the fluid needed to load a well all start from capacity. If the tally inside diameter is missing, stop. Do not use the outside diameter.',
+          text: 'The experienced handbook shows the capacity formula. At this level, know what the number is for. Flush volume, displacement, and the fluid needed to load a well all start from capacity. Displacement is the volume needed to push fluid through that pipe. If the tally inside diameter is missing, stop. Do not use the outside diameter.',
         },
         {
           type: 'p',
@@ -221,19 +221,19 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'If the fluid in the well gets heavier, hydrostatic pressure rises even when depth stays the same. A well loaded with 10.0 pound brine has more hydrostatic pressure than the same well loaded with 8.4 pound fluid. The surface gauge can read lower after the heavier fluid is in the hole, because the fluid column is carrying more of the pressure.',
+          text: 'If the fluid in the well gets heavier, hydrostatic pressure rises even when depth stays the same. A well loaded with 10.0 pound brine has more hydrostatic pressure than the same well loaded with 8.4 pound fluid. Brine is salty water. The surface gauge can read lower after the heavier fluid is in the hole, because the fluid column is carrying more of the pressure.',
         },
         {
           type: 'p',
-          text: 'On a vertical well, measured depth and true vertical depth are the same if the well is straight. On a horizontal well they are not. The kickoff and the lateral add measured depth without adding the same true vertical depth. Hydrostatic pressure follows the vertical part only.',
+          text: 'On a vertical well, measured depth and true vertical depth are the same if the well is straight. On a horizontal well they are not. The kickoff and the lateral add measured depth without adding the same true vertical depth. Kickoff is where the well starts to turn. Lateral is the sideways part. Hydrostatic pressure follows the vertical part only.',
         },
         {
           type: 'p',
-          text: 'Temperature and gas can change the density you think is in the well. A fluid that is gassy or foamy is lighter than the base liquid. Do not use a clean-liquid density for a foamed column. The nitrogen and foam handbook covers that case. At this level, report the density from the ticket or the meter, and say which one you used.',
+          text: 'Temperature and gas can change the density you think is in the well. A fluid that is gassy or foamy is lighter than the base liquid. Do not use a clean-liquid density for a foamed column. The nitrogen and foam handbook covers that case. At this level, report the density from the job design or the meter, and say which one you used.',
         },
         {
           type: 'p',
-          text: 'Bottom-hole pressure is not the same as hydrostatic pressure. While the pumps are running, friction and surface treating pressure also matter. The seasoned handbook builds that balance. A new hand reports the density, the depth, and the gauge reading, and does not call a bottom-hole number from hydrostatic pressure alone.',
+          text: 'Bottom-hole pressure is the pressure at the bottom of the well. It is not the same as hydrostatic pressure. While the pumps are running, friction and surface treating pressure also matter. Friction is pressure lost as fluid rubs along the pipe. The seasoned handbook builds that balance. A new hand reports the density, the depth, and the gauge reading. A new hand does not call a bottom-hole number from hydrostatic pressure alone.',
         },
       ],
     },
@@ -243,19 +243,19 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Clean fluid is the treating fluid before sand volume is counted. Slurry is clean fluid plus sand. Dirty volume is another name for slurry volume. A rate called on the radio should say whether it is clean or slurry. The two numbers separate as soon as sand enters the fluid.',
+          text: 'Slurry is clean fluid plus sand. Dirty volume is another name for slurry volume. A rate called on the radio should say whether it is clean or slurry. The two numbers separate as soon as sand enters the fluid.',
         },
         {
           type: 'p',
-          text: 'Pounds per gallon, written PPA on many tickets, is pounds of sand in one gallon of clean fluid. It is not pounds per gallon of slurry. A densometer reads the slurry. The sand screws are set from the clean side. If those two sides are mixed up, the concentration on the well is wrong even when both instruments look steady.',
+          text: 'Pounds per gallon, written PPA on many sand schedules, is pounds of sand in one gallon of clean fluid. It is not pounds per gallon of slurry. A densometer reads the slurry. The sand screws are set from the clean side. If those two sides are mixed up, the concentration on the well is wrong even when both instruments look steady.',
         },
         {
           type: 'p',
-          text: 'The pad is pumped before designed sand. It carries no designed proppant. A new hand does not start a sand count at the first barrel of the stage. Wait for the sand start the treater calls, and report what you see if sand shows up early or late.',
+          text: 'The pad is pumped before designed sand. It carries no designed proppant. Proppant is the sand that holds the crack open. A new hand does not start a sand count at the first barrel of the stage. Wait for the sand start the treater calls. Report what you see if sand shows up early or late.',
         },
         {
           type: 'p',
-          text: 'Silica dust from dry sand is a health hazard. The exposure limit for respirable crystalline silica is 50 micrograms per cubic meter as an 8-hour average, with an action level of 25. Stay out of the dust, and use the controls on the job. This handbook does not set those controls.',
+          text: 'Silica dust from dry sand is a health hazard. The exposure limit for respirable crystalline silica is 50 micrograms per cubic meter as an 8-hour average, with an action level of 25. Respirable means small enough to breathe deep into the lungs. Stay out of the dust, and use the controls on the job. This handbook does not set those controls.',
         },
       ],
     },
@@ -273,7 +273,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Keep a short line on the ticket for every conversion: the starting number, the unit, the factor, and the result. A later hand can then see whether gallons were divided by 42 or multiplied by 42. Most ticket fights are settled by that line, not by a longer argument.',
+          text: 'Keep a short line on the job design for every conversion: the starting number, the unit, the factor, and the result. A later hand can then see whether gallons were divided or multiplied. Most number fights are settled by that line, not by a longer argument.',
         },
         {
           type: 'p',
@@ -287,7 +287,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Read the question for the unit it wants. A design in barrels and an answer in gallons will look wrong even when the arithmetic is right. Convert at the end, and write both numbers if the person asking needs both.',
+          text: 'Read the question for the unit it wants. A job design in barrels and an answer in gallons will look wrong even when the arithmetic is right. Convert at the end, and write both numbers if the person asking needs both.',
         },
         {
           type: 'p',
@@ -295,7 +295,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Round only at the end, and only as far as the ticket asks. Keep one extra digit while you multiply. A hydrostatic result of 3,060.4 psi can be reported as 3,060 psi if the ticket asks for whole psi, but the line above it should still show the unrounded product.',
+          text: 'Round only at the end, and only as far as the job design asks. Keep one extra digit while you multiply. A hydrostatic result of 3,060.4 psi can be reported as 3,060 psi if the job design asks for whole psi. The line above it should still show the unrounded product.',
         },
         {
           type: 'p',
@@ -353,7 +353,7 @@ export const FIELD_CALC_GREEN: FieldBulletin = {
   ],
   troubleshooting: [
     {
-      see: 'The tank ticket is in gallons and the design is in barrels.',
+      see: 'The tank straps are in gallons and the job design is in barrels.',
       cause: 'The two numbers were never converted to the same unit.',
       action: 'Divide gallons by 42, then compare barrels with barrels.',
     },
@@ -530,7 +530,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
     },
     {
       id: 'field-calc-experienced-trouble',
-      heading: 'When the ticket and the clock disagree',
+      heading: 'When the pump schedule and the clock disagree',
       blocks: [
         {
           type: 'p',
@@ -605,7 +605,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the strap rate and the meter rate disagree by more than the job allows, hold the stage plan and call the supervisor. A meter that reads high can put more sand in the well than the design. A meter that reads low can leave the flush short.',
+          text: 'If the strap rate and the meter rate disagree by more than the job allows, hold the stage plan and call the supervisor. A meter that reads high can put more sand in the well than the job design. A meter that reads low can leave the flush short.',
         },
       ],
     },
@@ -615,7 +615,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Friction pressure is the pressure lost as fluid moves through pipe. It rises when rate rises, when the fluid is thicker, and when the pipe is longer. It falls when the inside diameter is larger. A restriction, a partly closed valve, or iron that is smaller than the plan adds friction the design did not include.',
+          text: 'Friction pressure is the pressure lost as fluid moves through pipe. It rises when rate rises, when the fluid is thicker, and when the pipe is longer. It falls when the inside diameter is larger. A restriction, a partly closed valve, or iron that is smaller than the plan adds friction the job design did not include.',
         },
         {
           type: 'p',
@@ -651,11 +651,11 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A flush pushes the last slurry to the perforations. The volume is the capacity of the path the slurry travels, plus any surface iron the design includes. Build that capacity from the tally. A flush that is short leaves sand in the casing. A flush that is long pushes the stage past the perforations.',
+          text: 'A flush pushes the last slurry to the perforations. The volume is the capacity of the path the slurry travels, plus any surface iron the job design includes. Build that capacity from the tally. A flush that is short leaves sand in the casing. A flush that is long pushes the stage past the perforations.',
         },
         {
           type: 'p',
-          text: 'If the well has more than one casing size, add each interval. If the slurry goes down tubing, use tubing capacity. If the job is circulating up the annulus, use annular capacity. Write the path on the ticket before you add the barrels.',
+          text: 'If the well has more than one casing size, add each interval. If the slurry goes down tubing, use tubing capacity. If the job is circulating up the annulus, use annular capacity. Write the path on the job design before you add the barrels.',
         },
         {
           type: 'p',
@@ -758,7 +758,7 @@ export const FIELD_CALC_EXPERIENCED: FieldBulletin = {
   ],
   troubleshooting: [
     {
-      see: 'Pipe time on the ticket is shorter than the stopwatch.',
+      see: 'Pipe time on the pump schedule is shorter than the stopwatch.',
       cause: 'Wrong inside diameter, missed length, or the rate in the division was not the rate on the meter.',
       action: 'Rebuild capacity from the tally and divide by the rate that was actually pumped.',
     },
@@ -1033,7 +1033,7 @@ export const FIELD_CALC_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'After the stage, the review compares rate, pressure, sand, and flush with the design. Use the same constants the calculators use: 0.05195 for hydrostatic pressure, 40.8 for hydraulic horsepower, and 0.0009714 for capacity. A review that mixes 0.052 with 0.05195 will invent a difference the well did not have.',
+          text: 'After the stage, the review compares rate, pressure, sand, and flush with the job design. Use the same constants the calculators use: 0.05195 for hydrostatic pressure, 40.8 for hydraulic horsepower, and 0.0009714 for capacity. A review that mixes 0.052 with 0.05195 will invent a difference the well did not have.',
         },
       ],
     },
@@ -1043,7 +1043,7 @@ export const FIELD_CALC_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The balance can be turned around. If the design gives a bottom-hole treating pressure, surface treating pressure is that bottom-hole pressure minus hydrostatic head plus friction. A heavier slurry lowers the surface pressure the design needs. A higher rate raises friction and raises the surface pressure the design needs.',
+          text: 'The balance can be turned around. If the job design gives a bottom-hole treating pressure, surface treating pressure is that bottom-hole pressure minus hydrostatic head plus friction. A heavier slurry lowers the surface pressure the job design needs. A higher rate raises friction and raises the surface pressure the job design needs.',
         },
         {
           type: 'formula',
@@ -1064,7 +1064,7 @@ export const FIELD_CALC_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Perforation friction belongs in the prediction when the step-down or the design shows it is material. Leaving it out makes the predicted surface pressure too low, and the crew then treats a normal perforation loss as a well problem.',
+          text: 'Perforation friction belongs in the prediction when the step-down or the job design shows it is material. Leaving it out makes the predicted surface pressure too low, and the crew then treats a normal perforation loss as a well problem.',
         },
         {
           type: 'p',

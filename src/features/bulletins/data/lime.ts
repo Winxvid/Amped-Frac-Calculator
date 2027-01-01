@@ -48,7 +48,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'LIME is the liquid-additive metering skid. Every chemical rate the blender thinks it is pumping comes from a meter, a K-factor, and a correction vector. A correction vector is the product of the raw scale and the fine adjust. If either is left at yesterday’s number, every GPT on the ticket is wrong by that same multiplier.',
+          text: 'LIME is the liquid-additive metering skid. Every chemical rate the blender thinks it is pumping comes from a meter, a K-factor, and a correction vector. A correction vector is the product of the raw scale and the fine adjust. If either is left at yesterday’s number, every GPT on the pump schedule is wrong by that same multiplier.',
         },
         {
           type: 'p',
@@ -224,7 +224,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'If chemical GPM disagrees with the bucket test, check the K-factor, the mag pickup, and any correction vector left from the last job. Run the catch first, then correct K from the reference meter. Do not fix a bad meter by changing the GPT on the ticket.',
+          text: 'If chemical GPM disagrees with the bucket test, check the K-factor, the mag pickup, and any correction vector left from the last job. Run the catch first, then correct K from the reference meter. Do not fix a bad meter by changing the GPT on the pump schedule.',
         },
         {
           type: 'p',
@@ -241,8 +241,8 @@ export const LIME_BULLETIN: FieldBulletin = {
       ],
     },
     {
-      id: 'lime-ticket',
-      heading: 'Closing the calibration ticket',
+      id: 'lime-close',
+      heading: 'Closing the calibration record',
       blocks: [
         {
           type: 'p',
@@ -312,7 +312,7 @@ export const LIME_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The same loop current is a different pressure on a different transducer. The worked transducer example puts 12,000 psi at 16.8 mA on a 15,000 psi instrument. On a 20,000 psi transducer, 16.8 mA is (16.8 − 4) ÷ 16 × 20,000 = 16,000 psi. Read the rating on the transducer before the milliamp reading is turned into psi.',
+          text: 'The same loop current is a different pressure on a different transducer. On a 20,000 psi transducer, 16.8 mA is (16.8 − 4) ÷ 16 × 20,000 = 16,000 psi. Read the rating on the transducer before the milliamp reading is turned into psi.',
         },
         {
           type: 'p',
@@ -324,11 +324,7 @@ export const LIME_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Write the rating, the milliamps, the calculated psi, and the backup gauge on the same line. The next hand can then see whether the loop and the gauge agreed.',
-        },
-        {
-          type: 'p',
-          text: 'A 12.0 mA reading is halfway up a 16 mA span, so it is half of full scale. On a 15,000 psi channel that is 7,500 psi. On a 10,000 psi channel the same 12.0 mA is 5,000 psi. Halfway on the loop is not a fixed pressure.',
+          text: 'A 12.0 mA reading is halfway up a 16 mA span, so it is half of full scale. On a 10,000 psi channel that same 12.0 mA is 5,000 psi. Halfway on the loop is not a fixed pressure.',
         },
         {
           type: 'p',
@@ -341,10 +337,6 @@ export const LIME_BULLETIN: FieldBulletin = {
         {
           type: 'p',
           text: 'After either change, compare the new reading with a second source before the number is used to set rate or to call treating pressure. One instrument that was just changed is not yet a confirmed reading.',
-        },
-        {
-          type: 'p',
-          text: 'Keep the calibration call short enough to repeat: channel, old K, new K, catch result, transducer rating, and backup gauge if pressure was checked. If any of those is missing, the handoff is not finished.',
         },
         {
           type: 'p',

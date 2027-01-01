@@ -18,7 +18,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     tldr: [
       'Lock 42 gal/bbl and 231 in³/gal before you touch a tank strap or a flush volume.',
       'Pipe and casing capacity in barrels is ID² × 0.0009714 × length in feet.',
-      'Add every casing string and every stick of iron — then back-calculate capacity factor if the ticket disagrees.',
+      'Add every casing string and every stick of iron — then back-calculate capacity factor if the job design disagrees.',
     ],
     keywords: 'math conversion 42 gal bbl tank pipe iron 0.0009714 capacity factor casing wellbore gallons cubic',
   },
@@ -30,7 +30,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Sand',
     title: 'Proppant Ops, PPA, Slurry Rate & Auger Control',
     subtitle: 'Clean vs slurry rate, yield, auger RPM, and design-vs-actual sand',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#92400e',
     accentSoft: '#fef3c7',
     tldr: [
@@ -48,7 +48,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Chem',
     title: 'Chemical Dosing, Tank/Tote Strapping & Acid Safety',
     subtitle: 'Strap-to-gallons, GPT ↔ GPM, variance, tote swaps, and HCl mass-balance dilution',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#065f46',
     accentSoft: '#d1fae5',
     tldr: [
@@ -84,7 +84,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender',
     title: 'Blender Ops, Timed Bucket Tests & Suction Management',
     subtitle: 'Bucket-test math, actual vs target rate, suction pressure, and tub checks',
-    readMinutes: 13,
+    readMinutes: 12,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -102,7 +102,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'LIME',
     title: 'Metering Calibration, K-Factors & 4–20 mA Instrumentation',
     subtitle: 'Correction vectors, K-factor throughput, mag vs micromotion, and transducer scaling',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#9d174d',
     accentSoft: '#fce7f3',
     tldr: [
@@ -120,7 +120,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Wellbore',
     title: 'Wellbore Capacity, Flush/Displacement, BHTP & Treating Pressure',
     subtitle: 'Multi-string displacement, hydrostatic head, frac gradient, and screen-out signs',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#374151',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -156,7 +156,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Hoses',
     title: 'Suction & Discharge Hoses: 4", 6", and 8" Sizing',
     subtitle: 'Fluid velocity, D² area scaling, safe BPM standards, and high-rate rig-up checks',
-    readMinutes: 14,
+    readMinutes: 12,
     accent: '#0f4c5c',
     accentSoft: '#cffafe',
     tldr: [
@@ -228,7 +228,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Blender Aux',
     title: 'Blender and Auxiliary Equipment for New Hands',
     subtitle: 'What the blender, hoses, screws, and meters do, and when to stop and call',
-    readMinutes: 14,
+    readMinutes: 15,
     accent: '#5b21b6',
     accentSoft: '#ede9fe',
     tldr: [
@@ -395,7 +395,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     accentSoft: '#fef3c7',
     tldr: [
       'Proppant holds the fracture open after the pumps stop so oil and gas can flow to the well.',
-      'Common types are sand, resin-coated sand, and manufactured ceramic. Mesh size is on the ticket.',
+      'Common types are sand, resin-coated sand, and manufactured ceramic. Mesh size is on the sand schedule.',
       'Sand dust can carry respirable crystalline silica. Stay upwind and follow the silica plan.',
     ],
     keywords: 'proppant green hat sand mesh ceramic resin silica dust 100 mesh regional',
@@ -606,7 +606,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Running the Job for New Hands',
     subtitle: 'The order of the job, the pressure test, and when to stop and call',
-    readMinutes: 14,
+    readMinutes: 15,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -624,7 +624,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Running Job',
     title: 'Executing the Frac Job',
     subtitle: 'Pre-job checks, the pressure ceiling, flush volume, and horsepower before the stage',
-    readMinutes: 15,
+    readMinutes: 14,
     accent: '#1f2937',
     accentSoft: '#e5e7eb',
     tldr: [
@@ -680,7 +680,7 @@ export const BULLETIN_CATALOG: BulletinCatalogItem[] = [
     sectionLabel: 'Completions',
     title: 'Perforating, Completions, and Sand Control',
     subtitle: 'Limited entry, perforation erosion, casing limits, and gravel or frac packs',
-    readMinutes: 14,
+    readMinutes: 13,
     accent: '#3f3f46',
     accentSoft: '#f4f4f5',
     tldr: [

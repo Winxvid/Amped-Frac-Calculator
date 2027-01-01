@@ -16,37 +16,37 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
   accentSoft: PURPLE_SOFT,
   presentation: 'manual',
   outcomes: [
-    'Name the path fluid takes from the tanks, through the blender, and on to the high-pressure pumps.',
-    'Count suction and discharge hoses from the rates on the hose-count card.',
-    'Stop and call when a hose starves, a hydraulic line leaks, or sand dust is in the air.',
+    'Follow the fluid from the tanks, through the blender, and on to the high-pressure pumps.',
+    'Count suction hoses and discharge hoses from the hose-count card.',
+    'Stop and call if a hose starves, oil leaks, or sand dust is in the air.',
   ],
   tldr: [
-    'The blender pulls fluid from the tanks, adds chemical and sand, and feeds the high-pressure pumps.',
-    'Suction hoses must stay flooded. Hose-count rates are 4 inch 10 BPM, 6 inch 22 BPM, and 8 inch 40 BPM on suction.',
-    'Never put a hand on a hydraulic leak, and never open a radioactive densometer source.',
+    'The blender takes fluid from the tanks. It adds chemical and sand. Then it feeds the high-pressure pumps.',
+    'Suction hoses must stay full of fluid. On suction, 4 inch hose is 10 BPM, 6 inch hose is 22 BPM, and 8 inch hose is 40 BPM.',
+    'Never put a hand on a hydraulic leak. Never open a radioactive densometer.',
   ],
   concepts: [
-    'The blender mixes clean fluid, additives, and sand.',
-    'Suction hoses are wire-reinforced so they do not collapse.',
-    'A centrifugal pump moves fluid with a spinning impeller and hates air.',
-    'Sand screws and the tub agitator keep proppant moving and suspended.',
-    'Meters report rate, pressure, density, and pH. A jump you cannot explain is a call.',
+    'The blender mixes clean fluid, chemical, and sand.',
+    'Suction hose has wire inside so it does not flatten.',
+    'A centrifugal pump spins fluid and hates air.',
+    'Sand screws and the tub mixer keep sand moving.',
+    'Meters show rate, pressure, how heavy the fluid is, and pH.',
   ],
   safety: [
     {
       tone: 'red',
       title: 'Hydraulic fluid can inject through skin',
-      body: 'A pinhole leak can look like a damp hose. Do not cover it with a hand or a rag. Clear the area, shut the unit down under the procedure, and call the supervisor.',
+      body: 'A pinhole leak can look like a damp hose. Do not cover it with a hand or a rag. Clear the area. Shut the unit down under the procedure. Call the supervisor.',
     },
     {
       tone: 'red',
       title: 'The densometer source stays closed',
-      body: 'Only trained, authorized people service a radioactive density gauge. Do not remove a cover, stand against the housing, or try to correct a reading by opening the gauge.',
+      body: 'Only trained, authorized people service a radioactive density gauge. Do not remove a cover. Do not stand against the housing. Do not try to fix a reading by opening the gauge.',
     },
     {
       tone: 'amber',
       title: 'Sand dust is a silica hazard',
-      body: 'Sand dust can carry respirable crystalline silica. OSHA’s limit is 50 µg/m³ as an 8-hour average, with an action level of 25 µg/m³. Stay upwind of sand movers, belts, and the blender hopper, and wear the respirator on the JSA when the exposure plan requires it.',
+      body: 'Sand dust can carry respirable crystalline silica. That means tiny sharp bits that can get into the lungs. OSHA’s limit is 50 µg/m³ as an 8-hour average. The action level is 25 µg/m³. Stay upwind of sand movers, belts, and the blender hopper. Wear the respirator on the JSA when the exposure plan requires it. A JSA is the job safety sheet.',
     },
   ],
   sections: [
@@ -56,23 +56,27 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A blender, sometimes called a proportioner, is the truck or trailer that builds the treating fluid. Clean fluid arrives from the frac tanks, which are square-cornered 500 barrel trailers. Chemical comes from round tanks. Sand is added on the unit. Slurry leaves on the dirty side and goes to the high-pressure pumps. If the blender cannot keep up, those pumps starve, even when the well is ready to take fluid.',
+          text: 'A blender is the truck or trailer that mixes the treating fluid. Some people call it a proportioner. Clean fluid comes from the frac tanks. Those tanks are square-cornered 500 barrel trailers. A barrel is 42 gallons. Chemical comes from round tanks. Sand is added on the blender. The mixed fluid with sand is called slurry. Slurry leaves the dirty side and goes to the high-pressure pumps.',
+        },
+        {
+          type: 'p',
+          text: 'If the blender cannot keep up, those pumps run short of fluid. The well can still be ready. The pumps still starve.',
         },
         { type: 'figure', figure: 'blender-flow' },
         {
           type: 'p',
-          text: 'The blender trailer, from the front, is the engine/hydraulics, the discharge motor and clutch, the cab/controls, the tub, the sand screws, and the sand hopper. The suction manifold takes clean fluid in. The discharge manifold sends slurry to the pumps.',
+          text: 'Look at the blender trailer from the side. You will see the engine and hydraulics, the discharge motor and clutch, the cab and controls, the tub, the sand screws, and the sand hopper. The suction manifold takes clean fluid in. A manifold is a pipe that gathers or splits flow. The discharge manifold sends slurry to the pumps.',
         },
         { type: 'figure', figure: 'blender-trailer' },
         {
           type: 'p',
-          text: 'Walk the path before the job if you are assigned to it. Frac tanks, suction hoses, the suction manifold, and the suction pump feed the tub. Sand screws lift proppant into the tub. Dry additive drops in from above, and liquid additive comes from the round chemical tank. The discharge pump sends slurry through the densometer and flow meter to the hoses that feed the frac pumps.',
+          text: 'Walk the path before the job if you are assigned to it. Frac tanks, suction hoses, the suction manifold, and the suction pump feed the tub. Sand screws lift sand into the tub. Dry additive drops in from above. Liquid additive comes from the round chemical tank. The discharge pump sends slurry through the densometer and the flow meter. Then the slurry goes through hoses to the frac pumps.',
         },
         {
           type: 'list',
           items: [
             'Clean side: tanks, suction hoses, and the blender suction pump.',
-            'Mix side: tub, agitator, sand screws, and additive pumps.',
+            'Mix side: tub, mixer, sand screws, and additive pumps.',
             'Dirty side: discharge pump, meters, and hoses to the high-pressure pumps.',
           ],
         },
@@ -84,16 +88,24 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Suction hose brings fluid from the tanks. It is spiral-reinforced with wire so vacuum does not flatten it. That wire also helps bond and ground the equipment. Discharge hose carries slurry from the blender to the pumps. It runs under boost pressure, so it needs a higher pressure rating than suction hose.',
+          text: 'Suction hose brings fluid from the tanks. Suction means the pump is pulling. The hose has a wire spiral inside. That wire stops vacuum from flattening the hose. Vacuum is a pull that tries to squash the hose. The wire also helps bond and ground the equipment. Discharge hose carries slurry from the blender to the pumps. Discharge means the blender is pushing. Discharge hose runs under boost pressure. Boost is the extra push the blender gives. So discharge hose needs a higher pressure rating than suction hose.',
         },
         {
           type: 'p',
-          text: 'Hose count is a rate problem. The hose-count card uses these rates: 4 inch hose is 10 BPM on suction and 15 BPM on discharge, 6 inch hose is 22 and 30 BPM, and 8 inch hose is 40 and 55 BPM. Divide the job rate by the rate for one hose, then round up. A partial hose is not a hose.',
+          text: 'BPM means barrels per minute. That is how fast fluid is moving. The hose-count card uses these rates. A 4 inch hose is 10 BPM on suction and 15 BPM on discharge. A 6 inch hose is 22 BPM on suction and 30 BPM on discharge. An 8 inch hose is 40 BPM on suction and 55 BPM on discharge. Divide the job rate by the rate for one hose. Then round up. A partial hose is not a hose.',
         },
         { type: 'figure', figure: 'hose-velocity' },
         {
           type: 'p',
-          text: 'The chart shows why a smaller hose cannot carry the same barrels. At 10 BPM, one 4 inch hose is already near 10.7 ft/s. Push that same hose harder and velocity climbs fast. Long runs, tight bends, and low tank head make suction harder, so the card can derate suction 15 to 20 percent. The calculator uses 18 percent when that toggle is on.',
+          text: 'The chart shows why a smaller hose cannot carry the same barrels. At 10 BPM, one 4 inch hose is already near 10.7 ft/s. Ft/s means feet per second. That is how fast the fluid moves inside the hose. Push that same hose harder and the speed climbs fast. Long runs, tight bends, and low tanks make suction harder. Low tank head means the fluid is not pushing as hard into the hose. The card can cut suction 15 to 20 percent for that. The calculator uses 18 percent when that switch is on.',
+        },
+        {
+          type: 'p',
+          text: 'Water and thin fluid are the easy suction case. Thick gel is harder to pull. The hose can flatten at a rate that was fine on water. Some oils give off vapor. Vapor is gas that fills the hose and starves the pump. If the fluid changes and the hose starts to jump or flatten, tell the blender operator. Do not wait for the pumps to knock.',
+        },
+        {
+          type: 'p',
+          text: 'A light oil gives off more vapor than a heavy oil. That is a clue, not a new hose count. The hose-count card still sets the starting count. The blender operator adds hose or drops rate if suction pressure falls. You report what you see. The operator makes the rate call.',
         },
         {
           type: 'list',
@@ -102,7 +114,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
             'Do not drive over a hose or use it as a wheel chock.',
             'Leave slack. A hose can shorten a little when it is pressurized.',
             'Inspect couplings, the outer cover, and the inner tube when hoses are loaded or unloaded.',
-            'Flush and drain hoses after the job, then store them straight and flat.',
+            'Flush and drain hoses after the job. Store them straight and flat.',
           ],
         },
       ],
@@ -113,17 +125,21 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Fluid enters a centrifugal pump at the eye of the impeller. The vanes throw it outward. The volute slows that fluid and turns speed into pressure. These pumps tolerate sand better than many gear or vane pumps. They do not tolerate air. Air in the eye drops boost, shakes the pump, and can send vapor to the high-pressure pumps.',
+          text: 'A centrifugal pump uses a spinning wheel called an impeller. Fluid enters at the middle of that wheel. The blades throw the fluid outward. The pump case slows the fluid and turns speed into pressure. These pumps handle sand better than many other pumps. They do not handle air. Air in the middle drops boost. The pump shakes. Air can then go to the high-pressure pumps.',
         },
         {
           type: 'p',
-          text: 'People talk about centrifugal pumps in head, which is feet of fluid, more often than in psi. Head is what the impeller makes. Psi also depends on how heavy the fluid is. A new hand does not need the conversion on the first day. You do need to know that a starving suction, a low tank, or a hose full of air will cut the boost the pumps are counting on.',
+          text: 'People talk about these pumps in head. Head means feet of fluid. Psi is a pressure number. Head is what the spinning wheel makes. Psi also depends on how heavy the fluid is. You do not need that conversion on the first day. You do need to know this: a starving suction, a low tank, or a hose full of air will cut the boost the pumps need.',
         },
         {
           type: 'callout',
           tone: 'amber',
           title: 'Do not stand on a hose under pressure',
-          body: 'Discharge hoses can jump, spray, or part at a coupling. Stay off the hose and out of the line of a leak. Covers on discharge hose are there to deflect a spray, especially with flammable fluid.',
+          body: 'Discharge hoses can jump, spray, or come apart at a coupling. Stay off the hose. Stay out of the line of a leak. Covers on discharge hose are there to turn a spray aside, especially with fluid that can burn.',
+        },
+        {
+          type: 'p',
+          text: 'Fluid that can burn also changes the dirty side. A spray can reach an engine intake. Stay off those hoses. A leak on that kind of job is a fire danger as well as a pressure danger.',
         },
       ],
     },
@@ -133,29 +149,23 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Sand screws, also called augers, carry proppant into the mixing tub. Some locations feed those screws with belts or boxes. The screw is a rotating machine. Stay clear of the flights, the hopper, and the dump point. A jam is cleared under the JSA after the screw is stopped, not by reaching into a turning screw.',
+          text: 'Sand screws, also called augers, carry sand into the mixing tub. Some locations feed those screws with belts or boxes. A screw is a turning machine. Stay clear of the spiral blades, the hopper, and the dump point. A jam is cleared under the JSA after the screw is stopped. Do not reach into a turning screw.',
         },
         {
           type: 'p',
-          text: 'The tub agitator keeps sand suspended. If it turns too slowly, sand can pile on the bottom and later leave as a slug. If it turns too fast, the tub can pull air, and boost pressure falls. The blender operator owns that speed. If you see sand stacking or a vortex in the tub, say so.',
+          text: 'The tub mixer keeps sand floating in the fluid. If it turns too slowly, sand can pile on the bottom. Later that pile can leave as a slug. A slug is a sudden lump of sand. If the mixer turns too fast, the tub can pull air. Then boost pressure falls. The blender operator owns that speed. If you see sand stacking, or a spinning hole in the tub, say so.',
         },
         {
           type: 'p',
-          text: 'Dust control is part of the sand system, not an extra. Belts, screws, and open hoppers throw dust when the wind is wrong or a skirt is missing. Move upwind, keep people who are not needed out of the cloud, and report a dust problem. Do not treat silica dust as ordinary dirt.',
-        },
-      ],
-    },
-    {
-      id: 'aux-equip-green-additives',
-      heading: 'Chemical and dry additive stay on the blender',
-      blocks: [
-        {
-          type: 'p',
-          text: 'Liquid additives are pumped from tanks on the blender or from totes tied into those tanks. The pump has to stay wet. A progressive-cavity additive pump that runs dry can ruin its stator. Dry additives are fed from a hopper by a small screw. Material left in that hopper after the job can harden and lock the screw.',
+          text: 'Dust control is part of the sand system. Belts, screws, and open hoppers throw dust when the wind is wrong or a skirt is missing. Move upwind. Keep extra people out of the cloud. Report a dust problem. Do not treat silica dust as ordinary dirt.',
         },
         {
           type: 'p',
-          text: 'You may be asked to watch a tote level, a sight glass, or a catch bucket. Read the SDS before you handle the chemical. Wear the PPE on the label. If a hose weeps, a tank is the wrong product, or a meter disagrees with the strap, stop and call. Do not guess a chemical rate to keep the stage moving.',
+          text: 'Liquid additives are pumped from tanks on the blender or from totes tied into those tanks. A tote is a portable chemical tank. The pump has to stay wet. One kind of additive pump can ruin its rubber liner if it runs dry. Dry additives feed from a hopper by a small screw. Material left in that hopper after the job can harden and lock the screw.',
+        },
+        {
+          type: 'p',
+          text: 'You may be asked to watch a tote level, a sight glass, or a catch bucket. Read the SDS before you handle the chemical. The SDS is the safety sheet for that product. Wear the PPE on the label. PPE means the gloves, glasses, and other gear that protect you. If a hose weeps, a tank is the wrong product, or a meter disagrees with the tank strap, stop and call. A tank strap is the measured fluid height that tells how much is in the tank. Do not guess a chemical rate to keep the stage moving.',
         },
       ],
     },
@@ -165,15 +175,15 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Flow meters, pressure sensors, a densometer, and a pH probe feed the blender controls. A turbine or magnetic meter reports rate. A densometer reports how heavy the slurry is. A pH probe reports whether the fluid is in the range the gel or crosslink needs. None of those readings is a reason to open a gauge or to lean on a sensor.',
+          text: 'Flow meters, pressure sensors, a densometer, and a pH probe feed the blender controls. A densometer is a gauge that tells how heavy the slurry is. A pH probe tells if the fluid is in the range the gel needs. A rate meter tells how fast fluid is moving. None of those readings is a reason to open a gauge. None is a reason to lean on a sensor.',
         },
         {
           type: 'p',
-          text: 'If a reading jumps and the blender operator cannot explain it, call the supervisor. A densometer jump is not proof that the sand screws changed. A rate jump is not proof that the well suddenly took more fluid. Report what you see, where you saw it, and whether the tub, the hoses, and the sand look normal.',
+          text: 'If a reading jumps and the blender operator cannot explain it, call the supervisor. A densometer jump is not proof that the sand screws changed. A rate jump is not proof that the well suddenly took more fluid. Report what you see. Say where you saw it. Say whether the tub, the hoses, and the sand look normal.',
         },
         {
           type: 'p',
-          text: 'Hydraulic oil runs the screws, the centrifugal pumps, the agitator, and the additive pumps. The oil, the hoses, and the fittings get hot. The old blender course treated 180°F as the point to call a mechanic. On this location, the blender manual and the mechanic set the temperature limit. What does not change: never feel for a leak with your hand, and never ignore a hot, wet hydraulic hose.',
+          text: 'Hydraulic oil runs the screws, the spinning pumps, the mixer, and the additive pumps. Hydraulic means oil under high pressure that makes machines move. The oil, the hoses, and the fittings get hot. The old blender course treated 180°F as the point to call a mechanic. On this location, the blender manual and the mechanic set the temperature limit. Never feel for a leak with your hand. Never ignore a hot, wet hydraulic hose.',
         },
       ],
     },
@@ -183,20 +193,20 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Look at three places every time a hose is loaded or unloaded. The coupling should be free of cracks, slip, and a kink at the ferrule. The outer cover should be free of cuts, blisters, and exposed wire. The inner tube should be clear. Shine a light in one end and look through the other for a blister, a loose liner, or trash left from the last job.',
+          text: 'Look at three places every time a hose is loaded or unloaded. The coupling is the metal end that joins two hoses. It should have no cracks, no slip, and no kink at the metal band. The outer cover should have no cuts, no blisters, and no wire showing. The inner tube should be clear. Shine a light in one end. Look through the other end for a blister, a loose liner, or trash from the last job.',
         },
         {
           type: 'p',
-          text: 'A worn wing end that has gone sharp can cut the next hose or the next hand. Set that fitting aside and tell the person who owns the iron. Do not recouple a hose that has already failed. A field splice is not a repair. Match the hose to the service: suction hose on suction, and a discharge hose with the pressure rating the job requires.',
+          text: 'A worn wing end that has gone sharp can cut the next hose or the next hand. Set that fitting aside. Tell the person who owns the iron. Do not put a failed hose back together. A field splice is not a repair. Match the hose to the job. Use suction hose on suction. Use discharge hose with the pressure rating the job needs.',
         },
         {
           type: 'p',
-          text: 'Leave enough free length that the hose is not stretched between couplings. A hose that is too short fails at the coupling when pressure comes up. After the job, flush and drain the hose before it goes back on the blender. Store it straight and flat, not coiled on a sharp edge or left where a truck will drive over it.',
+          text: 'Leave enough free length so the hose is not stretched between couplings. A hose that is too short fails at the coupling when pressure comes up. After the job, flush and drain the hose before it goes back on the blender. Store it straight and flat. Do not coil it on a sharp edge. Do not leave it where a truck will drive over it.',
         },
         {
           type: 'list',
           items: [
-            'Coupling: cracks, slip, kink, and the hose right at the ferrule.',
+            'Coupling: cracks, slip, kink, and the hose right at the metal band.',
             'Cover: cuts, blisters, flat spots, and wire showing through.',
             'Tube: blisters, loose liner, cracks, and anything left inside.',
           ],
@@ -209,37 +219,19 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Start at the tanks. The suction valves that should be open are open, the tank level is high enough that the hose is not pulling a vortex, and the hose lies without a sharp kink. Follow the hose to the blender. The coupling is made up, the area is clear, and nobody is standing on the hose.',
+          text: 'Start at the tanks. The suction valves that should be open are open. The tank level is high enough that the hose is not pulling a spinning hole. The hose lies without a sharp kink. Follow the hose to the blender. The coupling is made up. The area is clear. Nobody is standing on the hose.',
         },
         {
           type: 'p',
-          text: 'At the blender, look at the tub from the designated spot. Sand should be moving with the fluid, not sitting in a pile and not spinning into a hole that pulls air. Sand screws and belts stay guarded. If a guard is off, stop and call. Do not reach past a missing guard to clear a lump.',
+          text: 'At the blender, look at the tub from the marked spot. Sand should move with the fluid. It should not sit in a pile. It should not spin into a hole that pulls air. Sand screws and belts stay guarded. If a guard is off, stop and call. Do not reach past a missing guard to clear a lump.',
         },
         {
           type: 'p',
-          text: 'On the dirty side, discharge hoses run to the pump suction manifold. Covers stay on where the procedure requires them. A weep at a coupling is a report, not a wipe with a glove. High-pressure iron starts after the pumps. The blender side can still hold boost pressure, so treat a dirty hose as live until the operator says it is bled.',
+          text: 'On the dirty side, discharge hoses run to the pump suction manifold. Covers stay on where the procedure requires them. A weep at a coupling is a report. Do not wipe it with a glove. High-pressure iron starts after the pumps. The blender side can still hold boost pressure. Treat a dirty hose as live until the operator says it is bled.',
         },
         {
           type: 'p',
-          text: 'Finish with the people. Know who the blender operator is and how to call the supervisor. A new hand’s job on this equipment is to see, stay clear, and report. Mixing, rate changes, and valve moves belong to the person assigned to the blender.',
-        },
-      ],
-    },
-    {
-      id: 'aux-equip-green-fluids',
-      heading: 'The fluid in the hose changes how hard suction is',
-      blocks: [
-        {
-          type: 'p',
-          text: 'Water and thin friction-reduced fluid are the easy suction case. Thick gel is harder to pull. The hose can flatten at a rate that was fine on water. High-vapor-pressure oil gives off vapor that fills the suction and starves the impeller. If the fluid changes and the hose starts to jump or flatten, tell the blender operator. Do not wait for the pumps to knock.',
-        },
-        {
-          type: 'p',
-          text: 'Oil gravity is a clue, not a hose count. A light oil gives off more vapor and is harder on suction than a heavy oil. The hose-count card still sets the starting count. The blender operator adds hose or drops rate if suction pressure falls. A new hand reports the symptom. The operator makes the rate call.',
-        },
-        {
-          type: 'p',
-          text: 'Flammable fluid also changes the dirty side. Discharge hose covers deflect a spray so it does not reach an engine intake. Stay off those hoses. A leak on a flammable job is a fire hazard as well as a pressure hazard.',
+          text: 'Finish with the people. Know who the blender operator is. Know how to call the supervisor. A new hand’s job is to see, stay clear, and report. Mixing, rate changes, and valve moves belong to the person assigned to the blender.',
         },
       ],
     },
@@ -251,8 +243,8 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
           type: 'list',
           items: [
             'A suction hose is flattening, jumping, or sucking air at a coupling.',
-            'The tub is low, aerated, or packed with sand.',
-            'Boost pressure is falling while the pumps are still asking for rate.',
+            'The tub is low, full of air, or packed with sand.',
+            'Boost pressure is falling while the pumps still ask for rate.',
             'Sand dust is blowing across the blender or the sand equipment.',
             'A hydraulic hose is wet, spraying, or too hot to stand near.',
             'A densometer cover is loose, or someone asks you to open the gauge.',
@@ -260,7 +252,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Stopping is a report, not a repair. Tell the blender operator and the supervisor what you saw. Stay clear of the iron and the rotating equipment while they decide. Do not reset a control, open a valve, or add a hose unless you are assigned that task and the line is safe to touch.',
+          text: 'Stopping is a report, not a repair. Tell the blender operator and the supervisor what you saw. Stay clear of the iron and the turning equipment while they decide. Do not reset a control, open a valve, or add a hose unless you are assigned that task and the line is safe to touch.',
         },
       ],
     },
@@ -269,7 +261,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
     {
       id: 'aux-g-suction',
       title: '4 inch suction hoses for a 55 BPM clean rate',
-      scenario: 'The blender has only 4 inch suction ports. Clean rate will be 55 BPM on water. How many 4 inch suction hoses are required at 10 BPM per hose?',
+      scenario: 'The blender has only 4 inch suction ports. Clean rate will be 55 BPM on water. How many 4 inch suction hoses are needed at 10 BPM per hose?',
       formula: 'Hose count = rate ÷ BPM per hose, rounded up',
       steps: [
         { label: 'Divide', detail: '55 ÷ 10 = 5.5.' },
@@ -290,12 +282,12 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
     },
     {
       id: 'aux-g-velocity',
-      title: 'Velocity in one 4 inch suction hose',
-      scenario: 'One 4 inch suction hose is carrying 10 BPM. Find the fluid velocity with the hose-count calculator.',
-      formula: 'Velocity comes from rate and hose inside diameter',
+      title: 'Speed of fluid in one 4 inch suction hose',
+      scenario: 'One 4 inch suction hose is carrying 10 BPM. Find the fluid speed with the hose-count calculator.',
+      formula: 'Speed comes from rate and hose inside diameter',
       steps: [
         { label: 'Enter the hose', detail: 'Inside diameter is 4 inches. Rate in that hose is 10 BPM.' },
-        { label: 'Read velocity', detail: 'The calculator returns 10.7 ft/s.' },
+        { label: 'Read speed', detail: 'The calculator returns 10.7 ft/s.' },
       ],
       answer: '10.7 ft/s',
     },
@@ -303,18 +295,18 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
   troubleshooting: [
     {
       see: 'Suction hose flattening or the blender shaking',
-      cause: 'Not enough suction hoses, a kink, low tank head, or a plugged hose',
+      cause: 'Not enough suction hoses, a kink, low tanks, or a plugged hose',
       action: 'Tell the blender operator. Do not keep pumping a starving blender.',
     },
     {
       see: 'Hydraulic oil spraying or a wet hose',
       cause: 'A pressurized hydraulic leak',
-      action: 'Keep your hands off the leak. Move people back, stop the unit as the procedure directs, and notify the supervisor.',
+      action: 'Keep your hands off the leak. Move people back. Stop the unit as the procedure directs. Notify the supervisor.',
     },
     {
       see: 'Visible sand dust around the belt or hopper',
       cause: 'Open transfer points, wind, or a missing dust control',
-      action: 'Stay upwind, keep unnecessary people out, and report it.',
+      action: 'Stay upwind. Keep extra people out. Report it.',
     },
   ],
   selfCheck: [
@@ -323,7 +315,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       answer: 'It adds chemical and sand, then sends slurry to the high-pressure pumps.',
     },
     {
-      question: 'Why is suction hose reinforced with wire?',
+      question: 'Why does suction hose have wire inside?',
       answer: 'The wire keeps the hose from collapsing under vacuum and helps ground the equipment.',
     },
     {
@@ -339,7 +331,7 @@ export const AUX_EQUIP_GREEN: FieldBulletin = {
       answer: 'Only trained, authorized people. A new hand does not open the gauge.',
     },
     {
-      question: 'What velocity does one 4 inch hose make at 10 BPM?',
+      question: 'How fast does fluid move in one 4 inch hose at 10 BPM?',
       answer: 'About 10.7 ft/s.',
     },
   ],
@@ -554,7 +546,7 @@ export const AUX_EQUIP_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A progressive-cavity chemical pump has a poor suction. Keep the tank above the pump inlet, and size the chemical suction line for the gallons per minute the stage needs. If the pump runs dry, the stator can be ruined in a short time. Prime the pump before the stage, and watch the tank so it does not run empty while the meter still shows a rate.',
+          text: 'Prime the pump before the stage, and watch the tank so it does not run empty while the meter still shows a rate.',
         },
         {
           type: 'p',
@@ -904,7 +896,7 @@ export const AUX_EQUIP_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Do not read a higher psi on heavier fluid as proof that the pump gained capacity. Convert the gauge back to head. Head equals psi divided by density and divided by 0.05195. If head fell while psi held steady, the pump lost performance. Wear, viscosity, and air are the usual causes.',
+          text: 'Do not read a higher psi on heavier fluid as proof that the pump gained capacity. If head fell while psi held steady, the pump lost performance. Wear, viscosity, and air are the usual causes.',
         },
         {
           type: 'formula',

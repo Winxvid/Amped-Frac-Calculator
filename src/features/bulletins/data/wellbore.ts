@@ -100,7 +100,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Each stick uses its own ID and length. A flush that counts only the casing leaves the iron full of the previous fluid. Underflush leaves proppant in the casing, which can stick the plug or contaminate the next stage. Overflush displaces the slurry past the perfs and can leave the near-wellbore under-propped.',
+          text: 'Each stick uses its own ID and length. A flush that counts only the casing leaves the iron full of the previous fluid.',
         },
         {
           type: 'p',
@@ -239,12 +239,12 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
       ],
     },
     {
-      id: 'wb-ticket',
-      heading: 'Closing the flush ticket',
+      id: 'wb-close',
+      heading: 'Closing the flush record',
       blocks: [
         {
           type: 'p',
-          text: 'Write casing gallons, iron barrels, total flush barrels, the flush depth, and the fluid density. A flush ticket with barrels and no depth cannot be checked against the tally.',
+          text: 'Write casing gallons, iron barrels, total flush barrels, the flush depth, and the fluid density. A flush record with barrels and no depth cannot be checked against the tally.',
         },
         {
           type: 'p',
@@ -264,7 +264,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Capacity uses measured length of pipe. Hydrostatic pressure uses true vertical depth. A directional well needs both numbers, and they are not interchangeable.',
+          text: 'Keep measured depth and true vertical depth on separate lines of the job design. Capacity uses measured length of pipe. Hydrostatic pressure uses true vertical depth. A directional well needs both numbers, and they are not interchangeable. If the well is vertical, the two depths may be close, and the job design should still say which one was used.',
         },
       ],
     },
@@ -342,10 +342,6 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Keep the flush call short enough to repeat: designed depth, planned barrels, pumped barrels, density, and treating pressure. If the pumped barrels and the planned barrels are not both known, the flush status is not known.',
-        },
-        {
-          type: 'p',
           text: 'After the flush, write whether the plug tagged clean or tagged sand. That observation belongs with the pumped barrels. A clean tag after a short flush and a sand tag after a full flush are different notes, and both need the barrel count beside them.',
         },
         {
@@ -354,19 +350,7 @@ export const WELLBORE_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the designed shot is the mid-perf and the flush was calculated to bottom, the barrel count can look complete while the treatment is in the wrong place. Read the designed shot on the procedure before the flush volume is accepted.',
-        },
-        {
-          type: 'p',
           text: 'A capacity factor back-calculated from a known fill can check the tally. Barrels times 42, divided by depth, is gallons per foot. If that factor does not match the casing table, stop and resolve the mismatch before the flush is trusted.',
-        },
-        {
-          type: 'p',
-          text: 'Keep measured depth and true vertical depth on separate lines of the ticket. The flush uses the measured length. The hydrostatic check uses the vertical depth. A ticket that shows only one depth will be used for the wrong calculation by the next hand.',
-        },
-        {
-          type: 'p',
-          text: 'If the well is vertical, the two depths may be close, and the ticket should still say which one was used. A later directional sidetrack will not have the same two numbers, and the habit of writing both depths is what keeps the flush and the hydrostatic check apart.',
         },
       ],
     },

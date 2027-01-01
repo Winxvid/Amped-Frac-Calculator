@@ -275,7 +275,7 @@ const COPY: Record<BulletinFigureId, FigureCopy> = {
     title: 'Perforation friction rises with the square of rate',
     caption: 'The marked point is 70 BPM at f_perf 0.090, 441 psi.',
     description: 'Perforation friction versus rate for f_perf 0.090.',
-    assumptions: 'Perforation friction = f_perf × BPM². The curve uses f_perf 0.090 from the worked example. A different coefficient moves the curve. Hole erosion lowers the real friction even if the ticket coefficient stays the same.',
+    assumptions: 'Perforation friction = f_perf × BPM². The curve uses f_perf 0.090 from the worked example. A different coefficient moves the curve. Hole erosion lowers the real friction even if the job design coefficient stays the same.',
   },
   'fluid-efficiency-leakoff': {
     title: 'Lower efficiency means more of the pumped fluid has leaked off',

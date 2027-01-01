@@ -109,7 +109,7 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the design depends on limited entry and the treating pressure shows almost no perforation friction, the holes may already be larger than designed, or fewer holes may be open than the ticket says. Call that to the treater. Do not raise rate just to create friction after sand has already started, unless the procedure says to.',
+          text: 'If the design depends on limited entry and the treating pressure shows almost no perforation friction, the holes may already be larger than designed, or fewer holes may be open than the job design says. Call that to the treater. Do not raise rate just to create friction after sand has already started, unless the procedure says to.',
         },
       ],
     },
@@ -123,7 +123,7 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The ticket coefficient does not update itself when holes erode. The Wellbore card still uses the coefficient that was entered. If treating pressure falls during the sand ramp while rate holds, the real friction may be lower than the card. Tell the treater. Do not assume the well is breaking down in a useful way.',
+          text: 'The job-design coefficient does not update itself when holes erode. The Wellbore card still uses the coefficient that was entered. If treating pressure falls during the sand ramp while rate holds, the real friction may be lower than the card. Tell the treater. Do not assume the well is breaking down in a useful way.',
         },
         {
           type: 'p',
@@ -279,7 +279,7 @@ export const COMPLETIONS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Write the fluid density used for any overbalance check. If the density was assumed, mark it assumed. The next open-hole trip depends on that number. An unmarked assumption becomes a false measurement by the next shift. If the measured density and the planned density disagree, stop and reset the overbalance before the pack continues. Do not keep circulating on the planned density after the measurement disagrees. Write the measured density and the new overbalance on the pack record before circulation resumes. Tell the tool hand the same numbers.',
+          text: 'Write the fluid density used for any overbalance check. If the density was assumed, mark it assumed. If the measured density and the planned density disagree, stop and reset the overbalance before the pack continues. Write the measured density and the new overbalance on the pack record, and tell the tool hand the same numbers.',
         },
       ],
     },
