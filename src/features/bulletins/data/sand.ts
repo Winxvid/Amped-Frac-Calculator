@@ -76,7 +76,7 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Write clean or slurry beside every volume on the sand ticket. A design that lists slurry barrels and a screw calculation that uses clean barrels will not match, and the miss will look like a calibration error.',
+          text: 'Write clean or slurry beside every volume on the sand schedule. A design that lists slurry barrels and a screw calculation that uses clean barrels will not match, and the miss will look like a calibration error.',
         },
       ],
     },
@@ -133,7 +133,7 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Do not use the densometer as the only sand total. The densometer sees the fluid in front of it. The stage total comes from the screws, the tickets, and the design volume. Use the densometer to see whether the cut in the tub matches the cut the screws were told to make.',
+          text: 'Do not use the densometer as the only sand total. The densometer sees the fluid in front of it. The stage total comes from the screws, the sand schedule, and the design volume. Use the densometer to see whether the cut in the tub matches the cut the screws were told to make.',
         },
         {
           type: 'p',
@@ -159,7 +159,7 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'At 55 BPM clean, 2.0 PPA, and 46 lb/rev, sand rate is 55 × 2.0 × 42 = 4,620 lb/min. Total auger speed is 4,620 ÷ 46 = 100.43 RPM. If two screws share the load, the total is still 100.43 RPM. Splitting that total is a separate allocation. Do not run each screw at 100 RPM.',
+          text: 'At 55 BPM clean, 2.0 PPA, and 46 lb/rev, sand rate is 55 × 2.0 × 42 = 4,620 lb/min. Total auger speed is 4,620 ÷ 46 = 100.43 RPM. If two screws share the load, the total is still 100.43 RPM.',
         },
         {
           type: 'p',
@@ -202,8 +202,8 @@ export const SAND_BULLETIN: FieldBulletin = {
       ],
     },
     {
-      id: 'sand-ticket',
-      heading: 'Closing the sand ticket',
+      id: 'sand-close',
+      heading: 'Closing the sand schedule',
       blocks: [
         {
           type: 'p',
@@ -215,19 +215,11 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If sand was left in the casing because the flush was short, those pounds are not a screw error. They still count on the well, and they do not justify a PPR change. Note the short flush on the same ticket as the sand total.',
+          text: 'If sand was left in the casing because the flush was short, those pounds are not a screw error. They still count on the well, and they do not justify a PPR change. Note the short flush on the same sand schedule as the sand total.',
         },
         {
           type: 'p',
           text: 'The next stage starts from the PPR that was actually left in the blender, not from the PPR someone meant to enter. Read the PPR on the control before the first cut. A handwritten correction that never reached the blender is not a correction.',
-        },
-        {
-          type: 'list',
-          items: [
-            'Record design pounds, actual pounds, and the difference.',
-            'Record whether the densometer tracked the schedule.',
-            'Record the PPR left in the blender for the next stage.',
-          ],
         },
       ],
     },
@@ -275,14 +267,14 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Reconcile design versus actual pounds before the next stage. If the densometer and the screws agreed all stage and the ticket is still long, look at cuts that were held too long. If the densometer was low while RPM was high, look at delivery, not at PPR.',
+          text: 'Reconcile design versus actual pounds before the next stage. If the densometer and the screws agreed all stage and the sand schedule is still long, look at cuts that were held too long. If the densometer was low while RPM was high, look at delivery, not at PPR.',
         },
         {
           type: 'list',
           items: [
             'Change PPR only when the screws over-delivered or under-delivered against a correctly run schedule.',
             'Leave PPR alone after a missed cut, a plug, or sand left in the casing.',
-            'Write the old PPR, the new PPR, and the reason on the stage ticket.',
+            'Write the old PPR, the new PPR, and the reason on the sand schedule.',
           ],
         },
       ],
@@ -305,23 +297,11 @@ export const SAND_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If actual sand and design sand disagree at the end of the stage, write both numbers and the suspected cause before anyone changes PPR. The next stage needs that note. A silent PPR change hides the miss.',
-        },
-        {
-          type: 'p',
           text: 'A clean-rate change also changes auger RPM, even if PPA stays the same. If clean rate drops from 55 BPM to 40 BPM at 2.0 PPA and 46 lb/rev, sand rate drops from 4,620 lb/min to 3,360 lb/min, and total RPM drops from 100.4 to 73.0. Leaving the old RPM after a rate cut over-sands the fluid.',
         },
         {
           type: 'p',
           text: 'The reverse is also true. A rate increase with the old RPM under-sands the fluid until the screws catch up. Change rate and RPM together, and watch the densometer until the new cut is steady.',
-        },
-        {
-          type: 'p',
-          text: 'Slurry density gives the same check in pounds per gallon. At 4.0 PPA the mass-balance density is about 10.44 lb/gal. A densometer near 9.5 lb/gal at that cut is not a rounding difference. Stop and find whether the screws, the clean meter, or the densometer is the one that moved.',
-        },
-        {
-          type: 'p',
-          text: 'Keep the sand call in one sentence the next hand can repeat: clean rate, PPA, total auger RPM, and densometer agreement. If any one of those four is unknown, the handoff is not finished.',
         },
       ],
     },

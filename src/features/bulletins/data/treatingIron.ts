@@ -24,17 +24,17 @@ export const IRON_GREEN: FieldBulletin = {
   outcomes: [
     'Name the treating-iron parts between the pump and the wellhead.',
     'Read size, figure, and pressure rating on a wing union before anyone swings a hammer.',
-    'Stay out of the restricted area, and stop work if a line is still holding pressure.',
+    'Stay out of the restricted area. Stop work if a line still holds pressure.',
   ],
   tldr: [
-    'Treating iron is the temporary high-pressure path from the pump fluid end to the wellhead. It is not suction hose.',
+    'Treating iron is the temporary high-pressure steel path from the pump to the wellhead. It is not suction hose.',
     'A wing union is safe only when both halves have the same size and the same figure stamped on them.',
-    'Bleed the line, watch the gauge reach zero, and confirm that zero before anyone hammers a union.',
+    'Bleed the line. Watch the gauge reach zero. Confirm that zero before anyone hammers a union.',
   ],
   concepts: [
     'Treating iron includes joints, swivels, tees, plug valves, check valves, and the manifold.',
     'Wing-union size and figure must match. The pressure rating is stamped on the nut or the sub.',
-    'A plug valve opens or closes a line. A check valve allows flow in one direction only.',
+    'A plug valve opens or closes a line. A check valve lets flow go one way only.',
     'A leaking swivel comes out of service. Do not keep pumping through it.',
     'The restricted area around live iron is for essential people only, and only when the procedure allows entry.',
   ],
@@ -57,16 +57,16 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Treating iron is the temporary steel path that carries stimulation fluid from the high-pressure pump to the wellhead. The path includes straight discharge joints, swivel joints, tees, crosses, plug valves, check valves, the ground manifold, and the frac head. The course that this handbook follows treats that equipment as high-pressure iron, 6,000 psi and above.',
+          text: 'Treating iron is the temporary steel path that carries frac fluid from the high-pressure pump to the wellhead. The wellhead is the stack of valves on top of the well. The path includes straight joints, swivel joints, tees, crosses, plug valves, check valves, the ground manifold, and the frac head. A manifold is a pipe that gathers pump lines. This handbook treats that gear as high-pressure iron, 6,000 psi and above. Psi is a pressure number. It tells how hard the fluid is pushing.',
         },
         { type: 'figure', figure: 'fluid-path' },
         {
           type: 'p',
-          text: 'On that path, each pump discharge check sits before the missile. After the missile, the relief valve comes before the main-line check. That main-line check is near the wellhead. The bleed-off sits between that check and the wellhead master valve.',
+          text: 'On that path, each pump discharge check sits before the missile. The missile is the header that gathers the pump lines. After the missile, the relief valve comes before the main-line check. A relief valve opens if pressure gets too high. The main-line check is near the wellhead. The bleed-off sits between that check and the wellhead master valve. A bleed-off is a small valve that lets trapped pressure out.',
         },
         {
           type: 'p',
-          text: 'Suction hose and discharge hose are a different job. Hose has its own rate limits, and those limits stay with the hose handbook. A treating-iron rate limit does not apply to a 4 inch suction hose, and a hose rate does not apply to a 3 inch discharge joint.',
+          text: 'Suction hose and discharge hose do a different job. Hose has its own rate limits. Those limits stay with the hose handbook. A treating-iron rate limit does not apply to a 4 inch suction hose. A hose rate does not apply to a 3 inch discharge joint.',
         },
         {
           type: 'list',
@@ -86,12 +86,12 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A wing union, also called a hammer union, is the common connection on treating iron. A hammer is the tool used to make or break it. The nut and the sub are stamped with the size, the figure number, and the pressure rating. Both halves must carry the same size and the same figure.',
+          text: 'A wing union is the common connection on treating iron. It is also called a hammer union. A hammer is the tool used to make it tight or take it apart. The nut and the sub are stamped with the size, the figure number, and the pressure rating. The sub is the other half of the union. Both halves must carry the same size and the same figure.',
         },
         { type: 'figure', figure: 'iron-union-match' },
         {
           type: 'p',
-          text: 'Figure numbers used on frac iron include 602, 1002, 1502, 2002, and 2202. On the manufacturer chart for one common union line, Figure 602 is 6,000 psi cold working pressure, Figure 1002 is 10,000 psi through 4 inch sizes, and Figure 1502 is 15,000 psi in standard service. Those ratings drop for some larger sizes and for sour-gas versions. The stamp on the part in your hand is the rating that counts.',
+          text: 'Figure numbers used on frac iron include 602, 1002, 1502, 2002, and 2202. On one common union chart, Figure 602 is 6,000 psi cold working pressure. Cold working pressure is the rating for ordinary temperature. Figure 1002 is 10,000 psi through 4 inch sizes. Figure 1502 is 15,000 psi in standard service. Those ratings drop for some larger sizes. They also drop for sour-gas versions. Sour gas means the well can make hydrogen sulfide, a poison gas. The stamp on the part in your hand is the rating that counts.',
         },
         {
           type: 'table',
@@ -109,7 +109,7 @@ export const IRON_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Some current 2 inch Figure 602 and 1002 female subs are modified so they cannot engage a 2 inch Figure 1502 nut. Older halves, and other sizes, can still start together. A half that starts is not proof that the figures match. If the stamps disagree, stop and get matching halves.',
+          text: 'Some current 2 inch Figure 602 and 1002 female subs are changed so they cannot start on a 2 inch Figure 1502 nut. Older halves can still start together. Other sizes can still start together. A half that starts is not proof that the figures match. If the stamps disagree, stop. Get matching halves.',
         },
         {
           type: 'callout',
@@ -125,21 +125,21 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A plug valve is a quick-opening valve used to control high pressure in a flow line. The handle or the remote actuator turns the plug. The flow indicator on the stem shows whether the hole through the plug is lined up with the line. If you cannot tell whether the valve is open, ask. Do not guess from the handle alone on an unfamiliar valve.',
+          text: 'A plug valve is a quick-opening valve. It controls high pressure in a flow line. The handle or a remote control turns the plug. The mark on the stem shows if the hole through the plug lines up with the pipe. If you cannot tell whether the valve is open, ask. Do not guess from the handle alone on a valve you do not know.',
         },
         {
           type: 'p',
-          text: 'A check valve is a one-way valve. Fluid from the pumps can pass toward the well. If flow tries to reverse, the check closes. The main-line check belongs near the wellhead, so a broken discharge line does not leave the well open to the location.',
+          text: 'A check valve is a one-way valve. Fluid from the pumps can pass toward the well. If flow tries to reverse, the check closes. The main-line check belongs near the wellhead. Then a broken discharge line does not leave the well open to the location.',
         },
         {
           type: 'p',
-          text: 'The bleed-off belongs between the main-line check and the wellhead master valve. That bleed-off is how the crew lets trapped pressure out of the short piece of iron between the check and the well. Without it, the only way to open that iron is to take a connection apart while it still holds pressure.',
+          text: 'The bleed-off belongs between the main-line check and the wellhead master valve. That bleed-off lets the crew let trapped pressure out of the short piece of iron between the check and the well. Without it, the only way to open that iron is to take a connection apart while it still holds pressure.',
         },
         {
           type: 'list',
           items: [
             'Dart or poppet checks use a spring-loaded plug that lifts off its seat.',
-            'Flapper checks open wider. That wider path is why they are used when ball sealers must pass.',
+            'Flapper checks open wider. That wider path is why they are used when ball sealers must pass. Ball sealers are balls that plug some holes so fluid goes to other holes.',
             'A check that is installed backward will not pass pump fluid toward the well.',
             'Never assume a closed master valve means the iron between the check and the well is empty.',
           ],
@@ -152,15 +152,15 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Straight discharge joints come in a range of sizes and pressure ratings because jobs do not all pump the same rate or the same pressure. The outside diameter is not the inside diameter. A joint marked 3 inch outside diameter can have an inside diameter of 2.87 inches. Rate limits use the inside diameter.',
+          text: 'Straight discharge joints come in many sizes and pressure ratings. Jobs do not all pump the same rate or the same pressure. The outside diameter is not the inside diameter. A joint marked 3 inch outside diameter can have an inside diameter of 2.87 inches. Rate limits use the inside diameter.',
         },
         {
           type: 'p',
-          text: 'Swivel joints let the line change direction and flex while the pumps shake. Cast swivels turn through a sharp 90 degree bend and are often rated at 6,000 psi. That sharp turn wears faster in sand slurry. Long-sweep swivels turn more gently, are often rated at 15,000 psi, and some designs are rated at 20,000 psi.',
+          text: 'Swivel joints let the line change direction and flex while the pumps shake. Cast swivels turn through a sharp 90 degree bend. They are often rated at 6,000 psi. That sharp turn wears faster in sand slurry. Long-sweep swivels turn more gently. They are often rated at 15,000 psi. Some designs are rated at 20,000 psi.',
         },
         {
           type: 'p',
-          text: 'Seven swivel joints in a discharge line give that line full flexibility. Grease a swivel with a hand grease gun. A power grease gun can build enough pressure to damage the grease seal. If a swivel leaks, take it out of service. Do not wait for the leak to become a washout.',
+          text: 'Seven swivel joints in a discharge line give that line full flexibility. Grease a swivel with a hand grease gun. A power grease gun can build enough pressure to damage the grease seal. If a swivel leaks, take it out of service. Do not wait for the leak to become a washout. A washout is a hole worn through by sand and flow.',
         },
         {
           type: 'table',
@@ -168,8 +168,8 @@ export const IRON_GREEN: FieldBulletin = {
             caption: 'Two swivel styles a new hand will see on location',
             headers: ['Style', 'Typical rating in the course', 'Wear note'],
             rows: [
-              ['Cast, sharp 90 degree turn', 'Often 6,000 psi', 'Needs regular disassembly to see inside wear'],
-              ['Long sweep', 'Often 15,000 psi; some designs 20,000 psi', 'Less erosion than a sharp cast turn'],
+              ['Cast, sharp 90 degree turn', 'Often 6,000 psi', 'Needs regular take-apart to see inside wear'],
+              ['Long sweep', 'Often 15,000 psi; some designs 20,000 psi', 'Wears less than a sharp cast turn'],
             ],
           },
         },
@@ -181,15 +181,15 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'While the iron is pressurized, the area around it is a restricted area. Crews also call it a buffer zone, a red zone, or an exclusion zone. The boundaries, the way in and out, and whether the zone is Active or Safe have to be communicated. Active includes prime-up, the pressure test, and pumping.',
+          text: 'While the iron is pressurized, the area around it is a restricted area. Crews also call it a buffer zone, a red zone, or an exclusion zone. People must know the edges, the way in and out, and whether the zone is Active or Safe. Active includes prime-up, the pressure test, and pumping. Prime-up means filling the lines before the test.',
         },
         {
           type: 'p',
-          text: 'High-pressure lines and relief-discharge lines are restrained so a failed connection cannot whip the iron across the location. If a restraint is missing, say so before the test. Do not grab moving iron, and do not stand in line with a union to watch a gauge.',
+          text: 'High-pressure lines and relief-discharge lines are tied down. Then a failed connection cannot whip the iron across the location. If a tie-down is missing, say so before the test. Do not grab moving iron. Do not stand in line with a union to watch a gauge.',
         },
         {
           type: 'p',
-          text: 'Walk the iron before the job with the written checklist. Look for a loose union, a missing restraint, a swivel sitting in the dirt, and a stamp you cannot read. A leak found before pressure is a repair. A leak found during the test is a bleed-off and a stop.',
+          text: 'Walk the iron before the job with the written checklist. Look for a loose union, a missing tie-down, a swivel sitting in the dirt, and a stamp you cannot read. A leak found before pressure is a repair. A leak found during the test is a bleed-off and a stop.',
         },
       ],
     },
@@ -199,7 +199,7 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'After the stage, the iron can still hold pressure even when the pumps are quiet. Close the valves the procedure names, open the bleeder, and watch the gauge fall to zero. If the gauge will not fall, a valve is still closed, a check is holding pressure, or the bleeder is plugged. Stop and call the supervisor. Do not hammer a union to find out.',
+          text: 'After the stage, the iron can still hold pressure even when the pumps are quiet. Close the valves the procedure names. Open the bleeder. Watch the gauge fall to zero. If the gauge will not fall, a valve is still closed, a check is holding pressure, or the bleeder is plugged. Stop and call the supervisor. Do not hammer a union to find out.',
         },
         {
           type: 'p',
@@ -222,11 +222,11 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Say the location, the stamp, and what you see. “The 2 inch union at the wellhead manifold is stamped 602 on the male half and 1502 on the female half” is useful. “This iron looks wrong” is not. If a gauge still shows pressure, say the reading and say that nobody is hammering.',
+          text: 'Say the location, the stamp, and what you see. “The 2 inch union at the wellhead manifold is stamped 602 on the male half and 1502 on the female half” is useful. “This iron looks wrong” is not. If a gauge still shows pressure, say the reading. Say that nobody is hammering.',
         },
         {
           type: 'p',
-          text: 'A new hand does not change a valve lineup, does not enter the restricted area to chase a drip, and does not decide that a mismatched union is close enough. The supervisor and the iron hand make those calls after the line is safe to approach.',
+          text: 'A new hand does not change a valve lineup. A new hand does not enter the restricted area to chase a drip. A new hand does not decide that a mismatched union is close enough. The supervisor and the iron hand make those calls after the line is safe to approach.',
         },
       ],
     },
@@ -236,14 +236,14 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The walk-around is a stamp check, a restraint check, and a leak check, done before the restricted area goes Active. Start at the pump discharge and finish at the wellhead. Write down any piece whose stamp you cannot read. An unread stamp is not a 15,000 psi stamp.',
+          text: 'The walk-around is a stamp check, a tie-down check, and a leak check. Do it before the restricted area goes Active. Start at the pump discharge. Finish at the wellhead. Write down any piece whose stamp you cannot read. An unread stamp is not a 15,000 psi stamp.',
         },
         {
           type: 'list',
           items: [
             'Every wing union shows the same size and the same figure on both halves.',
-            'Every piece in the live path has a readable pressure rating, and the lowest rating is written on the job sheet.',
-            'Restraints are on the high-pressure lines and on the relief discharge.',
+            'Every piece in the live path has a readable pressure rating. The lowest rating is written on the job sheet.',
+            'Tie-downs are on the high-pressure lines and on the relief discharge.',
             'Swivels are off the dirt, greased, and not leaking.',
             'The wellhead check has a bleed port on the well side of that check.',
             'Plug-valve handles show a clear open or closed position.',
@@ -252,11 +252,11 @@ export const IRON_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the walk finds a mismatch, a missing restraint, or a leaking swivel, the iron is not ready. The repair happens at zero pressure. After the repair, the walk starts again on the piece that was changed, because a new half can carry a different stamp from the half it replaced.',
+          text: 'If the walk finds a mismatch, a missing tie-down, or a leaking swivel, the iron is not ready. The repair happens at zero pressure. After the repair, walk the changed piece again. A new half can carry a different stamp from the half it replaced.',
         },
         {
           type: 'p',
-          text: 'Clamp-style hub connections show up on some high-pressure iron, especially where hammer unions are a poor fit. A new hand does not make those connections up from memory. The iron hand uses the procedure for that connection, and the rating on the hub still has to cover the job.',
+          text: 'Clamp-style hub connections show up on some high-pressure iron. They show up where hammer unions are a poor fit. A new hand does not make those connections up from memory. The iron hand uses the procedure for that connection. The rating on the hub still has to cover the job.',
         },
       ],
     },
@@ -266,11 +266,11 @@ export const IRON_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Most treating iron on a sweet well is standard-service iron. A well that can produce hydrogen sulfide needs iron marked for sour service. On one common union line, sour-gas unions are painted olive green and stamped for sour gas. A green coat of paint from the yard is not that mark. Read the stamp.',
+          text: 'Most treating iron on a sweet well is standard-service iron. A sweet well does not make hydrogen sulfide. A well that can produce hydrogen sulfide needs iron marked for sour service. On one common union line, sour-gas unions are painted olive green and stamped for sour gas. A green coat of paint from the yard is not that mark. Read the stamp.',
         },
         {
           type: 'p',
-          text: 'Acid jobs can also need iron marked for severe acid service, especially when the acid is hot or poorly inhibited. A new hand does not decide that a short acid stage is mild enough for standard iron. The job sheet names the service, and the iron has to match that sheet.',
+          text: 'Acid jobs can also need iron marked for severe acid service. That is more likely when the acid is hot or poorly protected. Do not call a short acid stage mild enough for standard iron. The job sheet names the service. The iron has to match that sheet.',
         },
         {
           type: 'table',
@@ -296,8 +296,8 @@ export const IRON_GREEN: FieldBulletin = {
       formula: 'Both halves must show the same size and the same figure.',
       steps: [
         { label: 'Read the stamps', detail: 'One half is 1502. The other half is 602. The figures do not match.' },
-        { label: 'Ignore the fact that the nut started', detail: 'A started thread is not a matched union. Older 602 halves can still engage.' },
-        { label: 'Decision', detail: 'Do not make them up. Get a matching 1502 half, or change the line to matching 602 halves only if the whole line is rated for that job.' },
+        { label: 'Ignore the started thread', detail: 'A started thread is not a matched union. Older 602 halves can still engage.' },
+        { label: 'Decision', detail: 'Do not make them up. Get a matching 1502 half. Change the line to matching 602 halves only if the whole line is rated for that job.' },
       ],
       answer: 'No. The figures do not match, so the union stays apart.',
     },
@@ -307,8 +307,8 @@ export const IRON_GREEN: FieldBulletin = {
       scenario: 'The stage is over. A joint needs to come apart. The pumps are shut down, and the gauge still reads 400 psi.',
       formula: 'Bleed off, confirm zero pressure, then break out.',
       steps: [
-        { label: 'Do not hammer', detail: '400 psi is live pressure. The shutdown of the pumps did not empty the line.' },
-        { label: 'Bleed and watch', detail: 'Open the bleeder the procedure names and watch the gauge. If it stays at 400 psi, stop and call.' },
+        { label: 'Do not hammer', detail: '400 psi is live pressure. Shutting down the pumps did not empty the line.' },
+        { label: 'Bleed and watch', detail: 'Open the bleeder the procedure names. Watch the gauge. If it stays at 400 psi, stop and call.' },
         { label: 'Confirm zero', detail: 'Only after the gauge reads zero, and the supervisor agrees the line is clear, does anyone swing a hammer.' },
       ],
       answer: 'Leave the union made up until the gauge is confirmed at zero.',
@@ -317,7 +317,7 @@ export const IRON_GREEN: FieldBulletin = {
       id: 'iron-g-rating',
       title: 'The lowest stamp sets the line',
       scenario: 'A discharge line is built from Figure 1502 joints, but one swivel in the line is a cast swivel stamped 6,000 psi. The planned treating pressure is 8,500 psi. What limits the line?',
-      formula: 'The lowest-rated component sets the pressure limit of the line.',
+      formula: 'The lowest-rated piece sets the pressure limit of the line.',
       steps: [
         { label: 'List the stamps', detail: 'Most of the line is 15,000 psi. One swivel is 6,000 psi.' },
         { label: 'Compare with the plan', detail: '8,500 psi is above 6,000 psi, even though it is below 15,000 psi.' },
@@ -331,7 +331,7 @@ export const IRON_GREEN: FieldBulletin = {
       scenario: 'A check valve is installed next to the wellhead. After the job, the pumps are isolated, but the short piece between the check and the master valve still shows pressure. There is no bleeder.',
       formula: 'Trapped pressure between the check and the well leaves through the bleeder on that short spool.',
       steps: [
-        { label: 'Name the trapped volume', detail: 'The check holds well pressure on the well side and pump-side pressure cannot pass back through it.' },
+        { label: 'Name the trapped volume', detail: 'The check holds well pressure on the well side. Pump-side pressure cannot pass back through it.' },
         { label: 'See the missing bleeder', detail: 'Without a bleeder, the trapped pressure has no planned way out.' },
         { label: 'Decision', detail: 'Do not break the union. Call the supervisor. The iron stays together until a safe bleed path is in place.' },
       ],
@@ -347,11 +347,11 @@ export const IRON_GREEN: FieldBulletin = {
     {
       see: 'The test gauge falls, and no weep is visible at the union you are watching',
       cause: 'Another connection, a valve packing, or a swivel is leaking out of sight',
-      action: 'Keep the restricted area closed. Walk the line only after the procedure says it is safe, and find the leak before anyone raises pressure again.',
+      action: 'Keep the restricted area closed. Walk the line only after the procedure says it is safe. Find the leak before anyone raises pressure again.',
     },
     {
       see: 'Iron jumps or walks while the pumps are running',
-      cause: 'A missing restraint, a long unsupported span, or a surge',
+      cause: 'A missing tie-down, a long unsupported span, or a surge',
       action: 'Clear the area and tell the supervisor. Do not grab the moving iron.',
     },
     {
@@ -495,11 +495,7 @@ export const IRON_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'If one line cannot carry the job rate without passing the velocity limit, add lines. Divide the job rate by the rate one line can carry, then round up. A fraction of a line is not a line. The course example uses a 3 inch outside-diameter joint with a 2.87 inch inside diameter, rated at 6,000 psi, and a required rate of 40 BPM.',
-        },
-        {
-          type: 'p',
-          text: 'One such line can carry 2.87 × 2.87 × 2 = 16.47 BPM. Then 40 ÷ 16.47 = 2.43, so the job needs 3 lines. Two lines would put 20 BPM in each line, and the velocity would be about 41.7 ft/s, above the 35 ft/s limit.',
+          text: 'If one line cannot carry the job rate without passing the velocity limit, add lines. Divide the job rate by the rate one line can carry, then round up. A fraction of a line is not a line. The worked 40 BPM example later uses 2.87 inch iron.',
         },
         {
           type: 'p',

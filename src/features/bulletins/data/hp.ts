@@ -149,7 +149,7 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Diesel rates use the same ratios and scale with input speed. At 1,900 rpm, multiply the 1,800 rpm rate by 1,900 ÷ 1,800. Gear 6 is then 9.71 BPM. At 1,950 rpm, multiply by 1,950 ÷ 1,800, and gear 6 is 9.97 BPM. The dyno chart runs to 1,950 rpm at 2,500 BHP. After the 15 percent parasitic loss, available horsepower is 2,500 × 0.85 = 2,125 HHP. At 9.71 BPM, 2,125 × 40.8 ÷ 9.71 = 8,928 psi. At 9.97 BPM, 2,125 × 40.8 ÷ 9.97 = 8,699 psi. Fluid-end and rod-load ceilings still apply.',
+          text: 'Diesel rates use the same ratios and scale with input speed. At 1,900 rpm, multiply the 1,800 rpm rate by 1,900 ÷ 1,800. Gear 6 is then 9.71 BPM. At 1,950 rpm, multiply by 1,950 ÷ 1,800, and gear 6 is 9.97 BPM. The dyno chart runs to 1,950 rpm at 2,500 BHP. After the 15 percent parasitic loss, available horsepower is 2,500 × 0.85 = 2,125 HHP. That loss is the radiator fan, hydraulics, accessories, and transmission. At 9.71 BPM, 2,125 × 40.8 ÷ 9.71 = 8,928 psi. At 9.97 BPM, 2,125 × 40.8 ÷ 9.97 = 8,699 psi. Fluid-end and rod-load ceilings still apply.',
         },
         {
           type: 'table',
@@ -164,15 +164,11 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'On the electric pump, gear 6 horsepower pressure is 13,304 psi. A 12,100 psi fluid end still governs in gear 6. The horsepower ceiling falls under 12,100 psi in gear 7, where 10.6 BPM supports 11,547 psi. A 10,000 psi fluid end still governs through gear 7. The horsepower ceiling falls under 10,000 psi in gear 8, where 12.4 BPM supports 9,871 psi. Gear 8 is an extreme gear.',
+          text: 'The horsepower ceiling falls under 12,100 psi in gear 7, where 10.6 BPM supports 11,547 psi. A 10,000 psi fluid end still governs through gear 7. The horsepower ceiling falls under 10,000 psi in gear 8, where 12.4 BPM supports 9,871 psi. Gear 8 is an extreme gear.',
         },
         {
           type: 'p',
           text: 'On the diesel pump at 1,900 rpm, gear 4 is 7.07 BPM and supports 12,259 psi, so a 12,100 psi fluid end still governs. Horsepower becomes the limit in diesel gear 5, where 8.34 BPM supports 10,397 psi. For a 10,000 psi fluid end, gear 5 still supports 10,397 psi, and horsepower becomes the limit in gear 6, where 9.71 BPM supports 8,928 psi.',
-        },
-        {
-          type: 'p',
-          text: 'The parasitic loss is the radiator fan, hydraulics, accessories, and transmission.',
         },
         {
           type: 'p',
@@ -242,7 +238,7 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'At 1,800 rpm, gear 6 makes 9.2 BPM. At the 1,900 rpm rated input the same gear makes 9.71 BPM. At 1,950 rpm it makes 9.97 BPM. The electric motor stays at 1,800 rpm, so its gear-6 rate does not move with a throttle. The diesel rate moves when input speed moves.',
+          text: 'The electric gear-6 rate does not move with a throttle. The diesel rate moves when input speed moves.',
         },
         {
           type: 'p',
@@ -260,7 +256,7 @@ export const HP_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'This handbook gives the horsepower, rod-load, and gear relationships, including the mixed diesel and electric drives. It does not replace the OEM datasheet, the confirmed gear ratios, or the company procedure. If the calculator and the datasheet disagree, the datasheet wins.',
+          text: 'If the calculator and the datasheet disagree, the datasheet wins.',
         },
       ],
     },

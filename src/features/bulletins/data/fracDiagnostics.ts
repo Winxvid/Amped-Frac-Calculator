@@ -271,7 +271,7 @@ export const FRAC_DIAGNOSTICS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The reverse also happens. A heavier fluid raises hydrostatic head and can lower surface ISIP for the same bottom-hole pressure. If someone compares only the surface numbers, the heavier-fluid stage looks weaker. Write density, TVD, surface ISIP, and bottom-hole pressure on the same line. The decision to change the next stage waits for that corrected comparison.',
+          text: 'The reverse also happens. A heavier fluid raises hydrostatic head and can lower surface ISIP for the same bottom-hole pressure. If someone compares only the surface numbers, the heavier-fluid stage looks weaker. The decision to change the next stage waits for that corrected comparison.',
         },
         {
           type: 'p',

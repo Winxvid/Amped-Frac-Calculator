@@ -23,13 +23,13 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
     'Make a clear radio call and stay out of the line of fire.',
   ],
   tldr: [
-    'The power end turns rotation into a straight plunger stroke. The fluid end uses that stroke, and two valves, to move slurry.',
-    'Hydraulic horsepower is rate times pressure, divided by 40.8. The 40.8 is the unit factor for barrels per minute and psi.',
-    'A knock, a leak, a lost prime, or a falling rate is a call. It is not a repair you start beside live iron.',
+    'The power end turns spinning into a straight push. The fluid end uses that push, and two valves, to move slurry.',
+    'Hydraulic horsepower is rate times pressure, then divided by 40.8. That 40.8 is a unit number for barrels per minute and psi.',
+    'A knock, a leak, a lost prime, or a falling rate is a call. You do not start a repair beside live iron.',
   ],
   concepts: [
-    'A frac pump is a positive-displacement pump. Each stroke moves a fixed volume if the valves seal.',
-    'Suction hose feeds the pump. Discharge iron carries the high pressure.',
+    'A frac pump moves a set amount of fluid on each stroke if the valves seal.',
+    'Suction hose brings fluid in. Discharge iron carries the high pressure out.',
     'The data plate and the company procedure set the limits for the pump on location.',
     'People stay out of the exclusion zone while the iron is under pressure.',
     'A new hand reports readings. The pump operator and the supervisor decide the change.',
@@ -53,21 +53,29 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Clean fluid leaves the frac tanks and enters the blender. Those frac tanks are square-cornered 500 barrel trailers, not round tanks. The blender adds sand and chemicals, then sends slurry to the low-pressure side of the missile. The low-pressure side feeds the pump suction. A charge, or supercharge, pump keeps that suction side flooded. Each frac pump raises the pressure. Discharge leaves through the pump discharge check, then joins the high-pressure side of the missile.',
+          text: 'A frac pump pushes fluid into a well. Clean fluid leaves the frac tanks. Those tanks are square-cornered trailers that hold 500 barrels. Chemical tanks and acid tanks are round.',
+        },
+        {
+          type: 'p',
+          text: 'The clean fluid goes into the blender. The blender adds sand and chemicals. The mix of fluid and sand is called slurry. The blender sends slurry to the low-pressure side of the missile. A missile is a pipe hub that gathers the pump lines.',
+        },
+        {
+          type: 'p',
+          text: 'The low-pressure side feeds the pump suction, which is the inlet. A charge pump, also called a supercharge pump, keeps suction full. Each frac pump raises the pressure. Discharge is the outlet. It leaves through the pump discharge check, then joins the high-pressure side of the missile.',
         },
         { type: 'figure', figure: 'fluid-path' },
         {
           type: 'p',
-          text: 'The electric frac pump is one trailer. From the front, name the enclosure, the motor, the transmission, then the fan motor and hydraulics. The pump is the power end and the fluid end. Discharge leaves the fluid end. The suction manifold feeds that fluid end.',
+          text: 'The electric frac pump is one trailer. From the front, name the enclosure, the motor, the transmission, then the fan motor and hydraulics. The pump itself is two parts. The power end makes the stroke. The fluid end moves the slurry. Discharge leaves the fluid end. The suction manifold feeds that fluid end.',
         },
         { type: 'figure', figure: 'frac-pump-trailer' },
         {
           type: 'p',
-          text: 'The low-pressure side ends at the pump suction. After the discharge valve, the iron is high pressure. A hose that is safe on the suction side is not a discharge line. A suction pulsation dampener, when the unit has one, sits on the suction side to take some of the pulse out of the feed. You do not adjust it.',
+          text: 'The low-pressure side ends at the pump suction. After the discharge valve, the iron is high pressure. Iron means the metal pipes. A suction hose is not a discharge line. Some units have a suction pulsation dampener on the suction side to take some pulse out of the feed. You do not adjust it.',
         },
         {
           type: 'p',
-          text: 'From the high-pressure side of the missile, the main line runs through a relief valve and then the main-line check near the wellhead. The relief valve is upstream of that main-line check. The bleed-off sits between the main-line check and the wellhead master valve. Stay clear of the relief and the bleed-off while either can still hold pressure.',
+          text: 'From the high-pressure side of the missile, the main line runs through a relief valve. Then it runs through the main-line check near the wellhead. The relief valve sits before that main-line check. The bleed-off sits between the main-line check and the wellhead master valve. Stay clear of the relief and the bleed-off while either can still hold pressure.',
         },
       ],
     },
@@ -77,20 +85,20 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Start at the power end. The crankshaft, connecting rod, and crosshead turn rotation into a straight stroke. The pony rod carries that stroke to the plunger. Stay rods clamp the fluid end to the power end. If a stay rod is loose, the fluid end can move against the power end. That is a supervisor call, not a wrench job for a new hand.',
+          text: 'Start at the power end. The crankshaft, connecting rod, and crosshead turn spinning into a straight stroke. The pony rod carries that stroke to the plunger, the rod that pushes slurry. Stay rods clamp the fluid end to the power end. A loose stay rod is a supervisor call. A new hand does not take a wrench to it.',
         },
         { type: 'figure', figure: 'pump-cutaway' },
         {
           type: 'p',
-          text: 'On the suction stroke the plunger pulls back, toward the power end. Pressure in the bore falls. The suction valve lifts off its seat, and slurry fills the bore. The discharge valve stays seated, so high-pressure fluid cannot run backward into the pump. The valve lifts in the direction the fluid is moving.',
+          text: 'On the suction stroke the plunger pulls back, toward the power end. Pressure in the bore falls. The bore is the hole the plunger slides in. The suction valve lifts off its seat. Slurry fills the bore. The discharge valve stays seated. High-pressure fluid cannot run backward into the pump. The valve lifts in the direction the fluid is moving.',
         },
         {
           type: 'p',
-          text: 'On the discharge stroke the plunger moves forward, into the fluid end. The suction valve seats. When bore pressure rises above discharge pressure, the discharge valve lifts and the slurry leaves through the discharge outlet. Springs hold both valves toward their seats. Covers close the valve bores.',
+          text: 'On the discharge stroke the plunger moves forward, into the fluid end. The suction valve seats. Bore pressure rises above discharge pressure. Then the discharge valve lifts. The slurry leaves through the discharge outlet. Springs hold both valves toward their seats. Covers close the valve bores.',
         },
         {
           type: 'p',
-          text: 'Packing and the gland seal the plunger where it enters the fluid end. The spacer, when the pump has one, keeps slurry and wash water off the power end. Oil in the power end lubricates the crank, rods, and crossheads. A separate plunger-lube system feeds the packing. Oil pressure and temperature limits are the ones marked for that pump.',
+          text: 'Packing, the seal rings, and the gland that holds them seal the plunger where it enters the fluid end. Some pumps have a spacer that keeps slurry and wash water off the power end. Power-end oil lubricates the crank, rods, and crossheads. A separate plunger-lube system feeds the packing. Use the oil pressure and temperature limits marked for that pump.',
         },
       ],
     },
@@ -100,24 +108,24 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Watch from the spot the supervisor assigned, outside the exclusion zone. A healthy pump has a steady rhythm, a flooded suction hose that is not jumping, and a discharge pressure that holds a narrow band. The power-end oil gauge sits in the marked range. You should not see slurry at the spacer or a spray at a cover.',
+          text: 'Watch from the spot the supervisor assigned. Stay outside the exclusion zone, the keep-out area around live iron. A healthy pump has a steady rhythm. The suction hose stays full and does not jump. Discharge pressure holds a narrow band. The power-end oil gauge sits in the marked range. You should not see slurry at the spacer or a spray at a cover.',
         },
         { type: 'figure', figure: 'pressure-traces' },
         {
           type: 'p',
-          text: 'A knock that starts as rate comes up often means the bore is not filling. The suction hose may flatten or jump with each stroke. That is something you can see without walking up to the iron. Call the pump number and say whether the hose is moving.',
+          text: 'A knock that starts as rate comes up often means the bore is not filling. The suction hose may flatten or jump with each stroke. You can see that without walking up to the iron. Call the pump number. Say whether the hose is moving.',
         },
         {
           type: 'p',
-          text: 'Packing that runs hot right at the start of pumping can mean the cylinder was dry or the pump was not primed. Packing that heats only after the pump reaches pressure can mean poor plunger lube, a discharge valve stuck open or washed, or a plunger that is not running straight. You report the heat and which plunger. You do not put a hand on the gland to confirm it.',
+          text: 'Packing that runs hot at the start can mean the cylinder was dry or the pump was not primed. Prime means fill the pump so the bore is not full of air. Packing that heats only after pressure can mean poor plunger lube, a discharge valve stuck open or washed, or a plunger that is not running straight. Report the heat and which plunger. Do not put a hand on the gland to confirm it.',
         },
         {
           type: 'p',
-          text: 'A washed valve can show as a regular dip on that pump’s pressure and a rate that falls while crank speed stays the same. A cover that weeps, or a flange that mists, is a pressure leak. Get people back and call it. Do not wipe the weep to see where it starts.',
+          text: 'A washed valve can show as a regular dip on that pump’s pressure. Rate can fall while crank speed stays the same. A cover that weeps, or a flange that mists, is a pressure leak. Get people back and call it. Do not wipe the weep to see where it starts.',
         },
         {
           type: 'p',
-          text: 'Feel, for a new hand, means what you notice without touching the pump: a change in the sound of the deck, a hose that starts to slap, a smell of hot oil. If the ground or the rail is shaking more than it was, say so. Vibration is a report, not a diagnosis.',
+          text: 'Feel means what you notice without touching the pump: a new deck sound, a slapping hose, or hot-oil smell. If the ground or rail shakes more than before, say so. Vibration is a report, not a diagnosis.',
         },
       ],
     },
@@ -131,7 +139,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'From the new hand’s position, prime-up is something you watch, not something you direct. The crew fills the pumps and lines with clean fluid and pushes air out. A pump that still has air in the fluid end will not make a steady rate. If the prime looks dirty, or a pump will not take fluid, say so before the pressure test starts.',
+          text: 'Prime-up is something you watch, not something you direct. The crew fills the pumps and lines with clean fluid and pushes air out. Air left in the fluid end will not make a steady rate. If the prime looks dirty, or a pump will not take fluid, say so before the pressure test.',
         },
         {
           type: 'p',
@@ -139,11 +147,11 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'When the stage starts, pumps come on line under the treater’s call. Rate rises in steps. During the stage you watch the pump you were assigned: suction hose, the pressure reading you were told to watch, and any new noise. If the treater calls for a rate change, the pump operator makes it.',
+          text: 'When the stage starts, pumps come on line under the treater’s call. Rate rises in steps. Watch the pump you were assigned: the suction hose, the pressure reading you were told to watch, and any new noise. If the treater calls for a rate change, the pump operator makes it.',
         },
         {
           type: 'p',
-          text: 'If one pump has to come off line, the operator isolates it under the procedure. The other pumps may pick up rate, or the treater may drop the stage rate. Do not walk up to the pump that just came off until the operator says it is safe.',
+          text: 'If one pump has to come off line, the operator isolates it under the procedure. Isolate means cut it off so it cannot pump and cannot stay tied to live pressure. The other pumps may pick up rate. Or the treater may drop the stage rate. Do not walk up to the pump that just came off until the operator says it is safe.',
         },
       ],
     },
@@ -157,15 +165,15 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Do not say only “the pump sounds bad.” The person who has to act needs the pump number and the sign you saw. If you are not sure which pump, say which side of the missile you are on and what you hear. Wait for the operator to repeat the call.',
+          text: 'Do not say only “the pump sounds bad.” Name the pump number and the sign you saw. If you are unsure which pump, say which side of the missile you are on and what you hear. Wait for the operator to repeat the call.',
         },
         {
           type: 'p',
-          text: 'Keep hands and clothing away from the pony rod, the plunger path, and any turning shaft. The pump can stroke while you are looking at a gauge. If work must be done near that path, the driver is disengaged and the pump is locked out under the site procedure first.',
+          text: 'Keep hands and clothing away from the pony rod, the plunger path, and any turning shaft. The pump can stroke while you are looking at a gauge. If work must be done near that path, the driver is disengaged first. Then the pump is locked out under the site procedure.',
         },
         {
           type: 'p',
-          text: 'Energy isolation means the pump cannot start and the iron cannot still be holding pressure. Bleed uses the bleeder the procedure names. A gauge that reads low is not proof by itself. You do not open a cover, crack a union, or loosen a gland to “see if it is dead.”',
+          text: 'Energy isolation means the pump cannot start. It also means the iron cannot still be holding pressure. Bleed means let trapped pressure out. Bleed uses the bleeder the procedure names. A gauge that reads low is not proof by itself. You do not open a cover, crack a union, or loosen a gland to see if it is dead.',
         },
       ],
     },
@@ -175,19 +183,19 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'At shutdown, rate comes down and the pumps stop in the order the procedure gives. Iron stays live until it is bled. Rig-down starts only after the supervisor releases the area.',
+          text: 'At shutdown, rate comes down. The pumps stop in the order the procedure gives. Iron stays live until it is bled. Rig-down starts only after the supervisor releases the area.',
         },
         {
           type: 'p',
-          text: 'After the stage, the fluid end may still be hot and the iron may still hold pressure. Wait for the operator before you help with a washdown. Water on a hot fluid end is the operator’s call.',
+          text: 'After the stage, the fluid end may still be hot. The iron may still hold pressure. Wait for the operator before you help with a washdown. Water on a hot fluid end is the operator’s call.',
         },
         {
           type: 'p',
-          text: 'The fluid end and the related piping are flushed with clean water after the job when the procedure calls for it. If freezing weather is coming, the crew drains fluid that could freeze in the cylinder. You help only with the tasks you are assigned, and only after isolation.',
+          text: 'The fluid end and the related piping are flushed with clean water after the job when the procedure calls for it. If freezing weather is coming, the crew drains fluid that could freeze in the cylinder. You help only with the tasks you are assigned. You help only after isolation.',
         },
         {
           type: 'p',
-          text: 'A new hand does not set the kickout, choose the gear, or decide that a pump can stay on line. Those calls belong to the pump operator and the treater. See the change, name it, and stay clear while they act.',
+          text: 'A kickout is a shutdown that trips at a set pressure. A new hand does not set the kickout, choose the gear, or decide that a pump can stay on line. Those calls belong to the pump operator and the treater. See the change, name it, and stay clear while they act.',
         },
       ],
     },
@@ -197,7 +205,7 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The well sees hydraulic horsepower, not the horsepower painted on the engine. Hydraulic horsepower rises when rate rises or when pressure rises.',
+          text: 'The well sees hydraulic horsepower. That is the power put into the fluid. It is not the horsepower painted on the engine. Hydraulic horsepower rises when rate rises. It also rises when pressure rises.',
         },
         {
           type: 'formula',
@@ -211,15 +219,15 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. An electric pump has no parasitic loss. A diesel pump loses 15 percent to the radiator fan, hydraulics, accessories, and transmission before that fluid horsepower is available.',
+          text: 'One pump at 7.4 barrels per minute and 8,600 psi is making 7.4 × 8,600 ÷ 40.8 = 1,560 hydraulic horsepower. An electric pump has no parasitic loss, which is power used by fans and helpers before the fluid gets it. A diesel pump loses 15 percent that way before the fluid horsepower is available.',
         },
         {
           type: 'p',
-          text: 'The pump on location may be a triplex or a quintuplex, and the fleet may be diesel, dual-fuel, or electric. Those differences change how the pump is driven. They do not change the exclusion zone or the rule that the data plate wins.',
+          text: 'The pump may be a triplex, with three plungers, or a quintuplex, with five. The fleet may be diesel, dual-fuel, or electric. Those differences change the drive. They do not change the exclusion zone or the rule that the data plate wins.',
         },
         {
           type: 'p',
-          text: 'A check valve on the discharge keeps the well from feeding back through a pump that has stopped. If that pump is isolated and the check is holding, the other pumps can keep the stage. If the check is leaking, pressure can still be present on the isolated pump. Bleed and isolation follow the procedure, not a glance at the missile gauge.',
+          text: 'A discharge check valve keeps the well from feeding back through a stopped pump. If the check is holding, the other pumps can keep the stage. If the check is leaking, pressure can still sit on the isolated pump. Follow the procedure. A glance at the missile gauge is not enough.',
         },
       ],
     },
@@ -229,19 +237,19 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Lost prime. The pump knocks, rate falls, and discharge pressure will not hold steady. Confirm by looking at the suction hose and asking whether boost is low. The pump operator restores suction, then brings the pump back. You stay clear.',
+          text: 'Lost prime. Look at the suction hose and ask whether boost is low. Boost is suction pressure that keeps the manifold full. The pump operator restores suction, then brings the pump back. You stay clear.',
         },
         {
           type: 'p',
-          text: 'Packing leak. You see slurry or a spray at the back of the plunger. Confirm that the leak is at the packing and not at a discharge flange. Tell the operator. The pump comes off line and is bled before anyone adjusts packing.',
+          text: 'Packing leak. Confirm the spray is at the packing, not at a discharge flange. Tell the operator. The pump comes off line and is bled before anyone adjusts packing.',
         },
         {
           type: 'p',
-          text: 'Washed valve. Rate from that pump falls even though crank speed did not, and the discharge pressure may dip on a regular beat. The operator can compare that pump with the others. Valve work waits until isolation and bleed are complete.',
+          text: 'Washed valve. The operator can compare that pump with the others. Valve work waits until isolation and bleed are complete.',
         },
         {
           type: 'p',
-          text: 'Who to tell depends on the hazard. A person in the exclusion zone, a leak that is spraying, or a hose that has come loose is an immediate stop call. A reading that is drifting, such as oil pressure moving toward the edge of the marked range, is still a call, made before the pump is damaged.',
+          text: 'Who to tell depends on the hazard. A person in the exclusion zone, a spraying leak, or a loose hose is an immediate stop call. A drifting reading, such as oil pressure moving toward the marked low side, is still a call. Make it before the pump is damaged.',
         },
       ],
     },
@@ -251,15 +259,23 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The fleet is mixed. A diesel pump is driven by a diesel engine and a powershift transmission. The operator changes rate with engine throttle and with gear selection. A higher gear turns the crank faster. A lower gear turns it slower and leaves more room when pressure rises.',
+          text: 'A diesel pump uses a diesel engine and a powershift transmission. Rate changes with throttle and gear. A higher gear turns the crank faster. A lower gear turns it slower and leaves more room when pressure rises.',
         },
         {
           type: 'p',
-          text: 'An electric pump is driven by an electric motor that runs at a constant 1,800 rpm, plus the same kind of powershift transmission. Rate is not set by speeding the motor up or down. The operator changes rate by shifting gears. Inside one gear, the electric unit cannot throttle down the way a diesel can.',
+          text: 'A diesel pump loses 15 percent to the radiator fan, hydraulics, accessories, and transmission. A 2,500 BHP diesel rating is 2,125 HHP after that loss. BHP means brake horsepower at the engine. The transmission rated input is 1,900 rpm. Diesel units are seen running up to 1,950 rpm.',
         },
         {
           type: 'p',
-          text: 'Electric pumps take power from the generation on location. A new hand does not decide how many electric pumps can run. You do call a power alarm, a pump that drops offline, or a motor that the operator says is overloaded. Stay clear of electrical cabinets. The exclusion zone still applies.',
+          text: 'An electric pump uses a motor at a constant 1,800 rpm. Efficiency is 100 percent. A 3,000 hp motor is 3,000 HHP. Rate changes by shifting gears, not by speeding the motor up or down. Inside one gear, the electric unit cannot throttle down the way a diesel can.',
+        },
+        {
+          type: 'p',
+          text: 'At 1,800 rpm the optimizer gear rates are 4.2, 4.9, 5.7, 6.7, 7.9, 9.2, 10.6, 12.4, and 14.6 barrels per minute. Gears 8 and 9 are extreme. A new hand does not choose those gears.',
+        },
+        {
+          type: 'p',
+          text: 'Electric pumps take power from the generation on location. A new hand does not decide how many electric pumps can run. Call a power alarm, a pump that drops offline, or a motor the operator says is overloaded. Stay clear of electrical cabinets. The exclusion zone still applies.',
         },
         {
           type: 'table',
@@ -284,16 +300,16 @@ export const HP_PUMPS_GREEN: FieldBulletin = {
             caption: 'Words used around the pump',
             headers: ['Term', 'Meaning on this job'],
             rows: [
-              ['Power end', 'Crank, rods, and crossheads that make the stroke'],
-              ['Fluid end', 'Block, bore, valves, plunger, and packing that move the slurry'],
-              ['Pony rod', 'Link between the crosshead and the plunger'],
-              ['Stay rod', 'Rod that holds the fluid end to the power end'],
-              ['Prime', 'Fill the pump and lines so the bore is not full of air'],
-              ['Boost', 'Suction pressure that keeps the manifold flooded'],
-              ['Rod load', 'Force on the power end, plunger area times pressure'],
-              ['Kickout', 'Pressure setting that unloads the pump, set by the procedure'],
-              ['Bleed', 'Release trapped pressure through the named bleeder'],
-              ['Exclusion zone', 'Area kept clear while iron is under pressure'],
+              ['Power end', 'Makes the stroke'],
+              ['Fluid end', 'Moves the slurry'],
+              ['Pony rod', 'Joins the crosshead to the plunger'],
+              ['Stay rod', 'Holds the fluid end on'],
+              ['Prime', 'Fill so the bore is not full of air'],
+              ['Boost', 'Suction pressure that keeps the feed full'],
+              ['Rod load', 'Force on the power end'],
+              ['Kickout', 'Pressure trip that unloads the pump'],
+              ['Bleed', 'Let trapped pressure out'],
+              ['Exclusion zone', 'Keep-out area around live iron'],
             ],
           },
         },
@@ -462,7 +478,7 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
             'Prime each pump slowly until the fluid end is full and the discharge is free of air. Check that valves are not stuck.',
             'Hold the pressure test at the procedure pressure, at or below the lowest-rated piece of iron, the tree, and the casing limit.',
             'Bring pumps on line one at a time, or in the order the treater calls. After each pump takes load, check suction, oil pressure, and rate.',
-            'Stage the rate up. A jump from idle to design rate is how a marginal suction becomes a knock.',
+            'Stage the rate up. A jump from idle to the pump schedule rate is how a marginal suction becomes a knock.',
           ],
         },
         {
@@ -661,11 +677,11 @@ export const HP_PUMPS_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The stage is at design rate. One quintuplex starts knocking, and its share of the rate falls. Boost on the manifold is steady, and the other pumps are quiet. That pattern points at the knocking pump, not at the blender.',
+          text: 'The stage is at the pump schedule rate. One quintuplex starts knocking, and its share of the rate falls. Boost on the manifold is steady, and the other pumps are quiet. That pattern points at the knocking pump, not at the blender.',
         },
         {
           type: 'p',
-          text: 'The operator unloads that pump. If the knock was load-related and the suction cover is hot after isolation, the valve or seat is the suspect. The pump is bled before the valve and seat are inspected. While it is down, the treater decides whether the remaining pumps can hold design rate inside their limits. If they cannot, stage rate comes down. The down pump returns only after it is primed and checked at low rate.',
+          text: 'The operator unloads that pump. If the knock was load-related and the suction cover is hot after isolation, the valve or seat is the suspect. The pump is bled before the valve and seat are inspected. While it is down, the treater decides whether the remaining pumps can hold the pump schedule rate inside their limits. If they cannot, stage rate comes down. The down pump returns only after it is primed and checked at low rate.',
         },
       ],
     },
@@ -926,7 +942,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Electric drive keeps the full 3,000 HHP. Diesel drive loses 15 percent before the fluid end. That loss is the radiator fan, hydraulics, accessories, and transmission.',
+          text: 'That diesel loss is the radiator fan, hydraulics, accessories, and transmission.',
         },
         {
           type: 'p',
@@ -1035,7 +1051,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Worked spare-pump problem: the well needs 72 barrels per minute. Each pump is planned at 8.0 barrels per minute, so nine pumps on line make the design. If one pump drops and the other eight stay at 8.0, the fleet makes 64 barrels per minute. Holding 72 with one pump down needs a tenth pump in the plan, or a lower design rate. Do not ask the remaining pumps to make up the lost 8 barrels if that puts them past suction, rod load, or the fluid-end ceiling.',
+          text: 'Worked spare-pump problem: the well needs 72 barrels per minute. Each pump is planned at 8.0 barrels per minute, so nine pumps on line make the pump schedule. If one pump drops and the other eight stay at 8.0, the fleet makes 64 barrels per minute. Holding 72 with one pump down needs a tenth pump in the plan, or a lower pump schedule rate. Do not ask the remaining pumps to make up the lost 8 barrels if that puts them past suction, rod load, or the fluid-end ceiling.',
         },
         {
           type: 'p',
@@ -1067,7 +1083,7 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A crew that can answer those questions is ready to run the pumps. A crew that only knows the design rate is not. Have the operator name the governing limit before the stage, not after a spike.',
+          text: 'A crew that can answer those questions is ready to run the pumps. A crew that only knows the pump schedule rate is not. Have the operator name the governing limit before the stage, not after a spike.',
         },
       ],
     },
@@ -1142,14 +1158,14 @@ export const HP_PUMPS_SEASONED: FieldBulletin = {
     },
     {
       id: 'hpp-s-spare',
-      title: 'Spare pump for a 72 BPM design',
-      scenario: 'Design rate is 72 BPM. Each pump is planned at 8.0 BPM. Find how many pumps must be on line, and what the fleet makes if one of those pumps drops.',
-      formula: 'Pumps on line = design BPM ÷ BPM per pump. Remaining rate = pumps left × BPM per pump.',
+      title: 'Spare pump for a 72 BPM pump schedule',
+      scenario: 'The pump schedule rate is 72 BPM. Each pump is planned at 8.0 BPM. Find how many pumps must be on line, and what the fleet makes if one of those pumps drops.',
+      formula: 'Pumps on line = pump schedule BPM ÷ BPM per pump. Remaining rate = pumps left × BPM per pump.',
       steps: [
-        { label: 'Pumps for the design', detail: '72 ÷ 8.0 = 9 pumps on line.' },
+        { label: 'Pumps for the pump schedule', detail: '72 ÷ 8.0 = 9 pumps on line.' },
         { label: 'One pump down', detail: '8 × 8.0 = 64 BPM.' },
       ],
-      answer: 'Nine pumps make 72 BPM. With one down, eight pumps make 64 BPM, so a spare or a lower design rate is required to hold 72.',
+      answer: 'Nine pumps make 72 BPM. With one down, eight pumps make 64 BPM, so a spare or a lower pump schedule rate is required to hold 72.',
     },
     {
       id: 'hpp-s-electric-limit',

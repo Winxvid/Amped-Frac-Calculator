@@ -16,14 +16,14 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
   sectionLabel: 'Frac Fluids',
   title: 'Frac Fluids and Additives for New Hands',
   subtitle: 'What the fluid carries, which tank is which, and how to stay out of the splash',
-  readMinutes: 15,
+  readMinutes: 14,
   accent: FLUID,
   accentSoft: FLUID_SOFT,
   presentation: 'manual',
   outcomes: [
     'Name the main fluid families and what each additive is for.',
     'Turn a stage volume and a GPT setpoint into gallons of additive.',
-    'Stop and call when a tank, a label, or a mix does not match the ticket.',
+    'Stop and call when a tank, label, or mix misses the job design.',
   ],
   tldr: [
     'Most land stages pump water with a friction reducer. Gel and crosslink are used when the sand schedule needs more carrying power.',
@@ -41,12 +41,12 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     {
       tone: 'red',
       title: 'Read the SDS before the tote is opened',
-      body: 'Biocide, oxidizing breaker, methanol, and acid can injure skin, eyes, and lungs. Wear the PPE on the SDS. Do not mix leftover chemicals to empty a tote.',
+      body: 'Biocide, oxidizing breaker, methanol, and acid can injure skin, eyes, and lungs. Wear the PPE on the SDS. Do not mix leftovers to empty a tote.',
     },
     {
       tone: 'amber',
       title: 'Stay off the tank hatches',
-      body: 'Frac tanks are square-cornered trailers with a top hatch. Do not lean over an open hatch. Chemical tanks are round. Confirm which tank you are at before a hose is connected.',
+      body: 'Frac tanks are square-cornered trailers with a top hatch. Do not lean over an open hatch. Chemical tanks are round. Confirm the tank before a hose is connected.',
     },
   ],
   sections: [
@@ -56,22 +56,26 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The treating fluid has two jobs. It opens the fracture, and it carries proppant into that fracture. On most current land jobs the base is water. A friction reducer is added so the pumps can move a high rate through the iron without wasting all of the pressure on pipe friction.',
+          text: 'The treating fluid has two jobs. It opens a crack in the rock. That crack is called a fracture. The fluid also carries sand into that crack. The sand holds the crack open later. Most land jobs use water as the base fluid.',
         },
         {
           type: 'p',
-          text: 'Slickwater means water plus friction reducer, usually with a high sand volume and a high rate. A high-viscosity friction reducer adds some thickness, so it can carry sand better than a plain friction reducer. It is still not the same fluid as a crosslinked gel.',
+          text: 'A friction reducer helps water slide through pipe so the pumps can move a high rate. Without it, much pump pressure is wasted rubbing the pipe.',
         },
         {
           type: 'p',
-          text: 'A linear gel is water thickened with a polymer, often guar. A crosslinked gel ties those polymer strands together and becomes much thicker. Crosslinked fluid carries sand farther and settles it more slowly. After the sand is placed, a breaker cuts the gel so the well can flow back.',
+          text: 'Slickwater means water plus friction reducer. It often uses a high sand volume and a high rate. A high-viscosity friction reducer makes the water a bit thicker. Viscosity means how thick a fluid is. That thicker kind can carry sand better than a plain friction reducer. It is still not a crosslinked gel.',
+        },
+        {
+          type: 'p',
+          text: 'A linear gel is water made thicker with a polymer. A polymer is a long-chain thickener. Guar is a common one. A crosslinked gel ties those chains together and gets much thicker. Thick fluid carries sand farther, and sand settles more slowly. After the sand is placed, a breaker cuts the gel so the well can flow back.',
         },
         {
           type: 'list',
           items: [
             'Slickwater: water and friction reducer, high rate, high sand volume.',
             'Linear gel: thickened water, more sand carrying than slickwater.',
-            'Crosslinked gel: much thicker fluid, used when the design needs it.',
+            'Crosslinked gel: much thicker fluid, used when the job design needs it.',
             'Foam and energized fluid: covered in the nitrogen and foam handbook.',
           ],
         },
@@ -87,11 +91,11 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Chemical tanks are the round ones. Acid tanks are round as well. A round tank on the blender is not a frac tank, and a frac-tank trailer is not a chemical tank. If the ticket says the fluid is in tank 4, walk to the tank marked 4 and read the label before anyone opens a valve.',
+          text: 'Chemical tanks are the round ones. Acid tanks are round as well. A round tank on the blender is not a frac tank, and a frac-tank trailer is not a chemical tank. If the job design says the fluid is in tank 4, walk to the tank marked 4 and read the label before anyone opens a valve.',
         },
         {
           type: 'p',
-          text: 'Produced water and recycled water are often stored in frac-tank trailers too. They can look like fresh water. The lab sheet, not the color, tells you whether that water is fit to mix. A new hand reports the tank number and the label. The chemical hand decides whether the water can be used.',
+          text: 'Produced water and recycled water often sit in frac-tank trailers too. Produced water came back from a well. Recycled water was cleaned for reuse. Both can look like fresh water. The lab sheet, not the color, tells if that water is fit to mix. A new hand reports the tank number and the label. The chemical hand decides whether the water can be used.',
         },
       ],
     },
@@ -101,26 +105,26 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Each additive has one main job. A friction reducer lowers friction. A gelling agent thickens the water. A crosslinker builds the thick gel. A breaker later destroys that thickness. A biocide kills bacteria that would eat the gel. A buffer holds the pH where the gel and the crosslink need it. A clay stabilizer helps keep formation clay from swelling. A surfactant helps the fluid flow back and helps stop emulsions.',
+          text: 'An additive is a chemical mixed into the water. Each common additive has one main job. A friction reducer lowers friction. A gelling agent thickens the water. A crosslinker builds the thick gel. A breaker later destroys that thickness. A biocide kills bacteria that would eat the gel. A buffer holds the pH where the gel and the crosslink need it. pH tells if a fluid is acid or alkaline. A clay stabilizer helps keep formation clay from swelling. A surfactant helps the fluid flow back and helps stop emulsions. An emulsion is oil and water mixed so they do not separate well.',
         },
         {
           type: 'table',
           table: {
-            caption: 'Additive families a new hand will hear on the radio',
+            caption: 'Additive families a new hand will hear',
             headers: ['Family', 'Main job', 'What a new hand does'],
             rows: [
-              ['Friction reducer', 'Cuts pipe friction', 'Confirm the tote matches the ticket'],
+              ['Friction reducer', 'Cuts pipe friction', 'Confirm the tote matches the job design'],
               ['Gelling agent', 'Thickens the water', 'Do not add a second gel tote unless told'],
               ['Crosslinker', 'Builds a thick gel', 'Keep it separate from the breaker tote'],
               ['Breaker', 'Thins the gel later', 'Treat oxidizing breaker as a fire hazard'],
               ['Biocide', 'Kills bacteria in the water', 'Wear the SDS PPE'],
-              ['Clay stabilizer', 'Helps protect formation clay', 'Confirm the product name on the ticket'],
+              ['Clay stabilizer', 'Helps protect formation clay', 'Confirm the product name on the job design'],
             ],
           },
         },
         {
           type: 'p',
-          text: 'Diesel and other hydrocarbon fluids still show up on some designs. Diesel fuels used in hydraulic fracturing need a UIC permit. Most current land work is water-based. If the ticket calls for diesel, the chemical hand and the supervisor own that handling plan. A new hand does not treat diesel as ordinary frac water.',
+          text: 'Diesel and other oil-like fluids still show up on some designs. Diesel fuels used in hydraulic fracturing need a UIC permit. UIC is the underground injection control permit. Most current land work is water-based. If the job design calls for diesel, the chemical hand and the supervisor own that handling plan. Do not treat diesel as ordinary frac water.',
         },
       ],
     },
@@ -130,7 +134,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Additive loading is often written as GPT, gallons per thousand gallons of clean fluid. One barrel is 42 gallons, so one barrel is 0.042 thousand gallons. Multiply clean barrels by 0.042, then by the GPT setpoint, to get gallons of additive.',
+          text: 'Additive loading is often written as GPT. GPT means gallons per thousand gallons of clean fluid. Clean fluid is the water before sand is added. One barrel is 42 gallons, so one barrel is 0.042 thousand gallons. Multiply clean barrels by 0.042, then by the GPT setpoint, to get gallons of additive. A setpoint is the target number the pump is asked to hit.',
         },
         {
           type: 'formula',
@@ -144,11 +148,11 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         { type: 'figure', figure: 'fluid-fr-gallons' },
         {
           type: 'p',
-          text: 'The chart is drawn at 0.50 GPT. At 2,400 barrels, 2,400 × 0.042 = 100.8 thousand gallons, and 100.8 × 0.50 = 50.4 gallons of friction reducer. If the setpoint on the ticket is not 0.50, do not use the chart line. Recalculate with the ticket setpoint.',
+          text: 'The chart is drawn at 0.50 GPT. At 2,400 barrels, 2,400 × 0.042 = 100.8 thousand gallons, and 100.8 × 0.50 = 50.4 gallons of friction reducer. If the job design setpoint is not 0.50, do not use the chart line. Recalculate with that setpoint.',
         },
         {
           type: 'p',
-          text: 'The same arithmetic works for any liquid additive written in GPT. A dry additive written in pounds per thousand gallons is a different unit. Do not convert pounds to gallons unless the ticket or the chemical hand gives the density.',
+          text: 'The same arithmetic works for any liquid additive written in GPT. A dry additive written in pounds per thousand gallons is a different unit. Do not convert pounds to gallons unless the job design or the chemical hand gives the density, which is how heavy a fluid is for its volume.',
         },
       ],
     },
@@ -158,16 +162,16 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The blender mixes the fluid. You may be asked to watch a tote level, a hose, or a tank hatch from the place the JSA allows. If the tote that is connected is not the product on the ticket, stop and call. If a hose weeps, stop and call. Do not tighten a chemical fitting that is spraying.',
+          text: 'The blender mixes the fluid. You may watch a tote level, a hose, or a tank hatch from the place the JSA allows. The JSA is the job safety plan. If the connected tote is not the product on the job design, stop and call. If a hose weeps, stop and call. Do not tighten a chemical fitting that is spraying.',
         },
         {
           type: 'p',
-          text: 'Gel needs time and mixing to hydrate. A gel that looks like water with lumps has not finished hydrating. Do not tell the blender operator the gel is ready because the clock says so. The experienced handbook covers the hydration checks. At this level, report what you see: lumps, a thin fluid, or a tote that is emptying faster than the other totes.',
+          text: 'Gel needs time and mixing to hydrate. Hydrate means the dry gel soaks up water and thickens. A gel that looks like water with lumps has not finished hydrating. Do not tell the blender operator the gel is ready because the clock says so. At this level, report lumps, a thin fluid, or a tote that is emptying faster than the other totes.',
         },
         {
           type: 'list',
           items: [
-            'Match the tote label to the ticket before the hose is connected.',
+            'Match the tote label to the job design before the hose is connected.',
             'Keep breaker totes away from fuel and from acid.',
             'Do not open a hatch to smell the fluid.',
             'Report a tank number, not “the tank by the blender.”',
@@ -181,11 +185,11 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Mix water can be fresh, produced, or recycled. Salt, iron, bacteria, and leftover oil can keep a gel from hydrating or a crosslink from forming. A new hand does not approve produced water by looking at it. The lab sheet and the chemical hand make that call.',
+          text: 'Mix water can be fresh, produced, or recycled. Salt, iron, bacteria, and leftover oil can keep a gel from hydrating or a crosslink from forming. Do not approve produced water by looking at it. The lab sheet and the chemical hand make that call.',
         },
         {
           type: 'p',
-          text: 'If two water sources are on location, keep them straight. A stage mixed with the wrong water can look normal at the blender and still fail in the fracture. Write the source on the ticket when you are asked to record it.',
+          text: 'If two water sources are on location, keep them straight. A stage mixed with the wrong water can look normal at the blender and still fail in the fracture. Write the source on the pump schedule when you are asked to record it. The pump schedule is the list of what to pump, how much, and how fast.',
         },
         {
           type: 'callout',
@@ -201,11 +205,11 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Say the product, the tank or tote, and what you see. “Tote 3 is labeled breaker, and the ticket calls for crosslinker” is useful. “The chemical looks wrong” is not. If someone is splashed, follow the SDS first aid and call for help. Do not neutralize a chemical on skin.',
+          text: 'Say the product, the tank or tote, and what you see. “Tote 3 is labeled breaker, and the job design calls for crosslinker” is useful. “The chemical looks wrong” is not. If someone is splashed, follow the SDS first aid and call for help. Do not neutralize a chemical on skin. Neutralize means trying to cancel it with another chemical.',
         },
         {
           type: 'p',
-          text: 'A new hand does not change a setpoint, does not swap a tote, and does not decide that a thin gel is good enough. Those calls belong to the chemical hand and the supervisor.',
+          text: 'A new hand does not change a setpoint, swap a tote, or decide that a thin gel is good enough. Those calls belong to the chemical hand and the supervisor.',
         },
       ],
     },
@@ -215,19 +219,19 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Methanol can burn with a flame that is hard to see in daylight. A methanol tote, a methanol hose, and a methanol spill stay away from ignition sources. If you smell methanol or see a hose wet with it, tell the chemical hand. Do not walk through the wet spot to get a closer look.',
+          text: 'Methanol can burn with a flame that is hard to see in daylight. Keep a methanol tote, hose, and spill away from sparks and flames. If you smell methanol or see a hose wet with it, tell the chemical hand. Do not walk through the wet spot for a closer look.',
         },
         {
           type: 'p',
-          text: 'Biocide is used because bacteria eat gel and can sour a tank. The same biocide can injure people. Wear the gloves, eye protection, and other PPE the SDS names. Do not use a biocide tote as a place to set tools, and do not wash biocide off skin with a solvent. Use the first aid on the SDS.',
+          text: 'Biocide is used because bacteria eat gel. Bacteria can also sour a tank, which means the tank can make a poison gas. The same biocide can injure people. Wear the gloves, eye protection, and other PPE the SDS names. SDS means the safety data sheet. Do not set tools on a biocide tote. Do not wash biocide off skin with a solvent. Use the first aid on the SDS.',
         },
         {
           type: 'p',
-          text: 'Oxidizing breaker can make a fire worse. Keep those totes away from fuel, diesel, and other combustibles. A torn bag of dry breaker is a spill, not a sweep-up you do without the SDS. Dry additives also make dust. Stay upwind when a hopper is being filled, and do not lean over the hopper.',
+          text: 'Oxidizing breaker can make a fire worse. Keep those totes away from fuel, diesel, and other things that burn. A torn bag of dry breaker is a spill, not a sweep-up you do without the SDS. Dry additives also make dust. Stay upwind when a hopper is being filled, and do not lean over the hopper.',
         },
         {
           type: 'p',
-          text: 'Acid is covered in the acid handbook. If an acid tank is on the same location as the frac tanks, do not assume a hose from the acid tank is a water hose. Read the label. A water hose and an acid hose can look alike until you read the tag.',
+          text: 'Acid is covered in the acid handbook. If an acid tank sits with the frac tanks, do not assume a hose from the acid tank is a water hose. Read the label. A water hose and an acid hose can look alike until you read the tag.',
         },
       ],
     },
@@ -237,24 +241,24 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A stage usually starts with pad, which is fluid with no designed sand. The pad opens the fracture and gives the later sand a path. After the pad, sand concentration steps up. The flush at the end pushes the last sand out of the wellbore. A new hand does not change those volumes. You do watch that the fluid being pumped matches the step the ticket is on.',
+          text: 'A stage usually starts with pad. Pad is fluid with no designed sand. The pad opens the fracture and gives later sand a path. After the pad, sand concentration steps up. Concentration means how much sand is in the fluid. The sand schedule is the list of sand amounts and sizes. The flush at the end pushes the last sand out of the wellbore. Do not change those volumes. Watch that the fluid being pumped matches the step the pump schedule is on.',
         },
         {
           type: 'p',
-          text: 'If sand starts while the ticket still calls for pad, say so. If the pad fluid looks like a different product from the ticket, say that too. The treater and the blender operator make the rate and sand calls. Your call is to report a mismatch early.',
+          text: 'If sand starts while the pump schedule still calls for pad, say so. If the pad fluid looks different from the job design, say that too. The treater and the blender operator make the rate and sand calls. Report a mismatch early.',
         },
         {
           type: 'p',
-          text: 'After the stage, leftover fluid in a frac-tank trailer stays in that trailer unless the procedure says to transfer it. Do not drain a trailer onto the pad. Do not open a hatch to see how much fluid is left. Use the strap or the gauge the tank hand uses.',
+          text: 'After the stage, leftover fluid stays in the frac-tank trailer unless the procedure says to transfer it. Do not drain a trailer onto the pad. Do not open a hatch to see how much fluid is left. Use the strap or the gauge the tank hand uses. A strap is a measured fluid height that tells the volume.',
         },
         {
           type: 'table',
           table: {
-            caption: 'Stage steps a new hand should be able to name',
+            caption: 'Stage steps a new hand should name',
             headers: ['Step', 'What the fluid is doing', 'What you watch'],
             rows: [
-              ['Pad', 'Opens the fracture with no designed sand', 'Sand stays off until the ticket calls for it'],
-              ['Sand stages', 'Carries proppant into the fracture', 'The fluid still matches the ticket'],
+              ['Pad', 'Opens the fracture with no designed sand', 'Sand stays off until the pump schedule calls for it'],
+              ['Sand stages', 'Carries proppant into the fracture', 'The fluid still matches the job design'],
               ['Flush', 'Pushes the last sand out of the wellbore', 'The flush volume is the volume the treater calls'],
               ['Shut-in', 'Lets the fracture close on the sand', 'Stay clear of the iron while it can hold pressure'],
             ],
@@ -268,15 +272,15 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A sample is taken only when you are assigned to take it, at the sample point the procedure names. Do not catch a sample from a leaking union. Label the sample with the tank or the time, not with a guess about the product. An unlabeled sample is not useful to the lab.',
+          text: 'Take a sample only when you are assigned, and only at the sample point the procedure names. Do not catch a sample from a leaking union. A union is a joint that connects two pipes. Label the sample with the tank or the time, not with a guess about the product. An unlabeled sample is not useful to the lab.',
         },
         {
           type: 'p',
-          text: 'A strap on a frac-tank trailer tells how much fluid is left. The trailer is a box, so the strap chart belongs to that trailer. Do not use a round-tank chart on a frac tank. If the strap and the flow meter disagree, report both numbers. Do not change the meter to match the strap.',
+          text: 'A strap on a frac-tank trailer tells how much fluid is left. The trailer is a box, so the strap chart belongs to that trailer. Do not use a round-tank chart on a frac tank. If the strap and the flow meter disagree, report both numbers. Do not change the meter to match the strap. The total strap of tanks is the sum of those trailer volumes.',
         },
         {
           type: 'p',
-          text: 'Never taste a fluid to identify it. Never put your face over a hatch. If you cannot identify the fluid from the label and the ticket, the fluid is unknown until the chemical hand identifies it.',
+          text: 'Never taste a fluid to identify it. Never put your face over a hatch. If the label and the job design do not identify the fluid, it stays unknown until the chemical hand identifies it.',
         },
       ],
     },
@@ -294,7 +298,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A quiet stage is still a handoff. “No fluid problems this stage, water from frac tank 2, friction reducer at 0.50 GPT” is a complete report. Silence is not. If the next stage will use a different water source, say that before the pumps start. If a round chemical tank was topped off, say which product went in and who checked the label. If a frac-tank trailer was isolated because the strap and the meter disagreed, say which trailer and both numbers. If sand started early, say the time and the tank the fluid was coming from. If a sample was pulled, say where it went and whether the label on the bottle matches the tank. If the blender tub was left dirty, say that too, because the next stage starts in that tub. A clean handoff names the tanks, the totes, and anything that did not match the ticket.',
+          text: 'A quiet stage is still a handoff. Name the water tank and the friction-reducer GPT that ran. Silence is not a report. Say if the next stage uses a different water source, if a round chemical tank was topped off, or if a trailer was isolated because the strap and the meter disagreed. Give both numbers. Say if sand started early, if a sample was pulled, or if the blender tub was left dirty. A clean handoff names the tanks, the totes, and anything that did not match the job design.',
         },
       ],
     },
@@ -315,8 +319,8 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     {
       id: 'ff-g-tank',
       title: 'Which tank is the frac tank',
-      scenario: 'The ticket says pull clean fluid from frac tank 2. On location, tank 2 is a square-cornered trailer, and a round tank beside the blender is also marked 2. Which tank do you use?',
-      formula: 'Frac fluid comes from the square-cornered frac-tank trailer named on the ticket.',
+      scenario: 'The job design says pull clean fluid from frac tank 2. Tank 2 is a square-cornered trailer, and a round tank by the blender is also marked 2. Which tank do you use?',
+      formula: 'Frac fluid comes from the square-cornered frac-tank trailer named on the job design.',
       steps: [
         { label: 'Read the shape', detail: 'The frac tank is the square-cornered trailer. The round tank is a chemical tank.' },
         { label: 'Read the mark', detail: 'Two tanks marked 2 is a labeling problem.' },
@@ -327,45 +331,45 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     {
       id: 'ff-g-label',
       title: 'A tote with no readable label',
-      scenario: 'A tote is already sitting by the blender. The label is torn off. The stage needs crosslinker.',
+      scenario: 'A tote by the blender has its label torn off. The stage needs crosslinker.',
       formula: 'No readable label means the tote is not used.',
       steps: [
         { label: 'Do not connect it', detail: 'An unlabeled tote could be breaker, biocide, or crosslinker.' },
-        { label: 'Decision', detail: 'Tell the chemical hand. Get a labeled tote that matches the ticket.' },
+        { label: 'Decision', detail: 'Tell the chemical hand. Get a labeled tote that matches the job design.' },
       ],
       answer: 'Leave the unlabeled tote disconnected.',
     },
     {
       id: 'ff-g-breaker',
       title: 'Breaker stored beside fuel',
-      scenario: 'Oxidizing breaker totes are sitting against a fuel tank. The SDS says keep the breaker away from fuels.',
+      scenario: 'Oxidizing breaker totes sit against a fuel tank. The SDS says keep breaker away from fuels.',
       formula: 'Follow the SDS storage rule.',
       steps: [
         { label: 'Name the hazard', detail: 'Oxidizing breaker can intensify a fire.' },
-        { label: 'Decision', detail: 'Tell the supervisor. Do not move the totes yourself unless you are assigned and the JSA covers it.' },
+        { label: 'Decision', detail: 'Tell the supervisor. Do not move the totes unless you are assigned and the JSA covers it.' },
       ],
       answer: 'Report it. Oxidizing breaker does not stay against a fuel tank.',
     },
   ],
   troubleshooting: [
     {
-      see: 'The friction-reducer tote is emptying, but the pumps are not seeing lower pressure',
-      cause: 'The tote may be the wrong product, the pump may be air-locked, or the setpoint may be zero',
+      see: 'The friction-reducer tote is emptying, but pump pressure is not falling',
+      cause: 'Wrong product, an air-locked pump, or a zero setpoint',
       action: 'Check the label and tell the chemical hand. Do not raise the setpoint yourself.',
     },
     {
       see: 'Gel in the tub looks thin and watery',
-      cause: 'Wrong water, short hydration time, or the gel pump is not delivering',
+      cause: 'Wrong water, short hydration time, or a gel pump that is not delivering',
       action: 'Report it. Do not add extra gel unless the chemical hand directs it.',
     },
     {
       see: 'A hose weeps at a chemical tote',
-      cause: 'A loose fitting, a cut hose, or a tote valve left cracked',
+      cause: 'A loose fitting, a cut hose, or a cracked tote valve',
       action: 'Stay clear and call. Do not put a hand on the weep.',
     },
     {
       see: 'Two tanks carry the same number',
-      cause: 'A marking error on a frac-tank trailer or a chemical tank',
+      cause: 'A marking error on a frac-tank trailer or chemical tank',
       action: 'Do not open a valve. Get the tanks identified before the stage.',
     },
   ],
@@ -380,7 +384,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     },
     {
       question: 'What shape is a frac tank?',
-      answer: 'A square-cornered 500 barrel trailer. Chemical and acid tanks are the round ones.',
+      answer: 'A square-cornered 500 barrel trailer. Chemical and acid tanks are round.',
     },
     {
       question: 'A tote has no readable label. Can it be connected?',
@@ -388,7 +392,7 @@ export const FRAC_FLUIDS_GREEN: FieldBulletin = {
     },
     {
       question: 'What does a breaker do?',
-      answer: 'It thins the gel after the sand is placed so the well can clean up.',
+      answer: 'It thins the gel after sand is placed so the well can clean up.',
     },
     {
       question: 'Who decides whether produced water can be used as mix water?',
@@ -407,7 +411,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
   sectionLabel: 'Frac Fluids',
   title: 'Mixing, Checking, and Timing Frac Fluids',
   subtitle: 'Setpoints, hydration, crosslink time, breaker, and what the viscosity chart shows',
-  readMinutes: 15,
+  readMinutes: 14,
   accent: FLUID,
   accentSoft: FLUID_SOFT,
   presentation: 'manual',
@@ -459,7 +463,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A timed catch checks that rate. If the catch finishes early, the pump is delivering more than the setpoint. If it finishes late, the pump is delivering less. The blender handbook shows the bucket-time arithmetic. On the fluid side, the question is whether the fluid leaving the blender has the loading the ticket called for.',
+          text: 'A timed catch checks that rate. If the catch finishes early, the pump is delivering more than the setpoint. If it finishes late, the pump is delivering less. The blender handbook shows the bucket-time arithmetic. On the fluid side, the question is whether the fluid leaving the blender has the loading the job design called for.',
         },
         {
           type: 'table',
@@ -618,7 +622,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Worked comparison: the example sheet lists closure at 2 minutes 56 seconds and crown at 3 minutes 43 seconds. If pipe time is about 4 minutes, the fluid is near full crosslink as it reaches the perforations. If pipe time is 12 minutes, the fluid has been crosslinked for a long time before it leaves the pipe. That can be acceptable, or it can mean the fluid is already starting toward the break. Read the viscosity curve, not only the closure time.',
+          text: 'Worked comparison: if pipe time is about 4 minutes, the fluid is near full crosslink as it reaches the perforations. If pipe time is 12 minutes, the fluid has been crosslinked for a long time before it leaves the pipe. That can be acceptable, or it can mean the fluid is already starting toward the break. Read the viscosity curve, not only the closure time.',
         },
         {
           type: 'p',
@@ -628,11 +632,11 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
     },
     {
       id: 'ff-exp-qc',
-      heading: 'Field checks that belong on the fluid ticket',
+      heading: 'Field checks that belong on the pump schedule',
       blocks: [
         {
           type: 'p',
-          text: 'Write the water source, the base-gel viscosity, the pH, the crosslink appearance, and the additive rates. A ticket that only says “gel looked good” cannot be compared with the lab sheet. If a check is missed, write that it was missed. Do not fill the blank with the lab value.',
+          text: 'Write the water source, the base-gel viscosity, the pH, the crosslink appearance, and the additive rates. A pump schedule that only says “gel looked good” cannot be compared with the lab sheet. If a check is missed, write that it was missed. Do not fill the blank with the lab value.',
         },
         {
           type: 'p',
@@ -640,7 +644,7 @@ export const FRAC_FLUIDS_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Hydration time belongs on the same ticket. A gel sample pulled one minute after the polymer hits the water is not the hydrated gel the lab tested. Pull the sample at the time the procedure names, and write that time beside the viscosity. A good number at the wrong time is a bad check.',
+          text: 'Hydration time belongs on the same pump schedule. A gel sample pulled one minute after the polymer hits the water is not the hydrated gel the lab tested. Pull the sample at the time the procedure names, and write that time beside the viscosity. A good number at the wrong time is a bad check.',
         },
         {
           type: 'p',
@@ -788,7 +792,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
   sectionLabel: 'Frac Fluids',
   title: 'Fluid Design, Leakoff, and the Break Schedule',
   subtitle: 'Governing relationships, typical ranges, where the rules fail, and the judgement call',
-  readMinutes: 15,
+  readMinutes: 14,
   accent: FLUID,
   accentSoft: FLUID_SOFT,
   presentation: 'manual',
@@ -957,7 +961,7 @@ export const FRAC_FLUIDS_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Bacteria matter twice. They eat gel during the job, and they can sour a tank overnight. Biocide loading follows the lab and the ticket. A tank that sat untreated is not made safe by adding biocide at the blender after the gel has already failed.',
+          text: 'Bacteria matter twice. They eat gel during the job, and they can sour a tank overnight. Biocide loading follows the lab and the job design. A tank that sat untreated is not made safe by adding biocide at the blender after the gel has already failed.',
         },
         {
           type: 'p',

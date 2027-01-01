@@ -125,15 +125,7 @@ export const HOSES_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'On the 100 BPM example with one 8" port, suction remaining after the 8" hose is 60 BPM, and ceil(60 ÷ 10) = 6. Suction is 1 × 8" + 6 × 4". Discharge remaining after the 8" hose is 45 BPM, and ceil(45 ÷ 15) = 3. Discharge is 1 × 8" + 3 × 4".',
-        },
-        {
-          type: 'p',
-          text: 'With no large ports, the 100 BPM fallback is ten 4" suction hoses and seven 4" discharge hoses. Size the two sides separately. A suction count is not a discharge count.',
-        },
-        {
-          type: 'p',
-          text: 'The shared suction velocity on 1 × 8" + 6 × 4" at 100 BPM uses area weight 64 + 6 × 16 = 160. Velocity ≈ 17.16 × 100 ÷ 160 = 10.73 ft/s. The 8" hose carries 40 BPM and each 4" hose carries 10 BPM.',
+          text: 'Size the two sides separately. A suction count is not a discharge count. The worked 100 BPM example later in this handbook shows the 8 inch port first, then the 4 inch fill.',
         },
       ],
     },
@@ -155,11 +147,7 @@ export const HOSES_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The 2 × 6" + 6 × 4" suction example has area weight 2 × 36 + 6 × 16 = 168. Each 6" hose carries 100 × 36 ÷ 168 = 21.4 BPM. Each 4" hose carries 100 × 16 ÷ 168 = 9.5 BPM. Shared velocity ≈ 17.16 × 100 ÷ 168 = 10.21 ft/s.',
-        },
-        {
-          type: 'p',
-          text: 'Two 6" hoses cover 44 BPM at the suction standard. Remaining rate is 56 BPM, and ceil(56 ÷ 10) = 6. The rig-up is 2 × 6" + 6 × 4". The shared velocity stays near the suction band because the flow followed diameter squared.',
+          text: 'The shared velocity stays near the suction band because the flow followed diameter squared. The worked parallel example later shows the 2 × 6" + 6 × 4" split at 100 BPM.',
         },
       ],
     },
@@ -181,11 +169,7 @@ export const HOSES_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The 80 BPM derate example later drops the 8" hose to 32.8 BPM and each 4" hose to 8.2 BPM, and the derated suction count becomes one 8" hose plus six 4" hoses. The open-run count was one 8" hose plus four 4" hoses.',
-        },
-        {
-          type: 'p',
-          text: 'Those extra 4" hoses restore the head lost to the long run, the bends, and the low tanks. A starved suction can collapse a hose or cavitate the blender, and the frac pumps can then see air.',
+          text: 'Those extra 4" hoses restore the head lost to the long run, the bends, and the low tanks. A starved suction can collapse a hose or cavitate the blender, and the frac pumps can then see air. The worked 80 BPM derate example later shows the open-run count and the derated count.',
         },
       ],
     },
@@ -225,7 +209,7 @@ export const HOSES_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: '6" hardwall wants about 16 to 31 in minimum bend radius. 8" hardwall wants about 18 to 32 in, depending on the manufacturer. A bend tighter than that kinks the hose and can vacuum-collapse suction.',
+          text: 'Check the bend radius named in the safety note. A bend tighter than that kinks the hose and can vacuum-collapse suction.',
         },
         {
           type: 'p',
@@ -269,10 +253,6 @@ export const HOSES_BULLETIN: FieldBulletin = {
         {
           type: 'p',
           text: 'If rate changes, recheck velocity. A hose count that was right at 60 BPM can be short at 100 BPM. Recalculate the count before the rate is raised, and add hoses before the pumps see the higher rate.',
-        },
-        {
-          type: 'p',
-          text: 'The velocity shortcut is about 17.16 times BPM divided by diameter squared. Check it against the anchors before a hose count is called final. A count that puts suction well above 12 ft/s is not finished.',
         },
       ],
     },

@@ -14,7 +14,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
   sectionLabel: 'Acid',
   title: 'Acid and Chemical Stimulation for New Hands',
   subtitle: 'What the acids do, how to stay out of them, and when to stop',
-  readMinutes: 13,
+  readMinutes: 14,
   accent: GREEN,
   accentSoft: GREEN_SOFT,
   presentation: 'manual',
@@ -25,7 +25,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
   ],
   tldr: [
     'Hydrochloric acid dissolves carbonate rock and many scales. Hydrofluoric acid is used on sandstone and can injure even when the burn does not hurt at first.',
-    'Always add acid to water. Never add water to acid.',
+    'Always add acid to water. Never add water to concentrated acid.',
     'Flush acid off skin and eyes with water right away. Do not neutralize acid on the body. HF has its own first-aid steps.',
   ],
   concepts: [
@@ -44,7 +44,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     {
       tone: 'red',
       title: 'HF exposure',
-      body: HF_AID,
+      body: 'If HF gets on skin or in eyes, start rinsing with water right away. Take off clothes that HF touched. Call for emergency medical help. Put calcium gluconate gel on skin only. Never put that gel in the eyes. Follow the site HF procedure.',
     },
     {
       tone: 'amber',
@@ -59,15 +59,19 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Acid stimulation uses a reactive fluid to dissolve rock or scale so the well can flow. Hydrochloric acid, written HCl, reacts with carbonate rock such as limestone and dolomite. It also dissolves many carbonate scales in tubulars. The reaction spends the acid. Spent acid is no longer the same hazard as fresh acid, but it can still carry dissolved metals and should be treated as contaminated fluid.',
+          text: 'Acid is a liquid that can eat some kinds of rock. That can help oil or gas flow. Hydrochloric acid is often written HCl. HCl eats carbonate rock. Limestone and dolomite are carbonate rocks. HCl also eats many carbonate scales. Scale is a hard crust that can grow inside pipe.',
         },
         {
           type: 'p',
-          text: 'Hydrofluoric acid, written HF, is used on sandstone because HCl alone does not dissolve the sand grains and clay that plug that rock. HF is dangerous in a different way. The burn may not hurt at first, and the injury can continue after the splash. Treat any HF contact as an emergency even if the skin looks normal.',
+          text: 'When acid eats rock, the acid gets used up. Used-up acid is called spent acid. Spent acid is weaker than fresh acid. It can still hold bits of metal. Treat spent acid as dirty fluid. Stay out of it.',
         },
         {
           type: 'p',
-          text: 'Some jobs use weaker organic acids or acid blends. The ticket and the SDS name the product. Do not assume a tote is HCl because the last job used HCl. Read the label before a hose is connected.',
+          text: 'Hydrofluoric acid is often written HF. HF is used on sandstone. Sandstone is rock made of sand grains and clay. HCl alone does not eat those grains and clay. HF can hurt you in a quiet way. The burn may not hurt at first. The hurt can keep going after the splash. Treat any HF splash as an emergency, even if the skin looks fine.',
+        },
+        {
+          type: 'p',
+          text: 'Some jobs use weaker acids or mixed acids. The job design names the product. The job design is the plan for this well. The SDS is the safety sheet for that product. Do not guess that a tote is HCl because the last job used HCl. Read the label before a hose is hooked up.',
         },
       ],
     },
@@ -77,17 +81,17 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Concentrated acid mixed the wrong way can flash and splash. The rule on location is add acid to water. Water is already in the tank. Acid is added slowly while the tank is mixed. Never pour water into a tank of concentrated acid.',
+          text: 'Strong acid mixed the wrong way can flash and splash. Flash means it can heat up fast and jump. Add acid to water. Water is already in the tank. Acid goes in slowly while the tank is mixed. Never pour water into a tank of concentrated acid. Concentrated means the acid is still strong.',
         },
         {
           type: 'p',
-          text: 'The amount of water is a calculation, not a guess. The Chem calculator uses mass balance and the constant 8.34. A new hand does not have to run that calculation unless assigned. You do have to stop the mix if the tank is the wrong product, the vent is closed, or someone starts adding water to acid.',
+          text: 'The amount of water is a math job, not a guess. The Chem calculator uses mass balance and the number 8.34. Mass balance means the acid amount is counted by weight, not only by looks. A new hand does not have to run that math unless asked. Stop the mix if the tank holds the wrong product, if the vent is closed, or if someone starts adding water to acid.',
         },
         {
           type: 'callout',
           tone: 'amber',
           title: 'Stay out of the splash zone while acid is mixed',
-          body: 'Stand where the JSA says. A hose weep or a tank overflow can put acid on skin before you see the stream. Do not lean over an open acid tank.',
+          body: 'Stand where the JSA says. The JSA is the job safety plan. A hose weep or a tank overflow can put acid on skin before you see the stream. Do not lean over an open acid tank.',
         },
       ],
     },
@@ -97,12 +101,12 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Before acid reaches the formation, it has to fill the tubing or the treating string. That fill volume comes from the inside diameter and the length. A longer string holds more acid. A larger inside diameter holds more acid. Guessing the volume can leave acid in the pipe or push it past the zone.',
+          text: 'Before acid reaches the rock, it has to fill the tubing. Tubing is the pipe in the well. Fill volume comes from the inside width and the length. A longer or wider pipe holds more acid. A guessed volume can leave acid in the pipe or push it past the zone. The zone is the part of the well the acid is meant to treat.',
         },
         { type: 'figure', figure: 'acid-spot-volume' },
         {
           type: 'p',
-          text: 'The chart is 2.441 inch tubing. At 8,200 ft the capacity is 47.46 barrels. The marked point is that calculation. If the ticket length or the tubing size is different, the volume changes. Ask the supervisor before anyone pumps a volume that does not match the tally.',
+          text: 'The chart is 2.441 inch tubing. At 8,200 ft the pipe holds 47.46 barrels. The marked point is that math. If the pump schedule length or the tubing size is different, the volume changes. The pump schedule is the list of what to pump, how much, and how fast. Ask the supervisor before anyone pumps a volume that does not match the tally. The tally is the counted pipe length.',
         },
       ],
     },
@@ -112,20 +116,20 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The SDS lists the hazards and the first aid for the product on location. Read it before the job, not after a splash. GHS labels on the tote match that SDS. If the label is missing or unreadable, do not use the tote. Tell the chemical hand.',
+          text: 'PPE means the clothes and gear that keep acid off you. The SDS lists the hazards and the first aid. Read it before the job, not after a splash. GHS labels on the tote match that SDS. GHS is the hazard picture and word system on the label. If the label is missing or cannot be read, do not use the tote. Tell the chemical hand.',
         },
         {
           type: 'list',
           items: [
             'Chemical splash goggles and a face shield.',
             'Acid-resistant gloves, suit or apron, and boots.',
-            'Eyewash and a water source that can flush for the time the SDS requires.',
+            'Eyewash and water that can flush for the time the SDS requires.',
             'A second person who knows where the eyewash is.',
           ],
         },
         {
           type: 'p',
-          text: 'Gloves that are wet with acid are contaminated. Do not wipe your face with them. Remove them without touching the outside, then wash. If acid gets inside a glove or a boot, take it off while flushing.',
+          text: 'Gloves wet with acid are dirty. Do not wipe your face with them. Take them off without touching the outside, then wash. If acid gets inside a glove or a boot, take it off while you rinse.',
         },
       ],
     },
@@ -135,15 +139,15 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'For ordinary acid on skin or in eyes, flush immediately with plenty of clean, gentle, low-pressure water. Keep flushing while clothing is removed. Get medical help. Follow the SDS. Do not try to neutralize the acid on the body with baking soda or another chemical. Neutralizing on skin can add heat and delay the flush.',
+          text: 'For ordinary acid on skin or in eyes, rinse at once with plenty of clean, gentle, low-pressure water. Keep rinsing while clothes come off. Get medical help. Follow the SDS. Do not cancel the acid on the body with baking soda or another chemical. That can add heat and delay the rinse.',
         },
         {
           type: 'p',
-          text: 'HF has a separate sequence. Start the water flush at once, get clothing off, and call emergency medical help. Calcium gluconate gel goes on skin only, never in the eyes, and only as the site HF procedure directs.',
+          text: 'HF has its own steps. Start the water rinse at once. Get clothing off. Call emergency medical help. Use calcium gluconate gel only on skin, and only as the site HF procedure says. Keep that gel out of the eyes.',
         },
         {
           type: 'p',
-          text: 'Know the eyewash location before acid is unloaded. A new hand who sees a splash calls for help and starts the flush. Do not wait to see whether the skin turns red. HF in particular can look minor and still be serious.',
+          text: 'Know where the eyewash is before acid is unloaded. If you see a splash, call for help and start the rinse. Do not wait to see if the skin turns red. HF can look small and still be serious.',
         },
       ],
     },
@@ -153,11 +157,11 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'If acid contacts iron sulfide scale, the reaction can release hydrogen sulfide. That gas is toxic and can deaden the sense of smell. Do not put your face over an acid tank or a returns line to check for odor. If the monitor alarms, leave the area and call the supervisor.',
+          text: 'If acid touches iron sulfide scale, the mix can make hydrogen sulfide. That gas is a poison. It can also make your nose stop smelling it. Do not put your face over an acid tank or a returns line to check for smell. Returns are fluid that comes back from the well. If the monitor alarms, leave the area and call the supervisor.',
         },
         {
           type: 'p',
-          text: 'Acid also reacts with metal and can release hydrogen. Keep ignition sources away from acid tanks and vents. The SDS and the JSA name the gas monitoring for the job. A new hand follows that plan and does not disable an alarm.',
+          text: 'Acid also reacts with metal and can make hydrogen, which can burn. Keep sparks and flames away from acid tanks and vents. The SDS and the JSA name the gas checks for the job. Follow that plan. Do not turn off an alarm.',
         },
       ],
     },
@@ -167,15 +171,15 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Acid totes and transports arrive labeled. Confirm the label matches the ticket before a hose is hooked up. Chock the trailer if the procedure requires it. Keep the unloading area clear of people who are not on that task. A dropped hose end can splash acid farther than the person holding it expects.',
+          text: 'Acid totes and trucks arrive with labels. Confirm the label matches the job design before a hose is hooked up. Chock the trailer if the procedure says to. A chock is a block that keeps wheels from rolling. Keep extra people out of the unload area. A dropped hose end can splash acid farther than you expect.',
         },
         {
           type: 'p',
-          text: 'Hoses and fittings used for acid have to be compatible with the acid. A hose that carried a different chemical can contaminate the acid or fail. If a fitting weeps during the hookup, stop and tell the chemical hand. Do not tighten a weeping acid fitting with a bare hand or a soaked glove.',
+          text: 'Hoses and fittings for acid must be made for that acid. A hose that carried a different chemical can dirty the acid or fail. If a fitting weeps during hookup, stop and tell the chemical hand. Do not tighten a weeping acid fitting with a bare hand or a soaked glove.',
         },
         {
           type: 'p',
-          text: 'After the transfer, cap the hose ends and keep them off the ground. Residual acid in a hose is still acid. Wash tools as the procedure directs, and keep that wash water out of places where someone can step or kneel.',
+          text: 'After the transfer, cap the hose ends and keep them off the ground. Acid left in a hose is still acid. Wash tools as the procedure says, and keep that wash water out of places where someone can step or kneel.',
         },
       ],
     },
@@ -185,15 +189,15 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Fluid that comes back after an acid job can still be acidic. Stay out of the returns path. Do not open a returns valve to look at the stream. If returns splash onto the ground, warn people away and call the supervisor.',
+          text: 'Fluid that comes back after an acid job can still be acidic. Stay out of the returns path. Do not open a returns valve just to look at the stream. If returns splash on the ground, warn people away and call the supervisor.',
         },
         {
           type: 'p',
-          text: 'Leftover acid in a tank or tote stays labeled and stays closed. Do not pour leftover acid into a water tank to “get rid of it.” Disposal follows the SDS and the company procedure. A new hand does not decide that a leftover volume is harmless.',
+          text: 'Leftover acid in a tank or tote stays labeled and closed. Do not pour leftover acid into a water tank to get rid of it. Disposal follows the SDS and the company procedure. Do not decide that leftover acid is harmless.',
         },
         {
           type: 'p',
-          text: 'Empty totes can still hold a heel of acid. Treat an empty tote as contaminated until the chemical hand says it has been rinsed under the procedure. Do not tip a tote to drain the heel onto the pad.',
+          text: 'Empty totes can still hold a little acid at the bottom. That leftover bit is called a heel. Treat an empty tote as dirty until the chemical hand says it was rinsed under the procedure. Do not tip a tote to drain the heel onto the pad.',
         },
       ],
     },
@@ -203,19 +207,19 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'During the job, stay outside the exclusion zone unless you are assigned a task inside it. Watch for leaks at hose ends, tank vents, and the returns line from the place the JSA allows. A leak that starts small can become a splash if pressure rises. Call it as soon as you see it.',
+          text: 'During the job, stay outside the keep-out zone unless you are given a task there. Watch hose ends, tank vents, and the returns line from the place the JSA allows. A small leak can become a splash if pressure rises. Call it as soon as you see it.',
         },
         {
           type: 'p',
-          text: 'Do not sample acid unless you are trained and wearing the acid PPE. A sample bottle can splash when the valve is cracked. The chemical hand takes the sample. Your job is to keep people away from the sample point and to report a spill.',
+          text: 'Do not take an acid sample unless you are trained and wearing the acid PPE. A sample bottle can splash when the valve is cracked. The chemical hand takes the sample. Keep people away from the sample point, and report a spill.',
         },
         {
           type: 'p',
-          text: 'If the pumps stop, acid may still be in the iron. Do not break a union because the pumps are quiet. Zero pressure is confirmed under the procedure before any fitting is opened. Acid under pressure is both a chemical splash and a pressure release.',
+          text: 'If the pumps stop, acid may still be in the iron. Iron means the treating pipes and fittings. Do not break a union because the pumps are quiet. A union is a joint that connects two pieces of iron. Confirm zero pressure under the procedure before any fitting is opened. Acid under pressure is both a chemical splash and a pressure release.',
         },
         {
           type: 'p',
-          text: 'Night work does not change the rules. Use enough light to see a leak and a label. Do not rely on a flashlight held by someone standing in the splash zone. If you cannot see the label or the fitting, stop and get light before the transfer continues. Rain and mud also hide a small acid leak. If the ground around a fitting is wet and you cannot tell whether the liquid is water or acid, treat it as acid until the chemical hand checks it.',
+          text: 'Night work uses the same rules. Use enough light to see a leak and a label. Do not use a flashlight held by someone in the splash zone. If you cannot see the label or the fitting, stop and get light. Rain and mud can hide a small leak. If wet ground by a fitting might be water or acid, treat it as acid until the chemical hand checks it.',
         },
       ],
     },
@@ -225,19 +229,19 @@ export const ACID_STIM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'When your shift ends, tell the next hand which tanks hold acid, which hoses were used for acid, and whether any spill or splash happened. A tank that looks like water can still hold acid. The next hand should not have to guess from the smell.',
+          text: 'When your shift ends, tell the next hand which tanks hold acid, which hoses were used for acid, and whether any spill or splash happened. A tank that looks like water can still hold acid. The next hand should not have to guess from smell.',
         },
         {
           type: 'p',
-          text: 'Point out the eyewash, the SDS binder, and any tote that was rejected for a bad label. If a fitting was left capped, say so. If a fitting was left open, say that too, and stay until the supervisor knows.',
+          text: 'Point out the eyewash, the SDS binder, and any tote rejected for a bad label. If a fitting was left capped, say so. If a fitting was left open, say that too, and stay until the supervisor knows.',
         },
         {
           type: 'p',
-          text: 'Do not leave acid PPE in a pile with ordinary gloves. Contaminated PPE is handled as the procedure directs. Clean PPE stays clean only if it never touched acid.',
+          text: 'Do not leave acid PPE in a pile with ordinary gloves. Dirty PPE is handled as the procedure says. Clean PPE stays clean only if it never touched acid.',
         },
         {
           type: 'p',
-          text: 'If you are unsure whether a line was flushed, say you are unsure. A confident wrong answer is worse than a gap the next hand can check. Acid left in a line is found by the tally and the procedure, not by hoping the last person remembered. Walk the acid area once more before you leave, and report any drip, open cap, or unlabeled container you find.',
+          text: 'If you are not sure a line was flushed, say you are not sure. A sure wrong answer is worse than a gap the next hand can check. Walk the acid area once more before you leave, and report any drip, open cap, or unlabeled container.',
         },
       ],
     },
@@ -248,7 +252,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         {
           type: 'list',
           items: [
-            'A tote has no readable label, or the product does not match the ticket.',
+            'A tote has no readable label, or the product does not match the job design.',
             'Someone starts pouring water into concentrated acid.',
             'An acid hose weeps, or acid is on the ground.',
             'A person is splashed, even if they say it does not hurt.',
@@ -264,15 +268,15 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     },
     {
       id: 'acid-green-volume',
-      heading: 'Reading an acid volume on the ticket',
+      heading: 'Reading an acid volume on the pump schedule',
       blocks: [
         {
           type: 'p',
-          text: 'An acid ticket may list barrels or gallons. One barrel is 42 gallons. A call of 18 barrels is 18 × 42 = 756 gallons. A call of 756 gallons is 756 ÷ 42 = 18 barrels. Write the unit beside the number before the volume is repeated on the radio.',
+          text: 'An acid pump schedule may list barrels or gallons. One barrel is 42 gallons. Eighteen barrels is 18 × 42 = 756 gallons. Then 756 ÷ 42 = 18 barrels. Write the unit beside the number before it is said on the radio.',
         },
         {
           type: 'p',
-          text: 'Tubing capacity tells you how much fluid the string holds. The worked tubing example is 2.441 inch inside diameter and 8,200 ft, which holds 47.46 barrels. An 18 barrel acid spot does not fill that string. The flush that follows is a separate volume on the ticket.',
+          text: 'Tubing capacity tells how much fluid the string holds. The worked example is 2.441 inch inside width and 8,200 ft, which holds 47.46 barrels. An 18 barrel acid spot does not fill that string. A spot places acid at the planned place. The flush that follows is a separate pump-schedule volume that pushes the acid along.',
         },
         {
           type: 'p',
@@ -282,7 +286,7 @@ export const ACID_STIM_GREEN: FieldBulletin = {
           type: 'table',
           table: {
             caption: 'Acid volume checks a new hand can repeat',
-            headers: ['Ticket number', 'Conversion', 'Result'],
+            headers: ['Pump schedule number', 'Conversion', 'Result'],
             rows: [
               ['18 bbl', '18 × 42', '756 gal'],
               ['756 gal', '756 ÷ 42', '18 bbl'],
@@ -292,19 +296,19 @@ export const ACID_STIM_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the ticket says 18 barrels and the tank strap is in gallons, convert before anyone says the tank is short or long. A tank that holds 756 gallons holds 18 barrels. A tank that holds 756 barrels is a different job.',
+          text: 'If the pump schedule says 18 barrels and the tank strap is in gallons, convert first. A tank strap is the measured fluid height that tells how much is in the tank. Do not call the tank short or long until the units match. A tank that holds 756 gallons holds 18 barrels. A tank that holds 756 barrels is a different job.',
         },
         {
           type: 'p',
-          text: 'Do not add extra acid because the first number looks small. Pump the volume on the ticket. If the pumped volume and the ticket disagree, stop and call the supervisor. A new hand does not change an acid volume in the field.',
+          text: 'Do not add extra acid because the first number looks small. Pump the volume on the pump schedule. If the pumped volume and the pump schedule disagree, stop and call the supervisor. Do not change an acid volume in the field.',
         },
         {
           type: 'p',
-          text: 'A flush volume is not the acid volume. If the ticket lists 18 barrels of acid and 47.46 barrels of flush, those are two different calls. Pumping the acid volume and stopping leaves the acid in the tubing. The flush is what moves it to the planned place, and only the person running the job calls that flush complete.',
+          text: 'A flush volume is not the acid volume. If the pump schedule lists 18 barrels of acid and 47.46 barrels of flush, those are two calls. Stopping after the acid volume leaves acid in the tubing. Only the person running the job calls the flush complete.',
         },
         {
           type: 'p',
-          text: 'If someone asks you to start the flush early, say what the ticket still shows as remaining acid. Do not start a flush because the clock looks long. The barrel counter and the ticket decide, and a disagreement is a call.',
+          text: 'If someone asks you to start the flush early, say what acid is still left on the pump schedule. Do not start a flush because the clock looks long. The barrel counter and the pump schedule decide. A disagreement is a call.',
         },
       ],
     },
@@ -313,11 +317,11 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     {
       id: 'acid-g-spot',
       title: 'Tubing capacity before an acid spot',
-      scenario: 'Tubing inside diameter is 2.441 inches and the length to be filled is 8,200 ft. Find the capacity in barrels.',
+      scenario: 'Tubing inside width is 2.441 inches and the length to fill is 8,200 ft. Find the barrels the tubing holds.',
       formula: 'Capacity, bbl = ID² × 0.0009714 × length, ft',
       steps: [
-        { label: 'Square the inside diameter', detail: '2.441 × 2.441 = 5.958481.' },
-        { label: 'Apply the constant', detail: '5.958481 × 0.0009714 = 0.005788 barrels per foot.' },
+        { label: 'Square the inside width', detail: '2.441 × 2.441 = 5.958481.' },
+        { label: 'Use the constant', detail: '5.958481 × 0.0009714 = 0.005788 barrels per foot.' },
         { label: 'Multiply by length', detail: '0.005788 × 8,200 = 47.46 barrels.' },
       ],
       answer: '47.46 barrels',
@@ -325,24 +329,35 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     {
       id: 'acid-g-order',
       title: 'Which liquid is added to which',
-      scenario: 'A mix tank already holds the water for a dilution. The concentrated acid is ready in a tote. Which liquid is added to the tank?',
+      scenario: 'A mix tank already holds dilution water. Strong acid is ready in a tote. Which liquid is added to the tank?',
       formula: 'Add acid to water. Do not add water to concentrated acid.',
       steps: [
         { label: 'Check the tank', detail: 'The tank already holds the water.' },
-        { label: 'Add the acid', detail: 'Acid is added to that water, slowly, with the tank mixed.' },
+        { label: 'Add the acid', detail: 'Acid is added to that water, slowly, while the tank is mixed.' },
       ],
       answer: 'Add the acid to the water already in the tank',
     },
     {
       id: 'acid-g-hf',
       title: 'First action after an HF splash',
-      scenario: 'A splash of HF reaches a glove and the skin at the wrist. The skin does not hurt yet. What is the first action?',
+      scenario: 'HF splashes a glove and the wrist. The skin does not hurt yet. What is the first action?',
       formula: 'Flush with water immediately, then follow the HF first-aid steps.',
       steps: [
-        { label: 'Flush', detail: 'Begin the water flush at once and get the contaminated glove and clothing off.' },
+        { label: 'Rinse', detail: 'Begin the water rinse at once. Get the dirty glove and clothing off.' },
         { label: 'Get help', detail: 'Call emergency medical help. Gel is for skin only, never for the eyes, and only per the site HF procedure.' },
       ],
       answer: 'Flush with water immediately and call for emergency medical help',
+    },
+    {
+      id: 'acid-g-gallons',
+      title: 'Turn 18 barrels into gallons',
+      scenario: 'The pump schedule calls for 18 barrels of acid. How many gallons is that?',
+      formula: 'Gallons = barrels × 42',
+      steps: [
+        { label: 'Use 42 gallons in one barrel', detail: '18 × 42 = 756.' },
+        { label: 'Keep the unit', detail: 'The answer is 756 gallons, not 756 barrels.' },
+      ],
+      answer: '756 gallons',
     },
   ],
   troubleshooting: [
@@ -386,6 +401,10 @@ export const ACID_STIM_GREEN: FieldBulletin = {
     {
       question: 'What should you do if a tote has no readable label?',
       answer: 'Do not use it. Tell the chemical hand and the supervisor.',
+    },
+    {
+      question: 'How many gallons are in 18 barrels?',
+      answer: '756 gallons.',
     },
   ],
   calculatorLinks: [
@@ -476,11 +495,11 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         { type: 'figure', figure: 'acid-dilution-water' },
         {
           type: 'p',
-          text: 'The chart cuts 750 gallons of 28 percent acid at 9.52 lb/gal. At a 20 percent target the water is 342.4 gallons. A lower target needs more water. After the mix, check density or titration against the job requirement before the acid is pumped. A mix that was calculated correctly can still be wrong if the raw acid was not the strength on the ticket.',
+          text: 'The chart cuts 750 gallons of 28 percent acid at 9.52 lb/gal. At a 20 percent target the water is 342.4 gallons. A lower target needs more water. After the mix, check density or titration against the job requirement before the acid is pumped. A mix that was calculated correctly can still be wrong if the raw acid was not the strength on the job design.',
         },
         {
           type: 'p',
-          text: 'Add the acid to the water. Mix, then sample from the procedure’s sample point. If the titration is off, do not pump and hope the formation will forgive it. Correct the mix or call the supervisor.',
+          text: 'Add the acid to the water. Mix, then sample from the procedure’s sample point. If the titration is off, do not pump and hope the formation will forgive it. Correct the mix or call the supervisor. Confirm the raw-acid density before water is added. Twenty-eight percent HCl is about 9.52 lb/gal. A tote that weighs like a much lighter fluid is not the acid the dilution formula assumed. Write the mix time beside the titration. A sample pulled while acid is still being added does not represent the finished batch.',
         },
       ],
     },
@@ -495,7 +514,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         { type: 'figure', figure: 'acid-spot-volume' },
         {
           type: 'p',
-          text: 'For 2.441 inch tubing and 8,200 ft, capacity is 47.46 barrels. The acid volume on the ticket is separate from that fill volume. Add the flush the procedure calls for. Record the pumped volume against the tally as the job runs. If the well takes fluid faster than planned, stop and call. Do not keep pumping past the planned flush to “make sure.”',
+          text: 'For 2.441 inch tubing and 8,200 ft, capacity is 47.46 barrels. The acid volume on the pump schedule is separate from that fill volume. Add the flush the procedure calls for. Record the pumped volume against the tally as the job runs. If the well takes fluid faster than planned, stop and call. Do not keep pumping past the planned flush to “make sure.”',
         },
         {
           type: 'p',
@@ -562,7 +581,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Inhibitor is mixed or injected as the ticket says. Too little inhibitor, or inhibitor that does not match the temperature, leaves the pipe exposed while acid sits in the string. If pumping stops with acid still in the tubing, displace it as the job procedure directs. Do not leave live acid on the tubing because the next pump is late.',
+          text: 'Inhibitor is mixed or injected as the job design says. Too little inhibitor, or inhibitor that does not match the temperature, leaves the pipe exposed while acid sits in the string.',
         },
       ],
     },
@@ -584,7 +603,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'After the flush, confirm the pumps and iron are displaced as the procedure requires. Residual acid left for the rig-down crew is a handover failure. Tell the next person what was flushed and what was not. Keep the strap tickets with the pump record. A missing strap is a missing volume, and the flush cannot be checked without it. If a meter failed during the job, say which volumes came from straps and which came from the meter.',
+          text: 'Keep the tank straps with the pump record. A missing strap is a missing volume, and the flush cannot be checked without it. If a meter failed during the job, say which volumes came from straps and which came from the meter. Tell the next person what was flushed and what was not. Record the total strap of tanks before acid is mixed.',
         },
       ],
     },
@@ -594,7 +613,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Acid rate is chosen so the acid reaches the zone and spends where the design wants it. Too high a rate on a matrix job can fracture the well. Too low a rate can leave acid sitting on the pipe longer than the inhibitor covers. Stay inside the rate and pressure limits on the ticket.',
+          text: 'Acid rate is chosen so the acid reaches the zone and spends where the design wants it. Too high a rate on a matrix job can fracture the well. Too low a rate can leave acid sitting on the pipe longer than the inhibitor covers. Stay inside the rate and pressure limits on the pump schedule.',
         },
         {
           type: 'p',
@@ -606,7 +625,7 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the well goes on a vacuum during the flush, stop and call. A vacuum can mean the column is falling and the placement is changing. Do not speed up to chase the vacuum without the supervisor’s direction. Write the time the vacuum started and the volume already pumped, so the placement can be rebuilt after the job. Tell the blender or the acid operator the same numbers you wrote down, so the chart and the ticket stay together.',
+          text: 'If the well goes on a vacuum during the flush, stop and call. A vacuum can mean the column is falling and the placement is changing. Do not speed up to chase the vacuum without the supervisor’s direction. Write the time the vacuum started and the volume already pumped, so the placement can be rebuilt after the job. Tell the blender or the acid operator the same numbers you wrote down, so the chart and the pump schedule stay together.',
         },
       ],
     },
@@ -616,11 +635,11 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Sandstone treatments often use an HCl preflush, then an HF stage, then a flush. The preflush removes carbonate so HF does not spend itself on limestone or calcite. The flush moves spent acid and reaction products away from the wellbore. Skipping the preflush or using the wrong mix water can leave precipitates that plug the rock the acid was meant to open. Confirm those three volumes on the ticket before the first barrel is pumped, and stop if the tanks on location cannot supply them.',
+          text: 'Sandstone treatments often use an HCl preflush, then an HF stage, then a flush. The preflush removes carbonate so HF does not spend itself on limestone or calcite. The flush moves spent acid and reaction products away from the wellbore. Skipping the preflush or using the wrong mix water can leave precipitates that plug the rock the acid was meant to open. Confirm those three volumes on the pump schedule before the first barrel is pumped, and stop if the tanks on location cannot supply them.',
         },
         {
           type: 'p',
-          text: 'HF strength, preflush volume, and who titrates on location come from the job design and the company procedure. An experienced hand runs the volumes on the ticket and stops if the ticket, the tanks, and the pumped volume disagree. Do not raise HF strength in the field to “help” a slow well.',
+          text: 'HF strength, preflush volume, and who titrates on location come from the job design and the company procedure. An experienced hand runs the volumes on the pump schedule and stops if the pump schedule, the tank straps, and the pumped volume disagree. Do not raise HF strength in the field to “help” a slow well.',
         },
       ],
     },
@@ -634,15 +653,15 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Always add the acid to the water. The water goes in the tank first. A titration that misses the target is a stop. Do not pump a mix that has not been checked, and do not “fix” a miss by adding a guessed splash of acid or water.',
+          text: 'A titration that misses the target is a stop. Do not pump a mix that has not been checked, and do not “fix” a miss by adding a guessed splash of acid or water.',
         },
         {
           type: 'p',
-          text: 'The spot example uses tubing that holds 47.46 bbl. A one-tubing-volume flush after the acid is that same 47.46 bbl. The acid volume and the flush volume are separate lines on the ticket.',
+          text: 'The acid volume and the flush volume are separate lines on the pump schedule. A one-tubing-volume flush after the acid uses the tubing capacity already calculated for the spot.',
         },
         {
           type: 'p',
-          text: 'Acid rate in gallons per minute is barrels per minute times 42. At 3.5 BPM, the rate is 3.5 × 42 = 147 GPM. At 2.0 BPM, the rate is 84 GPM. Write GPM only after the conversion. A pump display in GPM and a ticket in BPM will not match until one of them is converted.',
+          text: 'Acid rate in gallons per minute is barrels per minute times 42. At 3.5 BPM, the rate is 3.5 × 42 = 147 GPM. At 2.0 BPM, the rate is 84 GPM. Write GPM only after the conversion. A pump display in GPM and a pump schedule in BPM will not match until one of them is converted.',
         },
         {
           type: 'table',
@@ -658,11 +677,11 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If treating pressure rises above the matrix limit, stop the pumps and get the supervisor. Holding the limit matters more than keeping the planned rate. A matrix job that fractures is no longer the job on the ticket.',
+          text: 'If treating pressure rises above the matrix limit, stop the pumps and get the supervisor. Holding the limit matters more than keeping the planned rate. A matrix job that fractures is no longer the job on the pump schedule.',
         },
         {
           type: 'p',
-          text: 'Write the raw strength, the water gallons, the final volume, the titration result, the acid barrels, and the flush barrels. A ticket that shows only “acid pumped” cannot be checked against the mix or the tubing capacity.',
+          text: 'Write the raw strength, the water gallons, the final volume, the titration result, the acid barrels, and the flush barrels. A pump schedule that shows only “acid pumped” cannot be checked against the mix or the tubing capacity.',
         },
         {
           type: 'p',
@@ -670,11 +689,11 @@ export const ACID_STIM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'During the job, compare pumped acid barrels with the ticket at each stage of the spot. If the counter reaches the acid volume and the flush has not been called, stop and confirm. Starting the flush early leaves acid short of the planned place.',
+          text: 'During the job, compare pumped acid barrels with the pump schedule at each stage of the spot. If the counter reaches the acid volume and the flush has not been called, stop and confirm. Starting the flush early leaves acid short of the planned place.',
         },
         {
           type: 'p',
-          text: 'Keep the rate conversion on the ticket beside the BPM. A crew that hears 147 and a crew that hears 3.5 are talking about the same acid rate only if one number is GPM and the other is BPM. Say the unit with the number.',
+          text: 'Keep the rate conversion on the pump schedule beside the BPM. A crew that hears 147 and a crew that hears 3.5 are talking about the same acid rate only if one number is GPM and the other is BPM. Say the unit with the number.',
         },
       ],
     },
@@ -935,7 +954,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Check that the acid volume, the diverter volume, and the flush volume fit the tubulars and the tanks on location. A design that needs a flush the location cannot supply is not ready to pump. Do not shorten the flush on the day of the job to match the tanks that arrived.',
+          text: 'Check that the acid volume, the diverter volume, and the flush volume fit the tubulars and the tanks on location. A design that needs a flush the location cannot supply is not ready to pump.',
         },
         {
           type: 'p',
@@ -975,7 +994,7 @@ export const ACID_STIM_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Casing, tubing, packer, tree, and iron ratings still cap surface pressure. Acid does not raise those limits. Corrosion inhibitor does not make unrated iron acceptable. Temperature limits on inhibitors and elastomers still apply. If the bottom-hole temperature is above the inhibitor rating, the pipe is not protected for the planned contact time.',
+          text: 'Casing, tubing, packer, tree, and iron ratings still cap surface pressure. Acid does not raise those limits. Corrosion inhibitor does not make unrated iron acceptable. Temperature limits on inhibitors and elastomers still apply. Check those limits against the acid on location before the job is released to pump.',
         },
         {
           type: 'p',

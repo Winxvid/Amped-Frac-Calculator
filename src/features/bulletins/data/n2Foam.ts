@@ -21,67 +21,67 @@ export const N2_FOAM_GREEN: FieldBulletin = {
   accentSoft: GAS_SOFT,
   presentation: 'manual',
   outcomes: [
-    'Name the cold, oxygen, and pressure hazards of nitrogen and CO2.',
-    'Read foam quality as a gas fraction and find the liquid left in the foam.',
-    'Stay clear, call what you see, and stop before a pit, a relief outlet, or a trapped line is approached.',
+    'Name the cold, oxygen, and pressure dangers of nitrogen and CO2.',
+    'Read foam quality as the gas part, and find the liquid still in the foam.',
+    'Stay clear, tell what you see, and stop before anyone walks up to a pit, a relief outlet, or a trapped line.',
   ],
   tldr: [
-    'Nitrogen and CO2 arrive as very cold liquids. A splash can freeze skin and eyes.',
-    'A trapped pocket of cryogenic liquid can warm into a large volume of gas and burst the line.',
-    'Foam quality is the gas fraction. At 70 quality, 30 percent of the foam volume is still liquid.',
+    'Nitrogen and CO2 come as very cold liquids. A splash can freeze skin and eyes.',
+    'Cold liquid stuck in a closed pipe can warm into a lot of gas and burst the line.',
+    'Foam quality is the gas part. A 70 quality foam still holds 30 percent liquid.',
   ],
   concepts: [
-    'Nitrogen can push oxygen out of a space even though it does not burn.',
-    'CO2 is heavier than air and collects in pits and low spots.',
-    'Cryogenic liquid needs its own gloves, face shield, and first aid.',
-    'Every closed section of cold line needs a relief path.',
-    'A new hand does not operate the gas pump.',
+    'Nitrogen can push the oxygen out of a space, even though nitrogen does not burn.',
+    'CO2 is heavier than air, so it sits in pits and low spots.',
+    'Very cold liquid needs its own gloves, face shield, and first aid.',
+    'Every closed piece of cold pipe needs a way for pressure to get out.',
+    'A new hand does not run the gas pump.',
   ],
   safety: [
     {
       tone: 'red',
-      title: 'Nitrogen and CO2 can displace oxygen',
-      body: 'Do not enter a pit, tank, or low spot after a gas job until the air has been checked. A person who falls in a low-oxygen space needs a supplied-air rescue, not a second person walking in.',
+      title: 'Nitrogen and CO2 can push oxygen away',
+      body: 'Do not go into a pit, a tank, or a low spot after a gas job until the air is checked. If a person falls in air with too little oxygen, the rescue uses supplied air. A second person does not walk in.',
     },
     {
       tone: 'red',
-      title: 'Never trap cryogenic liquid',
-      body: 'A line closed at both ends has no place for expanding gas to go. Warming liquid builds pressure. Every section of cold line needs a relief path before valves are closed.',
+      title: 'Never trap very cold liquid',
+      body: 'A pipe closed at both ends has no place for growing gas to go. Warming liquid builds pressure. Open a relief path on every cold section before the valves are closed.',
     },
     {
       tone: 'amber',
       title: 'Cold burns need lukewarm water',
-      body: 'Wear the cryogenic gloves, face shield, and clothing on the JSA. If liquid hits skin or eyes, start a lukewarm-water thaw. Rubbing and hot water are both wrong. Get medical help.',
+      body: 'Wear the cold-liquid gloves, face shield, and clothes named on the JSA. If liquid hits skin or eyes, start a lukewarm-water thaw. Do not rub. Do not use hot water. Get medical help.',
     },
   ],
   sections: [
     {
       id: 'n2-green-gases',
-      heading: 'What nitrogen and CO2 are on this location',
+      heading: 'What nitrogen and CO2 are on this job',
       blocks: [
         {
           type: 'p',
-          text: 'Nitrogen and carbon dioxide are pumped as liquids that are far colder than ice. The truck and the pump keep them cold until the job needs gas. Once the liquid warms, it becomes gas and takes up a much larger volume. That expansion is useful in the well. It is dangerous in a closed pipe, on bare skin, and in a low spot where the gas can push air away.',
+          text: 'Nitrogen and carbon dioxide are pumped as liquids. Those liquids are much colder than ice. The truck and the pump keep them cold until the job needs gas. When the liquid warms, it turns into gas. The gas takes up a much bigger space. That growth helps in the well. It is dangerous in a closed pipe, on bare skin, and in a low spot where the gas can push air away.',
         },
         {
           type: 'p',
-          text: 'Nitrogen does not burn. That fact does not make a nitrogen cloud safe to breathe. Air has to contain enough oxygen. A nitrogen release can drop the oxygen in a pit, a tank, or a ditch with little warning and no strong smell. OSHA treats air below 19.5 percent oxygen as oxygen-deficient. A new hand does not guess the oxygen. The monitor and the supervisor decide whether a space can be entered.',
+          text: 'Nitrogen does not burn. That does not make a nitrogen cloud safe to breathe. People need enough oxygen in the air. A nitrogen leak can drop the oxygen in a pit, a tank, or a ditch. There may be little warning. There may be no strong smell. OSHA, the worker-safety agency, treats air below 19.5 percent oxygen as too low. A new hand does not guess the oxygen. The monitor and the supervisor decide if a space can be entered.',
         },
         {
           type: 'p',
-          text: 'Carbon dioxide is also an asphyxiant, and it is heavier than air. It settles into pits, cellars, and low ground instead of rising away. CO2 can also freeze into dry ice when the pressure drops quickly. A dry-ice plug can hold pressure behind it. Do not heat a plugged cold line with an open flame, and do not stand in line with a fitting that might clear.',
+          text: 'Carbon dioxide, called CO2, can also take the place of air. CO2 is heavier than air. It sinks into pits, cellars, and low ground. It does not float away. If the pressure drops fast, CO2 can freeze into dry ice. Dry ice is hard frozen CO2. A dry-ice plug can hold pressure behind it. Do not heat a plugged cold line with an open flame. Do not stand in line with a fitting that might clear.',
         },
         {
           type: 'table',
           table: {
-            caption: 'Hazards a new hand has to recognize before the gas job starts',
-            headers: ['Hazard', 'Where it shows up', 'What you do'],
+            caption: 'Dangers a new hand must know before the gas job starts',
+            headers: ['Danger', 'Where you see it', 'What you do'],
             rows: [
-              ['Cryogenic burn', 'Liquid splash, frosted iron, relief outlet', 'Stay clear. Lukewarm water if skin is hit.'],
-              ['Oxygen shortage', 'Pits, tanks, low spots, vapor clouds', 'Do not enter. Call the alarm and stay upwind.'],
-              ['Trapped liquid', 'A line closed at both ends', 'Stop. The relief path must be open.'],
+              ['Cold burn', 'Liquid splash, frosted iron, relief outlet', 'Stay clear. Use lukewarm water if skin is hit.'],
+              ['Too little oxygen', 'Pits, tanks, low spots, vapor clouds', 'Do not enter. Call the alarm. Stay upwind.'],
+              ['Trapped liquid', 'A pipe closed at both ends', 'Stop. The relief path must be open.'],
               ['Dry-ice plug', 'CO2 line or choke after a pressure drop', 'Stay clear. No flame on the plug.'],
-              ['Energized returns', 'Flowback after the pumps stop', 'Rigid iron only. No rubber hose.'],
+              ['Returns with gas still in them', 'Flowback after the pumps stop', 'Use hard pipe only. No rubber hose.'],
             ],
           },
         },
@@ -93,61 +93,61 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Liquid nitrogen boils at about −320 °F at atmospheric pressure. Liquid CO2 is stored under pressure and is also far below freezing. Either liquid can freeze skin on contact. Frost on a line is a clue that cold fluid is present. Frost is not proof that the line is safe to touch, and a line with no frost can still hold cold fluid if the insulation is doing its job.',
+          text: 'Liquid nitrogen boils at about −320 °F in open air. Liquid CO2 is stored under pressure. It is also far below freezing. Either liquid can freeze skin on contact. Frost on a pipe is a clue that cold fluid is inside. Frost does not prove the pipe is safe to touch. A pipe with no frost can still hold cold fluid if the wrap around it is doing its job.',
         },
         {
           type: 'p',
-          text: 'Cryogenic gloves are not acid gloves, and acid gloves are not cryogenic gloves. Use the gear the SOP names for cold liquid, including eye and face protection. Do not tuck a glove cuff so that liquid can run inside. If liquid does get on skin, clothing, or in the eyes, start lukewarm water right away. Hot water adds a burn on top of the freeze. Rubbing tears frozen tissue.',
+          text: 'Gloves for very cold liquid are not acid gloves. Acid gloves are not cold-liquid gloves. Use the gear the SOP names for cold liquid. That includes eye and face protection. SOP means the written job steps. Do not tuck a glove cuff so liquid can run inside. If liquid gets on skin, on clothes, or in the eyes, start lukewarm water right away. Hot water adds a burn on top of the freeze. Rubbing tears frozen skin.',
         },
         {
           type: 'p',
-          text: 'Take off clothing only when it is free of the skin. Leave frozen cloth in place and keep the thaw going with water. A cold injury can be deeper than a later red patch suggests, so medical help is still required. Tell the medic which liquid was involved.',
+          text: 'Take clothes off only when they are not stuck to the skin. Leave frozen cloth in place. Keep the thaw going with water. A cold injury can go deeper than a later red patch shows. Medical help is still required. Tell the medic which liquid was involved.',
         },
         {
           type: 'callout',
           tone: 'amber',
           title: 'A white cloud is not ordinary steam',
-          body: 'Cold gas condenses moisture and looks like a white cloud. Stay upwind. For CO2, also stay uphill of the cloud, because the gas collects low. Do not walk into the cloud to find the leak.',
+          body: 'Cold gas turns wet air into a white cloud. Stay upwind. For CO2, also stay uphill of the cloud, because the gas sits low. Do not walk into the cloud to find the leak.',
         },
       ],
     },
     {
       id: 'n2-green-trap',
-      heading: 'Why a closed cold line can burst',
+      heading: 'Why a closed cold pipe can burst',
       blocks: [
         {
           type: 'p',
-          text: 'Cryogenic liquid that is trapped between two closed valves has nowhere to go as it warms. The liquid turns to gas, and the pressure climbs until a fitting, a hose, or the pipe fails. The line may frost and sweat before it fails. That frost is a warning, not a repair.',
+          text: 'Very cold liquid stuck between two closed valves has nowhere to go as it warms. The liquid turns to gas. The pressure climbs until a fitting, a hose, or the pipe fails. The pipe may frost and sweat before it fails. That frost is a warning. It is not a repair.',
         },
         {
           type: 'p',
-          text: 'Every section of cryogenic line needs a relief path. Before anyone closes the second valve, the relief path for that section has to be open and pointed where the SOP says. A relief valve that lifts can discharge cold gas or liquid with little warning. Keep people away from relief outlets. Do not bag, plug, or tie down a relief device.',
+          text: 'Every section of very cold pipe needs a relief path. A relief path is a way for extra pressure to leave. Before anyone closes the second valve, that relief path has to be open. It must point where the SOP says. A relief valve that opens can spray cold gas or liquid with little warning. Keep people away from relief outlets. Do not bag, plug, or tie down a relief device.',
         },
         {
           type: 'p',
-          text: 'If a shut-in cold section begins to frost and sweat, clear the area and tell the supervisor. Do not open a valve blindly. Opening the wrong valve can dump cold liquid toward people or trap a different section. The cryogenic SOP names who may operate those valves.',
+          text: 'If a shut-in cold section starts to frost and sweat, clear the area. Tell the supervisor. Do not open a valve blindly. Opening the wrong valve can dump cold liquid toward people. It can also trap a different section. The cold-liquid SOP names who may turn those valves.',
         },
       ],
     },
     {
       id: 'n2-green-quality',
-      heading: 'Foam quality is the gas fraction',
+      heading: 'Foam quality is the gas part',
       blocks: [
         {
           type: 'p',
-          text: 'Foam is gas mixed with liquid and a foamer. Foam quality is the percent of the foam volume that is gas, at a stated pressure and temperature. The rest of the volume is liquid. Higher quality means less liquid in the same foam volume. Quality is not a guess from how white the returns look.',
+          text: 'Foam is gas mixed with liquid and a foamer. A foamer is a soap-like chemical that helps bubbles last. Foam quality is the percent of the foam that is gas. The quality is named at a set pressure and temperature. The rest of the foam is liquid. Higher quality means less liquid in the same foam amount. Do not guess quality from how white the returns look.',
         },
         { type: 'figure', figure: 'foam-liquid-fraction' },
         {
           type: 'p',
-          text: 'The chart falls in a straight line. At 0 quality the fluid is all liquid. At 70 quality, 30 percent of the volume is liquid. At 80 quality, 20 percent is liquid. Many foam designs sit between 65 and 85 quality, but the ticket for this job is the number that counts. If the sample at the designated point does not look like the ticket, call it. Do not change a gas rate yourself.',
+          text: 'The chart falls in a straight line. At 0 quality the fluid is all liquid. At 70 quality, 30 percent of the foam is liquid. At 80 quality, 20 percent is liquid. Many foam jobs sit between 65 and 85 quality. The job design for this well is the number that counts. If the sample at the named spot does not look like the job design, call it. Do not change a gas rate yourself.',
         },
         {
           type: 'formula',
           expression: 'Liquid fraction = 1 − quality',
           variables: [
-            { symbol: 'quality', meaning: 'Gas volume divided by foam volume, written as a fraction' },
-            { symbol: 'Liquid fraction', meaning: 'The share of the foam volume that is still liquid' },
+            { symbol: 'quality', meaning: 'Gas amount divided by foam amount, written as a fraction' },
+            { symbol: 'Liquid fraction', meaning: 'The part of the foam that is still liquid' },
           ],
         },
         {
@@ -166,7 +166,7 @@ export const N2_FOAM_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Quality is stated at a pressure and temperature because gas compresses. The same foam can show a different quality at the wellhead than it shows downhole. A new hand reports the quality the ticket and the sample point name. You do not convert wellhead quality to bottom-hole quality.',
+          text: 'Quality is named at a pressure and a temperature because gas squeezes. The same foam can show one quality at the wellhead and another quality down in the well. A new hand reports the quality named on the pump schedule and at the sample spot. You do not change wellhead quality into bottom-hole quality.',
         },
       ],
     },
@@ -176,24 +176,15 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Before the job, confirm that oxygen monitors are in place, cryogenic PPE is available, and the exclusion zone is marked. A gas job does not start on a verbal assurance that the air is fine. Know which way is upwind. Know where the pits and low spots are, because that is where CO2 will collect.',
+          text: 'Before the job, check that oxygen monitors are in place. Check that cold-liquid gear is ready. Check that the keep-out area is marked. A gas job does not start on a spoken promise that the air is fine. Know which way is upwind. Know where the pits and low spots are. That is where CO2 will sit.',
         },
         {
           type: 'p',
-          text: 'During the job, stay out of the exclusion zone unless you are assigned inside it. Watch for frost, a white cloud, a relief lift, or an oxygen alarm. Call each of those immediately. Gas hazards do not wait for the end of the stage. A green hand does not operate the nitrogen or CO2 pump. The job is to stay clear, watch, and call what you see.',
+          text: 'During the job, stay out of the keep-out area unless you are sent inside it. Watch for frost, a white cloud, a relief valve opening, or an oxygen alarm. Call each of those at once. Gas dangers do not wait for the end of the stage. A green hand does not run the nitrogen pump or the CO2 pump. Your job is to stay clear, watch, and tell what you see.',
         },
         {
           type: 'p',
-          text: 'After the pumps stop, energized fluid can still be in the well and the iron. The well is opened only when flowback iron, the choke, and the exclusion zone are ready. Do not use rubber hose on gas-cut returns. Gas slugs can surge and whip a hose. Low spots still need an oxygen check after the job, because the gas does not leave just because the pumps are quiet.',
-        },
-        {
-          type: 'list',
-          items: [
-            'Call a leak, a relief lift, frost between closed valves, or an oxygen alarm as soon as you see it.',
-            'Stay out of pits and low spots until the air is checked.',
-            'Keep rubber hose off energized returns.',
-            'Do not operate the gas pump unless that is your assigned job and you are trained for it.',
-          ],
+          text: 'After the pumps stop, fluid with gas still in it can remain in the well and the iron. The well is opened only when the flowback pipe, the choke, and the keep-out area are ready. Flowback is fluid coming back out of the well. A choke is a valve that slows that flow. Do not use rubber hose on returns that still hold gas. Gas slugs can surge and whip a hose. Low spots still need an oxygen check after the job. The gas does not leave just because the pumps are quiet.',
         },
       ],
     },
@@ -203,15 +194,15 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Foam and energized fluid come back with gas still in them. The returns can surge. People stay out of the line of fire of the flowback iron. The flowback path is rigid iron with restraints, not a hose laid across the location. If a hose is already in that service, stop and tell the supervisor. Do not stand beside it to see whether it holds.',
+          text: 'Foam and fluid with gas still in it come back with that gas. The returns can surge. People stay out of the path of the flowback pipe. The flowback path is hard pipe with restraints. Restraints hold the pipe so it cannot whip. Do not use a hose laid across the location. If a hose is already in that job, stop and tell the supervisor. Do not stand beside it to see if it holds.',
         },
         {
           type: 'p',
-          text: 'A sample of foam is taken only at the point the procedure names, and only by the person assigned to sample. Do not open a sample valve on cold iron or on a line that may hold CO2. The sample tells the experienced hand whether quality matches the ticket. Your part is to keep people clear while that sample is taken.',
+          text: 'A foam sample is taken only at the spot the procedure names. Only the person assigned to sample may take it. Leave sample valves shut on cold iron. Leave them shut on a line that may hold CO2. The sample tells the experienced hand if quality matches the job design. Your part is to keep people clear while that sample is taken.',
         },
         {
           type: 'p',
-          text: 'When the stage ends, the location is not clear just because the rate is zero. Gas can still vent, relief devices can still lift, and low spots can still be short of oxygen. Keep the monitors in place until the supervisor says the air has been checked again. Write down any alarm, leak, or relief lift, including the time.',
+          text: 'When the stage ends, the location is not clear just because the rate is zero. Gas can still vent. Relief devices can still lift. Low spots can still be short of oxygen. Keep the monitors in place until the supervisor says the air was checked again. Write down any alarm, leak, or relief lift, including the time.',
         },
       ],
     },
@@ -221,19 +212,19 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The nitrogen or CO2 unit sits apart from the frac pumps. It has a cold tank or receives liquid from a transport, a pump that can handle cryogenic liquid, and lines that frost when they are cold. The liquid leaves that unit and joins the treating fluid before the mixture goes to the well. You do not need to name every valve. You do need to know that the cold lines, the vents, and the relief outlets are not places to stand or lean.',
+          text: 'The nitrogen unit or the CO2 unit sits apart from the frac pumps. It has a cold tank, or it takes liquid from a transport. It has a pump that can handle very cold liquid. Its lines frost when they are cold. The liquid leaves that unit and joins the treating fluid. Then the mix goes to the well. You do not need to name every valve. You do need to know that cold lines, vents, and relief outlets are not places to stand or lean.',
         },
         {
           type: 'p',
-          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. They hold water and mixed fluid. They are not the nitrogen tank and not the CO2 tank. Chemical tanks and acid tanks are round. If someone says “the tank by the gas unit,” walk there and read the label before you repeat the instruction. A wrong tank on a gas job can put the wrong fluid into a cold line or leave a vent pointed at people.',
+          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. They hold water and mixed fluid. They are not the nitrogen tank. They are not the CO2 tank. Chemical tanks and acid tanks are round. If someone says “the tank by the gas unit,” walk there and read the label before you repeat the instruction. The wrong tank on a gas job can put the wrong fluid into a cold line. It can also leave a vent pointed at people.',
         },
         {
           type: 'p',
-          text: 'The treating iron still carries the foam or the energized fluid to the well. Foam rate can be several times the liquid rate, so the iron sees more barrels per minute than the blender liquid rate alone. A new hand does not calculate that velocity. You do call a leak, a moving joint, or a restraint that is missing. Cold iron can also sweat and drip. That drip may be condensed moisture, or it may be a leak. Treat an unidentified drip on a cold line as a leak until the supervisor says otherwise.',
+          text: 'The treating iron still carries the foam, or the fluid with gas in it, to the well. Foam rate can be several times the liquid rate. So the iron sees more barrels each minute than the blender liquid rate alone. A new hand does not work out that speed. You do call a leak, a moving joint, or a missing restraint. Cold iron can also sweat and drip. That drip may be wet air turning to water. It may be a leak. Treat an unknown drip on a cold line as a leak until the supervisor says otherwise.',
         },
         {
           type: 'p',
-          text: 'Oxygen monitors may be personal units or fixed units at pits and low spots. Know where the alarm sounds and who is assigned to watch it. An alarm is a stop for entry, not a cue to go look. If your personal monitor alarms, leave the area the way the JSA says and report it. Do not silence an alarm and keep working. After the alarm, the space stays closed until a fresh reading and the supervisor clear it.',
+          text: 'Oxygen monitors may be worn on a person. They may be fixed at pits and low spots. Know where the alarm sounds. Know who is assigned to watch it. An alarm means do not enter. It is not a cue to go look. If your personal monitor alarms, leave the area the way the JSA says. JSA means the job safety sheet. Report the alarm. Do not silence an alarm and keep working. After the alarm, the space stays closed until a fresh reading and the supervisor clear it.',
         },
       ],
     },
@@ -243,20 +234,11 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Iron ratings, restraints, and the exclusion zone still apply. Adding nitrogen or CO2 does not raise a pressure rating. A cold line can also be brittle. Do not strike frosted iron, and do not use a hammer to free a frozen valve unless the procedure says that method is allowed.',
+          text: 'Iron ratings, restraints, and the keep-out area still apply. Adding nitrogen or CO2 does not raise a pressure rating. A cold line can also be brittle. Do not strike frosted iron. Do not use a hammer to free a frozen valve unless the procedure says that method is allowed.',
         },
         {
           type: 'p',
-          text: 'Company procedure controls who may enter a pit, who may operate cryogenic valves, and when a job is shut down. This handbook gives the hazards and the quality arithmetic. It does not replace the SOP, the JSA, or the SDS. If the ticket and the procedure disagree, stop and get the disagreement resolved before gas is pumped.',
-        },
-        {
-          type: 'list',
-          items: [
-            'Confirm oxygen monitors, cryogenic PPE, and the exclusion zone before the job.',
-            'Confirm every cold section has a relief path before the second valve is closed.',
-            'Confirm flowback iron is rigid and the returns path is clear of people.',
-            'Confirm low spots are checked again after the pumps stop.',
-          ],
+          text: 'Company procedure says who may enter a pit. It says who may turn cold valves. It says when a job is shut down. This handbook gives the dangers and the quality math. It does not replace the SOP, the JSA, or the SDS. SDS is the chemical safety sheet. If the job design and the procedure disagree, stop. Get the disagreement settled before gas is pumped.',
         },
       ],
     },
@@ -265,18 +247,18 @@ export const N2_FOAM_GREEN: FieldBulletin = {
     {
       id: 'n2-g-quality',
       title: 'What 70 quality means',
-      scenario: 'A foam job is called 70 quality. What fraction of the foam volume is gas, and what fraction is liquid?',
-      formula: 'Quality = gas volume ÷ foam volume. Liquid fraction = 1 − quality.',
+      scenario: 'A foam job is called 70 quality. What part of the foam is gas, and what part is liquid?',
+      formula: 'Quality = gas amount ÷ foam amount. Liquid fraction = 1 − quality.',
       steps: [
-        { label: 'Gas share', detail: '70 quality means 70 percent of the foam volume is gas.' },
-        { label: 'Liquid share', detail: '1 − 0.70 = 0.30, so 30 percent of the volume is liquid.' },
+        { label: 'Gas share', detail: '70 quality means 70 percent of the foam is gas.' },
+        { label: 'Liquid share', detail: '1 − 0.70 = 0.30, so 30 percent of the foam is liquid.' },
       ],
       answer: '70 percent gas and 30 percent liquid at the stated pressure and temperature',
     },
     {
       id: 'n2-g-liquid-volume',
       title: 'Liquid left in 200 barrels of foam',
-      scenario: 'The well has 200 bbl of 70 quality foam in it at the stated conditions. How many barrels of that volume are liquid?',
+      scenario: 'The well has 200 bbl of 70 quality foam in it at the stated conditions. How many barrels of that foam are liquid?',
       formula: 'Liquid volume = foam volume × (1 − quality).',
       steps: [
         { label: 'Liquid fraction', detail: '1 − 0.70 = 0.30.' },
@@ -287,12 +269,12 @@ export const N2_FOAM_GREEN: FieldBulletin = {
     },
     {
       id: 'n2-g-burn',
-      title: 'Cryogenic splash first aid',
+      title: 'Cold splash first aid',
       scenario: 'Liquid nitrogen splashes a worker’s forearm. What is the first aid?',
       formula: 'Start a lukewarm-water thaw. No rubbing, no hot water, then medical help.',
       steps: [
-        { label: 'Water', detail: 'Flush or soak the forearm with lukewarm water. Hot water is the wrong temperature.' },
-        { label: 'Skin and clothing', detail: 'Leave the skin alone. Take off only the clothing that is free.' },
+        { label: 'Water', detail: 'Flush or soak the forearm with lukewarm water. Hot water is the wrong heat.' },
+        { label: 'Skin and clothing', detail: 'Leave the skin alone. Take off only the clothes that are free.' },
         { label: 'Help', detail: 'Send the worker for medical care even if the patch later looks only red.' },
       ],
       answer: 'Lukewarm water, no rubbing, medical help',
@@ -303,7 +285,7 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       scenario: 'After a nitrogen stage, a worker feels dizzy beside an open pit and starts to sit down. What do you do?',
       formula: 'Get people out. Do not enter to rescue without supplied air and a plan.',
       steps: [
-        { label: 'Alarm', detail: 'Call for help and keep other people from walking up to the pit.' },
+        { label: 'Alarm', detail: 'Call for help. Keep other people from walking up to the pit.' },
         { label: 'Rescue limit', detail: 'Do not enter the low spot. A rescue needs supplied air and the confined-space plan.' },
         { label: 'Air check', detail: 'The pit stays closed until the oxygen reading and the supervisor clear it.' },
       ],
@@ -318,18 +300,18 @@ export const N2_FOAM_GREEN: FieldBulletin = {
     },
     {
       see: 'A shut-in cold section beginning to frost and sweat',
-      cause: 'Trapped cryogenic liquid warming up',
-      action: 'Clear the area. Do not open a valve blindly. Follow the cryogenic SOP.',
+      cause: 'Trapped very cold liquid warming up',
+      action: 'Clear the area. Do not open a valve blindly. Follow the cold-liquid SOP.',
     },
     {
       see: 'Someone dizzy near a pit or tank after a gas job',
-      cause: 'Possible oxygen deficiency',
+      cause: 'Possible lack of oxygen',
       action: 'Get people out. Do not enter without supplied air and a plan. Call for help.',
     },
     {
       see: 'Flowback hose jumping after the pumps stop',
-      cause: 'Energized returns in hose that should not be in that service',
-      action: 'Clear the line of fire and tell the supervisor. Flowback belongs in rigid iron.',
+      cause: 'Returns with gas still in hose that should not be in that job',
+      action: 'Clear the path of the hose and tell the supervisor. Flowback belongs in hard pipe.',
     },
   ],
   selfCheck: [
@@ -338,11 +320,11 @@ export const N2_FOAM_GREEN: FieldBulletin = {
       answer: 'It can push oxygen out of a space, and a person can collapse with little warning.',
     },
     {
-      question: 'Why is CO2 a particular hazard in pits?',
-      answer: 'It is heavier than air, so it collects low. It can also form dry-ice plugs.',
+      question: 'Why is CO2 a special danger in pits?',
+      answer: 'It is heavier than air, so it sits low. It can also form dry-ice plugs.',
     },
     {
-      question: 'How do you thaw a cryogenic burn?',
+      question: 'How do you thaw a cold burn?',
       answer: 'Use lukewarm water. Leave the skin alone and keep hot water away.',
     },
     {
@@ -355,7 +337,7 @@ export const N2_FOAM_GREEN: FieldBulletin = {
     },
     {
       question: 'May a new hand open a valve on a frosted line between two closed valves?',
-      answer: 'No. Clear the area and follow the cryogenic SOP.',
+      answer: 'No. Clear the area and follow the cold-liquid SOP.',
     },
   ],
   calculatorLinks: GAS_LINKS,
@@ -441,7 +423,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Call both rates with units. “Twelve and forty-eight” is not a complete call unless the radio already agreed that the first number is liquid BPM and the second is gas BPM at the stated quality. If one pump drifts, quality drifts, and the well sees a different fluid from the one on the ticket.',
+          text: 'Call both rates with units. “Twelve and forty-eight” is not a complete call unless the radio already agreed that the first number is liquid BPM and the second is gas BPM at the stated quality. If one pump drifts, quality drifts, and the well sees a different fluid from the one on the pump schedule.',
         },
       ],
     },
@@ -477,7 +459,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Do not compare a foam-job densometer reading with a slickwater PPA as if they were the same fluid. Write which stream the PPA belongs to. A ticket that says 2.0 PPA and 70 quality has to name the stream for that 2.0. If the ticket is silent, stop and ask before the sand starts.',
+          text: 'Do not compare a foam-job densometer reading with a slickwater PPA as if they were the same fluid. Write which stream the PPA belongs to. A sand schedule that says 2.0 PPA and 70 quality has to name the stream for that 2.0. If the sand schedule is silent, stop and ask before the sand starts.',
         },
         {
           type: 'p',
@@ -499,7 +481,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the ticket calls for 120 bbl of liquid at 80 quality, the foam volume at that quality is 600 bbl and the gas volume is 480 bbl. If the pumps deliver 120 bbl of liquid and only 300 bbl of foam, the quality is not 80. Recheck both rates before more sand is committed.',
+          text: 'If the pump schedule calls for 120 bbl of liquid at 80 quality, the foam volume at that quality is 600 bbl and the gas volume is 480 bbl. If the pumps deliver 120 bbl of liquid and only 300 bbl of foam, the quality is not 80. Recheck both rates before more sand is committed.',
         },
       ],
     },
@@ -527,7 +509,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Quality at the wellhead is not the same as quality at the perforations, because gas compresses as pressure rises. The ticket names the quality and the place it is judged. Watch liquid rate, gas rate, treating pressure, and the foam sample if one is required. A treating-pressure change can come from the formation, from rate, or from quality. Do not assign the cause from one gauge.',
+          text: 'Quality at the wellhead is not the same as quality at the perforations, because gas compresses as pressure rises. The job design names the quality and the place it is judged. Watch liquid rate, gas rate, treating pressure, and the foam sample if one is required. A treating-pressure change can come from the formation, from rate, or from quality. Do not assign the cause from one gauge.',
         },
         {
           type: 'p',
@@ -541,7 +523,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
           type: 'list',
           items: [
             'Confirm cooldown and prime before the stage is called ready.',
-            'Confirm the ticket names which stream the sand loading belongs to.',
+            'Confirm the sand schedule names which stream the sand loading belongs to.',
             'Call liquid rate, gas rate, and quality with units.',
             'Keep flowback on rigid iron.',
           ],
@@ -572,7 +554,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'When both rates are known at the same pressure and temperature, quality equals gas rate divided by foam rate. Foam rate equals liquid rate plus gas rate. This check catches a drift that a single gauge will not show. If the ticket says 80 quality and the rates say 70, the ticket is not what the well is receiving, even if treating pressure looks ordinary.',
+          text: 'When both rates are known at the same pressure and temperature, quality equals gas rate divided by foam rate. Foam rate equals liquid rate plus gas rate. This check catches a drift that a single gauge will not show. If the job design says 80 quality and the rates say 70, the job design is not what the well is receiving, even if treating pressure looks ordinary.',
         },
         {
           type: 'formula',
@@ -584,7 +566,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Work the check every time either pump is adjusted. A liquid increase at constant gas rate lowers quality. A gas increase at constant liquid rate raises quality. Write the new quality before sand or rate is changed again. If the two pumps cannot hold the ratio, stop adding sand until the ratio is back on the ticket or the supervisor changes the ticket.',
+          text: 'Work the check every time either pump is adjusted. A liquid increase at constant gas rate lowers quality. A gas increase at constant liquid rate raises quality. Write the new quality before sand or rate is changed again. If the two pumps cannot hold the ratio, stop adding sand until the ratio is back on the pump schedule or the supervisor changes the job design.',
         },
         {
           type: 'p',
@@ -592,11 +574,11 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A sample still matters when the rates look right. Rates can be correct while the foamer is off, and the returns then separate instead of staying foamed. Call the sample appearance with the rates. “Rates on ticket, sample broken” is a different problem from “gas rate low.” The first points at mixing. The second points at the gas pump.',
+          text: 'A sample still matters when the rates look right. Rates can be correct while the foamer is off, and the returns then separate instead of staying foamed. Call the sample appearance with the rates. “Rates on the pump schedule, sample broken” is a different problem from “gas rate low.” The first points at mixing. The second points at the gas pump.',
         },
         {
           type: 'p',
-          text: 'Keep a short rate log during the stage: time, liquid BPM, gas BPM, calculated quality, and sand PPA on the liquid. A log with only treating pressure cannot show a quality drift. If the log and the ticket disagree for more than a brief adjustment, call the supervisor before the next sand step. Making up volume at the wrong quality does not repair the interval that already went away.',
+          text: 'Keep a short rate log during the stage: time, liquid BPM, gas BPM, calculated quality, and sand PPA on the liquid. A log with only treating pressure cannot show a quality drift. If the log and the pump schedule disagree for more than a brief adjustment, call the supervisor before the next sand step. Making up volume at the wrong quality does not repair the interval that already went away.',
         },
         {
           type: 'p',
@@ -604,7 +586,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the gas unit has to stop for cooldown trouble or a supply swap, hold the liquid and the sand until gas rate is restored, or flush as the procedure directs. Pumping liquid and sand with no gas turns the foam job into a liquid job at a different hydrostatic and a different sand concentration. That change is a supervisor decision, not a quiet continuation. Write the stop time, the volumes pumped without gas, and the quality when gas returned. Do not restart sand until both rates and the calculated quality are back on the ticket. A restart at the old sand rate can pack the perforations if quality is still low. Tell the blender and the gas unit the same restart condition so one side does not start alone.',
+          text: 'If the gas unit has to stop for cooldown trouble or a supply swap, hold the liquid and the sand until gas rate is restored, or flush as the procedure directs. Pumping liquid and sand with no gas turns the foam job into a liquid job at a different hydrostatic and a different sand concentration. That change is a supervisor decision, not a quiet continuation. Write the stop time, the volumes pumped without gas, and the quality when gas returned. Do not restart sand until both rates and the calculated quality are back on the pump schedule. A restart at the old sand rate can pack the perforations if quality is still low. Tell the blender and the gas unit the same restart condition so one side does not start alone.',
         },
       ],
     },
@@ -661,7 +643,7 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
     {
       id: 'n2-e-drift',
       title: 'Liquid rate holds while gas rate falls',
-      scenario: 'The ticket calls for 12 BPM liquid and 48 BPM gas, which is 80 quality. Liquid stays at 12 BPM. Gas falls to 28 BPM. Find the new foam rate and quality, and say what to do.',
+      scenario: 'The pump schedule calls for 12 BPM liquid and 48 BPM gas, which is 80 quality. Liquid stays at 12 BPM. Gas falls to 28 BPM. Find the new foam rate and quality, and say what to do.',
       formula: 'Foam rate = liquid rate + gas rate. Quality = gas rate ÷ foam rate.',
       steps: [
         { label: 'New foam rate', detail: '12 + 28 = 40 BPM of foam.' },
@@ -675,11 +657,11 @@ export const N2_FOAM_EXPERIENCED: FieldBulletin = {
   troubleshooting: [
     {
       see: 'Foam rate high, liquid rate steady, sample looks dry',
-      cause: 'Gas rate above the ticket, so quality is high',
-      action: 'Confirm both rates. Bring gas back to the ticket or stop. Do not chase the sample by changing liquid first.',
+      cause: 'Gas rate above the pump schedule, so quality is high',
+      action: 'Confirm both rates. Bring gas back to the pump schedule or stop. Do not chase the sample by changing liquid first.',
     },
     {
-      see: 'Both rates on ticket, sample looks wet or broken',
+      see: 'Both rates on the pump schedule, sample looks wet or broken',
       cause: 'Foamer delivery missed, or the sample point is wrong',
       action: 'Check foamer rate and the sample point before changing gas or liquid.',
     },
@@ -852,7 +834,7 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If wellhead pressure is lower than the model and the rates show quality above the ticket, the lighter column is the first suspect. Recheck the rates and recompute the foam estimate before calling a formation break. If rates and quality match the ticket and pressure is still low, then look at the formation and the model assumptions.',
+          text: 'If wellhead pressure is lower than the model and the rates show quality above the job design, the lighter column is the first suspect. Recheck the rates and recompute the foam estimate before calling a formation break. If rates and quality match the job design and pressure is still low, then look at the formation and the model assumptions.',
         },
         {
           type: 'p',
@@ -933,7 +915,7 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Now suppose quality drifted from 70 to 80 while the stage was pumping. The same approximation drops foam hydrostatic from about 786 psi to about 524 psi, another 262 psi lighter. Surface pressure can fall even if the formation did not change. The decision is to confirm the rates before calling a break. If the rates confirm 80 quality and the ticket required 70, the stage did not follow the design, and the review has to say so.',
+          text: 'Now suppose quality drifted from 70 to 80 while the stage was pumping. The same approximation drops foam hydrostatic from about 786 psi to about 524 psi, another 262 psi lighter. Surface pressure can fall even if the formation did not change. The decision is to confirm the rates before calling a break. If the rates confirm 80 quality and the job design required 70, the stage did not follow the design, and the review has to say so.',
         },
         {
           type: 'p',
@@ -1024,12 +1006,12 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
   ],
   troubleshooting: [
     {
-      see: 'Wellhead pressure below the model, gas rate high, sample dryer than the ticket',
+      see: 'Wellhead pressure below the model, gas rate high, sample dryer than the job design',
       cause: 'Quality above plan, so the column is lighter than the model',
       action: 'Recheck rates and quality before calling a formation break. Recompute the foam hydrostatic.',
     },
     {
-      see: 'Wellhead pressure below the model, rates and sample on ticket',
+      see: 'Wellhead pressure below the model, rates and sample on the job design',
       cause: 'Formation taking fluid, or the model hydrostatic is wrong',
       action: 'Hold the rates. Review the model and the formation response with the supervisor.',
     },
@@ -1071,7 +1053,7 @@ export const N2_FOAM_SEASONED: FieldBulletin = {
       answer: 'No. Keep it shut in until the returns path, choke, and exclusion zone are ready.',
     },
     {
-      question: 'Pressure is below the model and the foam sample is dryer than the ticket. What do you check first?',
+      question: 'Pressure is below the model and the foam sample is dryer than the job design. What do you check first?',
       answer: 'Gas and liquid rates, then quality. The column may be lighter than the model.',
     },
   ],

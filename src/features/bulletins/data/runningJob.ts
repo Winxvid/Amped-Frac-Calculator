@@ -56,15 +56,23 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'A frac stage has an order, and skipping a step hides a problem until the pumps are already loaded. The crew spots equipment, connects iron and hoses, and walks the lines. Missing restraints, mismatched unions, or a valve in the wrong position get fixed before anyone pumps. A new hand who sees one of those problems calls it. You do not leave it for the pressure test to find if you can see it now.',
+          text: 'A frac stage has an order. Skipping a step hides a problem until the pumps are already loaded. First the crew spots equipment. Then they connect iron and hoses. Iron means the metal pipes. Then they walk the lines.',
         },
         {
           type: 'p',
-          text: 'Prime and flush comes next. The pumps and lines are filled with clean fluid, and air and leftover sand are pushed out. Dirty lines can plug perforations or wash a valve. The flush is not finished because fluid showed up at the far end. It is finished when the returns and the procedure say the lines are clean.',
+          text: 'Look for missing restraints. Look for mismatched unions. Look for a valve in the wrong position. Those problems get fixed before anyone pumps. A new hand who sees one of those problems calls it. Do not leave it for the pressure test to find if you can see it now.',
         },
         {
           type: 'p',
-          text: 'The pressure test comes after the lines are full and before the stage. The test proves the surface iron and the wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system, including casing and tree limits. A new hand does not pick the test pressure.',
+          text: 'Prime and flush comes next. Prime means fill the pumps and lines. The fill uses clean fluid. Air and leftover sand are pushed out. Dirty lines can plug perforations. Dirty lines can also wash a valve. Perforations are the holes in the casing that let fluid reach the rock.',
+        },
+        {
+          type: 'p',
+          text: 'The flush is not finished because fluid showed up at the far end. It is finished when the returns and the procedure say the lines are clean. Returns are the fluid that comes back out.',
+        },
+        {
+          type: 'p',
+          text: 'The pressure test comes after the lines are full. It comes before the stage. The test proves the surface iron and the wellhead can hold the planned pressure. The test value comes from the job procedure. It stays at or below the lowest-rated piece in the system. That includes casing and tree limits. A new hand does not pick the test pressure.',
         },
         {
           type: 'table',
@@ -89,7 +97,11 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'During the test, the line is brought to the test pressure and held. People stay out of the exclusion zone. A union that weeps, a hose that moves, or a gauge that will not hold is a failed test. The line is bled before anyone touches a union. A weep caught on the test is easier to repair than a weep found with sand already pumping.',
+          text: 'During the test, the line is brought to the test pressure and held. People stay out of the exclusion zone. The exclusion zone is the keep-out area around live iron. A union that weeps is a failed test. A hose that moves is a failed test. A gauge that will not hold is a failed test.',
+        },
+        {
+          type: 'p',
+          text: 'The line is bled before anyone touches a union. Bleed means let the pressure out. A weep caught on the test is easier to repair than a weep found with sand already pumping.',
         },
         { type: 'figure', figure: 'job-test-hold' },
         {
@@ -98,7 +110,7 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The 8,600 psi value is the casing ceiling from the experienced-hand example, used here so the chart has a real ceiling. Your job procedure may set a lower test pressure. The chart does not authorize 8,600 psi on a well whose procedure names a lower number.',
+          text: 'The 8,600 psi value is the casing ceiling from the experienced-hand example. It is used here so the chart has a real ceiling. Your job procedure may set a lower test pressure. The chart does not authorize 8,600 psi on a well whose procedure names a lower number.',
         },
       ],
     },
@@ -108,19 +120,27 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'During pumping, the numbers that matter are rate, pressure, and density. A new hand does not have to interpret the whole chart. You do have to call a sudden change. A sudden pressure climb with falling rate is a screen-out until proven otherwise. Leave the iron and tell the supervisor. Do not chase rate into a rising pressure.',
+          text: 'During pumping, the numbers that matter are rate, pressure, and density. Rate is how fast fluid is pumped. Density is how heavy the slurry is. Slurry is fluid mixed with sand. A new hand does not have to interpret the whole chart. You do have to call a sudden change.',
         },
         {
           type: 'p',
-          text: 'A kickout is an automatic pump shutdown at a set pressure. When the kickout stops a pump and the treating gauge is still high, leave the area and report it. Do not reset the kickout, and do not ask anyone to raise the setting so the stage can continue. A pop-off is a relief valve that opens at a set pressure. If a pop-off opens, stay clear of the discharge and call it. Do not stand in the path of the relief.',
+          text: 'A sudden pressure climb with falling rate is a screen-out until proven otherwise. A screen-out means sand has packed the well so fluid cannot go in. Leave the iron and tell the supervisor. Do not chase rate into a rising pressure.',
         },
         {
           type: 'p',
-          text: 'Watch the iron as well as the gauges. A moving joint, a loose restraint, or a leak at a union is a stop-and-call item. Stay out of the line of fire of a pressurized connection. The exclusion zone is not a suggestion that ends when the test ends. It stays in force while the line is pressurized.',
+          text: 'A kickout is an automatic pump shutdown at a set pressure. When the kickout stops a pump and the treating gauge is still high, leave the area and report it. Do not reset the kickout. Do not ask anyone to raise the setting so the stage can continue.',
         },
         {
           type: 'p',
-          text: 'Some pumps are diesel and some are electric. A diesel pump changes rate with engine throttle and gear. An electric pump motor stays at 1,800 rpm, and rate changes by shifting the transmission. A new hand does not choose the gear. You do call a pump that drops offline, a shift that does not take, or a power alarm on an electric unit.',
+          text: 'A pop-off is a relief valve that opens at a set pressure. If a pop-off opens, stay clear of the discharge and call it. Do not stand in the path of the relief.',
+        },
+        {
+          type: 'p',
+          text: 'Watch the iron as well as the gauges. A moving joint is a stop-and-call item. A loose restraint is a stop-and-call item. A leak at a union is a stop-and-call item. Stay out of the line of fire of a pressurized connection. The exclusion zone does not end when the test ends. It stays in force while the line is pressurized.',
+        },
+        {
+          type: 'p',
+          text: 'Some pumps are diesel and some are electric. A diesel pump changes rate with engine throttle and gear. An electric pump motor stays at 1,800 rpm. On that electric pump, rate changes by shifting the transmission. A new hand does not choose the gear. You do call a pump that drops offline. You do call a shift that does not take. You do call a power alarm on an electric unit.',
         },
         {
           type: 'callout',
@@ -136,15 +156,15 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'After the sand is pumped, the flush pushes the last slurry to the perforations. The flush volume comes from the procedure. A new hand does not shorten the flush because the tanks look low or because the next crew is waiting. Sand left in the casing is a problem for the next stage and for the well.',
+          text: 'After the sand is pumped, the flush pushes the last slurry to the perforations. The flush volume comes from the procedure. A new hand does not shorten the flush because the tanks look low. Waiting for the next crew is not a reason to cut it short either. Sand left in the casing is a problem for the next stage and for the well.',
         },
         {
           type: 'p',
-          text: 'When the flush ends, the well is shut in or handed to the next operation as the procedure directs. Do not open a bleeder or a wellhead valve because the pumps stopped. Shut-in pressure is information. Bleeding it off without an order throws that information away and can move fluid in the well.',
+          text: 'When the flush ends, the well is shut in or handed to the next operation. The procedure directs which one. Do not open a bleeder or a wellhead valve because the pumps stopped. Shut-in pressure is information. Bleeding it off without an order throws that information away. It can also move fluid in the well.',
         },
         {
           type: 'p',
-          text: 'If the job used nitrogen, CO2, or foam, the well may still be energized after the pumps stop. Flowback waits for rigid iron, the choke, and the exclusion zone. Rubber hose is not the flowback path. That rule is covered in the nitrogen and foam handbook. On this job, your part is to stay clear until the supervisor says the returns path is ready.',
+          text: 'If the job used nitrogen, CO2, or foam, the well may still be energized after the pumps stop. Energized means the well still holds extra pressure from that gas. Flowback waits for rigid iron, the choke, and the exclusion zone. Rubber hose is not the flowback path. That rule is covered in the nitrogen and foam handbook. On this job, your part is to stay clear until the supervisor says the returns path is ready.',
         },
       ],
     },
@@ -154,15 +174,15 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Rig-down starts only after lines are bled to zero and the supervisor releases the iron. A gauge that still shows pressure means the line is not ready to break. Open the bleeder only if that is your assigned job, and watch the gauge fall. If pressure stays, stop and call. A check valve can trap pressure past a bleeder that looks open.',
+          text: 'Rig-down starts only after lines are bled to zero. The supervisor must also release the iron. A gauge that still shows pressure means the line is not ready to break. Open the bleeder only if that is your assigned job. Watch the gauge fall. If pressure stays, stop and call. A check valve can trap pressure past a bleeder that looks open.',
         },
         {
           type: 'p',
-          text: 'The bleed-off sits between the main-line check and the wellhead. The pump discharge check is before the missile. The relief valve is upstream of the main-line check. The main-line check is near the wellhead. Those positions matter when someone asks which gauge should fall. A new hand does not rearrange that lineup. You do call a gauge that does not fall when the bleeder is opened.',
+          text: 'The bleed-off sits between the main-line check and the wellhead. The pump discharge check is before the missile. The missile is the pipe hub that gathers the pump lines. The relief valve is upstream of the main-line check. The main-line check is near the wellhead. Those positions matter when someone asks which gauge should fall. A new hand does not rearrange that lineup. You do call a gauge that does not fall when the bleeder is opened.',
         },
         {
           type: 'p',
-          text: 'Do not hammer a live union. Do not loosen a fitting to “see if it bleeds.” If the gauge still shows 200 psi, the joint stays together. Zero means zero on the gauge that the procedure names, confirmed, not a guess from the sound of the line.',
+          text: 'Do not hammer a live union. Do not loosen a fitting to see if it bleeds. If the gauge still shows 200 psi, the joint stays together. Zero means zero on the gauge that the procedure names. It is confirmed. It is not a guess from the sound of the line.',
         },
       ],
     },
@@ -172,7 +192,11 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. Chemical tanks and acid tanks are round. Know which tanks feed the blender so you do not send a fluid question to the wrong tank. During the job, stay on the path the JSA names. Do not cut through the iron to save steps.',
+          text: 'Frac tanks on this location are square-cornered 500 barrel trailers. Chemical tanks and acid tanks are round. Know which tanks feed the blender. Then you will not send a fluid question to the wrong tank. A tank strap is the measured fluid height in a tank. Use tank straps when someone asks how much fluid is on hand.',
+        },
+        {
+          type: 'p',
+          text: 'During the job, stay on the path the JSA names. Do not cut through the iron to save steps.',
         },
         {
           type: 'p',
@@ -195,27 +219,27 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The pump operator watches the pumps, the kickouts, and the treating pressure. The blender operator watches rate, density, and the fluid leaving the tub. The treater watches the chart against the design. A new hand is often assigned a gauge, a tank strap, or a walk of the iron. Stay on that assignment. Do not leave a gauge unwatched to help with a task you were not given.',
+          text: 'The pump operator watches the pumps, the kickouts, and the treating pressure. The blender operator watches rate, density, and the fluid leaving the tub. The treater watches the chart against the job design. The job design is the plan for rate, volume, and sand. A new hand is often assigned a gauge, a tank strap, or a walk of the iron. Stay on that assignment. Do not leave a gauge unwatched to help with a task you were not given.',
         },
         {
           type: 'p',
-          text: 'If your assignment is a tank strap, read it the way the chemical handbook teaches and report the strap with the tank number. Frac-tank trailers are square-cornered. Do not climb a trailer to read a hatch during the stage unless that climb is your assigned and protected task. A strap called from the ground is better than a fall from a trailer.',
+          text: 'If your assignment is a tank strap, read it the way the chemical handbook teaches. Report the strap with the tank number. Frac-tank trailers are square-cornered. Do not climb a trailer to read a hatch during the stage unless that climb is your assigned and protected task. A strap called from the ground is better than a fall from a trailer.',
         },
         {
           type: 'p',
-          text: 'If your assignment is the iron walk, walk the path you were given and come back with what you saw. Look for weeps, moving joints, missing restraints, and hoses that are rubbing. Do not tighten a fitting on a pressurized line. Report the location by the joint or the pump number so the person who can bleed the line can find it.',
+          text: 'If your assignment is the iron walk, walk the path you were given. Come back with what you saw. Look for weeps, moving joints, missing restraints, and hoses that are rubbing. Do not tighten a fitting on a pressurized line. Report the location by the joint or the pump number. Then the person who can bleed the line can find it.',
         },
         {
           type: 'p',
-          text: 'Shift change during a stage needs a spoken handoff. Say the current rate, the current pressure, whether sand is in the well, and any leak or alarm that is still open. The next person cannot see what you saw an hour ago. A handoff that only says “it’s running fine” hides a kickout that was reset or a gauge that was drifting.',
+          text: 'Shift change during a stage needs a spoken handoff. Say the current rate. Say the current pressure. Say whether sand is in the well. Say any leak or alarm that is still open. The next person cannot see what you saw an hour ago. A handoff that only says the job is running fine hides a kickout that was reset. It also hides a gauge that was drifting.',
         },
         {
           type: 'p',
-          text: 'Weather and night work change what you can see, not what the rules are. A leak is harder to see in the dark. Use the light the JSA allows, and do not shine a light into a driver’s eyes on the lease road. Ice on iron makes footing poor. Do not step on frosted or icy iron to get a closer look at a weep.',
+          text: 'Weather and night work change what you can see. They do not change the rules. A leak is harder to see in the dark. Use the light the JSA allows. Do not shine a light into a driver’s eyes on the lease road. Ice on iron makes footing poor. Do not step on frosted or icy iron to get a closer look at a weep.',
         },
         {
           type: 'p',
-          text: 'Before the pressure test, the walk includes the wellhead, the missile if one is on location, and the lines back to the pumps. You are looking for obvious problems: a hammer union that is not made up, a restraint that is missing, a hose that is kinked, or a bleeder that is closed when the procedure says it should be open. Report each one. The test is not the first time those items should be noticed.',
+          text: 'Before the pressure test, the walk includes the wellhead. It includes the missile if one is on location. It includes the lines back to the pumps. You are looking for obvious problems. A hammer union that is not made up is one. A restraint that is missing is one. A hose that is kinked is one. A bleeder that is closed when the procedure says it should be open is one. Report each one. The test is not the first time those items should be noticed.',
         },
         {
           type: 'p',
@@ -223,7 +247,7 @@ export const RUNNING_JOB_GREEN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the job is delayed after the iron is made up, the line may still be pressurized or may still hold fluid. Do not assume a quiet location is a dead line. Ask whether the line has been bled before you walk into an area that was an exclusion zone an hour earlier. A quiet gauge is the check, not the quiet sound of the location.',
+          text: 'If the job is delayed after the iron is made up, the line may still be pressurized. It may still hold fluid. Do not assume a quiet location is a dead line. Ask whether the line has been bled before you walk into an area that was an exclusion zone an hour earlier. A quiet gauge is the check. The quiet sound of the location is not the check.',
         },
       ],
     },
@@ -389,11 +413,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Confirm the procedure, the fluid, the sand, and the chemicals on location match the design. Check radios, gauges, and the data van. A gauge that disagrees with the van is not ignored because the stage is about to start. Walk the iron. Confirm valve positions, restraints, and union matches. A closed valve on the treating path is a stop.',
+          text: 'Confirm the procedure, the fluid, the sand, and the chemicals on location match the job design. Check radios, gauges, and the data van. A gauge that disagrees with the van is not ignored because the stage is about to start. Walk the iron. Confirm valve positions, restraints, and union matches. A closed valve on the treating path is a stop.',
         },
         {
           type: 'p',
-          text: 'Frac tanks are square-cornered 500 barrel trailers. Confirm the tank numbers on the ticket against the trailers that are actually strapped. Chemical tanks are round. A chemical that is not on location cannot be promised to the stage. Write the shortage down and tell the supervisor before the pumps are primed.',
+          text: 'Frac tanks are square-cornered 500 barrel trailers. Confirm the tank straps against the trailers that are actually on location. Chemical tanks are round. A chemical that is not on location cannot be promised to the stage. Write the shortage down and tell the supervisor before the pumps are primed.',
         },
         {
           type: 'p',
@@ -503,11 +527,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'During the stage, watch rate, pressure, and density against the schedule. Call changes with units. If pressure climbs fast and rate falls, treat it as a screen-out until proven otherwise. Stop the sand and run the shutdown. Pumping into a packed well is not allowed. Flush only as the procedure directs after a screen-out. Do not invent an extra flush volume on the radio.',
+          text: 'During the stage, watch rate, pressure, and density against the pump schedule. Call changes with units. If pressure climbs fast and rate falls, treat it as a screen-out until proven otherwise. Stop the sand and run the shutdown. Pumping into a packed well is not allowed. Flush only as the procedure directs after a screen-out. Do not invent an extra flush volume on the radio.',
         },
         {
           type: 'p',
-          text: 'The designed flush pushes the last slurry to the perforations. Casing capacity to the top perforation plus surface iron is the flush when the procedure says to displace only to that perforation. If the ticket capacity and the tally disagree, use the tally and tell the treater. Do not invent a capacity.',
+          text: 'The job design flush pushes the last slurry to the perforations. Casing capacity to the top perforation plus surface iron is the flush when the procedure says to displace only to that perforation. If the job design capacity and the tally disagree, use the tally and tell the treater. Do not invent a capacity.',
         },
         {
           type: 'table',
@@ -537,7 +561,7 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Review rate, pressure, sand, and flush against the design before the next stage. A missed sand cut or a short flush is easier to correct now than after flowback. Write the actual volumes, not the planned volumes, on the handoff.',
+          text: 'Review rate, pressure, sand, and flush against the job design before the next stage. A missed sand cut or a short flush is easier to correct now than after flowback. Write the actual volumes, not the planned volumes, on the handoff.',
         },
         {
           type: 'list',
@@ -556,7 +580,7 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The schedule names rate, density, and the sand steps. Your job is to compare the live numbers with that schedule and call a departure early. A rate that is 2 BPM low for a few seconds is different from a rate that stays low for a sand step. Write the time when the departure started. The treater needs the duration, not only the fact that it happened.',
+          text: 'The pump schedule names rate, density, and the sand steps. Your job is to compare the live numbers with that pump schedule and call a departure early. A rate that is 2 BPM low for a few seconds is different from a rate that stays low for a sand step. Write the time when the departure started. The treater needs the duration, not only the fact that it happened.',
         },
         {
           type: 'p',
@@ -580,7 +604,7 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Surface iron volume is easy to undercount. Count the treating line from the pumps to the wellhead, including the missile and any spare joints that are in the flow path. A flush that uses only casing capacity leaves sand in the surface iron. The 8 bbl in the flush example is that surface volume. If the rig-up is longer than the ticket assumed, remeasure before the flush starts.',
+          text: 'Surface iron volume is easy to undercount. Count the treating line from the pumps to the wellhead, including the missile and any spare joints that are in the flow path. A flush that uses only casing capacity leaves sand in the surface iron. The 8 bbl in the flush example is that surface volume. If the rig-up is longer than the job design assumed, remeasure before the flush starts.',
         },
         {
           type: 'p',
@@ -596,10 +620,6 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Acid spearheads and pickles change the returns hazard. If acid is in the flush or the spearhead, the returns path is an acid path. Keep people out of the splash zone and follow the acid handbook for PPE and first aid. Do not treat those returns as ordinary frac water.',
-        },
-        {
-          type: 'p',
           text: 'Radios fail. Agree on a hand signal or a runner before the stage if the radio check fails. A stage does not continue on shouted instructions across a noisy location. If you lose communication with the pump operator, the safe call is to hold rate and get the supervisor, not to guess the next sand step.',
         },
         {
@@ -608,11 +628,11 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Sand inventory is part of execution. Before the stage, confirm the sand on location covers the design plus the contingency the procedure names. A stage that runs out of sand mid-step is a shutdown and a flush decision, not a chance to substitute a different mesh without the treater. Count the sand boxes or the silo straps before the pumps start, and write the count.',
+          text: 'Sand inventory is part of execution. Before the stage, confirm the sand on location covers the job design plus the contingency the procedure names. A stage that runs out of sand mid-step is a shutdown and a flush decision, not a chance to substitute sand that is not on the sand schedule without the treater. Count the sand boxes or the silo straps before the pumps start, and write the count.',
         },
         {
           type: 'p',
-          text: 'Water inventory matters the same way. Count usable barrels in the square-cornered frac-tank trailers, not the nameplate volume if bottoms are unusable. A flush that depends on a tank that is already at the heel is not a finished plan. Name the flush tank and the usable barrels before the last sand step starts. If the usable barrels are short, stop and get more water before sand is finished. Do not start the flush on a short tank. Write the tank number and the usable barrels on the stage sheet before the pumps start.',
+          text: 'Water inventory matters the same way. Use the tank straps on the square-cornered frac-tank trailers, not the nameplate volume if bottoms are unusable. A flush that depends on a tank that is already at the heel is not a finished plan. Name the flush tank and the tank straps before the last sand step starts. If the total strap of tanks is short, stop and get more water before sand is finished. Do not start the flush on a short tank. Write the tank straps on the stage sheet before the pumps start.',
         },
         {
           type: 'p',
@@ -626,7 +646,7 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'The procedure sets test pressure, kickout, pop-off, flush, and shutdown steps. This handbook gives the checks and the arithmetic. It does not replace the procedure. If the calculated flush and the procedure flush disagree, stop and resolve it before the flush starts.',
+          text: 'If the calculated flush and the procedure flush disagree, stop and resolve it before the flush starts.',
         },
         {
           type: 'p',
@@ -654,7 +674,7 @@ export const RUNNING_JOB_EXPERIENCED: FieldBulletin = {
       formula: 'Flush = casing capacity + surface iron.',
       steps: [
         { label: 'Add', detail: '186 + 8 = 194 bbl.' },
-        { label: 'Confirm', detail: 'Use the tally if the ticket disagrees. Do not invent a capacity.' },
+        { label: 'Confirm', detail: 'Use the tally if the job design disagrees. Do not invent a capacity.' },
       ],
       answer: '194 barrels of flush',
     },
@@ -757,14 +777,14 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
   tldr: [
     'Kickouts, pop-offs, and the pressure test share one ceiling: the lowest-rated component, including casing and tree limits.',
     'A screen-out response is stop sand, follow the shutdown, and protect the well from packed casing.',
-    'The post-job review compares rate, pressure, sand, and flush against the design before the next stage.',
+    'The post-job review compares rate, pressure, sand, and flush against the job design before the next stage.',
   ],
   concepts: [
     'Kickout should shut the pumps down before the pop-off opens.',
     'Surface pressure is not bottom-hole pressure.',
     'ISIP is recorded. It is not bled off to quiet the chart.',
     'An offset-well pressure jump can be communication.',
-    'Zipper and simul-frac pads have more than one live well.',
+    'A pad can have more than one live well at the same time.',
   ],
   safety: [
     {
@@ -871,7 +891,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Not every pressure rise is a screen-out. A rate increase, a density increase, or a friction change can raise surface pressure without packing the well. Separate those by the chart: rate, density, and pressure together. If rate and density are steady and pressure climbs fast, shut down. If pressure rose because rate rose and the schedule called for that rate, the rise may be expected. The seasoned call is to know which one you are seeing before the next sand step.',
+          text: 'Not every pressure rise is a screen-out. A rate increase, a density increase, or a friction change can raise surface pressure without packing the well. Separate those by the chart: rate, density, and pressure together. If rate and density are steady and pressure climbs fast, shut down. If pressure rose because rate rose and the pump schedule called for that rate, the rise may be expected. The seasoned call is to know which one you are seeing before the next sand step.',
         },
         {
           type: 'p',
@@ -889,7 +909,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Zipper and simul-frac work means more than one well can be live. Exclusion zones apply to every live line. A crew rigging down on one well does not walk through the exclusion zone of the well that is pumping. The seasoned hand on the pumping well still owns the chart, and the pad supervisor owns the simultaneous plan.',
+          text: 'A crew rigging down on one well does not walk through the exclusion zone of the well that is pumping. The seasoned hand on the pumping well still owns the chart, and the pad supervisor owns the simultaneous plan.',
         },
         {
           type: 'p',
@@ -903,11 +923,11 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'After the job, compare design versus actual sand, fluid, flush, and pressures. Note every shutdown, every kickout, and every interval where rate or density left the schedule. A short flush or a missed sand cut changes the next stage. Write the ISIP and the time it was read.',
+          text: 'After the job, compare the job design versus actual sand, fluid, flush, and pressures. Note every shutdown, every kickout, and every interval where rate or density left the pump schedule. A short flush or a missed sand cut changes the next stage. Write the ISIP and the time it was read.',
         },
         {
           type: 'p',
-          text: 'Compare expected surface pressure with the gauge. A large gap can be density, friction, or a gauge error. Do not file the stage as on plan if the gauge and the calculation disagreed and nobody checked. The next design starts from what the well actually saw.',
+          text: 'Compare expected surface pressure with the gauge. A large gap can be density, friction, or a gauge error. Do not file the stage as on plan if the gauge and the calculation disagreed and nobody checked. The next job design starts from what the well actually saw.',
         },
         {
           type: 'list',
@@ -930,7 +950,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If rate falls because horsepower is short, the decision is to cut rate to what the remaining pumps can hold, and to cut sand so concentration does not jump. Holding the sand pounds while rate falls raises PPA. That can pack the well even though the chart only shows a rate loss. Say the new rate and the new sand setting together.',
+          text: 'If rate falls because horsepower is short, the decision is to cut rate to what the remaining pumps can hold, and to cut sand so concentration does not jump. Holding the sand pounds while rate falls raises the sand schedule concentration. That can pack the well even though the chart only shows a rate loss. Say the new rate and the new sand setting together.',
         },
         {
           type: 'p',
@@ -950,7 +970,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the well is near the pressure ceiling, the decision is to hold the ceiling even if the volume is unfinished. Crossing the lowest rating to finish a stage is not a successful stage. Shut down, record the volumes, and let the design change before more fluid is pumped.',
+          text: 'If the well is near the pressure ceiling, the decision is to hold the ceiling even if the volume is unfinished. Crossing the lowest rating to finish a stage is not a successful stage. Shut down, record the volumes, and let the job design change before more fluid is pumped.',
         },
         {
           type: 'p',
@@ -962,7 +982,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Compare the maximum treating pressure with the ceiling and with the kickout. A stage that ran close to the kickout without tripping still needs a note if the margin was thin. The next stage may need a lower rate or a design change. A thin margin that nobody wrote down gets repeated.',
+          text: 'Compare the maximum treating pressure with the ceiling and with the kickout. A stage that ran close to the kickout without tripping still needs a note if the margin was thin. The next stage may need a lower rate or a job design change. A thin margin that nobody wrote down gets repeated.',
         },
         {
           type: 'p',
@@ -970,7 +990,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The decision to call the stage complete belongs after sand, flush, and shut-in are all accounted for. Volume pumped is not enough. A stage that pumped the design barrels and left sand in the casing is not complete. Say what is unfinished before the crew moves to the next well.',
+          text: 'The decision to call the stage complete belongs after sand, flush, and shut-in are all accounted for. Volume pumped is not enough. A stage that pumped the job design barrels and left sand in the casing is not complete. Say what is unfinished before the crew moves to the next well.',
         },
         {
           type: 'p',
@@ -992,7 +1012,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Casing, tree, wellhead, and iron ratings still cap pressure. The procedure still controls shutdown, flush after a screen-out, and who may change a relief setting. This handbook gives the order, the pressure relationships, and the decision points. It does not replace the procedure or the treater’s design.',
+          text: 'Casing, tree, wellhead, and iron ratings still cap pressure. This handbook gives the order, the pressure relationships, and the decision points.',
         },
         {
           type: 'p',
@@ -1043,7 +1063,7 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
       scenario: 'During a sand step, rate is steady at 78 BPM, density is steady, and treating pressure climbs 800 psi in under a minute. What is the decision?',
       formula: 'Steady rate and density with a fast pressure climb is a screen-out until proven otherwise.',
       steps: [
-        { label: 'Read the chart', detail: 'Rate and density did not change, so the climb is not explained by the schedule.' },
+        { label: 'Read the chart', detail: 'Rate and density did not change, so the climb is not explained by the pump schedule.' },
         { label: 'Decision', detail: 'Stop sand and follow the shutdown. Do not raise rate to push through the climb. Keep people off the iron.' },
       ],
       answer: 'Shut down. Stop sand and follow the screen-out procedure.',
@@ -1072,8 +1092,8 @@ export const RUNNING_JOB_SEASONED: FieldBulletin = {
     },
     {
       see: 'Pressure rises after a planned rate increase, then holds',
-      cause: 'Expected friction and rate effect, if the schedule called for the higher rate',
-      action: 'Confirm the schedule. Keep watching. This is not by itself a screen-out.',
+      cause: 'Expected friction and rate effect, if the pump schedule called for the higher rate',
+      action: 'Confirm the pump schedule. Keep watching. This is not by itself a screen-out.',
     },
   ],
   selfCheck: [

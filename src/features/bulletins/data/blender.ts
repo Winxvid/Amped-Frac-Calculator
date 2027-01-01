@@ -84,7 +84,7 @@ export const BLENDER_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Work one catch all the way through. Clean rate is 32 BPM, the setpoint is 1.25 GPT, and the catch is 4.00 gallons. Target GPM is 32 × 0.042 × 1.25 = 1.68. Time is 60 × 4.00 ÷ 1.68 = 142.9 seconds. Write 142.9 on the ticket before you start the watch. A time remembered from the last stage is not this stage’s target.',
+          text: 'Work one catch all the way through. Clean rate is 32 BPM, the setpoint is 1.25 GPT, and the catch is 4.00 gallons. Target GPM is 32 × 0.042 × 1.25 = 1.68. Time is 60 × 4.00 ÷ 1.68 = 142.9 seconds. Write 142.9 on the pump schedule before you start the watch. A time remembered from the last stage is not this stage’s target.',
         },
         {
           type: 'list',
@@ -208,10 +208,6 @@ export const BLENDER_BULLETIN: FieldBulletin = {
           text: 'A meter that reads high while the catch is on time is often air, a wrong K-factor, or a meter ranged for a different rate. A catch that is fast while the meter matches the setpoint can mean the catch volume was short or the watch started late. Repeat the catch with a clean vessel before the efficiency is changed.',
         },
         {
-          type: 'p',
-          text: 'Clean rate has to be the rate during the catch, not the rate planned for later in the stage. If the pumps step from 32 BPM to 40 BPM while the bucket is filling, the target time no longer matches the fluid that passed the blender. Hold rate, or throw the catch out and start again.',
-        },
-        {
           type: 'table',
           table: {
             caption: 'Catch and meter disagree',
@@ -230,10 +226,6 @@ export const BLENDER_BULLETIN: FieldBulletin = {
       id: 'blender-record',
       heading: 'Write the catch so the next hand can repeat it',
       blocks: [
-        {
-          type: 'p',
-          text: 'A bucket test that lives only in one person’s head cannot be checked. Record the chemical, the setpoint, the clean rate, the efficiency, the catch volume, the estimated seconds, and the actual seconds. Note whether the catch was repeated after a change. If the stage is later reviewed, those numbers show whether the additive was on rate.',
-        },
         {
           type: 'p',
           text: 'Repeat the catch after a tote swap, a setpoint change, or an efficiency change. A pump that was honest on the first tote can run rich or lean on the next tote if viscosity or suction changes. The second catch is the proof.',

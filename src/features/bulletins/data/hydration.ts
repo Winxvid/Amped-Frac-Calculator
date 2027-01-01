@@ -52,7 +52,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The same rule of thumb ties a pound system to viscosity: lb system ≈ target cP + 4. An 18 cP gel is treated as about a 22 lb system. A 16 lb system is 16 ÷ 4 = 4.0 GPT LGA. These are field rules of thumb, not a lab rheology report. If the treater names a viscosity, confirm whether the ticket is written in cP, lb, PPT, or LGA GPT before the setpoint is changed.',
+          text: 'The same rule of thumb ties a pound system to viscosity: lb system ≈ target cP + 4. An 18 cP gel is treated as about a 22 lb system. A 16 lb system is 16 ÷ 4 = 4.0 GPT LGA. These are field rules of thumb, not a lab rheology report. If the treater names a viscosity, confirm whether the job design is written in cP, lb, PPT, or LGA GPT before the setpoint is changed.',
         },
         {
           type: 'formula',
@@ -98,7 +98,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Use the working volume, not the tub’s nameplate volume, if the tub will not be filled to the top. A tub called 180 bbl that is only holding 150 bbl needs gel for 150 bbl. Gelling the nameplate volume and then filling short leaves the fluid heavier than the ticket.',
+          text: 'Use the working volume, not the tub’s nameplate volume, if the tub will not be filled to the top. A tub called 180 bbl that is only holding 150 bbl needs gel for 150 bbl. Gelling the nameplate volume and then filling short leaves the fluid heavier than the job design.',
         },
         {
           type: 'table',
@@ -178,7 +178,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If the guar auger RPM is hunting, check PPR, bridging in the hopper, and whether the hydration rate is swinging. Steady the hydration rate first, then compare delivered pounds per minute with the PPT the ticket calls for.',
+          text: 'If the guar auger RPM is hunting, check PPR, bridging in the hopper, and whether the hydration rate is swinging. Steady the hydration rate first, then compare delivered pounds per minute with the PPT the job design calls for.',
         },
         {
           type: 'p',
@@ -298,8 +298,8 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
       ],
     },
     {
-      id: 'hyd-ticket',
-      heading: 'Closing the hydration ticket',
+      id: 'hyd-close',
+      heading: 'Closing the hydration record',
       blocks: [
         {
           type: 'p',
@@ -331,11 +331,7 @@ export const HYDRATION_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'The next stage starts from the tub that is actually in service. If the working volume changed because a different tub was lined up, recalculate pre-gel pounds and residence time before the first barrel. A ticket written for 180 bbl does not describe a 150 bbl tub.',
-        },
-        {
-          type: 'p',
-          text: 'Keep the hydration call short enough to repeat: setpoint, LGA GPM, tub volume, clean rate, and viscosity. If the viscosity is still climbing after a gel add, say that it is climbing, and say when the next reading will be taken.',
+          text: 'The next stage starts from the tub that is actually in service. If the working volume changed because a different tub was lined up, recalculate pre-gel pounds and residence time before the first barrel. A job design written for 180 bbl does not describe a 150 bbl tub.',
         },
         {
           type: 'p',

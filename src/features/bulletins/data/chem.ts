@@ -142,7 +142,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'Variance is a ticket number, not an automatic pump change. A small variance with a confirmed strap can be a calibration note for the next stage. A large variance with a strap that barely moved is a lineup problem, not a GPT problem.',
+          text: 'Variance is a job-design number, not an automatic pump change. A small variance with a confirmed strap can be a calibration note for the next stage. A large variance with a strap that barely moved is a lineup problem, not a GPT problem.',
         },
       ],
     },
@@ -236,8 +236,8 @@ export const CHEM_BULLETIN: FieldBulletin = {
       ],
     },
     {
-      id: 'chem-ticket',
-      heading: 'Closing the chemical ticket',
+      id: 'chem-close',
+      heading: 'Closing the chemical totals',
       blocks: [
         {
           type: 'p',
@@ -245,7 +245,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'If a tote was swapped, write both totes. The first tote’s drop and the second tote’s drop have to add up to the gallons used. A swap that is not on the ticket looks like missing chemical.',
+          text: 'If a tote was swapped, write both totes. The first tote’s drop and the second tote’s drop have to add up to the gallons used. A swap that is not on the job design looks like missing chemical.',
         },
         {
           type: 'p',
@@ -257,11 +257,11 @@ export const CHEM_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A lower target needs more water. Cutting that same thousand-gallon batch of 28 percent acid to 20 percent takes 456.6 gal of water. Cutting it to 7.5 percent takes 3,120.1 gal of water. The tank has to hold the final volume, not just the raw acid. A 2,000 gal tank cannot hold the 7.5 percent batch.',
+          text: 'The tank has to hold the final volume, not just the raw acid. A 2,000 gal tank cannot hold the 7.5 percent batch in the dilution table.',
         },
         {
           type: 'p',
-          text: 'Check the raw percent on the ticket against the density. 28% acid is about 9.52 ppg. A tote labeled 28% that straps and weighs like a much lighter fluid is not the acid the dilution formula assumed. Stop and confirm the strength before water is added.',
+          text: 'Check the raw percent on the job design against the density. 28% acid is about 9.52 ppg. A tote labeled 28% that straps and weighs like a much lighter fluid is not the acid the dilution formula assumed. Stop and confirm the strength before water is added.',
         },
         {
           type: 'p',
@@ -275,7 +275,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
       blocks: [
         {
           type: 'p',
-          text: 'Chemical GPM has to follow clean rate if GPT is to stay constant. At 2.0 GPT, 50 BPM clean needs 4.2 GPM, 80 BPM needs 6.72 GPM, and 100 BPM needs 8.4 GPM. A pump left at 8.4 GPM after the rate drops to 50 BPM is delivering 4.0 GPT, twice the setpoint.',
+          text: 'Chemical GPM has to follow clean rate if GPT is to stay constant. A pump left at 8.4 GPM after the rate drops to 50 BPM is delivering 4.0 GPT, twice the setpoint.',
         },
         {
           type: 'p',
@@ -283,11 +283,7 @@ export const CHEM_BULLETIN: FieldBulletin = {
         },
         {
           type: 'p',
-          text: 'A fine-adjust left from the last bucket test can hold that offset for the whole stage. Recheck calibration if the ratio is steady and wrong. Do not “fix” a calibration offset by changing the design GPT on the ticket.',
-        },
-        {
-          type: 'p',
-          text: 'During a rate ramp, strap drop should speed up or slow down with the chemical GPM. A strap that keeps falling at the old pace after a rate cut means the pump did not follow the rate. Call that before the stage gallons run long.',
+          text: 'A fine-adjust left from the last bucket test can hold that offset for the whole stage. Recheck calibration if the ratio is steady and wrong. Do not “fix” a calibration offset by changing the design GPT on the pump schedule.',
         },
         {
           type: 'p',
